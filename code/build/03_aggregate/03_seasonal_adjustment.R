@@ -80,7 +80,17 @@ run_sa <- function(dates, values, id_name, series_type) {
   tryCatch(
     {
       # transform.function = "log" is standard for economic series
-      m <- seas(ts_data, x11 = "", transform.function = "log", outlier.critical = 4.0)
+      # Use ADDONE method to avoid hitting 80 outlier limit
+      m <- seas(
+        ts_data,
+        x11 = "",
+        transform.function = "log",
+        outlier = list(
+          critical = 4.0,
+          types = c("AO", "LS", "TC"),
+          method = "addone"  # Add outliers one at a time
+        )
+      )
 
       # Extract final seasonally adjusted series
       sa_values <- as.numeric(final(m))
@@ -169,78 +179,11 @@ if (file.exists(SECTOR_INPUT_FILE)) {
   message("  ✗ Sector series file not found. Skipping sector series SA.")
 }
 
-# Part 3: Process Super-Sector Series -----------------------------------------
-message("\n3. Processing Super-Sector Series...")
+# Part 3: Combine & Save -------------------------------------------------------
+message("\n3. Combining and Saving...")
 
-supersector_sa_list <- NULL
-
-if (file.exists(SUPERSECTOR_INPUT_FILE)) {
-  supersector_raw <- read_csv(SUPERSECTOR_INPUT_FILE, show_col_types = FALSE)
-
-  message(sprintf(
-    "  Loaded %s super-sector-month observations",
-    format(nrow(supersector_raw), big.mark = ",")
-  ))
-
-  # Run SA for each super-sector using CES-weighted implied layoffs
-  supersector_sa_list <- supersector_raw %>%
-    group_split(super_sector) %>%
-    map_dfr(function(df) {
-      supersector_name <- unique(df$super_sector)
-      run_sa(df$month, df$implied_national_layoffs, supersector_name, "SuperSector")
-    })
-
-  if (!is.null(supersector_sa_list)) {
-    message(sprintf(
-      "  ✓ Successfully adjusted %d super-sector series",
-      n_distinct(supersector_sa_list$series_id)
-    ))
-  }
-} else {
-  message("  ✗ Super-sector series file not found. Skipping super-sector series SA.")
-}
-
-# Part 4: Process State-Super-Sector Series -----------------------------------
-message("\n4. Processing State-Super-Sector Series...")
-
-state_supersector_sa_list <- NULL
-STATE_SUPERSECTOR_INPUT_FILE <- file.path(INPUT_DIR, "warn_state_supersector_month.csv")
-
-if (file.exists(STATE_SUPERSECTOR_INPUT_FILE)) {
-  state_supersector_raw <- read_csv(STATE_SUPERSECTOR_INPUT_FILE, show_col_types = FALSE)
-
-  message(sprintf(
-    "  Loaded %s state-super-sector-month observations",
-    format(nrow(state_supersector_raw), big.mark = ",")
-  ))
-
-  # Run SA for each state-super-sector using raw layoff counts
-  # ID format: "{State}_{SuperSector}"
-  state_supersector_sa_list <- state_supersector_raw %>%
-    group_split(state, super_sector) %>%
-    map_dfr(function(df) {
-      state_name <- unique(df$state)
-      super_sector_name <- unique(df$super_sector)
-      id_name <- paste(state_name, super_sector_name, sep = "_")
-
-      run_sa(df$month, df$layoffs_announced, id_name, "StateSuperSector")
-    })
-
-  if (!is.null(state_supersector_sa_list)) {
-    message(sprintf(
-      "  ✓ Successfully adjusted %d state-super-sector series",
-      n_distinct(state_supersector_sa_list$series_id)
-    ))
-  }
-} else {
-  message("  ✗ State-super-sector series file not found. Skipping.")
-}
-
-# Part 5: Combine & Save -------------------------------------------------------
-message("\n5. Combining and Saving...")
-
-# Combine all series
-sa_results <- list(state_sa_list, sector_sa_list, supersector_sa_list, state_supersector_sa_list)
+# Combine all series (state and sector only)
+sa_results <- list(state_sa_list, sector_sa_list)
 sa_results <- sa_results[!sapply(sa_results, is.null)]
 
 if (length(sa_results) > 0) {
@@ -304,24 +247,8 @@ if (length(sa_results) > 0) {
       print()
   }
 
-  # Super-sector summary
-  if (nrow(filter(final_sa_df, series_type == "SuperSector")) > 0) {
-    message("\nSuper-Sector Summary:")
-    final_sa_df %>%
-      filter(series_type == "SuperSector") %>%
-      group_by(series_id) %>%
-      summarize(
-        n_months = n(),
-        avg_raw = mean(value_raw, na.rm = TRUE),
-        avg_sa = mean(value_sa, na.rm = TRUE),
-        .groups = "drop"
-      ) %>%
-      arrange(desc(avg_sa)) %>%
-      print()
-  }
-
-  # Part 5: Create Visualization -----------------------------------------------
-  message("\n5. Creating visualizations...")
+  # Part 4: Create Visualization -----------------------------------------------
+  message("\n4. Creating visualizations...")
 
   # Plot Manufacturing Sector if available
   if ("Manufacturing" %in% unique(final_sa_df$series_id)) {

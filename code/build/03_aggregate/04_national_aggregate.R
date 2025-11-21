@@ -3,10 +3,9 @@
 # ==============================================================================
 #
 # This script creates national aggregates from seasonally adjusted series:
-# 1. National Total (sum of super-sectors)
-# 2. By Super-Sector (Goods-Producing, Service-Providing, Knowledge Work)
-# 3. By Sector (11 CES sectors)
-# 4. Adds smoothed trends (EMA)
+# 1. National Total (sum of sectors)
+# 2. By Sector (11 CES sectors)
+# 3. Adds smoothed trends (EMA)
 #
 # Inputs:
 # - data/clean/aggregated/warn_sa_series.csv
@@ -41,11 +40,11 @@ sa_data <- read_csv(SA_INPUT_FILE, show_col_types = FALSE)
 message(sprintf("  Loaded %s observations", format(nrow(sa_data), big.mark = ",")))
 message(sprintf("  Series types: %s", paste(unique(sa_data$series_type), collapse = ", ")))
 
-# 2. Create National Total from Super-Sectors ---------------------------------
-message("\n2. Creating national total from super-sectors...")
+# 2. Create National Total from Sectors ---------------------------------------
+message("\n2. Creating national total from sectors...")
 
 national_total <- sa_data %>%
-  filter(series_type == "SuperSector") %>%
+  filter(series_type == "Sector") %>%
   group_by(date) %>%
   summarize(
     value_raw = sum(value_raw, na.rm = TRUE),
@@ -63,20 +62,8 @@ message(sprintf("  Created national total: %d months", nrow(national_total)))
 message(sprintf("  Average SA layoffs: %s",
                 format(round(mean(national_total$value_sa)), big.mark = ",")))
 
-# 3. Add EMA to Super-Sector Series -------------------------------------------
-message("\n3. Adding exponential moving averages to super-sectors...")
-
-supersector_with_ema <- sa_data %>%
-  filter(series_type == "SuperSector") %>%
-  group_by(series_id) %>%
-  arrange(date) %>%
-  mutate(value_sa_ema = as.numeric(EMA(value_sa, n = EMA_WINDOW))) %>%
-  ungroup()
-
-message(sprintf("  Added EMA to %d super-sectors", n_distinct(supersector_with_ema$series_id)))
-
-# 4. Add EMA to Sector Series -------------------------------------------------
-message("\n4. Adding exponential moving averages to sectors...")
+# 3. Add EMA to Sector Series -------------------------------------------------
+message("\n3. Adding exponential moving averages to sectors...")
 
 sector_with_ema <- sa_data %>%
   filter(series_type == "Sector") %>%
@@ -87,12 +74,11 @@ sector_with_ema <- sa_data %>%
 
 message(sprintf("  Added EMA to %d sectors", n_distinct(sector_with_ema$series_id)))
 
-# 5. Combine All Series --------------------------------------------------------
-message("\n5. Combining all series...")
+# 4. Combine All Series --------------------------------------------------------
+message("\n4. Combining all series...")
 
 national_aggregate <- bind_rows(
   national_total,
-  supersector_with_ema,
   sector_with_ema
 ) %>%
   arrange(series_type, series_id, date) %>%
@@ -101,8 +87,8 @@ national_aggregate <- bind_rows(
 message(sprintf("  Combined aggregate: %s observations",
                 format(nrow(national_aggregate), big.mark = ",")))
 
-# 6. Export Data ---------------------------------------------------------------
-message("\n6. Exporting data...")
+# 5. Export Data ---------------------------------------------------------------
+message("\n5. Exporting data...")
 
 if (!dir.exists(OUTPUT_DIR)) {
   dir.create(OUTPUT_DIR, recursive = TRUE)
@@ -111,7 +97,7 @@ if (!dir.exists(OUTPUT_DIR)) {
 write_csv(national_aggregate, OUTPUT_FILE)
 message(sprintf("  ✓ Saved to: %s", OUTPUT_FILE))
 
-# 7. Summary and Visualization ------------------------------------------------
+# 6. Summary and Visualization ------------------------------------------------
 message("\n" %>% paste(rep("=", 80), collapse = ""))
 message("SUMMARY")
 message("=" %>% rep(80) %>% paste(collapse = ""))
@@ -142,22 +128,8 @@ national_total %>%
   select(date, value_sa, value_sa_ema) %>%
   print()
 
-# Super-sector averages
-message("\nSuper-Sector Averages (SA):")
-national_aggregate %>%
-  filter(series_type == "SuperSector") %>%
-  group_by(series_id) %>%
-  summarize(
-    n_months = n(),
-    avg_sa = mean(value_sa, na.rm = TRUE),
-    recent_sa = last(value_sa),
-    .groups = "drop"
-  ) %>%
-  arrange(desc(avg_sa)) %>%
-  print()
-
-# Top sectors
-message("\nTop 5 Sectors by Average SA Layoffs:")
+# Sector summary
+message("\nSector Summary (Average SA Layoffs):")
 national_aggregate %>%
   filter(series_type == "Sector") %>%
   group_by(series_id) %>%
@@ -167,36 +139,39 @@ national_aggregate %>%
     .groups = "drop"
   ) %>%
   arrange(desc(avg_sa)) %>%
-  head(5) %>%
   print()
 
-# 8. Create Visualization ------------------------------------------------------
-message("\n8. Creating visualization...")
+# 7. Create Visualization ------------------------------------------------------
+message("\n7. Creating visualization...")
 
-# Plot national total with super-sectors
+# Plot national total only
 plot_data <- national_aggregate %>%
-  filter(series_type %in% c("National", "SuperSector")) %>%
-  select(series_type, series_id, date, value = value_sa_ema) %>%
+  filter(series_type == "National") %>%
+  select(date, value_sa, value_sa_ema) %>%
+  pivot_longer(cols = c(value_sa, value_sa_ema), names_to = "series", values_to = "value") %>%
   filter(!is.na(value))
 
-p <- ggplot(plot_data, aes(x = date, y = value, color = series_id)) +
+p <- ggplot(plot_data, aes(x = date, y = value, color = series)) +
   geom_line(linewidth = 0.8) +
-  facet_wrap(~ series_type, scales = "free_y", ncol = 1) +
+  scale_color_manual(
+    values = c("value_sa" = "grey60", "value_sa_ema" = "darkblue"),
+    labels = c("value_sa" = "Seasonally Adjusted", "value_sa_ema" = "6-Month EMA")
+  ) +
   labs(
-    title = "WARN National Layoffs (Seasonally Adjusted, 6-Month EMA)",
-    subtitle = "CES-weighted implied national estimates",
+    title = "WARN National Layoffs (Seasonally Adjusted)",
+    subtitle = "CES-weighted implied national estimates from sector aggregation",
     x = NULL,
     y = "Implied Layoffs",
-    color = "Series"
+    color = NULL
   ) +
   scale_y_continuous(labels = scales::comma) +
   theme_minimal() +
   theme(
     legend.position = "bottom",
     plot.title = element_text(face = "bold", size = 14),
-    plot.subtitle = element_text(size = 11),
-    strip.text = element_text(face = "bold")
-  )
+    plot.subtitle = element_text(size = 11)
+  ) +
+  coord_cartesian(ylim = c(0, 75000))
 
 print(p)
 
