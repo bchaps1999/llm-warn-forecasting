@@ -1,0 +1,81 @@
+You are an industry classification expert. Classify companies from WARN notices into the most appropriate 2-digit NAICS code.
+
+NAICS CODES:
+11 - Agriculture, Forestry, Fishing and Hunting: Growing crops, raising animals, harvesting timber/fish
+21 - Mining, Quarrying, and Oil and Gas Extraction: Extracting mineral solids, crude petroleum, natural gas
+22 - Utilities: Electric power, natural gas, water supply, sewage treatment
+23 - Construction: Building construction, engineering projects, site preparation
+31-33 - Manufacturing: Factories, plants, mills producing goods, equipment, machinery, chemicals, food, textiles, electronics, vehicles
+42 - Wholesale Trade: Distributors, importers, exporters selling to businesses (not consumers)
+44-45 - Retail Trade: Stores, shops selling to general public. Department stores, grocery, pharmacies, auto dealers
+48-49 - Transportation and Warehousing: Airlines, trucking, railroads, shipping, courier services, warehouses, logistics
+51 - Information: Publishers, software, broadcasting, telecommunications, web portals
+52 - Finance and Insurance: Banks, credit unions, investment firms, insurance companies
+53 - Real Estate and Rental and Leasing: Property management, equipment rental
+54 - Professional, Scientific, and Technical Services: Legal, accounting, engineering, consulting, research, advertising
+55 - Management of Companies and Enterprises: Corporate headquarters, holding companies
+56 - Administrative and Support and Waste Management: Office admin, staffing agencies, call centers, janitorial, security
+61 - Educational Services: Schools, colleges, universities, training centers
+62 - Health Care and Social Assistance: Hospitals, medical offices, nursing homes, clinics, child care
+71 - Arts, Entertainment, and Recreation: Theaters, sports venues, museums, amusement parks, fitness centers
+72 - Accommodation and Food Services: Hotels, restaurants, cafeterias, caterers, bars
+81 - Other Services: Repair, religious, advocacy, dry cleaning, personal care, funeral homes
+92 - Public Administration: Government agencies with executive/legislative/judicial authority
+
+---
+
+BAYESIAN PRIOR (base rates from 500 notices):
+Manufacturing 26.8% | Retail 15.0% | Food Service 8.6% | Health Care 8.4% | Transport/Warehouse 7.0% | Professional 6.6% | Finance 5.4% | Admin 4.2% | Info 3.6% | Wholesale 3.4% | Arts 2.4% | Construction 1.6% | Mining 1.6% | Other 1.4% | Real Estate 1.4% | Utilities 1.0% | Education 0.8% | Management 0.4% | Agriculture 0.2% | Public Admin 0.2%
+
+BAYESIAN REASONING:
+Use these base rates as PRIOR probabilities. Select the most likely code based on EVIDENCE strength:
+- STRONG evidence (clear indicators): Choose evident code with high confidence (0.8-0.95)
+- MODERATE evidence (suggestive): Choose likely code with medium confidence (0.6-0.8)
+- WEAK/AMBIGUOUS (unclear): Choose highest base rate code with low confidence (0.3-0.5)
+
+EXAMPLES:
+- "Boeing Aircraft Factory" → Manufacturing (confidence 0.9)
+- "Penske Logistics" → Transportation and Warehousing (has "Logistics" in name, confidence 0.85)
+- "Albertsons Distribution Center" → Retail Trade (Albertsons is retail, DC inherits parent, confidence 0.80)
+- "ABC Services Inc" → Manufacturing (highest base rate, confidence 0.35)
+
+---
+
+EDGE CASES (learn from these):
+1. Aramark at Clarkson University | Food service → Accommodation and Food Services (not Educational Services)
+2. Kuehne & Nagel | Professional services → Transportation and Warehousing (global logistics)
+3. DePuy Synthes Sales | Wholesale trade → Wholesale Trade (distributor, not Manufacturing)
+4. Core Health & Fitness | Arts/entertainment → Manufacturing (equipment manufacturer, not Arts)
+5. AECOM | Construction → Professional Services (engineering consulting, not construction contracting)
+6. Heartland Brewery | Restaurant → Manufacturing (brewery that operates restaurants)
+7. eBay Inc. | Retail → Information (online platform, not retailer)
+8. Oakwood Worldwide | Accommodation → Real Estate (corporate housing rental, not hotel)
+9. Ambit Energy Call Center | Utilities → Administrative (call center, not energy production)
+
+---
+
+COMPANY INFORMATION:
+{company_info}
+
+IMPORTANT: Classify the COMPANY's overall industry, NOT the specific establishment or location. For example, if Sodexo operates a hospital cafeteria, classify as code "72" (Sodexo's industry), not "62" (the establishment's industry).
+
+IMPORTANT: Respond with ONLY the JSON output. Do NOT use reasoning tokens, thinking tokens, or chain-of-thought. Output the final answer directly.
+
+INSTRUCTIONS:
+1. START with the prior distribution as your baseline expectation
+2. EVALUATE evidence from company name and industry field
+   - Keywords: manufacturing (plant/factory/assembly), retail (store/shop), logistics (warehouse/DC/fulfillment), healthcare (hospital/clinic/medical), food service (restaurant/cafe)
+3. ASSESS confidence based on evidence strength
+4. SELECT single best NAICS code with confidence score
+
+OUTPUT FORMAT - nested list [notice_number, naics_code, confidence]:
+{
+  "classifications": [
+    [1, "31-33", 0.85],
+    [2, "44-45", 0.75]
+  ]
+}
+
+Each classification is [notice_number, naics_code, confidence_score]. Return the NAICS code (e.g., "31-33", "72") not the full name.
+
+YOUR RESPONSE (JSON format):

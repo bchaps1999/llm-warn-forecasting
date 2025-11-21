@@ -1,0 +1,13 @@
+.Rproj.user
+.env
+venv
+.Rhistory
+warn.Rproj
+paper
+literature
+__pycache__
+data/
+output/
+logs/
+attic/
+.DS_Store

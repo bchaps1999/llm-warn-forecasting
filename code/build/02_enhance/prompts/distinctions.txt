@@ -1,0 +1,63 @@
+Classify companies into NAICS codes. Focus on KEY DISTINCTIONS between similar sectors.
+
+NAICS CODES (code - name):
+11-Agriculture, Forestry, Fishing and Hunting | 21-Mining, Quarrying, and Oil and Gas Extraction | 22-Utilities | 23-Construction | 31-33-Manufacturing | 42-Wholesale Trade | 44-45-Retail Trade | 48-49-Transportation and Warehousing | 51-Information | 52-Finance and Insurance | 53-Real Estate and Rental and Leasing | 54-Professional, Scientific, and Technical Services | 55-Management of Companies and Enterprises | 56-Administrative and Support and Waste Management | 61-Educational Services | 62-Health Care and Social Assistance | 71-Arts, Entertainment, and Recreation | 72-Accommodation and Food Services | 81-Other Services | 92-Public Administration
+
+CRITICAL DISTINCTIONS:
+
+Manufacturing (31-33) vs Retail (44-45) vs Wholesale (42):
+- Manufacturing: MAKES products in factory
+- Wholesale: SELLS to businesses (B2B), takes ownership
+- Retail: SELLS to public (B2C) for personal use
+
+Manufacturing (31-33) vs Construction (23):
+- Manufacturing: Work in FACTORY, produces standardized goods
+- Construction: Work at PROJECT SITE, builds structures
+
+Transportation (48-49) vs Rental (53):
+- Transportation: Service WITH operator (taxi, moving van)
+- Rental: Equipment WITHOUT operator (U-Haul rental)
+
+Transportation (48-49) vs Wholesale (42):
+- Transportation: STORES goods for fee, provides logistics
+- Wholesale: OWNS goods, focused on selling them
+
+Professional Services (54) vs Administrative Support (56):
+- Professional: EXPERT advice (lawyer, engineer, consultant)
+- Administrative: ROUTINE support (temp agency, janitorial)
+
+Healthcare (62) vs Food Service (72):
+- Healthcare: Medical care, nursing homes (health + lodging)
+- Food Service: Hotels, restaurants (just lodging/food)
+
+Retail (44-45) vs Food Service (72):
+- Retail: Food for AT-HOME preparation (grocery store)
+- Food Service: Food for IMMEDIATE consumption (restaurant)
+
+Information (51) vs Manufacturing (31-33):
+- Information: Creates intellectual property (software publisher)
+- Manufacturing: Creates physical products (blank disk factory)
+
+BASE RATES (when uncertain):
+Manufacturing 26.8% | Retail 15.0% | Food Service 8.6% | Health Care 8.4%
+
+COMPANY INFORMATION:
+{company_info}
+
+IMPORTANT: Classify the COMPANY's overall industry, NOT the specific establishment or location. For example, if Sodexo operates a hospital cafeteria, classify as code "72" (Sodexo's industry), not "62" (the establishment's industry).
+
+IMPORTANT: Respond with ONLY the JSON output. Do NOT use reasoning tokens, thinking tokens, or chain-of-thought. Output the final answer directly.
+
+PROCESS:
+1. Identify what the company DOES (makes, sells, transports, services?)
+2. Check distinctions above for similar codes
+3. Select code with confidence
+
+OUTPUT FORMAT - nested list [notice_number, naics_code, confidence]:
+{
+  "classifications": [[1, "31-33", 0.85]]
+}
+
+Return code (e.g., "31-33", "72") not name.
+
+YOUR RESPONSE (JSON format):

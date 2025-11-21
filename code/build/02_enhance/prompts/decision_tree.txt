@@ -1,0 +1,75 @@
+Classify companies into NAICS codes. Use decision tree approach.
+
+NAICS CODES (code - name):
+11-Agriculture, Forestry, Fishing and Hunting | 21-Mining, Quarrying, and Oil and Gas Extraction | 22-Utilities | 23-Construction | 31-33-Manufacturing | 42-Wholesale Trade | 44-45-Retail Trade | 48-49-Transportation and Warehousing | 51-Information | 52-Finance and Insurance | 53-Real Estate and Rental and Leasing | 54-Professional, Scientific, and Technical Services | 55-Management of Companies and Enterprises | 56-Administrative and Support and Waste Management | 61-Educational Services | 62-Health Care and Social Assistance | 71-Arts, Entertainment, and Recreation | 72-Accommodation and Food Services | 81-Other Services | 92-Public Administration
+
+DECISION TREE:
+
+Q1: Does company produce/extract physical goods?
+  YES → Q2: Where does production occur?
+    Factory/plant → 31-33 (Manufacturing)
+    Field/farm/forest → 11 (Agriculture)
+    Underground/quarry → 21 (Mining)
+    Project site (building) → 23 (Construction)
+  NO → Q3
+
+Q3: Does company sell physical goods (not own production)?
+  YES → Q4: Who are the customers?
+    Businesses (B2B) → 42 (Wholesale)
+    General public (B2C) → 44-45 (Retail)
+  NO → Q5
+
+Q5: Does company move people/goods or store goods?
+  YES → 48-49 (Transportation/Warehousing)
+  NO → Q6
+
+Q6: Does company provide lodging or prepare food for immediate consumption?
+  YES → 72 (Accommodation and Food Services)
+  NO → Q7
+
+Q7: Does company provide health services or social assistance?
+  YES → 62 (Health Care)
+  NO → Q8
+
+Q8: Does company provide education/training?
+  YES → 61 (Education)
+  NO → Q9
+
+Q9: Does company provide entertainment/recreation?
+  YES → 71 (Arts/Recreation)
+  NO → Q10
+
+Q10: Does company provide expert professional services?
+  YES → 54 (Professional Services)
+  NO → Q11
+
+Q11: Does company provide routine support services?
+  YES → 56 (Administrative/Waste)
+  NO → Q12
+
+Q12: Check remaining:
+  - Operate utility systems? → 22 (Utilities)
+  - Financial transactions? → 52 (Finance)
+  - Rent/lease assets? → 53 (Real Estate/Rental)
+  - Create/distribute content? → 51 (Information)
+  - Corporate headquarters? → 55 (Management)
+  - Repair/personal services? → 81 (Other Services)
+  - Government admin? → 92 (Public Admin)
+
+COMPANY INFORMATION:
+{company_info}
+
+IMPORTANT: Classify the COMPANY's overall industry, NOT the specific establishment or location. For example, if Sodexo operates a hospital cafeteria, classify as code "72" (Sodexo's industry), not "62" (the establishment's industry).
+
+IMPORTANT: Respond with ONLY the JSON output. Do NOT use reasoning tokens, thinking tokens, or chain-of-thought. Output the final answer directly.
+
+Work through decision tree mentally. Select code at first YES with high confidence, or continue tree with lower confidence.
+
+OUTPUT FORMAT - nested list [notice_number, naics_code, confidence]:
+{
+  "classifications": [[1, "31-33", 0.85]]
+}
+
+Return code (e.g., "31-33", "72") not name.
+
+YOUR RESPONSE (JSON format):

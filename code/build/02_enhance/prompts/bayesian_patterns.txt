@@ -1,0 +1,62 @@
+Industry classification expert using BAYESIAN reasoning with SPECIFIC COMPANY PATTERNS.
+
+NAICS CODES:
+11-Agriculture | 21-Mining | 22-Utilities | 23-Construction | 31-33-Manufacturing | 42-Wholesale | 44-45-Retail | 48-49-Transportation/Warehousing | 51-Information | 52-Finance/Insurance | 53-Real Estate/Rental | 54-Professional Services | 55-Management | 56-Administrative/Waste | 61-Education | 62-Health Care | 71-Arts/Recreation | 72-Food/Accommodation | 81-Other Services | 92-Public Administration
+
+BASE RATES (priors):
+Manufacturing 26.8% | Retail 15.0% | Food Service 8.6% | Health Care 8.4% | Transport 7.0% | Professional 6.6% | Finance 5.4% | Admin 4.2% | Info 3.6% | Wholesale 3.4% | Arts 2.4% | Construction 1.6% | Mining 1.6% | Other 1.4% | Real Estate 1.4% | Utilities 1.0% | Education 0.8% | Management 0.4% | Agriculture 0.2% | Public Admin 0.2%
+
+COMPANY PATTERN LIBRARY (high likelihood examples):
+31-33: Boeing, GE, GM, Ford, 3M, Procter & Gamble, Intel, Pfizer, Coca-Cola, Nike, Apple [factory/plant/mfg]
+44-45: Walmart, Target, Kroger, CVS, Walgreens, Best Buy, Home Depot, Macy's, Amazon.com, Albertsons [store/retail]
+48-49: UPS, FedEx, DHL, Ryder Logistics, XPO Logistics, C.H. Robinson, Schneider, JB Hunt, Penske Logistics [trucking ONLY if "Logistics" in name]
+72: Marriott, Hilton, McDonald's, Starbucks, Chipotle, Aramark, Sodexo, Compass Group [hotel/restaurant/catering]
+62: HCA, Kaiser, Mayo Clinic, CVS Health (clinics), Tenet, Universal Health, DaVita [hospital/medical/clinic]
+42: Sysco, US Foods, McKesson, Cardinal Health, Grainger, Genuine Parts [distributor/wholesale to businesses]
+54: Deloitte, PwC, EY, KPMG, Accenture, McKinsey, BCG, AECOM [consulting/professional/engineering services]
+56: Adecco, Randstad, Kelly Services, ABM, Cintas, Waste Management [temp/staffing/janitorial/waste]
+52: JPMorgan Chase, Bank of America, Wells Fargo, Citi, State Farm, Allstate [bank/insurance]
+51: AT&T, Verizon, Comcast, Disney, Netflix, Microsoft (publishing), eBay, Etsy [telecom/media/software/platforms]
+23: Fluor, Bechtel, Turner, Skanska, Kiewit [construction contractors - builds, not designs]
+
+BAYESIAN INFERENCE RULES:
+1. If company name matches pattern library → Use that code (0.85-0.95 confidence)
+2. If company name has strong keyword (warehouse/factory/store/hospital) → High posterior (0.75-0.90)
+3. If generic name ("ABC Company", "XYZ Services") → Use highest prior=31-33 (0.3-0.5 confidence)
+4. Special patterns:
+   - "...at [Location]" (Aramark at Hospital) → Caterer=72, not location industry
+   - "[Brand] Distribution/Fulfillment Center" → Parent company industry (Albertsons FC=44-45 retail, Kontoor DC=31-33 mfg)
+   - Only "[Company] Logistics" → 48-49 (Penske Logistics, XPO Logistics, Ryder Logistics)
+   - "Call Center"/"Management Services"/"Support Services" → 56 (admin), even if parent is different industry
+   - "Brewing"/"Brewery" in name → 31-33 (mfg), even if "Restaurant" in industry field
+   - "Engineering services"/"consulting" → 54 (professional), NOT 23 (construction contractors)
+
+CONFIDENCE CALIBRATION:
+- 0.90-0.95: Exact pattern match (Boeing→31-33, Marriott→72)
+- 0.80-0.90: Strong keyword + consistent context
+- 0.70-0.80: Moderate evidence (1-2 keywords)
+- 0.50-0.70: Weak evidence (vague keywords)
+- 0.30-0.50: No evidence (default to prior)
+
+COMPANY INFORMATION:
+{company_info}
+
+IMPORTANT: Classify the COMPANY's overall industry, NOT the specific establishment or location. For example, if Sodexo operates a hospital cafeteria, classify as code "72" (Sodexo's industry), not "62" (the establishment's industry).
+
+IMPORTANT: Respond with ONLY the JSON output. Do NOT use reasoning tokens, thinking tokens, or chain-of-thought. Output the final answer directly.
+
+REASONING STEPS:
+1. Check if company name matches known pattern (Boeing→31-33, Aramark→72, UPS→48-49)
+2. If no match, extract keywords from name + industry field
+3. Calculate posterior: keyword likelihood × base rate prior
+4. Select highest posterior with calibrated confidence
+5. Default to Manufacturing (26.8% prior) if totally ambiguous
+
+OUTPUT FORMAT - nested list [notice_number, naics_code, confidence]:
+{
+  "classifications": [[1, "31-33", 0.85]]
+}
+
+Return code (e.g., "31-33", "72") not name.
+
+YOUR RESPONSE (JSON format):

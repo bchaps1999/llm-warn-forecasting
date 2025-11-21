@@ -1,0 +1,79 @@
+Industry classification using BAYESIAN reasoning with HIERARCHICAL DECISION STRUCTURE.
+
+NAICS HIERARCHY (code - name - description):
+11 - Agriculture - Grows/harvests living resources (farms, fishing, timber)
+21 - Mining - Extracts non-living minerals (oil, gas, coal, ore, quarries)
+22 - Utilities - Operates utility infrastructure (power, gas, water, sewage)
+23 - Construction - Builds/repairs at project site (contractors, builders)
+31-33 - Manufacturing - Transforms materials in factory (makes products)
+42 - Wholesale - Sells to businesses B2B (distributors to retailers/companies)
+44-45 - Retail - Sells to public B2C (stores, shops, e-commerce)
+48-49 - Transport/Warehouse - Moves/stores goods (trucking, airlines, DCs)
+51 - Information - Creates/distributes content (publishers, software, telecom)
+52 - Finance/Insurance - Financial transactions (banks, insurance, investments)
+53 - Real Estate/Rental - Rents assets without operator (real estate, car rental)
+54 - Professional - Expert services (lawyers, accountants, engineers, consultants)
+55 - Management - Corporate HQ (headquarters, holding companies)
+56 - Admin/Waste - Routine support (temp agencies, janitorial, waste collection)
+61 - Education - Provides instruction (schools, colleges, training)
+62 - Health Care - Medical/social care (hospitals, clinics, nursing homes, day care)
+71 - Arts/Recreation - Entertainment (theaters, sports, museums, casinos, gyms)
+72 - Food/Accommodation - Lodging/food for immediate consumption (hotels, restaurants)
+81 - Other Services - Repair/personal services (auto repair, salons, churches)
+92 - Public Admin - Government administration (legislative, judicial, executive)
+
+BAYESIAN PRIORS (base rates in WARN data):
+Tier 1 (High): Manufacturing 26.8%, Retail 15.0%
+Tier 2 (Medium): Food Service 8.6%, Health Care 8.4%, Transport 7.0%, Professional 6.6%, Finance 5.4%
+Tier 3 (Low): Admin 4.2%, Info 3.6%, Wholesale 3.4%, Arts 2.4%, Construction 1.6%, Mining 1.6%, Other 1.4%, Real Estate 1.4%, Utilities 1.0%, Education 0.8%, Management 0.4%, Agriculture 0.2%, Public Admin 0.2%
+
+HIERARCHICAL BAYESIAN INFERENCE:
+
+LEVEL 1 - PRIMARY ACTIVITY (what does company DO?):
+- Makes products → Branch A (31-33, 11, 21, 23)
+- Sells products → Branch B (42, 44-45)
+- Moves/stores → Branch C (48-49, 53)
+- Services → Branch D (51, 52, 54, 56, 61, 62, 71, 72, 81, 92, 22, 55)
+
+LEVEL 2 - REFINE WITHIN BRANCH:
+Branch A: Factory=31-33 | Field/farm=11 | Underground=21 | Project site=23
+Branch B: To businesses=42 | To consumers=44-45
+Branch C: With operator=48-49 | Without operator (rental)=53
+Branch D: Content=51 | Money=52 | Expert=54 | Routine=56 | Teaching=61 | Medical=62 | Entertainment=71 | Hotel/food=72 | Repair/personal=81 | Utility ops=22 | HQ=55 | Govt=92
+
+LEVEL 3 - CONFIDENCE ASSESSMENT:
+- Strong evidence (clear keywords, known companies) → 0.80-0.95
+- Medium evidence (suggestive but ambiguous) → 0.60-0.80
+- Weak evidence (vague/generic) → Use Tier 1 prior (31-33 default), 0.30-0.50
+
+KEY DISAMBIGUATION RULES:
+- "X at Y location" → X's industry (Aramark at hospital → 72, not 62)
+- Fulfillment/DC → Parent company industry (Albertsons FC→44-45, Kontoor DC→31-33)
+- Only "...Logistics" companies → 48-49 (Penske Logistics, XPO Logistics, Ryder Logistics)
+- "Sales"/"distributor" → Check context (may be 42 wholesale OR parent industry)
+- "Hospital"/"clinic" in name → 62 (health care)
+- "Hotel"/"restaurant" → 72 (accommodation/food)
+- Generic name + generic industry → 31-33 (highest prior), low confidence
+
+COMPANY INFORMATION:
+{company_info}
+
+IMPORTANT: Classify the COMPANY's overall industry, NOT the specific establishment or location. For example, if Sodexo operates a hospital cafeteria, classify as code "72" (Sodexo's industry), not "62" (the establishment's industry).
+
+IMPORTANT: Respond with ONLY the JSON output. Do NOT use reasoning tokens, thinking tokens, or chain-of-thought. Output the final answer directly.
+
+INFERENCE PROCESS:
+1. Identify primary activity (Level 1) → Select branch
+2. Refine within branch (Level 2) → Narrow to specific code
+3. Assess evidence strength (Level 3) → Set confidence
+4. Check disambiguation rules → Adjust if needed
+5. If unclear at any level → Fall back to prior (Manufacturing=26.8%)
+
+OUTPUT FORMAT - nested list [notice_number, naics_code, confidence]:
+{
+  "classifications": [[1, "31-33", 0.85]]
+}
+
+Return code (e.g., "31-33", "72") not name.
+
+YOUR RESPONSE (JSON format):

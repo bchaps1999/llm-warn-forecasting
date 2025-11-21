@@ -1,0 +1,925 @@
+id,company,actual_code,actual_sector,actual_industry,predicted_code,predicted_sector,confidence,correct,number_of_workers,input_tokens,output_tokens
+jessecreekmining,"JESSE CREEK MINING, LLC",21,"Mining, Quarrying, and Oil and Gas Extraction",Mining,21,"Mining, Quarrying, and Oil and Gas Extraction",0.85,True,152,87,25
+joysonsafetysystems,JOYSON SAFETY SYSTEMS,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.75,True,98,87,25
+westernmarket,WESTERN MARKET,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.8,True,107,87,25
+informdiagnostics,INFORM DIAGNOSTICS,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.75,True,72,87,25
+flowersbaking,FLOWERS BAKING CO.,72,Accommodation and Food Services,Accommodation and food services,31-33,Manufacturing,0.75,False,146,87,25
+frontierspinningmills,FRONTIER SPINNING MILLS,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.75,True,148,87,25
+standardfurniture,STANDARD FURNITURE,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.75,True,182,87,25
+georgiapacific,GEORGIA PACIFIC,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.9,True,95,87,25
+thryv,"THRYV, INC",51,Information,Information,51,Information,0.5,True,111,87,25
+faureciaseating,FAURECIA SEATING,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.75,True,118,87,25
+intevaproducts,INTEVA PRODUCTS,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.75,True,56,87,25
+kardoesrubber,KARDOES RUBBER,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.75,True,86,87,25
+amerisbank,AMERIS BANK,52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.9,True,50,87,25
+riverbedtechnology,"Riverbed Technology, Inc.",51,Information,Information,51,Information,0.75,True,31,87,25
+riverbedtechnology,"Riverbed Technology, Inc.",51,Information,Information,51,Information,0.75,True,31,87,25
+finance,Finance of America Holdings LLC,52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.9,True,33,87,25
+deandeluca,Dean & DeLuca Inc.,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.8,True,38,87,25
+arcadiagrouplimited,Arcadia Group (USA) Limited,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.5,True,43,87,25
+trainingresearchfoundation,Training and Research Foundation,61,Educational Services,Educational services,61,Educational Services,0.7,True,224,87,25
+mitsubishimotors,"Mitsubishi Motors North America, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.9,True,200,87,25
+unitycaregroup,"Unity Care Group, Inc.",62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.75,True,91,88,25
+symanteccorporation,Symantec Corporation,51,Information,Information,51,Information,0.7,True,19,88,25
+symanteccorporation,Symantec Corporation,51,Information,Information,51,Information,0.7,True,8,88,25
+kinkisharyointernational,"Kinkisharyo International, L.L.C.",48-49,Transportation and Warehousing,Transportation and warehousing,31-33,Manufacturing,0.7,False,3,88,25
+corelogic,CoreLogic,54,"Professional, Scientific, and Technical Services",Professional and technical services,52,Finance and Insurance,0.7,False,70,88,25
+prometheuslaboratories,Prometheus Laboratories Inc.,62,Health Care and Social Assistance,Health care and social assistance,31-33,Manufacturing,0.7,False,9,88,25
+johnsmanvillesinsulationsystems,Johns Manville's Insulation Systems,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.8,True,85,88,25
+innovativehearthproducts,Innovative Hearth Products LLC,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,108,88,25
+vonscompanies,Vons Companies Inc.,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,65,88,25
+niousa,"NIO USA, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,141,88,25
+treehouseprivatebrands,"TreeHouse Private Brands, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,76,88,25
+kunienterprises,"Kuni Enterprises, LLC",44-45,Retail Trade,Retail trade,55,Management of Companies and Enterprises,0.5,False,60,88,25
+autoalert,"AutoAlert, LLC",44-45,Retail Trade,Retail trade,51,Information,0.7,False,79,88,25
+sinclairprinting,"Sinclair Printing, CJK Group, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,112,88,25
+savers,Savers,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.7,True,60,88,25
+spawnmate,"Spawn Mate, Inc. dba Mushroom Farms",11,"Agriculture, Forestry, Fishing and Hunting","Agriculture, forestry, fishing, and hunting",11,"Agriculture, Forestry, Fishing and Hunting",0.75,True,82,88,25
+verifone,"VeriFone, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,226,88,25
+collinsaerospace,Collins Aerospace,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,72,88,25
+jabil,Jabil Inc.,54,"Professional, Scientific, and Technical Services",Professional and technical services,31-33,Manufacturing,0.7,False,150,88,25
+underarmour,"Under Armour, Inc.",44-45,Retail Trade,Retail trade,31-33,Manufacturing,0.7,False,111,88,25
+semcoinstruments,"Semco Instruments, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.75,True,50,89,24
+thinfilmelectronics,"Thin Film Electronics, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.75,True,52,89,24
+janssen,Janssen,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.3,True,49,89,24
+applexico,"Applexico, Inc. dba Applebee's Grill & Bar",72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.9,True,44,89,24
+kimberlyclarkcorporation,Kimberly-Clark Corporation,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.95,True,30,89,24
+coloredge,"Coloredge, Inc.",23,Construction,Construction,31-33,Manufacturing,0.5,False,32,89,24
+lifetouchnationalschoolstudios,Lifetouch National School Studios Inc.,54,"Professional, Scientific, and Technical Services",Professional and technical services,71,"Arts, Entertainment, and Recreation",0.75,False,25,89,24
+lollipopsdistributioncenter,Lolli & Pops Distribution Center,48-49,Transportation and Warehousing,Transportation and warehousing,44-45,Retail Trade,0.85,False,1,89,24
+kinkisharyointernational,"Kinkisharyo International, L.L.C.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,29,89,24
+stanleysecurity,Stanley Security,56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,31-33,Manufacturing,0.5,False,50,89,24
+stjosephhospital,St. Joseph Hospital,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.9,True,87,89,24
+vfoutdoor,"VF Outdoor, LLC",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,52,89,24
+vanderbeekmotors,"Vanderbeek Motors, Inc.",44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.75,True,38,89,24
+eldoradoberryfarms,"El Dorado Berry Farms, LLC",11,"Agriculture, Forestry, Fishing and Hunting","Agriculture, forestry, fishing, and hunting",11,"Agriculture, Forestry, Fishing and Hunting",0.75,True,77,89,24
+kinkisharyointernational,"Kinkisharyo International, L.L.C.",48-49,Transportation and Warehousing,Transportation and warehousing,31-33,Manufacturing,0.5,False,12,89,24
+locationservices,"Location Services, LLC",52,Finance and Insurance,Finance and insurance,56,Administrative and Support and Waste Management and Remediation Services,0.75,False,29,89,24
+westinsheratonvacationservices,"Westin Sheraton Vacation Services, Inc. and",72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.9,True,62,89,24
+intelcorporation,Intel Corporation,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.95,True,65,89,24
+veritybusinessservices,Verity Business Services,54,"Professional, Scientific, and Technical Services",Professional and technical services,54,"Professional, Scientific, and Technical Services",0.75,True,5,89,24
+kinkisharyointernational,"Kinkisharyo International, L.L.C.",48-49,Transportation and Warehousing,Transportation and warehousing,31-33,Manufacturing,0.5,False,34,89,24
+coviacommunities,Covia Communities,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.75,True,66,88,25
+homebrewmart,"Home Brew Mart, Inc",44-45,Retail Trade,Retail trade,31-33,Manufacturing,0.8,False,33,88,25
+rscrcalifornia,"RSCR California, Inc.",62,Health Care and Social Assistance,Health care and social assistance,31-33,Manufacturing,0.3,False,102,88,25
+homebrewmart,"Home Brew Mart, Inc",44-45,Retail Trade,Retail trade,31-33,Manufacturing,0.8,False,27,88,25
+morrisonhealthcare,Morrison Healthcare,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.9,True,232,88,25
+unifiedgrocers,"Unified Grocers, Inc.",42,Wholesale Trade,Wholesale trade,42,Wholesale Trade,0.85,True,67,88,25
+samsungsemiconductor,"Samsung Semiconductor, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,73,88,25
+honeywell,Honeywell,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.9,True,48,88,25
+viedefranceyamazaki,"Vie De France Yamazaki, Inc.",31-33,Manufacturing,Manufacturing,72,Accommodation and Food Services,0.75,False,59,88,25
+mvtransportation,"MV Transportation, Inc.",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.8,True,108,88,25
+landolakes,"Land O'Lakes, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,79,88,25
+americangenerallifeinsurance,American General Life Insurance Company,52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.9,True,40,88,25
+marvellsemiconductor,"Marvell Semiconductor, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,46,88,25
+triumphaerospacestructures,Triumph Aerospace Structures,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.75,True,249,88,25
+xero,"Xero, Inc.",54,"Professional, Scientific, and Technical Services",Professional and technical services,51,Information,0.7,False,87,88,25
+symanteccorporation,Symantec Corporation,51,Information,Information,51,Information,0.7,True,34,88,25
+jcpennycorporation,"JCPenny Corporation, Inc.",44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,73,88,25
+schenker,"Schenker, Inc.",54,"Professional, Scientific, and Technical Services",Professional and technical services,48-49,Transportation and Warehousing,0.8,False,95,88,25
+californiacartagetransportation,"California Cartage Transportation, LLC",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.75,True,23,88,25
+cliftroyalsonesta,Clift Royal Sonesta,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.75,True,206,88,25
+crocs,Crocs,44-45,Retail Trade,Retail trade,31-33,Manufacturing,0.85,False,183,90,24
+halliburtonenergyservices,Halliburton Energy Services Inc.,22,Utilities,Utilities,21,"Mining, Quarrying, and Oil and Gas Extraction",0.85,False,178,90,24
+energesservices,"Energes Services, LLC",21,"Mining, Quarrying, and Oil and Gas Extraction",Mining,21,"Mining, Quarrying, and Oil and Gas Extraction",0.75,True,121,90,24
+ttecservicescorporation,TTEC Services Corporation,56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.85,True,174,90,24
+spectrumpharmaceuticals,Spectrum Pharmaceuticals,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.75,True,3,90,24
+wideopenwestnetworksllcwideopenwestillinois,"WideOpenWest Networks LLC and WideOpenWest Illinois, LLC",31-33,Manufacturing,Manufacturing,51,Information,0.85,False,203,90,24
+sandoz,"Sandoz Inc, A Novartis Division (Next Phase)",53,Real Estate and Rental and Leasing,Real estate rental and leasing,31-33,Manufacturing,0.85,False,56,90,24
+backflipstudios,Backflip Studios,51,Information,Information,51,Information,0.75,True,86,90,24
+oakwoodworldwide,Oakwood Worldwide,42,Wholesale Trade,Wholesale trade,53,Real Estate and Rental and Leasing,0.85,False,1,90,24
+brownbrothersharriman,Brown Brothers Harriman & Co.,52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.85,True,136,90,24
+nestleusaincnestledreyersicecream,Nestle USA Inc and Nestle Dreyer's Ice Cream,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,56,90,24
+aramarksportsentertainmentservices,Aramark Sports & Entertainment Services LLC,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.95,True,185,90,24
+invesco,Invesco (OppenheimerFunds OFI),52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.85,True,850,90,24
+smithfieldfreshmeatscorporation,Smithfield Fresh Meats Corporation,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,68,90,24
+puravidafitnessspa,Pura Vida Fitness & Spa,72,Accommodation and Food Services,Accommodation and food services,71,"Arts, Entertainment, and Recreation",0.75,False,134,90,24
+transformsr,Transform SR LLC (060401 & 01141 Units),44-45,Retail Trade,Retail trade,56,Administrative and Support and Waste Management and Remediation Services,0.7,False,80,90,24
+conagrabrands,"Conagra Brands, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,100,90,24
+newenglandmotorfreight,"New England Motor Freight, Inc.",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.75,True,122,90,24
+dattco,DATTCO (Bethel),48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.75,True,52,90,24
+urbanmobilitynow,"Urban Mobility Now, LLC (Bristol)",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.75,True,74,90,24
+durhamschoolservices,"Durham School Services, L.P. (Shelton)",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.75,True,107,91,24
+spectrumpharmaceuticals,Spectrum Pharmaceuticals,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,3,91,24
+shoprite,ShopRite of West Hartford,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,132,91,24
+petlanddiscounts,Petland Discounts Inc.,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.8,True,7,91,24
+arrowelectronics,"Arrow Electronics, Inc.",42,Wholesale Trade,Wholesale trade,42,Wholesale Trade,0.8,True,143,91,24
+mckessoncorporation,McKesson Corporation,48-49,Transportation and Warehousing,Transportation and warehousing,42,Wholesale Trade,0.95,False,72,91,24
+aramarkmanagementserviceslimitedpartnership,Aramark Management Services Limited Partnership,72,Accommodation and Food Services,Accommodation and food services,56,Administrative and Support and Waste Management and Remediation Services,0.9,False,93,91,24
+bridgewaterassociates,"Bridgewater Associates, LP",52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.5,True,197,91,24
+vistraenergy,Vistra Energy (Norwalk),22,Utilities,Utilities,22,Utilities,0.5,True,74,91,24
+burndy,"Burndy, LLC",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,54,91,24
+lincolnnationalcorporation,Lincoln National Corporation,54,"Professional, Scientific, and Technical Services",Professional and technical services,52,Finance and Insurance,0.5,False,83,91,24
+chartercommunications,Charter Communications,51,Information,Information,51,Information,0.95,True,120,91,24
+watershedtreatmentprograms,"The Watershed Treatment Programs, Inc.",55,Management of Companies and Enterprises,Management of companies and enterprises,55,Management of Companies and Enterprises,0.95,True,77,91,24
+krsglobalbiotechnology,"KRS Global Biotechnology, Inc.",42,Wholesale Trade,Wholesale trade,42,Wholesale Trade,0.95,True,60,91,24
+smartpharmacy,"Smart Pharmacy, Inc.",44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.95,True,73,91,24
+gammausa,"Gamma USA, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.95,True,59,91,24
+inpaxfinalmiledelivery,"Inpax Final Mile Delivery, Inc.",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.95,True,59,91,24
+sppluscorporation,SP Plus Corporation,81,Other Services (except Public Administration),Other services (excl public administration),56,Administrative and Support and Waste Management and Remediation Services,0.95,False,80,91,24
+advantagerentacar,Advantage Rent A Car,53,Real Estate and Rental and Leasing,Real estate rental and leasing,53,Real Estate and Rental and Leasing,0.95,True,4,91,24
+arcadiagrouplimited,Arcadia Group (USA) Limited,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.95,True,80,91,24
+keystonepeerrevieworganization,Keystone Peer Review Organization,54,"Professional, Scientific, and Technical Services",Professional and technical services,54,"Professional, Scientific, and Technical Services",0.75,True,150,96,24
+tollbros,"Toll Bros., Inc.",71,"Arts, Entertainment, and Recreation","Arts, entertainment, and recreation",23,Construction,0.75,False,71,96,24
+sodexo,"Sodexo, Inc.",72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.95,True,95,96,24
+uslaboratories,US Laboratories,62,Health Care and Social Assistance,Health care and social assistance,31-33,Manufacturing,0.75,False,71,96,24
+uslaboratories,US Laboratories,62,Health Care and Social Assistance,Health care and social assistance,31-33,Manufacturing,0.75,False,31,96,24
+nationalexpresstransit,National Express Transit,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.85,True,102,96,24
+schneidernationalcarriers,"Schneider National Carriers, Inc.",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.9,True,148,96,24
+lsservices,"L&S Services, LLC",72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.5,True,20,96,24
+hotelbeds,Hotelbeds,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.75,True,6,96,24
+aecom,AECOM,54,"Professional, Scientific, and Technical Services",Professional and technical services,54,"Professional, Scientific, and Technical Services",0.95,True,9,96,24
+aecom,AECOM,54,"Professional, Scientific, and Technical Services",Professional and technical services,54,"Professional, Scientific, and Technical Services",0.95,True,15,96,24
+aecom,AECOM,54,"Professional, Scientific, and Technical Services",Professional and technical services,54,"Professional, Scientific, and Technical Services",0.95,True,10,96,24
+ironbowtechnologies,"Iron Bow Technologies, LLC",56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,51,Information,0.75,False,178,96,24
+molinahealthcare,"Molina Healthcare of Florida, Inc.",62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.85,True,5,96,24
+spectrumpharmaceuticals,Spectrum Pharmaceuticals,42,Wholesale Trade,Wholesale trade,31-33,Manufacturing,0.75,False,6,96,24
+novohealthservices,NOVO Health Services,81,Other Services (except Public Administration),Other services (excl public administration),62,Health Care and Social Assistance,0.75,False,57,96,24
+menziesaviationftlauderdalehollywoodintlairport,Menzies Aviation Ft. Lauderdale-Hollywood Int'l. Airport,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.75,True,50,96,24
+ourkids,Our Kids of Miami-Dade/Monroe,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.75,True,150,96,24
+hotelbeds,Hotelbeds,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.75,True,7,96,24
+hotelbeds,Hotelbeds,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.75,True,11,96,24
+radgroup,The RADGroup,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.5,True,2,96,23
+radgroup,The RADGroup,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.5,True,2,96,23
+gcaproductionservices,"GCA Production Services, Inc.",81,Other Services (except Public Administration),Other services (excl public administration),56,Administrative and Support and Waste Management and Remediation Services,0.5,False,90,96,23
+247intouch,24-7 Intouch,56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.8,True,203,96,23
+europeanwaxcenter,European Wax Center,81,Other Services (except Public Administration),Other services (excl public administration),81,Other Services (except Public Administration),0.7,True,100,96,23
+holycrosshospital,Holy Cross Hospital,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.9,True,63,96,23
+hotelbeds,Hotelbeds,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.8,True,2,96,23
+usamedicalsvcscorpbupaworldwide,U.S.A. Medical Svcs. Corp. & Bupa Worldwide Co.,52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.7,True,63,96,23
+coei,"COEI, LLC",44-45,Retail Trade,Retail trade,31-33,Manufacturing,0.3,False,39,96,23
+iconaircraft,ICON Aircraft,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,3,96,23
+aramarksportsentertainmentsvcs,"Aramark Sports & Entertainment Svcs, LLC Raymond James Stadium",72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.9,True,919,96,23
+hotelbeds,Hotelbeds,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.8,True,2,96,23
+coei,"COEI, LLC",44-45,Retail Trade,Retail trade,31-33,Manufacturing,0.3,False,49,96,23
+hotelbeds,Hotelbeds,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.8,True,1,96,23
+hotelbeds,Hotelbeds,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.8,True,2,96,23
+davitalabs,DaVita Labs,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.9,True,7,96,23
+rexallsundown,"Rexall Sundown, Inc.",42,Wholesale Trade,Wholesale trade,42,Wholesale Trade,0.7,True,33,96,23
+hotelbeds,Hotelbeds,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.8,True,13,96,23
+hotelbeds,Hotelbeds,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.8,True,11,96,23
+gcaproductionservices,"GCA Production Services, Inc.",81,Other Services (except Public Administration),Other services (excl public administration),56,Administrative and Support and Waste Management and Remediation Services,0.5,False,73,96,23
+hotelbeds,Hotelbeds,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.85,True,1,96,23
+bongoscubancafe,"Bongos Cuban Cafe, Inc.",72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.85,True,245,96,23
+rexallsundown,"Rexall Sundown, Inc.",48-49,Transportation and Warehousing,Transportation and warehousing,31-33,Manufacturing,0.5,False,10,96,23
+hotelbeds,Hotelbeds,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.85,True,1,96,23
+title365,Title365,54,"Professional, Scientific, and Technical Services",Professional and technical services,54,"Professional, Scientific, and Technical Services",0.7,True,70,96,23
+ultimatesurvivaltechnologies,"Ultimate Survival Technologies, LLC",42,Wholesale Trade,Wholesale trade,42,Wholesale Trade,0.7,True,45,96,23
+hotelbeds,Hotelbeds,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.85,True,2,96,23
+gknaerospaceflorida,GKN Aerospace Florida LLC,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.9,True,60,96,23
+seaworldparksentertainmentorlandocontactcenter,SeaWorld Parks & Entertainment Orlando Contact Center,56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.8,True,105,96,23
+sarasotafamilyymca,The Sarasota Family YMCA,71,"Arts, Entertainment, and Recreation","Arts, entertainment, and recreation",71,"Arts, Entertainment, and Recreation",0.8,True,164,96,23
+leggettplatt,"Leggett & Platt, Incorporated",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.9,True,100,96,23
+enhancedresourcecenters,Enhanced Resource Centers,54,"Professional, Scientific, and Technical Services",Professional and technical services,56,Administrative and Support and Waste Management and Remediation Services,0.7,False,218,96,23
+fortuneplastics,Fortune Plastics,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,56,96,23
+centerfieldmediaholding,Centerfield Media Holding Company,56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.7,True,38,96,23
+hotelbeds,Hotelbeds,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.85,True,7,96,23
+costarservices,"CoSTAR Services, Inc.",56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.7,True,31,96,23
+ryder,Ryder,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.9,True,41,96,23
+costarservices,"CoSTAR Services, Inc.",56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.7,True,63,96,23
+masonitecorporation,Masonite Corporation,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,35,96,23
+selectspecialtyhospitalpanamacity,"Select Specialty Hospital-Panama City, Inc.",62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.9,True,114,96,23
+masonitecorporation,Masonite Corporation,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,60,96,23
+abb,"ABB, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,15,96,23
+aetnaresources,Aetna Resources LLC,52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.5,True,106,96,23
+republicservices,Republic Services,42,Wholesale Trade,Wholesale trade,56,Administrative and Support and Waste Management and Remediation Services,0.85,False,61,96,23
+republicservices,Republic Services,56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.85,True,55,96,23
+lockheedmartincorporation,Lockheed Martin Corporation,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,79,96,23
+truecorebehavioralsolutions,TrueCore Behavioral Solutions,56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.75,True,74,96,23
+alorica,"Alorica, Inc.",56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.75,True,482,96,23
+airportmanagementservices,"Airport Management Services, LLC Destin-Fort Walton Beach Airport",44-45,Retail Trade,Retail trade,56,Administrative and Support and Waste Management and Remediation Services,0.75,False,50,96,23
+1hotelsouthbeach,1 Hotel South Beach,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.8,True,139,96,23
+abb,"ABB, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,31,96,23
+piersixtysixhotelmarina,Pier Sixty-Six Hotel & Marina,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.8,True,213,96,23
+incomm,InComm,56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.75,True,125,96,23
+costadelmar,"Costa Del Mar, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,295,96,23
+statefarmmutualautomobileinsurance,State Farm Mutual Automobile Insurance Co.,52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.95,True,300,96,23
+sodexo,"Sodexo, Inc.",72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.95,True,149,96,23
+concentrixcvgcorporationlakemarycontactcenter,Concentrix CVG Corporation Lake Mary Contact Center,42,Wholesale Trade,Wholesale trade,56,Administrative and Support and Waste Management and Remediation Services,0.75,False,122,96,23
+trowepricegroup,"T. Rowe Price Group, Inc.",52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.5,True,169,96,23
+huddlehouse,"Huddle House, Inc.",72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.8,True,1,96,23
+sushisambamiamibeach,SUSHISAMBA Miami Beach,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.8,True,53,96,23
+taurusholdings,"Taurus Holdings, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,175,91,24
+tenetfloridaservicecenter,Tenet Florida Service Center,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.85,True,67,91,24
+shrinershospitalsforchildren,Shriners Hospitals for Children,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.9,True,60,91,24
+transformsr,Transform SR LLC - Unit # 06875,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.85,True,14,91,24
+truecorebehavioralsolutions,TrueCore Behavioral Solutions,56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.75,True,49,91,24
+lillydistribution,"Lilly Distribution, LLC",44-45,Retail Trade,Retail trade,42,Wholesale Trade,0.8,False,112,91,24
+metlife,MetLife,52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.9,True,14,91,24
+pattisonsand,"Pattison Sand Company, LLC.",21,"Mining, Quarrying, and Oil and Gas Extraction",Mining,21,"Mining, Quarrying, and Oil and Gas Extraction",0.75,True,90,91,24
+sparboefoods,"Sparboe Foods, LLC",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.75,True,190,91,24
+iowaalchoholicbeveragedivision,Iowa Alchoholic Beverage Division (ABD),81,Other Services (except Public Administration),Other services (excl public administration),92,Public Administration (not covered in economic census),0.9,False,39,91,24
+sivyersteelcastings,Sivyer Steel Castings,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.75,True,232,91,24
+mercyoneclintonskilledseniorcare,MercyOne Clinton Skilled and Senior Care,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.85,True,29,91,24
+lamontlimited,LaMont Limited,44-45,Retail Trade,Retail trade,31-33,Manufacturing,0.5,False,30,91,24
+freshthymefarmersmarket,Fresh Thyme Farmers Market,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.8,True,49,91,24
+atecenergy,A-TEC Energy Corp.,31-33,Manufacturing,Manufacturing,22,Utilities,0.7,False,11,91,24
+atecenergy,A-TEC Energy Corp.,31-33,Manufacturing,Manufacturing,22,Utilities,0.7,False,10,91,24
+bakerspride,"Baker's Pride, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.75,True,63,91,24
+johndeeredavenportworks,John Deere Davenport Works,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.8,True,57,91,24
+tcseserveinternationalltd,TCS e-Serve International Ltd,31-33,Manufacturing,Manufacturing,56,Administrative and Support and Waste Management and Remediation Services,0.7,False,36,91,24
+gazettecommunications,"Gazette Communications - Color Web Printers, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.75,True,29,91,24
+johndeeredavenportworks,John Deere Davenport Works,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.8,True,113,87,24
+simplyessentials,Simply Essentials,81,Other Services (except Public Administration),Other services (excl public administration),31-33,Manufacturing,0.5,False,513,87,24
+eatoncorporation,Eaton Corporation,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.9,True,185,87,24
+tmkipsco,"TMK IPSCO - IPSCO Tubulars, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,101,87,24
+bgis,BGIS,54,"Professional, Scientific, and Technical Services",Professional and technical services,56,Administrative and Support and Waste Management and Remediation Services,0.5,False,43,87,24
+act,"ACT, Inc.",61,Educational Services,Educational services,54,"Professional, Scientific, and Technical Services",0.5,False,80,87,24
+bgis,BGIS,54,"Professional, Scientific, and Technical Services",Professional and technical services,56,Administrative and Support and Waste Management and Remediation Services,0.5,False,32,87,24
+annablawtheracademy,Anna B. Lawther Academy,61,Educational Services,Educational services,61,Educational Services,0.8,True,45,87,24
+metabank,MetaBank - Highland Park Branch,52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.9,True,7,87,24
+metabank,MetaBank - Storm Lake Branch,52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.9,True,7,87,24
+metabank,MetaBank - Urbandale Branch,52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.9,True,7,87,24
+poetdsm,"POET DSM - Project LIBERTY, LLC",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,32,87,24
+shopko,ShopKo,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,17,87,24
+shopko,ShopKo,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,17,87,24
+shopko,ShopKo,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,17,87,24
+shopko,ShopKo,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,57,87,24
+shopko,ShopKo,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,45,87,24
+shopko,ShopKo,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,16,87,24
+shopko,ShopKo,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,16,87,24
+shopko,ShopKo,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,22,87,24
+shopko,ShopKo,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.85,True,28,96,24
+shopko,ShopKo,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.85,True,19,96,24
+transformkm,"Transform KM, LLC (Kmart)",44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.85,True,43,96,24
+durhamschoolservices,Durham School Services,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.75,True,146,96,24
+mahaskahealth,Mahaska Health,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.85,True,55,96,24
+gibsoncountycoal,"Gibson County Coal, LLC",21,"Mining, Quarrying, and Oil and Gas Extraction",Mining,21,"Mining, Quarrying, and Oil and Gas Extraction",0.95,True,184,96,24
+whitestallionenergy,White Stallion Energy,21,"Mining, Quarrying, and Oil and Gas Extraction",Mining,21,"Mining, Quarrying, and Oil and Gas Extraction",0.95,True,82,96,24
+packerssanitationservices,"Packer's Sanitation Services, Inc.",56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.95,True,55,96,24
+mitchelgroup,"The Mitchel Group, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.95,True,137,96,24
+poetbiorefining,"POET Biorefining- Cloverdale, LLC",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.95,True,50,96,24
+kgptelecommunications,"KGP Telecommunications, LLC",31-33,Manufacturing,Manufacturing,51,Information,0.7,False,300,96,24
+fayetteregionalhealthsystem,Fayette Regional Health System,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.95,True,437,96,24
+kuehnenagel,Kuehne & Nagel,54,"Professional, Scientific, and Technical Services",Professional and technical services,48-49,Transportation and Warehousing,0.7,False,241,96,24
+peabodyindianaservices,"Peabody Indiana Services, LLC Revised",21,"Mining, Quarrying, and Oil and Gas Extraction",Mining,21,"Mining, Quarrying, and Oil and Gas Extraction",0.95,True,128,96,24
+penskelogistics,Penske Logistics,31-33,Manufacturing,Manufacturing,48-49,Transportation and Warehousing,0.95,False,80,96,24
+alorica,Alorica,54,"Professional, Scientific, and Technical Services",Professional and technical services,56,Administrative and Support and Waste Management and Remediation Services,0.7,False,147,96,24
+stanleyblackdeckerrevised,Stanley Black & Decker Revised (2/10/20),31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.95,True,140,96,24
+ryderintegratedlogistics,Ryder Integrated Logistics,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.9,True,436,96,24
+statefarmmutualautomobileinsurance,State Farm Mutual Automobile Insurance Company,52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.95,True,97,96,24
+winonapvdcoatings,Winona PVD Coatings LLC,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.95,True,108,96,24
+westechbuildingproducts,Westech Building Products,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,81,92,24
+silberlinemanufacturing,Silberline Manufacturing Co.,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.9,True,50,92,24
+aramarkcampusservices,Aramark Campus Services - Grambling State University,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.9,True,135,92,24
+midsouthbank,MidSouth Bank,52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.9,True,90,92,24
+compasshealth,Compass Health dba Pathways,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.85,True,121,92,24
+nationalgeneralmanagement,National General Management Corp,52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.9,True,127,92,24
+bayousteel,Bayou Steel,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,376,92,24
+thompsonpipegroup,Thompson Pipe Group - Flowtite,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,115,92,24
+entergylastation,Entergy LA Station,22,Utilities,Utilities,22,Utilities,0.9,True,66,92,24
+neworleansairventuresii,New Orleans Air Ventures II,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.75,True,130,92,24
+wyndhamgardenhotel,Wyndham Garden Hotel,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.9,True,28,92,24
+searsroebuck,Sears Roebuck and Co,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.95,True,68,92,24
+epiccompanies,Epic Companies,21,"Mining, Quarrying, and Oil and Gas Extraction",Mining,21,"Mining, Quarrying, and Oil and Gas Extraction",0.75,True,3,92,24
+epiccompanies,Epic Companies,21,"Mining, Quarrying, and Oil and Gas Extraction",Mining,21,"Mining, Quarrying, and Oil and Gas Extraction",0.75,True,16,92,24
+newenglandmotorfreight,"New England Motor Freight, INC",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.75,True,59,92,24
+newenglandmotorfreight,"New England Motor Freight, INC",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.75,True,93,92,24
+newenglandmotorfreight,"New England Motor Freight, INC",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.75,True,81,92,24
+jcpenney,JC Penney,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.95,True,113,92,24
+eventsolutionsd,Event Solutions d/b/a Motus One,56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,71,"Arts, Entertainment, and Recreation",0.7,False,9,92,24
+underarmour,Under Armour,44-45,Retail Trade,Retail trade,31-33,Manufacturing,0.95,False,50,92,24
+rampfmoldsindustries,"RAMPF Molds Industries, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.75,True,33,88,25
+transdevservices,"Transdev Services, Inc.",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.5,True,18,88,25
+bobsdiscountfurniture,Bob's Discount Furniture,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.85,True,13,88,25
+centerragroup,"Centerra Group, LLC",56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.5,True,87,88,25
+nestlédreyersicecream,Nestlé Dreyer's Ice Cream Company,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,69,88,25
+omniplexworldservices,Omniplex World Services,56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.5,True,344,88,25
+staplesfulfillmentcenter,Staples Fulfillment Center,48-49,Transportation and Warehousing,Transportation and warehousing,44-45,Retail Trade,0.8,False,61,88,25
+shoprite,Shop Rite Store,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.8,True,134,88,25
+adp,"ADP, LLC",54,"Professional, Scientific, and Technical Services",Professional and technical services,56,Administrative and Support and Waste Management and Remediation Services,0.5,False,123,88,25
+meridianbehavioralhealth,Meridian Behavioral Health,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.75,True,65,88,25
+beaconhealthoptions,"Beacon Health Options, Inc.",62,Health Care and Social Assistance,Health care and social assistance,52,Finance and Insurance,0.5,False,65,88,25
+oakwoodworldwidelp,Oakwood Worldwide (US) LP,53,Real Estate and Rental and Leasing,Real estate rental and leasing,53,Real Estate and Rental and Leasing,0.5,True,1,88,25
+shoppersfoodpharmacy,Shoppers Food & Pharmacy,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.8,True,72,88,25
+shoppersfoodpharmacy,Shoppers Food & Pharmacy,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.8,True,83,88,25
+shoppersfoodpharmacy,Shoppers Food & Pharmacy,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.8,True,75,88,25
+livanta,"Livanta, LLC",54,"Professional, Scientific, and Technical Services",Professional and technical services,54,"Professional, Scientific, and Technical Services",0.5,True,94,88,25
+shoppersfoodpharmacy,Shoppers Food & Pharmacy,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.8,True,76,88,25
+shoppersfoodpharmacy,Shoppers Food & Pharmacy,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.8,True,67,88,25
+dpifoodsmidatlantic,"DPI Foods Mid Atlantic, Inc.",31-33,Manufacturing,Manufacturing,42,Wholesale Trade,0.75,False,280,88,25
+generalmotors,"General Motors, LLC",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.95,True,296,88,25
+shoppersfoodpharmacy,Shoppers Food & Pharmacy,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.85,True,81,90,25
+paeappliedtechnologies,"PAE Applied Technologies, LLC",48-49,Transportation and Warehousing,Transportation and warehousing,54,"Professional, Scientific, and Technical Services",0.75,False,14,90,25
+postcommunitymedia,"Post Community Media, LLC",51,Information,Information,51,Information,0.75,True,34,90,25
+statefarmmutualautomobileinsurance,State Farm Mutual Automobile Insurance,52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.95,True,205,90,25
+acmooreartscrafts,A.C. Moore Arts & Crafts,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.85,True,40,90,25
+acmooreartscrafts,A.C. Moore Arts & Crafts,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.85,True,24,90,25
+acmooreartscrafts,A.C. Moore Arts & Crafts,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.85,True,33,90,25
+acmooreartscrafts,A.C. Moore Arts & Crafts,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.85,True,23,90,25
+acmooreartscrafts,A.C. Moore Arts & Crafts,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.85,True,25,90,25
+acmooreartscrafts,A.C. Moore Arts & Crafts,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.85,True,27,90,25
+transformsrllc01754,Transform SR LLC-01754 (Sears Department Store),44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.85,True,80,90,25
+transformsrllc06544,Transform SR LLC-06544 (Sears Auto Center),81,Other Services (except Public Administration),Other services (excl public administration),44-45,Retail Trade,0.85,False,14,90,25
+bank,Bank of America,52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.95,True,74,90,25
+paypal,"PayPal, Inc.",52,Finance and Insurance,Finance and insurance,51,Information,0.75,False,200,90,25
+kmart,KMART,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.85,True,60,90,25
+amcorflexibles,"Amcor Flexibles, LLC",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.75,True,74,90,25
+beautybrands,Beauty Brands,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.85,True,81,90,25
+firststudent,First Student Inc. (Kansas City),48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.75,True,293,90,25
+receivablesolutions,"Receivable Solutions, Inc. (RSi)",56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.75,True,50,90,25
+spectrumpharmaceuticals,Spectrum Pharmaceuticals,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.75,True,5,90,25
+unionpacificneffdiesellocomotiveshop,Union Pacific Neff Diesel Locomotive Shop,31-33,Manufacturing,Manufacturing,48-49,Transportation and Warehousing,0.75,False,89,97,25
+dbschenker,DB Schenker (St. Peters),48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.8,True,144,97,25
+lairdtechnologies,"Laird Technologies, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,5,97,25
+sheratonclaytonplazahotelstlouis,Sheraton Clayton Plaza Hotel St. Louis,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.9,True,82,97,25
+silgancontainersmanufacturingcorporation,Silgan Containers Manufacturing Corporation,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,20,97,25
+cvshealthsubsidiarycompaniesaetnaresourcesllccvspharmacy,"CVS Health subsidiary companies Aetna Resources LLC and CVS Pharmacy, Inc.",44-45,Retail Trade,Retail trade,62,Health Care and Social Assistance,0.9,False,138,97,25
+parkerhannifinhoseproductsdivision,Parker Hannifin Hose Products Division (Kennett),31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,92,97,25
+nestleusa,"Nestle USA, Inc. & Nestle Dreyers Ice Cream Company",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,56,97,25
+durhamschoolsservices,"Durham Schools Services, L.P.",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.75,True,254,97,25
+regalbeloitamerica,Regal Beloit America Inc.,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,204,97,25
+bedfordcarecenter,Bedford Care Center,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.9,True,25,97,25
+faureciaautomotive,Faurecia Automotive,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.9,True,113,97,25
+greergroup,The Greer Group (Navistar),56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.9,True,123,97,25
+cahabagovernmentbenefitadministrators,"Cahaba Government Benefit Administrators, LLC",92,Public Administration (not covered in economic census),Public administration,92,Public Administration (not covered in economic census),0.9,True,59,97,25
+lazboyincorporated,La-Z-Boy Incorporated,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.9,True,105,97,25
+calsonickansei,Calsonic Kansei North America,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.9,True,115,97,25
+mississippijob,Mississippi Job Corp,92,Public Administration (not covered in economic census),Public administration,92,Public Administration (not covered in economic census),0.9,True,125,97,25
+resortcasino,Resort Casino,71,"Arts, Entertainment, and Recreation","Arts, entertainment, and recreation",71,"Arts, Entertainment, and Recreation",0.9,True,200,97,25
+faureciaautomotive,Faurecia Automotive,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.9,True,159,97,25
+communitydevelopmentinstituteheadstart,Community Development Institute Head Start,61,Educational Services,Educational services,61,Educational Services,0.9,True,235,97,25
+richardsonmolding,"Richardson Molding, LLC",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,97,93,25
+kellyservices,Kelly Services/Excelsior (Nissan),44-45,Retail Trade,Retail trade,56,Administrative and Support and Waste Management and Remediation Services,0.9,False,381,93,25
+maxhome,"Max Home, LLC Max",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,135,93,25
+jeldweninteriorexteriordoors,JELD-WEN Interior & Exterior Doors,44-45,Retail Trade,Retail trade,31-33,Manufacturing,0.75,False,135,93,25
+bakertaylor,Baker & Taylor,42,Wholesale Trade,Wholesale trade,42,Wholesale Trade,0.9,True,37,93,25
+inpaxfinalmiledelivery,"Inpax Final Mile Delivery, Inc.",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.8,True,64,93,25
+inpaxfinalmiledelivery,"Inpax Final Mile Delivery, Inc.",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.8,True,37,93,25
+packerssanitationservices,"Packers Sanitation Services, Inc.",31-33,Manufacturing,Manufacturing,56,Administrative and Support and Waste Management and Remediation Services,0.75,False,102,93,25
+spectrumpharmaceuticals,Spectrum Pharmaceuticals,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,2,93,25
+decorativefabrics,"Decorative Fabrics of America, LLC (Burlington Manufacturing Svc",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,68,93,25
+ethanallenoperations,"Ethan Allen Operations, Inc. (Pine Valley Case Goods Manufacturing Division)",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,325,93,25
+tollbrothers,Toll Brothers Inc,23,Construction,Construction,23,Construction,0.7,True,117,93,25
+schneidernationalcarriers,"Schneider National Carriers, Inc.",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.95,True,73,93,25
+spxflow,SPX FLOW,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,55,93,25
+wakemed,WakeMed,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.95,True,100,93,25
+absoluteplastics,Absolute Plastics LLC,42,Wholesale Trade,Wholesale trade,31-33,Manufacturing,0.75,False,9,93,25
+cornerstonebuildingbrands,Cornerstone Building Brands,48-49,Transportation and Warehousing,Transportation and warehousing,31-33,Manufacturing,0.7,False,58,93,25
+atlanticveneer,"Atlantic Veneer Company, LLC",55,Management of Companies and Enterprises,Management of companies and enterprises,31-33,Manufacturing,0.7,False,61,93,25
+cooperstandardautomotive,Cooper Standard Automotive Inc.,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,15,93,25
+fedexsupplychain,"FedEx Supply Chain, Inc.",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.9,True,55,93,25
+lowescompanies,"Lowe's Companies, Inc.",44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.95,True,207,90,24
+cypresscreekrenewables,Cypress Creek Renewables,22,Utilities,Utilities,22,Utilities,0.75,True,1,90,24
+merckco,"MERCK & CO INC., Varicella Bulk Manufacturing Facility",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.9,True,150,90,24
+nthrive,nThrive,54,"Professional, Scientific, and Technical Services",Professional and technical services,51,Information,0.5,False,839,90,24
+concentrixcorporation,Concentrix Corporation (Charlotte Contact Ctr.),56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.85,True,30,90,24
+marvellsemiconductor,"Marvell Semiconductor, Inc.",42,Wholesale Trade,Wholesale trade,31-33,Manufacturing,0.7,False,11,90,24
+concentrixcvgcorporation,Concentrix CVG Corporation (Greenville),54,"Professional, Scientific, and Technical Services",Professional and technical services,56,Administrative and Support and Waste Management and Remediation Services,0.85,False,318,90,24
+conduentcommercialsolutions,"Conduent Commercial Solutions, LLC (Charlotte)",51,Information,Information,56,Administrative and Support and Waste Management and Remediation Services,0.85,False,61,90,24
+generaldynamicsinformationtechnology,General Dynamics Information Technology,54,"Professional, Scientific, and Technical Services",Professional and technical services,51,Information,0.7,False,77,90,24
+valleyfinefoods,Valley Fine Foods,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,53,90,24
+asouthernseason,A Southern Season,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.7,True,70,90,24
+utcfiresecurityamericascorporation,"UTC Fire & Security Americas Corporation, Inc.",56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,31-33,Manufacturing,0.5,False,220,90,24
+radgroup,RADGroup,31-33,Manufacturing,Manufacturing,51,Information,0.5,False,73,90,24
+asteelflashusa,AsteelFlash USA Corp.,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,204,90,24
+massachusettsmutuallifeinsurance,Massachusetts Mutual Life Insurance Company,52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.9,True,164,90,24
+arystalifescience,"Arysta Lifescience North America, LLC",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,18,90,24
+alorica,Alorica,56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.85,True,142,90,24
+itgbrands,"ITG Brands, known as Commonwealth Brands",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,110,90,24
+walmart,Walmart,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.95,True,569,90,24
+excellhomefashions,Ex-Cell Home Fashions Inc,44-45,Retail Trade,Retail trade,31-33,Manufacturing,0.7,False,63,90,24
+lowescompanies,"Lowe's Companies, Inc.",44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,12,91,24
+kciusa,"KCI USA, Inc. (Charlotte)",53,Real Estate and Rental and Leasing,Real estate rental and leasing,62,Health Care and Social Assistance,0.75,False,65,91,24
+circleks,"Circle K Stores, Inc.",44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,50,91,24
+mediamattersforamerica,Media Matters For America,51,Information,Information,51,Information,0.7,True,1,91,24
+sodexowestorange,Sodexo -West Orange,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.95,True,75,91,24
+dressbarn,"The Dress Barn, Inc.; DBX, Inc., a subsidiary of The Dress Barn, Inc.; Ascena Retail Group, Inc.",44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.85,True,167,91,24
+dressbarn,"The Dress Barn, Inc.; DBX, Inc., a subsidiary of The Dress Barn, Inc.; Ascena Retail Group, Inc.",44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.85,True,212,91,24
+crestronelectronics,"Crestron Electronics, Inc,",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,1,91,24
+hopatcongboard,Hopatcong Board of Education,61,Educational Services,Educational services,61,Educational Services,0.9,True,1,91,24
+dubelllumber,Dubell Lumber,52,Finance and Insurance,Finance and insurance,42,Wholesale Trade,0.7,False,157,91,24
+barneysnewyork,Barneys New York,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.85,True,263,91,24
+newenglandmotorfreight,New England Motor Freight,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.75,True,1690,91,24
+barneysnewyorklyndhurst,Barneys New York Lyndhurst,52,Finance and Insurance,Finance and insurance,44-45,Retail Trade,0.85,False,215,91,24
+barneysnewyork,Barney's New York - Lyndhurst,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.85,True,311,91,24
+spectrumpharmaceuticals,Spectrum Pharmaceuticals,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,2,91,24
+avenues,"Avenue Stores, LLC",56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,44-45,Retail Trade,0.85,False,152,91,24
+gatewaycommunityactionpartnership,Gateway Community Action Partnership,81,Other Services (except Public Administration),Other services (excl public administration),56,Administrative and Support and Waste Management and Remediation Services,0.7,False,169,91,24
+wsfsbank,WSFS Bank,52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.9,True,14,91,24
+hdsmith,"H. D. Smith, LLC",42,Wholesale Trade,Wholesale trade,42,Wholesale Trade,0.7,True,66,91,24
+oakwoodworldwide,Oakwood Worldwide,23,Construction,Construction,53,Real Estate and Rental and Leasing,0.7,False,11,91,24
+daiichisankyo,"Daiichi Sankyo, Inc.",61,Educational Services,Educational services,31-33,Manufacturing,0.85,False,68,92,25
+hmshost,HMS Host,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.9,True,308,92,25
+newjerseymedicalhealthassociates,"New Jersey Medical and Health Associates, LLC d/b/a CarePoint Health Medical Group",62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.85,True,49,92,25
+humcopco,"HUMC Opco, LLC, d/b/a CarePoint Health ¿ Hoboken University Medical Center",62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.85,True,1038,92,25
+givaudanflavorscorportion,Givaudan Flavors Corportion - Middlesex,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.8,True,100,92,25
+communityhousecallproviders,"Community Housecall Providers, LLC",62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.8,True,17,92,25
+qualitycareassociates,"Quality Care Associates, LLC",62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.7,True,159,92,25
+firststudent,First Student,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.85,True,95,92,25
+firsttransit,First Transit,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.85,True,203,92,25
+anheuserbuschsales,"Anheuser-Busch Sales of New Jersey,LLC",42,Wholesale Trade,Wholesale trade,42,Wholesale Trade,0.8,True,80,92,25
+destinationmaternitycorporation,Destination Maternity Corporation - Florence,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.8,True,212,92,25
+dressbarn,"The Dress Barn, Inc.; DBX, Inc., a subsidiary of The Dress Barn, Inc.; Ascena Retail Group, Inc.",44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,61,92,25
+lordtaylor,Lord & Taylor,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,84,92,25
+conair,CONAIR,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,98,92,25
+nestléusa,Nestlé USA,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,2,92,25
+jcpenneycorporation,"J.C. Penney Corporation, Inc.",54,"Professional, Scientific, and Technical Services",Professional and technical services,44-45,Retail Trade,0.9,False,81,92,25
+bedbathbeyond,Bed Bath & Beyond,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,80,92,25
+jetcom,"Jet.com, Inc. (Walmart)",44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,160,92,25
+kildonanschool,The Kildonan School,61,Educational Services,Educational services,61,Educational Services,0.9,True,59,92,25
+candlecafewest,"Candle Cafe West, LLC",72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.95,True,42,92,25
+sizmektechnologies,"Sizmek Technologies, Inc.",51,Information,Information,51,Information,0.75,True,135,101,24
+deutschebank,Deutsche Bank,52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.95,True,104,101,24
+castelliamerica,"Castelli America, LLC",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.9,True,68,101,24
+brookstlchospitalsystem,"Brooks-TLC Hospital System, Inc., TLC Health Network Campus",62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.9,True,201,101,24
+timelessdécor,"Timeless Décor, LLC (LCO Destiny DBA Timeless Frames)",44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.75,True,45,101,24
+premierfixtures,"Premier Fixtures, LLC",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.9,True,44,101,24
+intrapacinternational,IntraPac International LLC,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.75,True,83,101,24
+mslavinsons,"M. Slavin & Sons, Ltd.",44-45,Retail Trade,Retail trade,42,Wholesale Trade,0.85,False,48,101,24
+calvinklein,"Calvin Klein, Inc. (39th Street) (Corporate Office)",55,Management of Companies and Enterprises,Management of companies and enterprises,44-45,Retail Trade,0.9,False,38,101,24
+newenglandmotorfreighteastsyracuseterminal,New England Motor Freight (NEMF) East Syracuse Terminal,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.9,True,63,101,24
+servicecompanies,The Service Companies at Innside New York,56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.85,True,66,101,24
+ezmailingservices,"EZ Mailing Services, Inc.",48-49,Transportation and Warehousing,Transportation and warehousing,56,Administrative and Support and Waste Management and Remediation Services,0.8,False,92,101,24
+macquarieholdings,Macquarie Holdings (U.S.A.) Inc.(US Cash Equities Division),52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.9,True,86,101,24
+mercedesdistributioncenter,"Mercedes Distribution Center, Inc.",48-49,Transportation and Warehousing,Transportation and warehousing,42,Wholesale Trade,0.85,False,100,101,24
+kikcustomproducts,KIK Custom Products,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.9,True,27,101,24
+benchmarkhospitality,"Benchmark Hospitality of Westchester, LLC (Doral Arrowwood Resort)",72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.9,True,275,101,24
+hmsferries,"HMS Ferries, Inc. (HMS Global Maritime LLC)",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.75,True,29,101,24
+luckystrikeentertainment,"Lucky Strike Entertainment, LLC",71,"Arts, Entertainment, and Recreation","Arts, entertainment, and recreation",71,"Arts, Entertainment, and Recreation",0.9,True,65,101,24
+columbiauniversity,Columbia University (Early Head Start Program),62,Health Care and Social Assistance,Health care and social assistance,61,Educational Services,0.9,False,33,101,24
+damiano,Damiano Corp of Jamaica d/b/a McDonald's,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.95,True,23,101,24
+drycyclebrands,"Dry Cycle Brands, LLC d/b/a FlyCleaners",81,Other Services (except Public Administration),Other services (excl public administration),56,Administrative and Support and Waste Management and Remediation Services,0.75,False,116,102,24
+hclamerica,"HCL America, Inc",54,"Professional, Scientific, and Technical Services",Professional and technical services,54,"Professional, Scientific, and Technical Services",0.8,True,16,102,24
+regeneronhealthcaresolutions,"Regeneron Healthcare Solutions, Inc., a wholly owned subsidiary or Regeneron Pharmaceuticals, Inc.",54,"Professional, Scientific, and Technical Services",Professional and technical services,31-33,Manufacturing,0.7,False,15,102,24
+johnsonhoffman,Johnson and Hoffman LLC,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.75,True,63,102,24
+macys,Macy's,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.95,True,92,102,24
+marvellsemiconductor,"Marvell Semiconductor, Inc. (East Fishkill office)",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,23,102,24
+careconnectinsurance,"CareConnect Insurance Company, Inc.",52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.9,True,31,102,24
+nestleusa,"Nestle USA, Inc. (and Nestle Dreyer's Ice Cream Company)",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.9,True,39,102,24
+ipt,IPT LLC dba Paylock,81,Other Services (except Public Administration),Other services (excl public administration),56,Administrative and Support and Waste Management and Remediation Services,0.7,False,15,102,24
+robertallenduraleegroup,"The Robert Allen Duralee Group, Inc.(Syosset)",42,Wholesale Trade,Wholesale trade,42,Wholesale Trade,0.7,True,5,102,24
+associationformetroareaautisticchildren,"Association for Metroarea Autistic Children, Inc.",62,Health Care and Social Assistance,Health care and social assistance,61,Educational Services,0.9,False,77,102,24
+sodexo,"Sodexo, Inc. (at Ithaca College)",72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.95,True,110,102,24
+cartoonnetworkenterprises,"Cartoon Network Enterprises at Warner Media, LLC",51,Information,Information,51,Information,0.9,True,7,102,24
+generalmotors,General Motors LLC (Cadillac New York Headquarters),55,Management of Companies and Enterprises,Management of companies and enterprises,31-33,Manufacturing,0.95,False,97,102,24
+delfriscosgrille,Del Frisco's Grille,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.9,True,72,102,24
+aramarkeducationalservices,"Aramark Educational Services, LLC (at Barnard College & Java City)",72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.95,True,61,102,24
+goldman,"Goldman, Sachs & Co. LLC",52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.95,True,65,102,24
+l3harristechnologies,L3Harris Technologies,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,34,102,24
+platedfulfillmentcenter,Plated Fulfillment Center,48-49,Transportation and Warehousing,Transportation and warehousing,44-45,Retail Trade,0.85,False,98,102,24
+applebees,"Applebee's (TLC Central, LLC) (Woodbury Common - Central Valley)",72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.9,True,55,102,24
+eastmankodak,Eastman Kodak Company (Kodak Office),31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,2,100,25
+eastmankodakcompanyremoteworkers,Eastman Kodak Company (Kodak Office) Remote Workers,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,2,100,25
+banfiproductscorporation,Banfi Products Corporation (Warehouse),42,Wholesale Trade,Wholesale trade,42,Wholesale Trade,0.8,True,1,100,25
+eastmankodak,Eastman Kodak Company (Kodak Office),31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,1,100,25
+eastmankodak,Eastman Kodak Company (Kodak Office),55,Management of Companies and Enterprises,Management of companies and enterprises,31-33,Manufacturing,0.85,False,1,100,25
+eastmankodak,Eastman Kodak Company (Kodak Research Labs),55,Management of Companies and Enterprises,Management of companies and enterprises,31-33,Manufacturing,0.85,False,3,100,25
+geritrex,"Geritrex, LLC",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.75,True,56,100,25
+eastmankodak,Eastman Kodak Company (Kodak Office),31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,1,100,25
+eastmankodak,Eastman Kodak Company (Kodak Office),31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,1,100,25
+banfiproductscorporation,Banfi Products Corporation,31-33,Manufacturing,Manufacturing,42,Wholesale Trade,0.85,False,1,100,25
+eastmankodak,Eastman Kodak Company (Kodak Office),31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,3,100,25
+eastmankodak,Eastman Kodak Company (Kodak Office),31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,1,100,25
+eastmankodak,Eastman Kodak Company (Kodak Office) (Remote Employee),31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,1,100,25
+eastmankodakcompanyremoteworker,Eastman Kodak Company (Kodak Office) Remote Worker,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,1,100,25
+eastmankodak,Eastman Kodak Company (Kodak Office),31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,1,100,25
+eclipseadvantage,"Eclipse Advantage, LLC",54,"Professional, Scientific, and Technical Services",Professional and technical services,56,Administrative and Support and Waste Management and Remediation Services,0.7,False,62,100,25
+salisburyhotel,Salisbury Hotel,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.95,True,87,100,25
+transformkm,Transform KM LLC (Kmart Store 04726),44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,35,100,25
+valmet,"Valmet, Inc. (formerly GL&V USA, Inc.)",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,40,100,25
+transitmanagement,Transit Management of Dutchess County,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.75,True,95,100,25
+cayugaoperatingcompany,Cayuga Operating Company LLC (Heorot Power),22,Utilities,Utilities,22,Utilities,0.75,True,44,104,24
+scbpservices,"SC & BP Services, Inc. (Texcare site)",44-45,Retail Trade,Retail trade,81,Other Services (except Public Administration),0.7,False,55,104,24
+fluorindustrialservices,"Fluor Industrial Services, Inc.",54,"Professional, Scientific, and Technical Services",Professional and technical services,23,Construction,0.9,False,20,104,24
+emblemhealthservices,"EmblemHealth Services Company, LLC (Claims Processing-55 Water St.)",52,Finance and Insurance,Finance and insurance,56,Administrative and Support and Waste Management and Remediation Services,0.8,False,60,104,24
+conmedcorporationbuffalofilter,"CONMED Corporation and Buffalo Filter, LLC",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.9,True,6,104,24
+homeboxoffice,Home Box Office. Inc. (HBO Service Corp.),51,Information,Information,51,Information,0.9,True,32,104,24
+transformkm,Transform KM LLC (Kmart Unit #09414),44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,41,104,24
+morrisonhealthcarefoodnutritionservices,Morrison Healthcare Food and Nutrition Services at Erie Medical Center,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.95,True,172,104,24
+independencecaresystem,"Independence Care System, Inc. (Park Avenue)",62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.75,True,97,104,24
+transformsr,Transform SR LLC (Sears Full Line Store Unit 01624),44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,39,104,24
+transformkm,Transform KM LLC (Kmart Unit 04871),44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,91,104,24
+ivyenterprises,"Ivy Enterprises, Inc. (Production Team)",44-45,Retail Trade,Retail trade,31-33,Manufacturing,0.7,False,4,104,24
+sodexo,"Sodexo, Inc. (at Mohawk Valley Community College)",72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.95,True,49,104,24
+transformkm,Transform KM LLC (Kmart Unit #04034),44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,55,104,24
+transformsr,Transform SR LLC (Sears Full Line Store Unit 01733),44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,170,104,24
+hillsidechildrenscenter,Hillside Children's Center (Hillside Family of Agencies),62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.75,True,244,104,24
+binsholdings,"BINS Holdings, LLC, an Arizona limited liability company f-k-a BABIS Independent Schools, LLC (Manhattan)",61,Educational Services,Educational services,61,Educational Services,0.8,True,68,104,24
+edwardsvacuum,Edwards Vacuum LLC,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.9,True,65,104,24
+alliancebernsteinlp,AllianceBernstein L.P. (Phase 3),52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.9,True,98,104,24
+tiegermanmiddleschool,Tiegerman Middle School,61,Educational Services,Educational services,61,Educational Services,0.8,True,35,104,24
+frontiercommunications,Frontier Communications Corp. (Technical Support Organization),51,Information,Information,51,Information,0.85,True,286,103,23
+newyorkhealthracquetclub23rdst,New York Health & Racquet Club 23rd St,71,"Arts, Entertainment, and Recreation","Arts, entertainment, and recreation",71,"Arts, Entertainment, and Recreation",0.75,True,104,103,23
+metropolitanjewishhomecare,"Metropolitan Jewish Home Care, Inc. dba MJHS Home Care",62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.9,True,28,103,23
+homeboxoffice,Home Box Office. Inc. (HBO Service Corp.),51,Information,Information,51,Information,0.9,True,15,103,23
+courtroomtelevisionnetwork,Courtroom Television Network LLC ( WarnerMedia),51,Information,Information,51,Information,0.9,True,48,103,23
+residentialtreatmentcenterlearningcenter,"Residential Treatment Center and Learning Center, Lutheran Social Services Group, Inc. (Gustavus Adoiphus Child and Family Services, Inc.)",62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.75,True,4,103,23
+lanebryant,"Lane Bryant, Inc.",44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,82,103,23
+merastarinsurance,"Merastar Insurance Company, a subsidiary of Kemper Corporation",52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.9,True,50,103,23
+clickspark,ClickSpark LLC,54,"Professional, Scientific, and Technical Services",Professional and technical services,54,"Professional, Scientific, and Technical Services",0.7,True,6,103,23
+avedainstitute,Aveda Institute Inc.,61,Educational Services,Educational services,61,Educational Services,0.8,True,48,103,23
+fgwjfood,F.G.W.J. Food Corp.,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.7,True,73,103,23
+isabellavisitingcare,"Isabella Visiting Care, Inc.",62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.9,True,569,103,23
+crystalrunhealthplan,"Crystal Run Health Plan, LLC (Phase 3)",52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.7,True,4,103,23
+learningcenter,"Learning Center (Gustavus Adolphus Child and Family Services, Inc.)",62,Health Care and Social Assistance,Health care and social assistance,61,Educational Services,0.8,False,38,103,23
+hotelwales,Hotel Wales,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.9,True,42,103,23
+bungemanagementservices,"Bunge Management Services, Inc.",54,"Professional, Scientific, and Technical Services",Professional and technical services,55,Management of Companies and Enterprises,0.7,False,67,103,23
+crosstexinternational,"Crosstex International, Inc.(Cantel) Ranick Rd",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.75,True,5,103,23
+aramarkeducationalservices,"Aramark Educational Services, LLC (at Clarkson University)",72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.95,True,193,103,23
+rnnnews,"RNN News, LLC (Verizon Corporate Services Group Inc's FIOS1 News network)",51,Information,Information,51,Information,0.85,True,145,103,23
+jpmorganassetmanagementholdings,JPMorgan Asset Management Holdings Inc. (JPMorgan Chase & Co.),52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.95,True,52,103,23
+lordtaylor,Lord + Taylor at Palisades Mall,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.85,True,91,110,24
+pbjgroup,"PB&J Group, LLC (dba Candle 79)",72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.9,True,48,110,24
+iproheadquarters,IPRO Headquarters,81,Other Services (except Public Administration),Other services (excl public administration),62,Health Care and Social Assistance,0.75,False,136,110,24
+amsterdamprintinglitho,"Amsterdam Printing & Litho, Inc. (Web Graphics)",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,88,110,24
+turnerbroadcastingsystem,"Turner Broadcasting System, Inc.",51,Information,Information,51,Information,0.9,True,2,110,24
+warnermedia,"Warner Media, LLC (formerly Time Warner Inc.)",51,Information,Information,51,Information,0.9,True,49,110,24
+lsccommunicationsus,"LSC Communications US, LLC (Dover Publications office - Mineola)",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,23,110,24
+newyorkexpresslogistics,"New York Express and Logistics, LLC (Latham)",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.85,True,48,110,24
+127w43rdstchophouse,"127 W. 43rd St. Chophouse, Inc. (Heartland Brewery & Chophouse, and HB Burger)",31-33,Manufacturing,Manufacturing,72,Accommodation and Food Services,0.9,False,106,110,24
+newsday,Newsday LLC (Phase 10),51,Information,Information,51,Information,0.7,True,16,110,24
+homeboxoffice,Home Box Office. Inc. (HBO Services Corp.),51,Information,Information,51,Information,0.9,True,3,110,24
+alliancebernsteinlp,AllianceBernstein L.P. (Phase 6),52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.9,True,6,110,24
+57thstreet,"57th Street, LLC dba Kingside & The Roof",72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.9,True,107,110,24
+aramarkeducationalservices,"Aramark Educational Services, LLC at New York University - 60 Washington Square",72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.95,True,57,110,24
+macyssystemstechnology,"Macy's Systems and Technology, Inc.'s (MTECH Field Services Operational Unit) Carle Place",54,"Professional, Scientific, and Technical Services",Professional and technical services,44-45,Retail Trade,0.8,False,1,110,24
+macyssystemstechnology,"Macy's Systems and Technology, Inc.'s (MTECH Field Services Operational Unit) Cross County",54,"Professional, Scientific, and Technical Services",Professional and technical services,44-45,Retail Trade,0.8,False,1,110,24
+macyssystemstechnology,"Macy's Systems and Technology, Inc.'s (MTECH Field Services Operational Unit) Huntington",54,"Professional, Scientific, and Technical Services",Professional and technical services,44-45,Retail Trade,0.8,False,1,110,24
+macyssystemstechnology,"Macy's Systems and Technology, Inc.'s (MTECH Field Services Operational Unit) MST Roosevelt Field",54,"Professional, Scientific, and Technical Services",Professional and technical services,44-45,Retail Trade,0.8,False,1,110,24
+macyssystemstechnology,"Macy's Systems and Technology, Inc.'s (MTECH Field Services Operational Unit) Smith Haven",54,"Professional, Scientific, and Technical Services",Professional and technical services,44-45,Retail Trade,0.8,False,1,110,24
+taftfoodcourt,"Taft Food Court, LLC - Restaurant Complex - Food Court (Pizza Hut, Nathan's and KFC) and Tad's Steaks Restaurants",72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.9,True,41,110,24
+amnealpharmaceuticals,"Amneal Pharmaceuticals, LLC",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,18,108,24
+macyssystemstechnology,"Macy's Systems and Technology, Inc.'s (Field Services Operational Unit) Kings Plaza",51,Information,Information,44-45,Retail Trade,0.9,False,1,108,24
+macyssystemstechnology,"Macy's Systems and Technology, Inc.'s (Field Services Operational Unit) Long Island City",51,Information,Information,44-45,Retail Trade,0.9,False,1,108,24
+macyssystemstechnology,"Macy's Systems and Technology, Inc.'s (Field Services Operational Unit) Rego Park",51,Information,Information,44-45,Retail Trade,0.9,False,1,108,24
+macyssystemstechnology,"Macy's Systems and Technology, Inc.'s (Field Services Operational Unit) Southshore",51,Information,Information,44-45,Retail Trade,0.9,False,1,108,24
+alliancebernsteinlp,AllianceBernstein L.P. (Phase 2),52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.9,True,36,108,24
+kohlsdepartments,"Kohl's Department Stores, Inc. (Store #1328)",44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,107,108,24
+third50,"Third & 50, LLC (aka Dos Caminos)",72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.9,True,100,108,24
+alliancebernsteinlp,AllianceBernstein L.P. (Phase 4),54,"Professional, Scientific, and Technical Services",Professional and technical services,52,Finance and Insurance,0.9,False,30,108,24
+concentrixcvgcorporation,Concentrix CVG Corporation (Formerly Convergys Corporation),56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.85,True,244,108,24
+centerplate,Centerplate at the New York Racing Association (NYRA)- Saratoga Racetracks,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.95,True,441,108,24
+centerplate,Centerplate (at the Jacob K. Javits Convention Center),72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.95,True,273,108,24
+dhrrestaurant,"DHR Restaurant, Co. LLC, aka Rare Bar & Grill Murray Hill",72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.9,True,106,108,24
+concentrixcvgcorporation,Concentrix CVG Corporation (Formerly Convergys Corporation),54,"Professional, Scientific, and Technical Services",Professional and technical services,56,Administrative and Support and Waste Management and Remediation Services,0.85,False,117,108,24
+jcpenney,JCPenney Store #2756,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,98,108,24
+maryhavencenter,"Maryhaven Center of Hope, Inc. (Vocational Rehabilitation and Day Habilitation Transportation Services Dept.)",62,Health Care and Social Assistance,Health care and social assistance,48-49,Transportation and Warehousing,0.75,False,75,108,24
+l3harristechnologies,L3Harris Technologies,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,33,108,24
+dbx,"DBX, Inc., a subsidiary of The Dress Barn, Inc. and Ascena Retail Group, Inc",44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,30,108,24
+rarechelsearestaurantgroup,"Rare Chelsea Restaurant Group, LLC, aka Rare Bar & Grill Chelsea",72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.9,True,79,108,24
+crystalrunhealthplan,"Crystal Run Health Plan, LLC (Phase 2)",62,Health Care and Social Assistance,Health care and social assistance,52,Finance and Insurance,0.85,False,3,108,24
+americantechnicalceramics,American Technical Ceramics Corp. (Phase 1),31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,24,103,24
+forever21,Forever 21 (NYC Store #0614),44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,66,103,24
+alliancebernsteinlp,AllianceBernstein L.P. (Phase 7 - NYC),52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.9,True,51,103,24
+primeflightaviationservices,"PrimeFlight Aviation Services, Inc.",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.7,True,450,103,24
+briadrestaurantgroupllcd,Briad Restaurant Group LLC d/b/a Fridays,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.9,True,38,103,24
+quincentralparkhotel,Quin Central Park Hotel,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.95,True,10,103,24
+jmdistributing,"J & M Distributing Co., Inc. (Certo Brothers Distributing)",48-49,Transportation and Warehousing,Transportation and warehousing,42,Wholesale Trade,0.85,False,270,103,24
+homehealthservices,"Home Health Services of WJCS, Inc.",62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.85,True,73,103,24
+transformsr,Transform SR LLC (Sears Unit #01984),44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,45,103,24
+generalpartsdistribution,"General Parts Distribution, LLC dba Carquest Auto Parts",42,Wholesale Trade,Wholesale trade,42,Wholesale Trade,0.85,True,80,103,24
+100resilientcities,100 Resilient Cities (a sponsored project of Rockefeller Philanthropy Advisors),81,Other Services (except Public Administration),Other services (excl public administration),54,"Professional, Scientific, and Technical Services",0.7,False,49,103,24
+wnylogistics,WNY Logistics LLC,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.8,True,134,103,24
+evolenthealth,Evolent Health LLC,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.7,True,49,103,24
+quincentralparkhotel,Quin Central Park Hotel,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.95,True,18,103,24
+wspackaginggroup,"WS Packaging Group, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,38,103,24
+conmedcorporationbuffalofilter,"CONMED Corporation and Buffalo Filter, LLC",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,54,103,24
+barclaysservices,Barclays Services Corp. (Chief Operating Office and Functions teams),52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.9,True,105,103,24
+paefieldofficessupportservices,PAE Field Offices Support Services (FOSS),56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.7,True,97,103,24
+stjosephschool,St. Joseph School,61,Educational Services,Educational services,61,Educational Services,0.95,True,38,103,24
+cascadestissuegroup,Cascades Tissue Group,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,96,103,24
+pearson,Pearson,61,Educational Services,Educational services,51,Information,0.85,False,5,87,24
+gmlordstowncomplex,GM Lordstown Complex,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,1607,87,24
+falcontransport,Falcon Transport Co.,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.75,True,49,87,24
+lamritewest,Lamrite West (Pat Catan's),42,Wholesale Trade,Wholesale trade,44-45,Retail Trade,0.75,False,56,87,24
+falcontransport,Falcon Transport Co.,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.75,True,52,87,24
+kepro,KEPRO,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.5,True,138,87,24
+cincinnatichristianuniversity,Cincinnati Christian University,61,Educational Services,Educational services,61,Educational Services,0.9,True,53,87,24
+pearson,Pearson,61,Educational Services,Educational services,51,Information,0.85,False,8,87,24
+securitynationalautomotiveacceptancecompany,Security National Automotive Acceptance Company LLC,52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.7,True,150,87,24
+vistawindow,Vista Window Company,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,110,87,24
+inpaxfinalmiledelivery,"Inpax Final Mile Delivery, Inc.",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.75,True,64,87,24
+pearson,Pearson,61,Educational Services,Educational services,51,Information,0.85,False,29,87,24
+parallel,Parallel,61,Educational Services,Educational services,54,"Professional, Scientific, and Technical Services",0.5,False,184,87,24
+ebth,"EBTH, Inc. - Wilmer Warehouse",48-49,Transportation and Warehousing,Transportation and warehousing,44-45,Retail Trade,0.7,False,70,87,24
+leadeccorporation,Leadec Corporation,54,"Professional, Scientific, and Technical Services",Professional and technical services,56,Administrative and Support and Waste Management and Remediation Services,0.5,False,40,87,24
+additionmanufacturingtechnologies,Addition Manufacturing Technologies LLC,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,119,87,24
+thingsremembered,"Things Remembered, Inc.",44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.75,True,126,87,24
+thompsonhospitalityservices,Thompson Hospitality Services,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.75,True,10,87,24
+kitchencollection,Kitchen Collection LLC,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.75,True,69,87,24
+spectrumpharmaceuticals,Spectrum Pharmaceuticals,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,2,87,24
+aloterrapackaging,Aloterra Packaging LLC,11,"Agriculture, Forestry, Fishing and Hunting","Agriculture, forestry, fishing, and hunting",31-33,Manufacturing,0.8,False,39,87,23
+milleniumhotelcincinnati,Millenium Hotel Cincinnati,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.9,True,97,87,23
+alliancedatasystems,"Alliance Data Systems, Inc.",54,"Professional, Scientific, and Technical Services",Professional and technical services,51,Information,0.7,False,150,87,23
+altercare,"Altercare at Saint Joseph, Inc.",62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.85,True,139,87,23
+eastohiovalleyregionalhospital,East Ohio Valley Regional Hospital,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.85,True,343,87,23
+ferrocorporation,Ferro Corporation,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,71,87,23
+newstory,New Story of Ohio,62,Health Care and Social Assistance,Health care and social assistance,61,Educational Services,0.7,False,53,87,23
+pseb,PSEB LLC,56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,31-33,Manufacturing,0.3,False,111,87,23
+iconex,ICONEX,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,67,87,23
+schwebelbaking,Schwebel Baking Company,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.8,True,204,87,23
+arrowelectronics,Arrow Electronics Inc.,31-33,Manufacturing,Manufacturing,42,Wholesale Trade,0.7,False,304,87,23
+joysonsafetysystemsacquisitions,"Joyson Safety Systems Acquisitions, LLC",48-49,Transportation and Warehousing,Transportation and warehousing,31-33,Manufacturing,0.5,False,14,87,23
+frutarom,Frutarom,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,86,87,23
+keystonetailoredmanufacturing,"Keystone Tailored Manufacturing, LLC",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.8,True,140,87,23
+fifththirdbank,Fifth Third Bank,52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.9,True,30,87,23
+ryderintegratedlogistics,Ryder Integrated Logistics,54,"Professional, Scientific, and Technical Services",Professional and technical services,48-49,Transportation and Warehousing,0.9,False,20,87,23
+vindicator,The Vindicator,51,Information,Information,51,Information,0.7,True,144,87,23
+energizerbrands,"Energizer Brands, LLC (Global Auto Care Operations)",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,59,87,23
+fisherautoparts,"Fisher Auto Parts, Inc.",44-45,Retail Trade,Retail trade,42,Wholesale Trade,0.8,False,137,87,23
+clevelandhardwareforging,Cleveland Hardware & Forging Company,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.8,True,25,87,23
+duralee,"Duralee (The Robert Allen Duralee Group, Inc.)",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,3,88,24
+ccucoalconstruction,CCU Coal and Construction LLC,21,"Mining, Quarrying, and Oil and Gas Extraction",Mining,23,Construction,0.75,False,205,88,24
+genie,The Genie Company,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.75,True,58,88,24
+laird,Laird,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,2,88,24
+nextgenhealthcare,NextGen Healthcare Inc.,54,"Professional, Scientific, and Technical Services",Professional and technical services,62,Health Care and Social Assistance,0.8,False,82,88,24
+deluxeentertainmentservicesgroup,Deluxe Entertainment Services Group Inc.,51,Information,Information,51,Information,0.7,True,10,88,24
+aschulman,"A. Schulman, Inc. (LyondellBasell Finance Co.)",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,43,88,24
+jcpenney,JCPenney,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.95,True,69,88,24
+holidayinnfrenchquarter,Holiday Inn French Quarter,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.95,True,170,88,24
+transformsr,Transform SR LLC - 06180,44-45,Retail Trade,Retail trade,56,Administrative and Support and Waste Management and Remediation Services,0.7,False,8,88,24
+robertboschbatterysystems,"Robert Bosch Battery Systems, LLC",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,68,88,24
+unionpacific,Union Pacific,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.5,True,195,88,24
+welocalize,"welocalize, Inc.",54,"Professional, Scientific, and Technical Services",Professional and technical services,54,"Professional, Scientific, and Technical Services",0.7,True,73,88,24
+evgholdings,EVG Holdings,54,"Professional, Scientific, and Technical Services",Professional and technical services,55,Management of Companies and Enterprises,0.5,False,90,88,24
+republicservices,Republic Services,56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.9,True,40,88,24
+nortonlifelock,NortonLifeLock Inc - Springfield,51,Information,Information,51,Information,0.7,True,46,88,24
+georgia,Georgia - Pacific,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,111,88,24
+nestle,Nestle - Portland,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,53,88,24
+sightbox,"Sightbox, Inc.",54,"Professional, Scientific, and Technical Services",Professional and technical services,62,Health Care and Social Assistance,0.7,False,50,88,24
+owensbrockwayglasscontainer,Owens-Brockway Glass Container Inc. - P,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.8,True,93,88,24
+iqorus,iQor US Inc dba TechFive LLC,56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.75,True,303,88,24
+lostvalleyfarm,Lost Valley Farm,11,"Agriculture, Forestry, Fishing and Hunting","Agriculture, forestry, fishing, and hunting",11,"Agriculture, Forestry, Fishing and Hunting",0.8,True,33,88,24
+harrysfreshfoods,Harry's Fresh Foods,31-33,Manufacturing,Manufacturing,72,Accommodation and Food Services,0.8,False,195,88,24
+pacificabeauty,Pacifica Beauty,44-45,Retail Trade,Retail trade,31-33,Manufacturing,0.7,False,75,88,24
+ergotron,ERGOTRON,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,76,88,24
+mcafee,"McAfee, LLC",52,Finance and Insurance,Finance and insurance,51,Information,0.9,False,107,88,24
+lostvalleyfarm,Lost Valley Farm,11,"Agriculture, Forestry, Fishing and Hunting","Agriculture, forestry, fishing, and hunting",11,"Agriculture, Forestry, Fishing and Hunting",0.8,True,33,88,24
+winnebagoind,Winnebago Ind,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,49,88,24
+ergotron,ERGOTRON,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,23,88,24
+glenmillsschools,The Glen Mills Schools,61,Educational Services,Educational services,61,Educational Services,0.9,True,250,88,24
+aclaristherapeutics,"Aclaris Therapeutics, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,86,88,24
+keystonepeerrevieworganization,Keystone Peer Review Organization (KEPRO),54,"Professional, Scientific, and Technical Services",Professional and technical services,54,"Professional, Scientific, and Technical Services",0.7,True,100,88,24
+unionpackaging,Union Packaging,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,0,88,24
+fargoassembly,"Fargo Assembly of PA, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,15,88,24
+xpologisticssupplychain,"XPO Logistics Supply Chain, Inc.",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.9,True,50,88,24
+philadelphiaenergysolutionsphiladelphiarefinerycomplex,Philadelphia Energy Solutions Philadelphia Refinery Complex,31-33,Manufacturing,Manufacturing,21,"Mining, Quarrying, and Oil and Gas Extraction",0.8,False,1024,88,24
+firststudent,First Student,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.8,True,62,88,24
+ledvance,Ledvance LLC,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,171,88,24
+philadelphiaenergysolutionsphiladelphiarefinerycomplex,Philadelphia Energy Solutions Philadelphia Refinery Complex,31-33,Manufacturing,Manufacturing,21,"Mining, Quarrying, and Oil and Gas Extraction",0.8,False,1024,88,24
+xpologisticssupplychain,"XPO Logistics Supply Chain, Inc.",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.9,True,75,88,24
+acropharmaceuticalservices,ACRO Pharmaceutical Services,44-45,Retail Trade,Retail trade,62,Health Care and Social Assistance,0.85,False,35,90,24
+advansix,AdvanSix Inc.,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,83,90,24
+wilmingtonsavingsfundsociety,Wilmington Savings Fund Society dba Beneficial Bank,52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.9,True,71,90,24
+lifecarehospitals,LifeCare Hospitals of Pittsburgh SNF Unit dba Transitional Care Center of LifeCare Hospitals of Pittsburgh,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.9,True,72,90,24
+corsicanabedding,Corsicana Bedding dba Corsicana Mattress Company,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.75,True,59,90,24
+libertypropertytrust,Liberty Property Trust,53,Real Estate and Rental and Leasing,Real estate rental and leasing,53,Real Estate and Rental and Leasing,0.9,True,94,90,24
+emerywaterhouse,"Emery Waterhouse, Inc.",42,Wholesale Trade,Wholesale trade,42,Wholesale Trade,0.8,True,57,90,24
+newpennmotorexpress,"New Penn Motor Express, LLC",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.9,True,98,90,24
+depuysynthessales,"DePuy Synthes Sales, Inc. (subsidiary of Johnson & Johnson)",42,Wholesale Trade,Wholesale trade,31-33,Manufacturing,0.85,False,76,90,24
+bimbobakersusa,"Bimbo Bakers USA, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.8,True,151,90,24
+cernercorporation,Cerner Corporation,51,Information,Information,51,Information,0.8,True,2,90,24
+acfindustriesllcmiltonplant,ACF Industries LLC Milton Plant,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.8,True,63,90,24
+arconicinctechnologycenter,Arconic Inc Technology Center,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.8,True,100,90,24
+firstenergygenerationcorpbrucemansfieldgenerationplant,FirstEnergy Generation Corp. Bruce Mansfield Generation Plant,22,Utilities,Utilities,22,Utilities,0.8,True,113,90,24
+southerngraphicssystems,Southern Graphics Systems LLC,54,"Professional, Scientific, and Technical Services",Professional and technical services,31-33,Manufacturing,0.5,False,40,90,24
+constantiacolmarplant,Constantia Colmar Plant,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.8,True,61,90,24
+durhamschoolservices,Durham School Services,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.7,True,85,90,24
+chelseaseniorliving,Chelsea Senior Living dba Chelsea at Jenkintown,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.8,True,50,90,24
+swiftlogistics,"Swift Logistics, LLC",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.9,True,56,90,24
+paacademichealthsystem,PA Academic Health System at Hahnemann University Hospital,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.9,True,34,90,24
+truevalue,"True Value Company, LLC",42,Wholesale Trade,Wholesale trade,44-45,Retail Trade,0.85,False,165,88,25
+conemaughmemorialmedicalcenter,Conemaugh Memorial Medical Center,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.9,True,100,88,25
+federationdaycareservices,Federation Day Care Services dba Federation Early Learning Services (FELS),62,Health Care and Social Assistance,Health care and social assistance,61,Educational Services,0.8,False,55,88,25
+dexterhospitality,Dexter Hospitality,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.75,True,64,88,25
+jellicocommunityhospital,Jellico Community Hospital,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.9,True,147,88,25
+mitsubishielectricpowerproducts,"Mitsubishi Electric Power Products, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.9,True,160,88,25
+regalbeloitamerica,Regal Beloit America Inc.,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,125,88,25
+strikekinglure,"Strike King Lure, Co.",42,Wholesale Trade,Wholesale trade,31-33,Manufacturing,0.7,False,18,88,25
+iacdayton,IAC Dayton,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,44,88,25
+conduitglobal,Conduit Global,54,"Professional, Scientific, and Technical Services",Professional and technical services,56,Administrative and Support and Waste Management and Remediation Services,0.7,False,112,88,25
+pharmediumhealthcarecorporation,PharMEDium Healthcare Corporation,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.75,True,440,88,25
+harrissoup,The Harris Soup Company,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,135,88,25
+leidos,Leidos,31-33,Manufacturing,Manufacturing,54,"Professional, Scientific, and Technical Services",0.5,False,107,88,25
+renwoodacquisitions,"Renwood Acquisitions, LLC dba Heckethorn Manufacturing",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.8,True,152,88,25
+goodmanmanufacturingcompanylp,Goodman Manufacturing Company L.P.,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.8,True,51,88,25
+goodmanmanufacturingcompanylp,Goodman Manufacturing Company L.P.,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.8,True,45,88,25
+walmart,Walmart Store #4167,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,161,88,25
+huddlehouse,Huddle House Inc.,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.85,True,24,88,25
+kmartcorporation,Kmart Corporation,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.95,True,42,88,25
+sears,"Sears, Roebuck and Co. Store",44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,41,88,25
+kmartcorporation,Kmart Corporation,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,46,89,24
+flex,Flex,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,280,89,24
+citygear,City Gear,54,"Professional, Scientific, and Technical Services",Professional and technical services,44-45,Retail Trade,0.8,False,51,89,24
+avellaspecialtypharmacy,Avella Specialty Pharmacy,44-45,Retail Trade,Retail trade,62,Health Care and Social Assistance,0.8,False,161,89,24
+nobilishealth,Nobilis Health Corp.,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.7,True,9,89,24
+paylessshoesourcedallascorpoffice,Payless Shoesource-Dallas Corp. Office,55,Management of Companies and Enterprises,Management of companies and enterprises,44-45,Retail Trade,0.9,False,75,89,24
+jpmorganchasecoconsumerbankingcard,JP Morgan Chase & Co-Consumer Banking & Card,52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.9,True,368,89,24
+altamesaservices,"Alta Mesa Services, LP",21,"Mining, Quarrying, and Oil and Gas Extraction",Mining,21,"Mining, Quarrying, and Oil and Gas Extraction",0.7,True,58,89,24
+falcontransport,Falcon Transport Co.,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.7,True,19,89,24
+rangeproduction,"Range Production Company, LLC.",22,Utilities,Utilities,21,"Mining, Quarrying, and Oil and Gas Extraction",0.7,False,57,89,24
+legacymeasurementsolutions,"Legacy Measurement Solutions, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,59,89,24
+nationaloilwellvarcogalenapark,National Oilwell Varco -Galena Park,31-33,Manufacturing,Manufacturing,21,"Mining, Quarrying, and Oil and Gas Extraction",0.7,False,85,89,24
+southwestkeyprogramsconroe,Southwest Key Programs-Conroe,81,Other Services (except Public Administration),Other services (excl public administration),61,Educational Services,0.7,False,197,89,24
+welocalize,Welocalize,54,"Professional, Scientific, and Technical Services",Professional and technical services,54,"Professional, Scientific, and Technical Services",0.5,True,100,89,24
+spiceworks,"SpiceWorks, Inc.",51,Information,Information,51,Information,0.5,True,59,89,24
+monogramfoodsmonogrampettreats,Monogram Foods-Monogram Pet Treats,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,65,89,24
+newlifecaremanagementservices,New LifeCare Management Services dba LifeCare Health Partners,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.8,True,9,89,24
+altamesaservices,"Alta Mesa Services, LP",21,"Mining, Quarrying, and Oil and Gas Extraction",Mining,21,"Mining, Quarrying, and Oil and Gas Extraction",0.7,True,13,89,24
+truehealthdiagnostics,"True Health Diagnostics, LLC",62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.8,True,16,89,24
+eventsolutionsinternational,"Event Solutions International, Inc. dba Motus One (ESI)",48-49,Transportation and Warehousing,Transportation and warehousing,56,Administrative and Support and Waste Management and Remediation Services,0.7,False,18,89,24
+inpaxfinalmiledeliverygarland,Inpax Final Mile Delivery-Garland,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.8,True,119,88,25
+stevenstankerdivision,Stevens Tanker Division,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.75,True,71,88,25
+p3i,"P3I, Inc.",54,"Professional, Scientific, and Technical Services",Professional and technical services,31-33,Manufacturing,0.3,False,85,88,25
+elriograndefacility,El Rio Grande Facility,56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,31-33,Manufacturing,0.5,False,116,88,25
+spectrumpharmaceuticals,Spectrum Pharmaceuticals,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,1,88,25
+finisarcorporation,Finisar Corporation,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,104,88,25
+centrica,Centrica,22,Utilities,Utilities,22,Utilities,0.5,True,54,88,25
+unitedstructures,United Structures of America,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,73,88,25
+firsttransittransitmanagement,First Transit-Transit Management of Denton Co.,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.75,True,160,88,25
+verizonconnect,"Verizon Connect, Inc.",51,Information,Information,51,Information,0.7,True,133,88,25
+boeing,Boeing Company,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.95,True,6,88,25
+tramontinausa,Tramontina USA,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,108,88,25
+magnifab,Magni-Fab,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,24,88,25
+siemensenergyinchoustonservicecenter,Siemens Energy Inc-Houston Service Center,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,10,88,25
+aprimamedicalsoftware,"Aprima Medical Software, Inc. an eMD's Co.",51,Information,Information,51,Information,0.7,True,149,88,25
+productlogisticsmonahans,Product & Logistics-Monahans,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.75,True,124,88,25
+centrica,Centrica,22,Utilities,Utilities,22,Utilities,0.5,True,23,88,25
+kimberlyclarkholemandistribution,Kimberly Clark-Holeman Distribution,48-49,Transportation and Warehousing,Transportation and warehousing,42,Wholesale Trade,0.75,False,126,88,25
+postacutespecialtyhospital,Post Acute Specialty Hospital of Corpus Christi,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.85,True,162,88,25
+nixhospitalnixbehavioralhealthcenter,Nix Hospital-Nix Behavioral Health Center,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.85,True,972,88,25
+kohlsdallas,Kohl's-Dallas,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.85,True,330,89,24
+nortonlifelock,"NortonLifeLock, Inc.",51,Information,Information,51,Information,0.75,True,34,89,24
+blueapron,Blue Apron- Arlington,44-45,Retail Trade,Retail trade,72,Accommodation and Food Services,0.75,False,206,89,24
+unitedservicesautomobileassociation,United Services Automobile Association (USAA),52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.9,True,53,89,24
+nestleusasupplychainfrozendsd,Nestle USA-Supply Chain Frozen DSD,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,51,89,24
+boeing,Boeing - El Paso,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.95,True,2,89,24
+voltmanagement,Volt Management Corp.,56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.85,True,42,89,24
+bgissanantoniodatacenter,BGIS-San Antonio Data Center,54,"Professional, Scientific, and Technical Services",Professional and technical services,56,Administrative and Support and Waste Management and Remediation Services,0.7,False,45,89,24
+signetjewelersrombaurrd,Signet Jewelers-Rombaur Rd.,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.85,True,58,89,24
+timkensteelmaterialservices,"TimkenSteel Material Services, LLC",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,94,89,24
+cuddenergyservices,Cudd Energy Services,31-33,Manufacturing,Manufacturing,21,"Mining, Quarrying, and Oil and Gas Extraction",0.7,False,117,89,24
+nuvectracorporation,Nuvectra Corporation,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,14,89,24
+magnifabsouthwest,Magni-Fab Southwest,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,5,89,24
+childrenshealthsystem,Children's Health System of Texas,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.9,True,93,89,24
+pier1importsmansfield,Pier 1 Imports-Mansfield,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.85,True,65,89,24
+amerisourcebergenhdsmith,"AmerisourceBergen-H.D. Smith, LLC",42,Wholesale Trade,Wholesale trade,42,Wholesale Trade,0.85,True,17,89,24
+hrpbrownsville,HRP Brownsville LLC dba Steel Coast,48-49,Transportation and Warehousing,Transportation and warehousing,31-33,Manufacturing,0.7,False,100,89,24
+latorrettalakeresort,La Torretta Lake Resort,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.9,True,241,89,24
+geosecureservices,Geo Secure Services LLC,56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.5,True,158,89,24
+mitratechholdings,Mitratech Holdings,51,Information,Information,51,Information,0.5,True,83,89,24
+vfjeanswear,VF Jeanswear - El Paso5,44-45,Retail Trade,Retail trade,31-33,Manufacturing,0.75,False,25,89,24
+oakwoodworldwide,Oakwood Worldwide,53,Real Estate and Rental and Leasing,Real estate rental and leasing,53,Real Estate and Rental and Leasing,0.75,True,1,89,24
+wareindustries,Ware Industries dba Marino Ware-Norbet Trucking,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.8,True,69,89,24
+statestreetfinancialservicesalterrapkwy,State Street Financial Services-Alterra Pkwy,52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.9,True,51,89,24
+statestreetfinancialservices,"State Street Financial Services, Inc",52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.95,True,9,89,24
+aecomflintenergyservicesodessa,AECOM-Flint Energy Services-Odessa,22,Utilities,Utilities,54,"Professional, Scientific, and Technical Services",0.9,False,77,89,24
+mvtransportation,"MV Transportation, Inc-Dallas",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.85,True,129,89,24
+futureweiplanofacility,FutureWei-Plano Facility,54,"Professional, Scientific, and Technical Services",Professional and technical services,51,Information,0.5,False,38,89,24
+nestleusa,Nestle USA,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.95,True,42,89,24
+chistjosephhealth,CHI St. Joseph Health- Bellville Hospital,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.9,True,45,89,24
+aramarkuniversity,Aramark-University of Houston,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.9,True,115,89,24
+dryvanbusiness,Dry Van Business dba Rich Logistics-Laredo,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.8,True,111,89,24
+searsfashiondistributioncenter2,Sears Fashion Distribution Center2,48-49,Transportation and Warehousing,Transportation and warehousing,44-45,Retail Trade,0.85,False,84,89,24
+siemensenergyinchoustonservicecenter,Siemens Energy Inc-Houston Service Center,31-33,Manufacturing,Manufacturing,22,Utilities,0.5,False,14,89,24
+kohler,Kohler Co.,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.95,True,223,89,24
+dryvanbusiness,Dry Van Business dba Rich Logistics-Dallas,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.8,True,98,89,24
+letterridegoldspikedr,Letter Ride-Gold Spike Dr.,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.5,True,71,89,24
+yodlecom,Yodle.com- Yodle Web.com,54,"Professional, Scientific, and Technical Services",Professional and technical services,51,Information,0.75,False,10,89,24
+teleperformanceusafhcs,"Teleperformance USA-FHCS, Inc.",56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.75,True,390,89,24
+letterridehowardln,Letter Ride-Howard Ln.,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.5,True,91,89,24
+letterrideevergreenoak,Letter Ride-Evergreen Oak,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.3,True,12,88,23
+letterridewfuqua,Letter Ride-W. Fuqua,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.3,True,87,88,23
+walmart,Walmart #949,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.95,True,415,88,23
+vesuviususatyler,Vesuvius USA-Tyler,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.3,True,9,88,23
+walmart,Walmart #3506,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.95,True,80,88,23
+petroleumservice,Petroleum Service Corp.,21,"Mining, Quarrying, and Oil and Gas Extraction",Mining,21,"Mining, Quarrying, and Oil and Gas Extraction",0.7,True,151,88,23
+sodexo,"Sodexo, Inc.-AA Admirals Club",72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.95,True,98,88,23
+allianceonereceivablesmanagement,AllianceOne Receivables Management,52,Finance and Insurance,Finance and insurance,56,Administrative and Support and Waste Management and Remediation Services,0.7,False,236,88,23
+aramarkamoncarterblvd,Aramark-Amon Carter Blvd,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.95,True,19,88,23
+aramarkjohncarpenterfwy,Aramark-John Carpenter Fwy,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.95,True,3,88,23
+aramarkamericanblvd,Aramark-American Blvd,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.95,True,6,88,23
+aramarkamericanairlines,Aramark-American Airlines,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.95,True,70,88,23
+generalinoformationservices,General Inoformation Services dba HireRight,56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.8,True,76,88,23
+sitelamarillo,Sitel-Amarillo,56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.7,True,327,88,23
+epiccompanies,"Epic Companies, LLC",21,"Mining, Quarrying, and Oil and Gas Extraction",Mining,53,Real Estate and Rental and Leasing,0.5,False,8,88,23
+encanaservice,Encana Service Company,21,"Mining, Quarrying, and Oil and Gas Extraction",Mining,21,"Mining, Quarrying, and Oil and Gas Extraction",0.7,True,274,88,23
+anjinomotofoods,Anjinomoto Foods - Fort Worth Facility,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.8,True,117,88,23
+blackjewel,Blackjewel,21,"Mining, Quarrying, and Oil and Gas Extraction",Mining,21,"Mining, Quarrying, and Oil and Gas Extraction",0.7,True,214,88,23
+blackjewel,Blackjewel,21,"Mining, Quarrying, and Oil and Gas Extraction",Mining,21,"Mining, Quarrying, and Oil and Gas Extraction",0.7,True,92,88,23
+colortreegroup,Colortree Group,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,240,88,23
+unionbanktrust,Union Bank & Trust,52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.9,True,46,87,25
+premierfixtures,"Premier Fixtures, LLC",44-45,Retail Trade,Retail trade,31-33,Manufacturing,0.5,False,190,87,25
+truehealthdiagnostic,"True Health Diagnostic, LLC",62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.8,True,126,87,25
+goodwillrappahannock,Goodwill Rappahannock,44-45,Retail Trade,Retail trade,81,Other Services (except Public Administration),0.75,False,100,87,25
+versocorporation,Verso Corporation,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,5,87,25
+omniplexworldservices,OMNIPLEX World Services,54,"Professional, Scientific, and Technical Services",Professional and technical services,56,Administrative and Support and Waste Management and Remediation Services,0.75,False,155,87,25
+omniplexworldservices,OMNIPLEX World Services,54,"Professional, Scientific, and Technical Services",Professional and technical services,56,Administrative and Support and Waste Management and Remediation Services,0.75,False,60,87,25
+volvotrucks,Volvo Trucks North America,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.9,True,700,87,25
+signifyhealth,Signify Health,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.75,True,132,87,25
+dtsv,"DTSV, Inc.",56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,31-33,Manufacturing,0.5,False,175,87,25
+freightcaramerica,FreightCar America,48-49,Transportation and Warehousing,Transportation and warehousing,31-33,Manufacturing,0.9,False,200,87,25
+continental,Continental,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,6,87,25
+mvtransportation,"MV Transportation, Inc",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.8,True,256,87,25
+macys,Macy's,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.95,True,43,87,25
+mvtransportation,"MV Transportation, Inc.",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.8,True,186,87,25
+mvtransportation,"MV Transportation, Inc.",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.8,True,254,87,25
+ominplex,Ominplex,51,Information,Information,56,Administrative and Support and Waste Management and Remediation Services,0.7,False,168,87,25
+shoppersfoodpharmacy,Shoppers Food & Pharmacy Store #2344,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,55,87,25
+nationalexpresstransit,National Express Transit (NEXT),48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.8,True,150,87,25
+aecom,AECOM,54,"Professional, Scientific, and Technical Services",Professional and technical services,54,"Professional, Scientific, and Technical Services",0.95,True,101,87,25
+diannesfinedesserts,Dianne's Fine Desserts Inc.,62,Health Care and Social Assistance,Health care and social assistance,72,Accommodation and Food Services,0.8,False,97,87,25
+smithfield,Smithfield,42,Wholesale Trade,Wholesale trade,31-33,Manufacturing,0.5,False,39,87,25
+guestservices,Guest Services Inc.,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.85,True,358,87,25
+alorica,"Alorica, Inc.",56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.75,True,311,87,25
+mednaxhealthsolutionspartner,Mednax Health Solutions Partner,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.75,True,61,87,25
+walmartstore,Walmart-store #650,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,81,87,25
+ikeaindustrydanville,"IKEA Industry Danville, LLC",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.8,True,280,87,25
+sykes,Sykes,56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.7,True,197,87,25
+restaurantassociates,Restaurant Associates,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.85,True,282,87,25
+walmart,Walmart,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.95,True,94,87,25
+corehealthfitness,"Core Health & Fitness, LLC",71,"Arts, Entertainment, and Recreation","Arts, entertainment, and recreation",31-33,Manufacturing,0.5,False,50,87,25
+crowneplazahotelsresorts,Crowne Plaza Hotels & Resorts,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.9,True,61,87,25
+lordtaylor,Lord+Taylor (Tyson's Corner Store),44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.8,True,117,87,25
+crescentbanktrust,Crescent Bank & Trust,52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.8,True,187,87,25
+rubbermaidcommercialproducts,Rubbermaid Commercial Products,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.8,True,49,87,25
+berryglobal,Berry Global,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,23,87,25
+kimballhospitality,Kimball Hospitality,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.8,True,54,87,25
+vicis,"VICIS, Inc",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,84,87,25
+recsilicon,"REC Silicon, Inc.",31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,100,87,25
+premierxd,Premier XD,42,Wholesale Trade,Wholesale trade,31-33,Manufacturing,0.5,False,7,87,25
+legacyfruitpackers,"Legacy Fruit Packers, LLC",42,Wholesale Trade,Wholesale trade,11,"Agriculture, Forestry, Fishing and Hunting",0.75,False,199,87,24
+larsonorchardmanagement,"Larson Orchard Management, Inc.",56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,11,"Agriculture, Forestry, Fishing and Hunting",0.75,False,807,87,24
+arenanet,ArenaNet,42,Wholesale Trade,Wholesale trade,51,Information,0.7,False,143,87,24
+brinderson,Brinderson,54,"Professional, Scientific, and Technical Services",Professional and technical services,23,Construction,0.7,False,61,87,24
+walmart,Walmart,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.95,True,80,87,24
+foodservices,Food Services of America,42,Wholesale Trade,Wholesale trade,42,Wholesale Trade,0.85,True,200,87,24
+skagitbank,Skagit Bank,52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.85,True,60,87,24
+vanguardintlgroup,"Vanguard Int'l Group, dba Pride Packing Co LLC",42,Wholesale Trade,Wholesale trade,31-33,Manufacturing,0.85,False,201,87,24
+unitednaturalfoods,United Natural Foods/SUPERVALU,42,Wholesale Trade,Wholesale trade,42,Wholesale Trade,0.75,True,116,87,24
+zirklefruit,Zirkle Fruit Company,42,Wholesale Trade,Wholesale trade,11,"Agriculture, Forestry, Fishing and Hunting",0.75,False,164,87,24
+macys,Macy's,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.95,True,134,87,24
+wholefoodsmarket,Whole Foods Market,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.85,True,121,87,24
+transdevservices,"Transdev Services, Inc",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.7,True,340,87,24
+hmshost,HMS Host,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.9,True,202,87,24
+lowes,Lowes,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.85,True,175,87,24
+idxwest,idX West,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,61,87,24
+securityindustryspecialists,"Security Industry Specialists, Inc.",56,Administrative and Support and Waste Management and Remediation Services,Administrative and waste services,56,Administrative and Support and Waste Management and Remediation Services,0.75,True,1066,87,24
+idaculverhousebroadview,Ida Culver House Broadview,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.85,True,148,87,24
+tridentseafoodscorporation,Trident Seafoods Corporation,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.75,True,63,87,24
+fleetpride,FleetPride,44-45,Retail Trade,Retail trade,42,Wholesale Trade,0.75,False,7,87,24
+backflipstudios,Backflip Studios,51,Information,Information,51,Information,0.75,True,1,86,23
+skychefs,Sky Chefs,62,Health Care and Social Assistance,Health care and social assistance,72,Accommodation and Food Services,0.9,False,49,86,23
+aecom,AECOM,54,"Professional, Scientific, and Technical Services",Professional and technical services,54,"Professional, Scientific, and Technical Services",0.95,True,10,86,23
+futurewei,Futurewei,51,Information,Information,51,Information,0.5,True,41,86,23
+seattletimes,Seattle Times - North Creek,51,Information,Information,51,Information,0.7,True,42,86,23
+teck,Teck,21,"Mining, Quarrying, and Oil and Gas Extraction",Mining,21,"Mining, Quarrying, and Oil and Gas Extraction",0.5,True,210,86,23
+zirklefruit,Zirkle Fruit Company,42,Wholesale Trade,Wholesale trade,11,"Agriculture, Forestry, Fishing and Hunting",0.8,False,95,86,23
+hmshost,HMS Host,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.9,True,21,86,23
+jcpenney,JCPenney,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.95,True,113,86,23
+mvtransportation,"MV Transportation, Inc",48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.75,True,59,86,23
+merchantesolutions,"Merchant e-Solutions, Inc",52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.75,True,71,86,23
+nestle,Nestle,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.95,True,67,86,23
+ostromsmushroomfarms,Ostrom's Mushroom Farms,11,"Agriculture, Forestry, Fishing and Hunting","Agriculture, forestry, fishing, and hunting",11,"Agriculture, Forestry, Fishing and Hunting",0.8,True,239,86,23
+wyndhamvacationclubs,Wyndham Vacation Clubs,62,Health Care and Social Assistance,Health care and social assistance,72,Accommodation and Food Services,0.7,False,103,86,23
+webcom,Web.com,51,Information,Information,51,Information,0.7,True,64,86,23
+mckesson,McKesson,42,Wholesale Trade,Wholesale trade,42,Wholesale Trade,0.95,True,67,86,23
+chifranciscanhealth,CHI Franciscan Health,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.9,True,86,86,23
+conifer,Conifer,31-33,Manufacturing,Manufacturing,56,Administrative and Support and Waste Management and Remediation Services,0.5,False,169,86,23
+keironorthwest,Keiro Northwest,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.7,True,259,86,23
+cevalogistics,CEVA Logistics,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.75,True,13,86,23
+ironmountaintraprock,Iron Mountain Trap Rock Co.,21,"Mining, Quarrying, and Oil and Gas Extraction",Mining,21,"Mining, Quarrying, and Oil and Gas Extraction",0.9,True,32,96,24
+alkarrapidpak,Alkar-Rapid Pak Inc,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.9,True,30,96,24
+coviacorporation,Covia Corporation,31-33,Manufacturing,Manufacturing,21,"Mining, Quarrying, and Oil and Gas Extraction",0.9,False,52,96,24
+richterfoodsburlington,Richter Foods-Burlington Inc.,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,70,96,24
+compassmineralsamerica,Compass Minerals America Inc.,42,Wholesale Trade,Wholesale trade,42,Wholesale Trade,0.75,True,38,96,24
+saputocheeseusa,Saputo Cheese USA,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.9,True,49,96,24
+abqccorporation,ABQC Corporation,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,35,96,24
+cdtechnologies,C&D Technologies,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.9,True,158,96,24
+spectrumamericasupplychainsolutions,Spectrum America Supply Chain Solutions Inc.,48-49,Transportation and Warehousing,Transportation and warehousing,48-49,Transportation and Warehousing,0.75,True,216,96,24
+leeenterprises,Lee Enterprises,51,Information,Information,51,Information,0.9,True,20,96,24
+lacrossehardwoodflooring,Lacrosse Hardwood Flooring,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.9,True,65,96,24
+nestleusa,Nestle USA Inc.,48-49,Transportation and Warehousing,Transportation and warehousing,31-33,Manufacturing,0.7,False,31,96,24
+nestleusa,Nestle USA Inc.,48-49,Transportation and Warehousing,Transportation and warehousing,31-33,Manufacturing,0.9,False,31,96,24
+nestleusa,Nestle USA Inc.,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.7,True,32,96,24
+beautysystemsgroup,Beauty Systems Group,42,Wholesale Trade,Wholesale trade,42,Wholesale Trade,0.75,True,84,96,24
+chancerypubrestaurant,Chancery Pub and Restaurant,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.9,True,77,96,24
+wellspring,Wellspring of Milwaukee,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.9,True,160,96,24
+lifecaremanagementservices,"LifeCare Management Services, LLC",55,Management of Companies and Enterprises,Management of companies and enterprises,56,Administrative and Support and Waste Management and Remediation Services,0.75,False,171,96,24
+usbank,US Bank,52,Finance and Insurance,Finance and insurance,52,Finance and Insurance,0.9,True,40,96,24
+petco,Petco - Drs. Foster & Smith,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.75,True,289,96,24
+zalkjosephsfabricators,Zalk Josephs Fabricators LLC,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,0,97,24
+multicolorcorporation,Multi-Color Corporation,42,Wholesale Trade,Wholesale trade,42,Wholesale Trade,0.75,True,39,97,24
+jbmilwaukeehealthcare,JB Milwaukee Healthcare,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.9,True,120,97,24
+pepinhealthrehab,Pepin Health and Rehab,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.9,True,54,97,24
+fwmedia,F+W Media Inc.,51,Information,Information,51,Information,0.8,True,66,97,24
+tramontinauscookware,Tramontina US Cookware,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,145,97,24
+pigglywiggly,Piggly Wiggly,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,59,97,24
+intelcorporation,Intel Corporation,42,Wholesale Trade,Wholesale trade,31-33,Manufacturing,0.95,False,62,97,24
+journaltimes,The Journal Times,51,Information,Information,51,Information,0.8,True,39,97,24
+kimberlyclark,Kimberly-Clark Corp.,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,74,97,24
+allianceindustries,Alliance Industries,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.5,True,22,97,24
+heidelhouseresortspa,Heidel House Resort & Spa,72,Accommodation and Food Services,Accommodation and food services,72,Accommodation and Food Services,0.9,True,111,97,24
+alorica,"Alorica, Inc.",54,"Professional, Scientific, and Technical Services",Professional and technical services,56,Administrative and Support and Waste Management and Remediation Services,0.8,False,157,97,24
+shopko,SHOPKO,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,1715,97,24
+bontondepartment[akasaks5thavenue,"Bonton Department Store [aka Saks 5th Avenue, aka Saks 5th Avenue OFF 5TH]",44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,39,97,24
+postacutemedicalspecialtyhospital,Post Acute Medical Specialty Hospital of Milwaukee,62,Health Care and Social Assistance,Health care and social assistance,62,Health Care and Social Assistance,0.9,True,172,97,24
+gardnerpetgroup,Gardner Pet Group,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.85,True,36,97,24
+transformkm,"Transform KM, LLC",44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.9,True,70,97,24
+denservices,"D.E.N. Services, Inc.",62,Health Care and Social Assistance,Health care and social assistance,56,Administrative and Support and Waste Management and Remediation Services,0.75,False,101,97,24
+dentsplysirona,Dentsply Sirona,42,Wholesale Trade,Wholesale trade,62,Health Care and Social Assistance,0.7,False,49,97,24
+transformkm,Transform KM LLC,44-45,Retail Trade,Retail trade,44-45,Retail Trade,0.75,True,47,364,28
+durhamschoolservices,Durham School Services,61,Educational Services,Educational services,48-49,Transportation and Warehousing,0.85,False,211,364,28
+backyardproducts,Backyard Products,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.9,True,23,364,28
+meritgear,Merit Gear,31-33,Manufacturing,Manufacturing,31-33,Manufacturing,0.9,True,80,364,28
