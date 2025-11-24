@@ -26,7 +26,7 @@ library(tidyverse)
 library(lubridate)
 
 # Configuration ----------------------------------------------------------------
-OUTPUT_DIR <- "data/clean/aggregated"
+OUTPUT_DIR <- "results/build/aggregate"
 
 message("=" %>% rep(80) %>% paste(collapse = ""))
 message("WARN CES-Weighted Sector Aggregation")

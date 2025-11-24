@@ -182,9 +182,6 @@ df_clean <- df %>%
     )
   ) %>% 
   
-  # Limit to announced future layoffs
-  # filter(is_future) %>% 
-  
   # Select final columns (drop temporary helper columns)
   select(
     id,

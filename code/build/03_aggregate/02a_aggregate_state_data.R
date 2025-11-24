@@ -29,7 +29,7 @@ library(tidyverse)
 library(lubridate)
 
 # Configuration ----------------------------------------------------------------
-OUTPUT_DIR <- "data/clean/aggregated"
+OUTPUT_DIR <- "results/build/aggregate"
 
 message("=" %>% rep(80) %>% paste(collapse = ""))
 message("WARN State-Level Aggregation")
@@ -40,12 +40,15 @@ message("\n1. Loading data...")
 
 # Load base WARN data with update flags
 warn_base <- read_csv("data/clean/warn_clean.csv", show_col_types = FALSE) %>%
-  select(id, state, number_of_workers, warn_received_date,
-         is_updated, updated_at)
+  select(
+    id, state, number_of_workers, warn_received_date,
+    is_updated, updated_at
+  )
 
 # Load enhanced data with industry predictions
 warn_enhanced <- read_csv("data/clean/warn_clean_ind_enhanced.csv",
-                          show_col_types = FALSE) %>%
+  show_col_types = FALSE
+) %>%
   select(id, predicted_naics_label)
 
 # Join together
@@ -58,9 +61,11 @@ warn_df <- warn_base %>%
   )
 
 message(sprintf("  Loaded %s WARN notices", format(nrow(warn_df), big.mark = ",")))
-message(sprintf("  Date range: %s to %s",
-                min(warn_df$warn_received_date),
-                max(warn_df$warn_received_date)))
+message(sprintf(
+  "  Date range: %s to %s",
+  min(warn_df$warn_received_date),
+  max(warn_df$warn_received_date)
+))
 
 # 2. Calculate State Active Windows --------------------------------------------
 message("\n2. Calculating state active windows...")
@@ -83,9 +88,13 @@ state_bounds <- warn_df %>%
   filter(first_active <= last_active)
 
 message(sprintf("  %d states with valid active windows", nrow(state_bounds)))
-message(sprintf("  Average active window: %.1f months",
-                mean(interval(state_bounds$first_active,
-                             state_bounds$last_active) / months(1))))
+message(sprintf(
+  "  Average active window: %.1f months",
+  mean(interval(
+    state_bounds$first_active,
+    state_bounds$last_active
+  ) / months(1))
+))
 
 # Show states with longest and shortest windows
 message("\n  States with longest windows:")
@@ -102,7 +111,8 @@ message("\n3. Filtering to active windows and excluding same-month updates...")
 # Join active windows
 warn_filtered <- warn_df %>%
   inner_join(state_bounds %>% select(state, first_active, last_active),
-             by = "state") %>%
+    by = "state"
+  ) %>%
   # Filter to active window
   filter(month >= first_active, month <= last_active) %>%
   # Exclude notices updated within the same month
@@ -112,9 +122,11 @@ warn_filtered <- warn_df %>%
       floor_date(updated_at, "month") == month)
   )
 
-message(sprintf("  Kept %s notices (%.1f%% of total)",
-                format(nrow(warn_filtered), big.mark = ","),
-                100 * nrow(warn_filtered) / nrow(warn_df)))
+message(sprintf(
+  "  Kept %s notices (%.1f%% of total)",
+  format(nrow(warn_filtered), big.mark = ","),
+  100 * nrow(warn_filtered) / nrow(warn_df)
+))
 
 # 4. Aggregate by State-Sector-Month -------------------------------------------
 message("\n4. Aggregating by state-sector-month...")
@@ -151,8 +163,10 @@ warn_state_sector_month <- complete_panel_grid_sector %>%
   ) %>%
   arrange(state, sector, month)
 
-message(sprintf("  Created %s state-sector-month observations",
-                format(nrow(warn_state_sector_month), big.mark = ",")))
+message(sprintf(
+  "  Created %s state-sector-month observations",
+  format(nrow(warn_state_sector_month), big.mark = ",")
+))
 
 # Show summary by sector
 message("\n  Layoffs by sector:")
@@ -196,12 +210,16 @@ get_super_sector <- function(naics_label) {
   case_when(
     ces_sector %in% c("Mining and Logging", "Construction", "Manufacturing") ~
       "Goods-Producing",
-    ces_sector %in% c("Trade, Transportation, and Utilities",
-                     "Leisure and Hospitality", "Other Services", "Government") ~
+    ces_sector %in% c(
+      "Trade, Transportation, and Utilities",
+      "Leisure and Hospitality", "Other Services", "Government"
+    ) ~
       "Service-Providing",
-    ces_sector %in% c("Information", "Financial Activities",
-                     "Professional and Business Services",
-                     "Private Education and Health Services") ~
+    ces_sector %in% c(
+      "Information", "Financial Activities",
+      "Professional and Business Services",
+      "Private Education and Health Services"
+    ) ~
       "Knowledge Work",
     TRUE ~ "Unclassified"
   )
@@ -243,8 +261,10 @@ warn_state_supersector_month <- complete_panel_grid_supersector %>%
   ) %>%
   arrange(state, super_sector, month)
 
-message(sprintf("  Created %s state-super-sector-month observations",
-                format(nrow(warn_state_supersector_month), big.mark = ",")))
+message(sprintf(
+  "  Created %s state-super-sector-month observations",
+  format(nrow(warn_state_supersector_month), big.mark = ",")
+))
 
 # Show summary by super-sector
 message("\n  Layoffs by super-sector:")
@@ -291,8 +311,10 @@ warn_state_month <- complete_panel_grid %>%
   ) %>%
   arrange(state, month)
 
-message(sprintf("  Created %s state-month observations",
-                format(nrow(warn_state_month), big.mark = ",")))
+message(sprintf(
+  "  Created %s state-month observations",
+  format(nrow(warn_state_month), big.mark = ",")
+))
 
 # Show summary by state
 message("\n  Top states by total layoffs:")
@@ -343,14 +365,24 @@ message("\n" %>% paste(rep("=", 80), collapse = ""))
 message("SUMMARY")
 message("=" %>% rep(80) %>% paste(collapse = ""))
 message(sprintf("States with active windows: %d", nrow(state_bounds)))
-message(sprintf("State-month observations: %s",
-                format(nrow(warn_state_month), big.mark = ",")))
-message(sprintf("State-sector-month observations: %s",
-                format(nrow(warn_state_sector_month), big.mark = ",")))
-message(sprintf("State-super-sector-month observations: %s",
-                format(nrow(warn_state_supersector_month), big.mark = ",")))
-message(sprintf("Total layoffs announced: %s",
-                format(sum(warn_state_month$layoffs_announced), big.mark = ",")))
-message(sprintf("Total notices: %s",
-                format(sum(warn_state_month$notice_count), big.mark = ",")))
+message(sprintf(
+  "State-month observations: %s",
+  format(nrow(warn_state_month), big.mark = ",")
+))
+message(sprintf(
+  "State-sector-month observations: %s",
+  format(nrow(warn_state_sector_month), big.mark = ",")
+))
+message(sprintf(
+  "State-super-sector-month observations: %s",
+  format(nrow(warn_state_supersector_month), big.mark = ",")
+))
+message(sprintf(
+  "Total layoffs announced: %s",
+  format(sum(warn_state_month$layoffs_announced), big.mark = ",")
+))
+message(sprintf(
+  "Total notices: %s",
+  format(sum(warn_state_month$notice_count), big.mark = ",")
+))
 message("\n✓ State-level aggregation complete!")

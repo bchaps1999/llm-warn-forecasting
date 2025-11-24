@@ -1,21 +1,21 @@
 # ==============================================================================
-# WARN Data Seasonal Adjustment (X-13ARIMA-SEATS)
+# WARN Data Seasonal Adjustment (K&L State Space Model)
 # ==============================================================================
 #
-# This script seasonally adjusts WARN time series:
-# 1. State Series: State-level layoffs (raw counts)
-# 2. Sector Series: CES-weighted sector-level layoffs
-# 3. Super-Sector Series: CES-weighted super-sector-level layoffs
+# This script seasonally adjusts WARN time series using the methodology
+# described by Krolikowski & Lunsford (K&L):
 #
-# Methodology:
-# - Uses the `seasonal` package (X-13ARIMA-SEATS)
-# - Handles zeros by adding a small offset before log transformation
-# - Filters out short series (< 3 years) to ensure convergence
+# Methodology (Basic Structural Model):
+# - Log transformation: x_t = ln(WARN_t)
+# - Zeros treated as Missing (NA)
+# - Components: Local Linear Trend + Stochastic Seasonal
+# - Estimation: MLE (via StructTS, proxy for EM)
+# - Adjustment: x_sa_t = x_t - seasonal_component
+# - Back-transformation: WARN_sa_t = exp(x_sa_t)
 #
 # Inputs:
 # - data/clean/aggregated/warn_state_month.csv
 # - data/clean/aggregated/warn_sector_month.csv
-# - data/clean/aggregated/warn_supersector_month.csv
 #
 # Output:
 # - data/clean/aggregated/warn_sa_series.csv (combined long format)
@@ -23,273 +23,238 @@
 # ==============================================================================
 
 library(tidyverse)
-library(seasonal)
 library(lubridate)
+library(stats) # For StructTS
 
 # Configuration ----------------------------------------------------------------
-INPUT_DIR <- "data/clean/aggregated"
-OUTPUT_DIR <- "data/clean/aggregated"
+INPUT_DIR <- "results/build/aggregate"
+OUTPUT_DIR <- "results/build/aggregate"
 
 STATE_INPUT_FILE <- file.path(INPUT_DIR, "warn_state_month.csv")
 SECTOR_INPUT_FILE <- file.path(INPUT_DIR, "warn_sector_month.csv")
-SUPERSECTOR_INPUT_FILE <- file.path(INPUT_DIR, "warn_supersector_month.csv")
 OUTPUT_FILE <- file.path(OUTPUT_DIR, "warn_sa_series.csv")
 
-message("=" %>% rep(80) %>% paste(collapse = ""))
-message("WARN Seasonal Adjustment (X-13ARIMA-SEATS)")
-message("=" %>% rep(80) %>% paste(collapse = ""))
-
-# Helper Function: Seasonal Adjustment -----------------------------------------
-# Generic function to adjust a single time series vector
-run_sa <- function(dates, values, id_name, series_type) {
+# Helper Function: K&L State Space SA ------------------------------------------
+run_kl_sa <- function(dates, values, id_name, series_type) {
   # 1. Create a clean tibble
   df <- tibble(date = dates, value = values) %>%
-    arrange(date) %>%
-    filter(!is.na(value))
+    arrange(date)
 
-  # 2. Check data sufficiency (X-13 needs ~3 years)
-  if (nrow(df) < 36) {
-    message(sprintf(
-      "  [SKIP] %s (%s): Too few observations (%d)",
-      id_name, series_type, nrow(df)
-    ))
+  # 2. Prepare Time Series Object
+  #    Ensure regular time series with NAs for missing dates
+  full_dates <- seq(min(df$date), max(df$date), by = "month")
+  df_full <- tibble(date = full_dates) %>%
+    left_join(df, by = "date")
+
+  # 3. Log Transformation & Handle Zeros
+  #    K&L: Treat zeros as missing (NA)
+  df_full <- df_full %>%
+    mutate(
+      value_log = if_else(value <= 0 | is.na(value), NA_real_, log(value))
+    )
+
+  # Check data sufficiency (need enough non-NA points)
+  if (sum(!is.na(df_full$value_log)) < 24) { # Arbitrary threshold, StructTS needs some data
+    # message(sprintf("  [SKIP] %s (%s): Too few non-zero observations", id_name, series_type))
     return(NULL)
   }
 
-  # 3. Prepare Time Series Object (ts)
-  start_yr <- year(min(df$date))
-  start_mo <- month(min(df$date))
-  ts_data <- ts(df$value, start = c(start_yr, start_mo), frequency = 12)
+  # 4. Handle Leading NAs for StructTS
+  #    StructTS requires the first observation to be non-NA (or handles internal NAs but not leading?)
+  #    Actually, standard practice is to trim leading NAs.
+  first_idx <- min(which(!is.na(df_full$value_log)))
 
-  # 4. Handle Zeros (X-13 log transform fails on 0)
-  #    Use 10% of median non-zero value as offset (more robust than min)
-  has_zeros <- any(ts_data <= 0)
-  if (has_zeros) {
-    median_pos <- median(ts_data[ts_data > 0], na.rm = TRUE)
-    offset <- if (is.na(median_pos) || is.infinite(median_pos)) {
-      10 # Fallback offset
-    } else {
-      max(1, median_pos * 0.1) # At least 1
-    }
-    ts_data <- ts_data + offset
-  } else {
-    offset <- 0
-  }
+  # We must include trailing NAs to allow imputation/forecasting for them.
+  # Otherwise, they remain NA in the output, causing EMA to fail (non-leading NAs).
+  last_idx <- nrow(df_full)
 
-  # 5. Run X-13ARIMA-SEATS
+  if (is.infinite(first_idx)) {
+    return(NULL)
+  } # Should be caught by check above but safe guard
+
+  # Subset for estimation
+  est_data <- df_full$value_log[first_idx:last_idx]
+  est_dates <- df_full$date[first_idx:last_idx]
+
+  start_yr <- year(min(est_dates))
+  start_mo <- month(min(est_dates))
+  ts_log <- ts(est_data, start = c(start_yr, start_mo), frequency = 12)
+
+  # 5. Fit Basic Structural Model (BSM)
   tryCatch(
     {
-      # transform.function = "log" is standard for economic series
-      # Use ADDONE method to avoid hitting 80 outlier limit
-      m <- seas(
-        ts_data,
-        x11 = "",
-        transform.function = "log",
-        outlier = list(
-          critical = 4.0,
-          types = c("AO", "LS", "TC"),
-          method = "addone"  # Add outliers one at a time
-        )
-      )
+      # Try StructTS with more robust settings
+      # Suppress convergence warnings - they're often not fatal
+      fit <- suppressWarnings(StructTS(ts_log, type = "BSM"))
 
-      # Extract final seasonally adjusted series
-      sa_values <- as.numeric(final(m))
-
-      # Remove offset if applied
-      if (has_zeros) {
-        sa_values <- sa_values - offset
-        # Clean up any tiny negatives from floating point errors
-        sa_values[sa_values < 0] <- 0
+      # Verify the fit is usable (has valid variance components)
+      if (any(is.na(fit$coef)) || any(fit$coef < 0)) {
+        stop("StructTS produced invalid variance estimates")
       }
 
-      return(tibble(
-        series_type = series_type,
-        series_id   = id_name,
-        date        = df$date,
-        value_raw   = df$value,
-        value_sa    = sa_values
-      ))
+      # 6. Extract Components (Kalman Smoother)
+      components <- tsSmooth(fit)
+
+      # Check if components has "seasonal" or "sea" column
+      col_names <- colnames(components)
+      sea_col <- if ("seasonal" %in% col_names) "seasonal" else if ("sea" %in% col_names) "sea" else NULL
+
+      if (is.null(sea_col)) {
+        stop(sprintf("Seasonal component not found in smoothed output. Columns: %s", paste(col_names, collapse = ", ")))
+      }
+
+      seasonal_comp <- components[, sea_col]
+
+      # Extract level component for imputation
+      # BSM components: level, slope, seasonal
+      level_col <- if ("level" %in% col_names) "level" else NULL
+
+      # Initial SA calculation (will have NAs where input is NA)
+      log_sa <- ts_log - seasonal_comp
+
+      if (!is.null(level_col)) {
+        level_vec <- as.numeric(components[, level_col])
+
+        # Find NAs in the SA series (caused by missing input)
+        na_indices <- which(is.na(log_sa))
+
+        if (length(na_indices) > 0) {
+          # Impute using the smoothed level component
+          # y_sa = y - seasonal. If y is missing, estimate y_sa = level.
+          log_sa[na_indices] <- level_vec[na_indices]
+
+          # Debug message for significant imputation
+          if (length(na_indices) > 5) {
+            # message(sprintf("    [INFO] Imputed %d missing values for %s using smoothed level",
+            #                 length(na_indices), id_name))
+          }
+        }
+      }
+
+      # Final check for NAs
+      if (any(is.na(log_sa))) {
+        warning(sprintf(
+          "    [WARN] %s (%s) still has %d NAs after adjustment",
+          id_name, series_type, sum(is.na(log_sa))
+        ))
+      }
+
+      # 7. Back-transformation & Alignment
+      seasonal_vec <- as.numeric(seasonal_comp)
+      log_sa_vec <- as.numeric(log_sa)
+
+      # Create result vector aligned with trimmed data
+      df_est <- tibble(
+        date = est_dates,
+        seasonal_log = seasonal_vec,
+        value_sa_log = log_sa_vec
+      )
+
+      # Join back to full dataframe
+      df_result <- df_full %>%
+        left_join(df_est, by = "date") %>%
+        mutate(
+          value_sa = exp(value_sa_log),
+          series_type = !!series_type,
+          series_id = !!id_name,
+          value_raw = value
+        ) %>%
+        dplyr::select(series_type, series_id, date, value_raw, value_sa)
+
+      return(df_result)
     },
     error = function(e) {
-      message(sprintf("  [FAIL] %s (%s): %s", id_name, series_type, e$message))
+      message(sprintf(
+        "  [SKIP] %s (%s): StructTS failed, dropping series - %s",
+        id_name, series_type, e$message
+      ))
+      # Return NULL to drop this series from the analysis
+      # Better to exclude than to mix SA and non-SA data
       return(NULL)
     }
   )
 }
 
-# Part 1: Process State Series ------------------------------------------------
-message("\n1. Processing State Series...")
+# Main Function: Seasonal Adjust WARN ------------------------------------------
+seasonal_adjust_warn <- function(state_df = NULL, sector_df = NULL) {
+  # Part 1: Process State Series ------------------------------------------------
+  # message("\n1. Processing State Series...")
 
-state_sa_list <- NULL
+  state_sa_list <- NULL
 
-if (file.exists(STATE_INPUT_FILE)) {
-  state_raw <- read_csv(STATE_INPUT_FILE, show_col_types = FALSE)
+  if (!is.null(state_df)) {
+    state_sa_list <- state_df %>%
+      group_split(state) %>%
+      map_dfr(function(df) {
+        state_name <- unique(df$state)
+        run_kl_sa(df$month, df$layoffs_announced, state_name, "State")
+      })
 
-  message(sprintf(
-    "  Loaded %s state-month observations",
-    format(nrow(state_raw), big.mark = ",")
-  ))
-
-  # Run SA for each state using raw layoff counts
-  state_sa_list <- state_raw %>%
-    group_split(state) %>%
-    map_dfr(function(df) {
-      state_name <- unique(df$state)
-      run_sa(df$month, df$layoffs_announced, state_name, "State")
-    })
-
-  if (!is.null(state_sa_list)) {
-    message(sprintf(
-      "  ✓ Successfully adjusted %d state series",
-      n_distinct(state_sa_list$series_id)
-    ))
+    if (!is.null(state_sa_list)) {
+      # message(sprintf("  ✓ Successfully adjusted %d state series", n_distinct(state_sa_list$series_id)))
+    }
   }
-} else {
-  message("  ✗ State series file not found. Skipping state series SA.")
+
+  # Part 2: Process Sector Series -----------------------------------------------
+  # message("\n2. Processing Sector Series...")
+
+  sector_sa_list <- NULL
+
+  if (!is.null(sector_df)) {
+    sector_sa_list <- sector_df %>%
+      group_split(sector) %>%
+      map_dfr(function(df) {
+        sector_name <- unique(df$sector)
+        run_kl_sa(df$month, df$implied_national_layoffs, sector_name, "Sector")
+      })
+
+    if (!is.null(sector_sa_list)) {
+      # message(sprintf("  ✓ Successfully adjusted %d sector series", n_distinct(sector_sa_list$series_id)))
+    }
+  }
+
+  # Part 3: Combine -------------------------------------------------------
+  # message("\n3. Combining...")
+
+  sa_results <- list(state_sa_list, sector_sa_list)
+  sa_results <- sa_results[!sapply(sa_results, is.null)]
+
+  if (length(sa_results) > 0) {
+    final_sa_df <- bind_rows(sa_results) %>%
+      arrange(series_type, series_id, date)
+    return(final_sa_df)
+  } else {
+    return(NULL)
+  }
 }
 
-# Part 2: Process Sector Series -----------------------------------------------
-message("\n2. Processing Sector Series...")
-
-sector_sa_list <- NULL
-
-if (file.exists(SECTOR_INPUT_FILE)) {
-  sector_raw <- read_csv(SECTOR_INPUT_FILE, show_col_types = FALSE)
-
-  message(sprintf(
-    "  Loaded %s sector-month observations",
-    format(nrow(sector_raw), big.mark = ",")
-  ))
-
-  # Run SA for each sector using CES-weighted implied layoffs
-  sector_sa_list <- sector_raw %>%
-    group_split(sector) %>%
-    map_dfr(function(df) {
-      sector_name <- unique(df$sector)
-      run_sa(df$month, df$implied_national_layoffs, sector_name, "Sector")
-    })
-
-  if (!is.null(sector_sa_list)) {
-    message(sprintf(
-      "  ✓ Successfully adjusted %d sector series",
-      n_distinct(sector_sa_list$series_id)
-    ))
-  }
-} else {
-  message("  ✗ Sector series file not found. Skipping sector series SA.")
-}
-
-# Part 3: Combine & Save -------------------------------------------------------
-message("\n3. Combining and Saving...")
-
-# Combine all series (state and sector only)
-sa_results <- list(state_sa_list, sector_sa_list)
-sa_results <- sa_results[!sapply(sa_results, is.null)]
-
-if (length(sa_results) > 0) {
-  final_sa_df <- bind_rows(sa_results) %>%
-    arrange(series_type, series_id, date)
-
-  if (!dir.exists(OUTPUT_DIR)) {
-    dir.create(OUTPUT_DIR, recursive = TRUE)
-  }
-
-  write_csv(final_sa_df, OUTPUT_FILE)
-  message(sprintf("  ✓ Saved SA series to: %s", OUTPUT_FILE))
-
-  # Summary
-  message("\n" %>% paste(rep("=", 80), collapse = ""))
-  message("SUMMARY")
+# Execution Block (Run if sourced directly) ------------------------------------
+if (sys.nframe() == 0) {
+  message("=" %>% rep(80) %>% paste(collapse = ""))
+  message("WARN Seasonal Adjustment (K&L State Space Model)")
   message("=" %>% rep(80) %>% paste(collapse = ""))
 
-  summary_table <- final_sa_df %>%
-    group_by(series_type) %>%
-    summarize(
-      n_series = n_distinct(series_id),
-      start_date = min(date),
-      end_date = max(date),
-      n_obs = n(),
-      .groups = "drop"
-    )
+  # Load data
+  state_raw <- if (file.exists(STATE_INPUT_FILE)) read_csv(STATE_INPUT_FILE, show_col_types = FALSE) else NULL
+  sector_raw <- if (file.exists(SECTOR_INPUT_FILE)) read_csv(SECTOR_INPUT_FILE, show_col_types = FALSE) else NULL
 
-  print(summary_table)
+  # Run SA
+  final_sa_df <- seasonal_adjust_warn(state_raw, sector_raw)
 
-  # State summary
-  if (nrow(filter(final_sa_df, series_type == "State")) > 0) {
-    message("\nTop 10 States by Avg SA Layoffs:")
+  # Save
+  if (!is.null(final_sa_df)) {
+    if (!dir.exists(OUTPUT_DIR)) {
+      dir.create(OUTPUT_DIR, recursive = TRUE)
+    }
+    write_csv(final_sa_df, OUTPUT_FILE)
+    message(sprintf("  ✓ Saved SA series to: %s", OUTPUT_FILE))
+
+    # Summary
     final_sa_df %>%
-      filter(series_type == "State") %>%
-      group_by(series_id) %>%
-      summarize(
-        n_months = n(),
-        avg_raw = mean(value_raw, na.rm = TRUE),
-        avg_sa = mean(value_sa, na.rm = TRUE),
-        .groups = "drop"
-      ) %>%
-      arrange(desc(avg_sa)) %>%
-      head(10) %>%
+      group_by(series_type) %>%
+      summarize(n_series = n_distinct(series_id), n_obs = n()) %>%
       print()
+  } else {
+    message("No series adjusted.")
   }
-
-  # Sector summary
-  if (nrow(filter(final_sa_df, series_type == "Sector")) > 0) {
-    message("\nSector Summary:")
-    final_sa_df %>%
-      filter(series_type == "Sector") %>%
-      group_by(series_id) %>%
-      summarize(
-        n_months = n(),
-        avg_raw = mean(value_raw, na.rm = TRUE),
-        avg_sa = mean(value_sa, na.rm = TRUE),
-        .groups = "drop"
-      ) %>%
-      arrange(desc(avg_sa)) %>%
-      print()
-  }
-
-  # Part 4: Create Visualization -----------------------------------------------
-  message("\n4. Creating visualizations...")
-
-  # Plot Manufacturing Sector if available
-  if ("Manufacturing" %in% unique(final_sa_df$series_id)) {
-    manufacturing_data <- final_sa_df %>%
-      filter(series_id == "Manufacturing") %>%
-      pivot_longer(
-        cols = c(value_raw, value_sa),
-        names_to = "series",
-        values_to = "layoffs"
-      )
-
-    p <- ggplot(manufacturing_data, aes(x = date, y = layoffs, color = series)) +
-      geom_line(linewidth = 0.8) +
-      scale_color_manual(
-        values = c("value_raw" = "grey60", "value_sa" = "darkblue"),
-        labels = c("value_raw" = "Not Seasonally Adjusted", "value_sa" = "Seasonally Adjusted")
-      ) +
-      labs(
-        title = "WARN Implied Layoffs: Manufacturing Sector",
-        subtitle = "CES-weighted national estimates",
-        x = NULL,
-        y = "Implied Layoffs",
-        color = NULL
-      ) +
-      scale_y_continuous(labels = scales::comma) +
-      theme_minimal() +
-      theme(
-        legend.position = "bottom",
-        plot.title = element_text(face = "bold", size = 14),
-        plot.subtitle = element_text(size = 11)
-      )
-
-    print(p)
-
-    plot_path <- file.path(OUTPUT_DIR, "manufacturing_sa_comparison.pdf")
-    ggsave(filename = plot_path, plot = p, width = 10, height = 6)
-    message(sprintf("  ✓ Plot saved to: %s", plot_path))
-  }
-
-  message("\n✓ Seasonal Adjustment Complete!")
-} else {
-  message("\n✗ ERROR: No series were successfully adjusted.")
-  message("  Check input files and data quality.")
 }

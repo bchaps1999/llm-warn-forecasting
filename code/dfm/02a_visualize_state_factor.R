@@ -14,7 +14,7 @@ library(scales)
 # Load Data --------------------------------------------------------------------
 message("Loading WARN state factor...")
 
-factor_data <- read_csv("data/clean/dfm/warn_state_factor.csv",
+factor_data <- read_csv("results/dfm/warn_state_factor.csv",
   show_col_types = FALSE
 )
 
@@ -50,7 +50,7 @@ factor_data <- factor_data %>%
   )
 
 # Create output directory
-OUTPUT_DIR <- "output/figures/dfm"
+OUTPUT_DIR <- "results/dfm/figures"
 if (!dir.exists(OUTPUT_DIR)) {
   dir.create(OUTPUT_DIR, recursive = TRUE)
 }
