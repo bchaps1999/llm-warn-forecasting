@@ -13,7 +13,12 @@ import numpy as np
 from datetime import datetime
 
 # Configuration
-BLS_KEY = "988f9387bfda4afabf2b4f4790546af3"
+from dotenv import load_dotenv
+
+load_dotenv()
+BLS_KEY = os.getenv("BLS_API_KEY")
+if not BLS_KEY:
+    print("Warning: BLS_API_KEY not found in environment variables.")
 START_YEAR = 2000
 END_YEAR = 2025
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../'))

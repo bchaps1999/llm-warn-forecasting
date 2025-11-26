@@ -54,7 +54,10 @@ def main(batch_size=50, api_batch_size=5, temperature=0.0, top_p=1.0, model_name
         model_name: Model to use via OpenRouter
     """
     # Load data
-    csv_path = "/Users/brendanchapuis/Courses/Text Analysis/warn/data/clean/warn_ind_validate.csv"
+    # Load data
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    project_root = os.path.abspath(os.path.join(script_dir, '../../../'))
+    csv_path = os.path.join(project_root, "data/clean/warn_ind_validate.csv")
     print("Loading WARN data...")
     df = load_data(csv_path)
     print(f"Loaded {len(df)} records\n")

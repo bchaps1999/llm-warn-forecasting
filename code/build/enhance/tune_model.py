@@ -38,8 +38,11 @@ PROMPTS_TO_TEST = {
 # ============================================================================
 
 # Data paths
-DATA_PATH = "/Users/brendanchapuis/Courses/Text Analysis/warn/data/clean/warn_ind_validate.csv"
-RESULTS_PATH = "/Users/brendanchapuis/Courses/Text Analysis/warn/code/build/enhance/results/tuning_results.csv"
+# Data paths
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, '../../../'))
+DATA_PATH = os.path.join(PROJECT_ROOT, "data/clean/warn_ind_validate.csv")
+RESULTS_PATH = os.path.join(SCRIPT_DIR, "results/tuning_results.csv")
 
 # Models to test
 MODELS = [

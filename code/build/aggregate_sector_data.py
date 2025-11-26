@@ -179,6 +179,16 @@ def main():
     warn_sector_month = warn_sector_month.rename(columns={'ces_sector': 'sector'})
     warn_sector_month = warn_sector_month.drop(columns=['sector_y'], errors='ignore') # Drop duplicate sector col if exists
     
+    # Filter by Minimum Active States
+    print("Filtering by minimum active states (>= 5)...")
+    # Calculate active states per month
+    active_states_per_month = warn_state_sector.groupby('month')['state'].nunique().reset_index()
+    active_states_per_month.columns = ['month', 'n_active_states']
+    
+    # Filter sector data
+    warn_sector_month = warn_sector_month.merge(active_states_per_month, on='month', how='left')
+    warn_sector_month = warn_sector_month[warn_sector_month['n_active_states'] >= 5]
+    
     # Export
     print("Exporting data...")
     

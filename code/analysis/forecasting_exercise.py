@@ -18,7 +18,7 @@ from sklearn.decomposition import PCA
 # Add path to replication modules
 current_dir = os.path.dirname(os.path.abspath(__file__))
 project_root = os.path.abspath(os.path.join(current_dir, '../../'))
-sys.path.append(os.path.join(project_root, 'code/dfm'))
+sys.path.append(os.path.join(project_root, 'code/analysis/dfm'))
 
 try:
     from modules.seasonal_module import sa_func
@@ -28,7 +28,12 @@ except ImportError:
     sys.exit(1)
 
 # Configuration
-FRED_API_KEY = "372573ac627124075fd928fe5bdd5897"
+from dotenv import load_dotenv
+
+load_dotenv()
+FRED_API_KEY = os.getenv("FRED_API_KEY")
+if not FRED_API_KEY:
+    print("Warning: FRED_API_KEY not found in environment variables.")
 INPUT_DIR = os.path.join(project_root, "results/build/aggregate")
 OUTPUT_DIR = os.path.join(project_root, "results/analysis/forecasts")
 
@@ -88,15 +93,7 @@ def load_macro_data(start_date):
             
     df = pd.DataFrame(data)
     
-    # ICSA is weekly, need monthly average
-    # Fred get_series returns daily index for weekly data usually.
-    # Let's resample ICSA to monthly mean
-    if 'ICSA' in df.columns:
-        # ICSA index might be misaligned if other series are monthly (1st of month)
-        # We should fetch ICSA separately to be safe or handle resampling carefully
-        pass 
-        
-    # Better approach: Fetch ICSA separately and resample
+    # Fetch ICSA separately and resample to monthly mean
     icsa = fred.get_series('ICSA', observation_start=start_date)
     icsa_monthly = icsa.resample('MS').mean()
     df['ICSA'] = icsa_monthly
@@ -127,11 +124,7 @@ def run_seasonal_adjustment(df_state, df_sector, test_mode=False):
     df_state_wide = df_state.pivot(index='month', columns='state_abbr', values='layoffs_announced').fillna(0)
     
     # Pivot sector data
-    # Sector data is already national level (warn_sector_month.csv)
-    # Columns: month, sector, observed_layoffs, implied_national_layoffs
-    # We use implied_national_layoffs to account for non-reporting states? 
-    # Or observed_layoffs? Let's use observed_layoffs to start, or implied if preferred.
-    # The R script likely used one of them. Let's use 'implied_national_layoffs' as it's more robust.
+    # Use implied_national_layoffs to account for non-reporting states
     
     df_sector_wide = df_sector.pivot(index='month', columns='sector', values='implied_national_layoffs').fillna(0)
     
@@ -202,11 +195,17 @@ def estimate_dfm_factor(df_state_sa, test_mode=False):
             tmp[:, 0] = np.multiply(np.sqrt(Var[:, 0]), (Lhat[:, 0]*Fhat[0, jj+1]))
             warn_hat[jj, 0] = np.sum(np.exp(Avg + tmp))
             
-        return pd.Series(warn_hat.flatten(), index=X_df.index)
+        # Return both WARN_hat and Factor
+        # Fhat has shape (nlags, nsample+1). We want the first factor, aligned with sample.
+        # Fhat indices: 0 is initial state, 1..nsample are time steps.
+        factor_series = pd.Series(Fhat[0, 1:].flatten(), index=X_df.index)
+        warn_hat_series = pd.Series(warn_hat.flatten(), index=X_df.index)
+        
+        return warn_hat_series, factor_series
         
     except Exception as e:
         print(f"DFM Estimation failed: {e}")
-        return None
+        return None, None
 
 def orthogonalize_sectors(df_sector_sa, national_agg, n_factors=3):
     # Regress each sector on national aggregate and take residuals
@@ -298,6 +297,33 @@ def run_var_forecast(data, lags=2, horizon=12):
         # print(f"VAR failed: {e}")
         return None
 
+def run_var_forecast_h0(data, lags=2):
+    # Special case for h=0 (Nowcast)
+    # We want to predict the current period values given lags.
+    # In a VAR, the fitted values for time T are the forecast for T given T-1, T-2...
+    # So we just need the fitted value for the last observation.
+    
+    # Check for constant columns
+    std = data.std()
+    valid_cols = std[std > 1e-6].index
+    if len(valid_cols) < 2:
+        return None
+        
+    data_subset = data[valid_cols]
+    
+    try:
+        model = VAR(data_subset)
+        results = model.fit(lags)
+        
+        # Fitted values
+        # results.fittedvalues is aligned with data index (excluding initial lags)
+        # We want the last fitted value
+        last_fitted = results.fittedvalues.iloc[[-1]]
+        
+        return last_fitted
+    except Exception as e:
+        return None
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--test-mode', action='store_true')
@@ -326,7 +352,7 @@ def main():
         eval_dates = pd.date_range("2006-01-01", "2023-12-01", freq='MS')
         
     results_list = []
-    horizons = [1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 18, 24]
+    horizons = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 18, 24]
     
     print(f"Starting forecasting loop over {len(eval_dates)} periods...")
     
@@ -350,16 +376,13 @@ def main():
             continue
             
         # DFM Estimation (WARN_hat)
-        warn_hat_series = estimate_dfm_factor(curr_state_sa, args.test_mode)
+        warn_hat_series, factor_series = estimate_dfm_factor(curr_state_sa, args.test_mode)
         if warn_hat_series is None:
             print("  Skipping: DFM failed")
             continue
             
         # National Aggregates
-        warn_agg_series = curr_state_sa.sum(axis=1) # Sum of SA states
-        # Or sum of SA sectors? R script used sector sum for national agg.
-        # Let's use sector sum to match R logic:
-        # curr_national_warn <- curr_sa_data %>% filter(series_type == "Sector") ... summarize(sum)
+        # Calculate national aggregate as sum of SA sectors
         warn_agg_series = curr_sector_sa.sum(axis=1)
         
         # Sector Factors
@@ -375,11 +398,16 @@ def main():
         # warn_hat_series index is month.
         warn_df = pd.DataFrame({
             'warn_hat': warn_hat_series,
+            'factor': factor_series,
             'warn_agg': warn_agg_series
         })
         
         # Calculate d_warn (scaled by 1000)
         warn_df['d_warn'] = (warn_df['warn_hat'] - warn_df['warn_hat'].shift(1)) / 1000
+        warn_df['d_factor'] = (warn_df['factor'] - warn_df['factor'].shift(1)) # Factor is already log-like or standardized? 
+        # In DFM code: X_log = np.log(X_nan). Factor is latent factor for log data.
+        # K&L use difference of factor.
+        
         warn_df['d_warn_agg'] = (warn_df['warn_agg'] - warn_df['warn_agg'].shift(1)) / 1000
         
         # Merge all
@@ -395,6 +423,7 @@ def main():
         
         models = {
             'Baseline': base_cols,
+            'WARN_factor': base_cols + ['d_factor'],
             'WARN_hat': base_cols + ['d_warn'],
             'WARN_hat_sectors': base_cols + ['d_warn', 'PC1', 'PC2', 'PC3'],
             'WARN_agg': base_cols + ['d_warn_agg'],
@@ -410,10 +439,17 @@ def main():
             valid_cols = [c for c in cols if c in var_data.columns]
             if len(valid_cols) != len(cols):
                 continue
-                
+            
+            # 1. Forecast h=1 to h=24
             fc_df = run_var_forecast(var_data[valid_cols], lags=2, horizon=max(horizons))
             
+            # 2. Nowcast h=0
+            nc_df = run_var_forecast_h0(var_data[valid_cols], lags=2)
+            
             if fc_df is not None:
+                # Combine h=0 and h=1..24
+                # nc_df is 1 row (fitted value for T). fc_df is T+1..T+H
+                
                 # Recover Levels
                 # Payrolls: cumsum changes
                 pred_d_pe = fc_df['d_payems'].values
@@ -434,8 +470,59 @@ def main():
                     next_ur = (1 - lam) * ur_star + lam * curr_ur_rec
                     fc_ur_ssur.append(next_ur * 100)
                     curr_ur_rec = next_ur
+                
+                # Direct VAR UR Forecast (Panel B)
+                # d_ln_ur is change in log UR * 100
+                # ln(UR_t) = ln(UR_{t-1}) + d_ln_ur_t / 100
+                pred_d_ln_ur = fc_df['d_ln_ur'].values
+                
+                fc_ur_var = []
+                curr_ln_ur = np.log(last_ur)
+                
+                for h in range(len(fc_df)):
+                    next_ln_ur = curr_ln_ur + pred_d_ln_ur[h] / 100
+                    fc_ur_var.append(np.exp(next_ln_ur))
+                    curr_ln_ur = next_ln_ur
                     
-                # Store
+                # Handle h=0
+                if nc_df is not None:
+                    # h=0 predictions (fitted values)
+                    h0_d_pe = nc_df['d_payems'].values[0]
+                    # h=0 predictions (fitted values for time T)
+                    # This represents the prediction of T given information up to T-1.
+                    
+                    # h=0 Levels
+                    # PE: fitted d_payems at T.
+                    # We need PE at T-1.
+                    pe_t_minus_1 = curr_macro['PAYEMS'].iloc[-2]
+                    h0_pe_level = pe_t_minus_1 + h0_d_pe
+                    
+                    # UR SSUR:
+                    h0_g = np.exp(nc_df['ln_find'].values[0] / 100)
+                    h0_s = np.exp(nc_df['ln_sep'].values[0] / 100)
+                    ur_star_0 = h0_s / (h0_s + h0_g)
+                    lam_0 = np.exp(-(h0_s + h0_g))
+                    ur_t_minus_1 = curr_macro['UNRATE'].iloc[-2] / 100
+                    h0_ur_ssur = ((1 - lam_0) * ur_star_0 + lam_0 * ur_t_minus_1) * 100
+                    
+                    # UR VAR:
+                    h0_d_ln_ur = nc_df['d_ln_ur'].values[0]
+                    ln_ur_t_minus_1 = np.log(curr_macro['UNRATE'].iloc[-2])
+                    h0_ur_var = np.exp(ln_ur_t_minus_1 + h0_d_ln_ur / 100)
+                    
+                    # Add h=0 result
+                    if 0 in horizons:
+                        results_list.append({
+                            'origin_date': curr_date,
+                            'target_date': curr_date,
+                            'horizon': 0,
+                            'model': m_name,
+                            'pred_ur': h0_ur_ssur,
+                            'pred_ur_var': h0_ur_var,
+                            'pred_payems': h0_pe_level
+                        })
+                        
+                # Store h=1..24
                 for h_idx, h in enumerate(range(1, max(horizons) + 1)):
                     if h in horizons:
                         target_date = curr_date + relativedelta(months=h)
@@ -445,6 +532,7 @@ def main():
                             'horizon': h,
                             'model': m_name,
                             'pred_ur': fc_ur_ssur[h_idx],
+                            'pred_ur_var': fc_ur_var[h_idx],
                             'pred_payems': fc_pe_level[h_idx]
                         })
 
@@ -462,8 +550,7 @@ def main():
     df_eval = df_res.merge(df_macro_eval, left_on='target_date', right_index=True, how='left')
     
     df_eval['error_ur'] = df_eval['pred_ur'] - df_eval['act_ur']
-    df_eval['error_payems'] = df_eval['pred_payems'] - df_eval['act_payems']
-    
+    df_eval['error_ur_var'] = df_eval['pred_ur_var'] - df_eval['act_ur']
     df_eval['error_payems'] = df_eval['pred_payems'] - df_eval['act_payems']
     
     # Save forecast errors for analysis
@@ -473,8 +560,9 @@ def main():
     # Calculate RMSPE
     metrics = df_eval.groupby(['model', 'horizon']).agg({
         'error_ur': lambda x: np.sqrt(np.mean(x**2)),
+        'error_ur_var': lambda x: np.sqrt(np.mean(x**2)),
         'error_payems': lambda x: np.sqrt(np.mean(x**2))
-    }).rename(columns={'error_ur': 'RMSPE_UR', 'error_payems': 'RMSPE_PAYEMS'})
+    }).rename(columns={'error_ur': 'RMSPE_UR', 'error_ur_var': 'RMSPE_UR_VAR', 'error_payems': 'RMSPE_PAYEMS'})
     
     # Save raw metrics
     metrics.to_csv(os.path.join(OUTPUT_DIR, "metrics.csv"))

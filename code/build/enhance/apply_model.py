@@ -140,37 +140,70 @@ def compute_prediction_key(row: pd.Series) -> str:
     return str(row.name)
 
 
-def load_existing_predictions(output_path: Path) -> tuple[Dict[str, str], Dict[str, float]]:
-    """Load prior predictions/confidences if the enhanced file already exists."""
-    if not output_path.exists():
-        return {}, {}
-
-    print(f"Found existing enhanced file at {output_path}; loading predictions to resume...")
-    existing_df = pd.read_csv(output_path)
-
-    if "naics_prediction_key" in existing_df.columns:
-        existing_df[PREDICTION_KEY_COLUMN] = existing_df["naics_prediction_key"].astype(str)
-    else:
-        existing_df[PREDICTION_KEY_COLUMN] = existing_df.apply(compute_prediction_key, axis=1).astype(str)
-
+def load_existing_predictions(
+    output_path: Path, input_df: Optional[pd.DataFrame] = None
+) -> tuple[Dict[str, str], Dict[str, float]]:
+    """Load prior predictions/confidences from the output file AND the input dataframe."""
     predictions: Dict[str, str] = {}
     confidences: Dict[str, float] = {}
 
-    for _, row in existing_df.iterrows():
-        key = row.get(PREDICTION_KEY_COLUMN)
-        if pd.isna(key) or key is None:
-            continue
-        key_str = str(key)
+    # 1. Load from existing output file
+    if output_path.exists():
+        print(f"Found existing enhanced file at {output_path}; loading predictions to resume...")
+        existing_df = pd.read_csv(output_path)
 
-        pred_code = row.get("predicted_naics_code")
-        if pd.notna(pred_code) and pred_code not in ("", None):
-            predictions[key_str] = str(pred_code)
+        if "naics_prediction_key" in existing_df.columns:
+            existing_df[PREDICTION_KEY_COLUMN] = existing_df["naics_prediction_key"].astype(str)
+        else:
+            existing_df[PREDICTION_KEY_COLUMN] = existing_df.apply(compute_prediction_key, axis=1).astype(str)
 
-        confidence_val = row.get("naics_prediction_confidence", 0.0)
-        if pd.notna(confidence_val):
-            confidences[key_str] = float(confidence_val)
+        for _, row in existing_df.iterrows():
+            key = row.get(PREDICTION_KEY_COLUMN)
+            if pd.isna(key) or key is None:
+                continue
+            key_str = str(key)
 
-    print(f"  Loaded {len(predictions)} existing predictions")
+            pred_code = row.get("predicted_naics_code")
+            if pd.notna(pred_code) and pred_code not in ("", None):
+                predictions[key_str] = str(pred_code)
+
+            confidence_val = row.get("naics_prediction_confidence", 0.0)
+            if pd.notna(confidence_val):
+                confidences[key_str] = float(confidence_val)
+
+        print(f"  Loaded {len(predictions)} predictions from existing output file.")
+
+    # 2. Load from input dataframe (if clean_data.py already merged them)
+    if input_df is not None and "predicted_naics_code" in input_df.columns:
+        print("Checking input dataframe for pre-existing predictions...")
+        count_from_input = 0
+        
+        # Ensure key column exists
+        if PREDICTION_KEY_COLUMN not in input_df.columns:
+             input_df[PREDICTION_KEY_COLUMN] = input_df.apply(compute_prediction_key, axis=1).astype(str)
+
+        for _, row in input_df.iterrows():
+            key = row.get(PREDICTION_KEY_COLUMN)
+            if pd.isna(key) or key is None:
+                continue
+            key_str = str(key)
+            
+            # Only add if not already present (output file takes precedence? or input? 
+            # Usually input is fresher if clean_data ran recently, but output has the master list.
+            # Let's assume they are consistent, but add if missing.)
+            if key_str not in predictions:
+                pred_code = row.get("predicted_naics_code")
+                if pd.notna(pred_code) and pred_code not in ("", None):
+                    predictions[key_str] = str(pred_code)
+                    
+                    confidence_val = row.get("naics_prediction_confidence", 0.0)
+                    if pd.notna(confidence_val):
+                        confidences[key_str] = float(confidence_val)
+                    count_from_input += 1
+        
+        if count_from_input > 0:
+            print(f"  Loaded {count_from_input} additional predictions from input dataframe.")
+
     return predictions, confidences
 
 
@@ -328,7 +361,7 @@ def apply_model(config: Dict[str, object], args: argparse.Namespace) -> Path:
     prompt_file = args.prompt_file or config["prompt_file"]
     prompt_template = resolve_prompt_template(str(prompt_file))
 
-    existing_predictions, existing_confidences = load_existing_predictions(args.output)
+    existing_predictions, existing_confidences = load_existing_predictions(args.output, df)
     predictions: Dict[str, Optional[str]] = dict(existing_predictions)
     confidences: Dict[str, float] = dict(existing_confidences)
 

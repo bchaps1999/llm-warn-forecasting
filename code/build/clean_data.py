@@ -27,7 +27,7 @@ def clean_names(df):
 def clean_company_name(name):
     """
     Clean company names for standardization.
-    Ported from R script.
+    Clean company names for standardization.
     """
     if pd.isna(name):
         return ""
@@ -89,7 +89,7 @@ def parse_effective_range(date_str):
     # Extract dates
     # Python regex for dates is tricky without a strict format.
     # We'll try to find date-like patterns.
-    # R script used: "(\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4}|\\d{4}-\\d{1,2}-\\d{1,2})"
+    # We'll try to find date-like patterns.
     
     date_pattern = r"(\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|\d{4}-\d{1,2}-\d{1,2})"
     matches = re.findall(date_pattern, xx)
@@ -132,8 +132,7 @@ def main():
     
     print("Parsing dates...")
     # Parse effective dates
-    # Vectorized apply is slow, but robust for regex.
-    # Can optimize if needed, but for dataset size likely fine.
+    # Parse effective dates
     
     dates = df_raw['effective_date'].apply(parse_effective_range)
     df_raw['start_effective_date'] = [d[0] for d in dates]
@@ -156,11 +155,12 @@ def main():
     df_raw['start_effective_date'] = df_raw['real_start']
     df_raw['end_effective_date'] = df_raw['real_end']
     
-    # Date bounds (1990-2030)
-    mask = (df_raw['start_effective_date'].dt.year >= 1990) & \
-           (df_raw['end_effective_date'].dt.year <= 2030)
+    # Date bounds (1990-2030) - Keep NaT
+    # If date exists, must be in range. If NaT, keep.
+    mask_start = (df_raw['start_effective_date'].isnull()) | (df_raw['start_effective_date'].dt.year >= 1990)
+    mask_end = (df_raw['end_effective_date'].isnull()) | (df_raw['end_effective_date'].dt.year <= 2030)
     
-    df = df_raw[mask].copy()
+    df = df_raw[mask_start & mask_end].copy()
     
     print("Identifying temporary layoffs and updates...")
     # Sort
@@ -176,7 +176,7 @@ def main():
     df['is_temporary'] = closure_lower.str.contains("temp") | temp_perm_lower.str.contains("temp")
     
     # Updates logic (using shift for lead)
-    # R lead() is Python shift(-1)
+    # Updates logic (using shift for lead)
     df['lead_company'] = df['company'].shift(-1)
     df['lead_state'] = df['state'].shift(-1)
     df['lead_city'] = df['city'].shift(-1)
@@ -213,7 +213,7 @@ def main():
     # Identify Update Notices (Records that ARE updates)
     print("Identifying update notices...")
     # Keywords indicating an update notice
-    update_keywords = r"update|amendment|revision|rescind|correction"
+    update_keywords = r"update|amendment|revision|rescind|correction|supplemental|addendum|cancellation|withdraw"
     
     # Check various columns
     is_update_notes = df['notes'].fillna("").str.lower().str.contains(update_keywords)

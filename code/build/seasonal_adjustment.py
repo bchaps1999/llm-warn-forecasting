@@ -18,7 +18,7 @@ MODULES_DIR = os.path.join(PROJECT_ROOT, "code/dfm_replicate/modules")
 # Add path to modules
 current_dir = os.path.dirname(os.path.abspath(__file__))
 project_root = os.path.abspath(os.path.join(current_dir, '../../'))
-sys.path.append(os.path.join(project_root, 'code/dfm'))
+sys.path.append(os.path.join(project_root, 'code/analysis/dfm'))
 
 try:
     from modules.seasonal_module import sa_func
@@ -68,7 +68,7 @@ def run_sa(df, id_col, value_col, series_type):
         
         try:
             # SA Parameters
-            nloop = 100 # Default
+            nloop = 5000 # Increased to 5000 to allow convergence
             thresh_sa = 1e-3
             
             # sa_func returns the seasonally adjusted series (back-transformed)
@@ -76,8 +76,6 @@ def run_sa(df, id_col, value_col, series_type):
             
             # Flatten back to 1D
             sa_values = sa_values.flatten()
-            
-            # Create result df
             
             # Create result df
             res_df = series_df.copy()
@@ -89,6 +87,9 @@ def run_sa(df, id_col, value_col, series_type):
             
             results.append(res_df[['series_type', 'series_id', 'date', 'value_raw', 'value_sa']])
             
+        except KeyboardInterrupt:
+            print("\nInterrupted by user. Exiting...")
+            sys.exit(1)
         except Exception as e:
             print(f"  Failed for {uid}: {e}")
             pass
@@ -107,10 +108,16 @@ def main():
         state_df = pd.read_csv(state_path)
         state_df['month'] = pd.to_datetime(state_df['month'])
         
-        print("Running State SA...")
-        state_sa = run_sa(state_df, 'state', 'layoffs_announced', 'State')
-    else:
-        state_sa = pd.DataFrame()
+        print("Processing State data (Skipping SA)...")
+        # We skip SA for states in the build pipeline as it's done in the forecasting pipeline.
+        # We just need the raw data passed through for counting active states in national_aggregate.py
+        state_sa = state_df.copy()
+        state_sa['value_raw'] = state_df['layoffs_announced']
+        state_sa['value_sa'] = np.nan # No SA value
+        state_sa['series_type'] = 'State'
+        state_sa['series_id'] = state_df['state']
+        state_sa = state_sa.rename(columns={'month': 'date'})
+        state_sa = state_sa[['series_type', 'series_id', 'date', 'value_raw', 'value_sa']]
         
     # Load Sector Data
     sector_path = os.path.join(INPUT_DIR, "warn_sector_month.csv")

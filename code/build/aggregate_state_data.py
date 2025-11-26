@@ -54,9 +54,9 @@ def main():
         n_total_notices=('month', 'count')
     ).reset_index()
     
-    # Active window: first + 1 month, last - 1 month
-    state_bounds['first_active'] = state_bounds['first_notice_month'] + pd.DateOffset(months=1)
-    state_bounds['last_active'] = state_bounds['last_notice_month'] - pd.DateOffset(months=1)
+    # Active window: use full range from first notice to last notice
+    state_bounds['first_active'] = state_bounds['first_notice_month']
+    state_bounds['last_active'] = state_bounds['last_notice_month']
     
     # Filter valid windows (first <= last)
     state_bounds = state_bounds[state_bounds['first_active'] <= state_bounds['last_active']]

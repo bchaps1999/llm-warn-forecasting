@@ -34,10 +34,13 @@ def load_prompt_template(prompt_file='prompts/bayesian_patterns.txt'):
 # ============================================================================
 
 # Data paths
-DATA_PATH = "/Users/brendanchapuis/Courses/Text Analysis/warn/data/clean/warn_ind_test.csv"
-TUNING_RESULTS_PATH = "/Users/brendanchapuis/Courses/Text Analysis/warn/code/build/enhance/results/tuning_results.csv"
-PREDICTIONS_PATH = "/Users/brendanchapuis/Courses/Text Analysis/warn/code/build/enhance/results/test_predictions.csv"
-METRICS_PATH = "/Users/brendanchapuis/Courses/Text Analysis/warn/code/build/enhance/results/test_metrics.csv"
+# Data paths
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, '../../../'))
+DATA_PATH = os.path.join(PROJECT_ROOT, "data/clean/warn_ind_test.csv")
+TUNING_RESULTS_PATH = os.path.join(SCRIPT_DIR, "results/tuning_results.csv")
+PREDICTIONS_PATH = os.path.join(SCRIPT_DIR, "results/test_predictions.csv")
+METRICS_PATH = os.path.join(SCRIPT_DIR, "results/test_metrics.csv")
 
 # Columns to include in prompts
 INCLUDE_COLS = ['company', 'industry', 'state']
