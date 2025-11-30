@@ -470,12 +470,14 @@ def sa_func(series, loopmax, crit, str_name):
     
     # Check if the EM algoithm finished before reaching max iterations
     if ell == loopmax-1:
-        print('Seasonal adj for ' + str_name + ' is done.'
-              + ' No EM algorithm solution.'
-              + ' Maximum number of iterations reached.')
+        pass
+        # print('Seasonal adj for ' + str_name + ' is done.'
+        #       + ' No EM algorithm solution.'
+        #       + ' Maximum number of iterations reached.')
     else:
-        print('Seasonal adj for ' + str_name + ' is done.'
-              + ' EM algorithm solution found on loop ' + str(ell) + '.')
+        pass
+        # print('Seasonal adj for ' + str_name + ' is done.'
+        #       + ' EM algorithm solution found on loop ' + str(ell) + '.')
     
     # Seasonally adjust the data
     seasonal = np.zeros((TT, 1))

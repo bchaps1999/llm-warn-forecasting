@@ -542,6 +542,10 @@ def em_func(s0, P0, zz, Lin, Rin, Ain, Qin, WW, maxloop, threshold):
             sig = make_autocov(Anew, Qnew)
             f_var = sig[0, 0]
             
+            # Safeguard: Ensure f_var is positive
+            if f_var < 1e-8:
+                f_var = 1e-8
+            
             # Normalize the parameters so that factor has variance of 1
             Qnew[0, 0] = Qnew[0, 0]/f_var
             Lnew[:, :] = Lnew[:, :]*np.sqrt(f_var)
@@ -559,6 +563,11 @@ def em_func(s0, P0, zz, Lin, Rin, Ain, Qin, WW, maxloop, threshold):
             # Initial values for expectation step
             initF[:, 0] = F[:, 0]
         
+        # Safeguard: Enforce minimum measurement error variance
+        for nnn in range(NN):
+            if Rnew[nnn, nnn] < 1e-4:
+                Rnew[nnn, nnn] = 1e-4
+                
         # Expectation step via the Kalman filter and smoother
         F, P, Pcov, Loglike = \
             kalman_func(initF, initP, zz, Lnew, Rnew, Anew, Qnew, WW)

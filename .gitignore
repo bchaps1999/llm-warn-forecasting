@@ -9,5 +9,5 @@ __pycache__
 data/
 output/
 logs/
-attic/
 .DS_Store
+attic/

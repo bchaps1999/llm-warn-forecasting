@@ -187,7 +187,7 @@ def main():
     
     # Filter sector data
     warn_sector_month = warn_sector_month.merge(active_states_per_month, on='month', how='left')
-    warn_sector_month = warn_sector_month[warn_sector_month['n_active_states'] >= 5]
+    warn_sector_month = warn_sector_month[warn_sector_month['n_active_states'] >= 10]
     
     # Export
     print("Exporting data...")

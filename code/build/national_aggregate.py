@@ -85,6 +85,14 @@ def main():
         plt.grid(True, alpha=0.3)
         plt.ylim(0, 75000)
         
+        # Add label for last data point
+        if not plot_data.empty:
+            last_point = plot_data.iloc[-1]
+            last_date = last_point['date']
+            last_val = last_point['value_sa_ema']
+            label_text = last_date.strftime("%b")
+            plt.text(last_date, last_val, f"  {label_text}", va='center', fontsize=10, fontweight='bold')
+        
         plot_path = os.path.join(FIGURES_DIR, "national_aggregate_plot.pdf")
         plt.savefig(plot_path)
         print(f"Plot saved to {plot_path}")
