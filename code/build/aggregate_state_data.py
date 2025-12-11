@@ -17,13 +17,26 @@ OUTPUT_DIR = os.path.join(PROJECT_ROOT, "results/build/aggregate")
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
+# K&L (2023) use 28 states in their DFM estimation
+KL_STATES = [
+    # Northeast
+    'Connecticut', 'New Jersey', 'New York', 'Pennsylvania',
+    # Midwest
+    'Iowa', 'Illinois', 'Indiana', 'Kansas', 'Michigan', 'Minnesota', 'Missouri', 'Ohio', 'Wisconsin',
+    # South
+    'Alabama', 'Florida', 'Louisiana', 'Maryland', 'Mississippi', 'North Carolina',
+    'South Carolina', 'Tennessee', 'Texas', 'Virginia',
+    # West
+    'Arizona', 'California', 'Colorado', 'Oregon', 'Washington'
+]
+
 
 
 def main():
     print("Loading data...")
     
     # Load clean data (which now includes merged enhanced predictions)
-    warn_clean_path = os.path.join(CLEAN_DATA_DIR, "warn_clean.csv")
+    warn_clean_path = os.path.join(CLEAN_DATA_DIR, "warn_clean_ind_enhanced.csv")
     
     if os.path.exists(warn_clean_path):
         print(f"Loading clean data from {warn_clean_path}")
@@ -39,11 +52,17 @@ def main():
         
     warn_df['warn_received_date'] = pd.to_datetime(warn_df['warn_received_date'])
     warn_df = warn_df.dropna(subset=['warn_received_date'])
-    
+
+    # Filter to K&L 28 states
+    initial_count = len(warn_df)
+    warn_df = warn_df[warn_df['state'].isin(KL_STATES)]
+    filtered_count = len(warn_df)
+    print(f"Filtered to K&L 28 states: {initial_count} -> {filtered_count} notices ({initial_count - filtered_count} excluded)")
+
     # Month
     warn_df['month'] = warn_df['warn_received_date'].dt.to_period('M').dt.to_timestamp()
-    
-    print(f"Loaded {len(warn_df)} notices.")
+
+    print(f"Loaded {len(warn_df)} notices from {warn_df['state'].nunique()} states.")
     
     # 2. State Active Windows
     print("Calculating state active windows...")

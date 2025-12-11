@@ -57,7 +57,14 @@ epsilon_{1,t}, epsilon_{2,t} and epsilon_{3,t}.
 """
 
 import numpy as np
-from numba import njit
+import numpy as np
+try:
+    from numba import njit
+except ImportError:
+    # Fallback if numba is not available or broken (e.g. numpy version mismatch)
+    def njit(func):
+        return func
+    print("Warning: Numba not available. Running in pure Python mode (slower).")
 
 
 @njit
@@ -451,10 +458,17 @@ def sa_func(series, loopmax, crit, str_name):
     series[mask0, 0] = np.nan
     
     # Guess of the parameters
-    sigma_v = np.nanvar(series)/1.5
-    sigma_1 = np.nanvar(series)/50
-    sigma_2 = np.nanvar(series)/50
-    sigma_3 = np.nanvar(series)/50
+    # Handle case where series is all NaN or has insufficient data
+    if np.sum(~np.isnan(series)) < 2:
+        sigma_v = 1.0
+        sigma_1 = 1.0
+        sigma_2 = 1.0
+        sigma_3 = 1.0
+    else:
+        sigma_v = np.nanvar(series)/1.5
+        sigma_1 = np.nanvar(series)/50
+        sigma_2 = np.nanvar(series)/50
+        sigma_3 = np.nanvar(series)/50
     
     Qmat = np.zeros((13, 13))
     Qmat[0, 0] = sigma_1

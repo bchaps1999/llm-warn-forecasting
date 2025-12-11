@@ -1,0 +1,299 @@
+\documentclass[12pt]{article}
+
+% Professional journal formatting
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% \usepackage{mathpazo}         % Palatino font (widely available, professional)
+% \usepackage[protrusion=true,expansion=true]{microtype} % Better typography (not available)
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[style=authoryear,backend=bibtex,maxbibnames=99]{biblatex}
+\usepackage{authblk}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{setspace}
+
+% Caption styling
+\usepackage[font=small,labelfont=bf,margin=1cm]{caption}
+
+% Section styling
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
+
+\addbibresource{references.bib}
+\graphicspath{{../results/}}
+
+% Line spacing for readability (1.05 is standard for Palatino)
+\linespread{1.05}
+
+\title{\textbf{Industry Classification of WARN Notices:} \\ Enhanced Layoff Notices for Improved Unemployment Forecasting}
+
+\author[]{Brendan Chapuis}
+\affil[]{Brown University}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\vspace{-1em}
+\begin{center}
+    \begin{minipage}{0.85\textwidth}
+        \hrule
+        \vspace{0.5em}
+        \small \textbf{Abstract} \\
+        The Worker Adjustment and Retraining Notification (WARN) Act requires employers to provide advance notice of mass layoffs, offering a potentially valuable leading indicator of labor market conditions. While recent work has shown that aggregate WARN data can improve unemployment forecasts, these analyses ignore the rich industry-level heterogeneity present in the notices. This paper extends the literature by applying Large Language Models (LLMs) to classify approximately 80,000 WARN notices into NAICS industry sectors. I construct novel industry-specific layoff indicators and evaluate their forecasting power in a pseudo-real-time exercise. I find that while aggregate WARN data remains the superior predictor at long horizons (12-24 months), industry-disaggregated indicators—specifically a split between Goods-Producing and Service-Providing sectors—significantly improve unemployment rate forecasts at short-to-medium horizons (0-6 months). These results demonstrate the utility of LLMs for enhancing administrative microdata and suggest that sectoral shifts in layoffs provide distinct signals for near-term labor market dynamics.
+        \vspace{0.5em}
+        \hrule
+    \end{minipage}
+\end{center}
+\vspace{1em}
+
+\section{Introduction}
+
+The accurate forecasting of labor market turning points is a central challenge for policymakers and economists. Traditional indicators, such as initial unemployment insurance (UI) claims or the unemployment rate itself, are often contemporaneous or lagging. In contrast, the Worker Adjustment and Retraining Notification (WARN) Act, passed in 1988, mandates that employers with 100 or more employees provide at least 60 days of advance written notice before a plant closing or mass layoff. By design, WARN notices should serve as a leading indicator of job loss.
+
+\textcite{krolikowski2023forecasting} (hereafter K\&L) formalized this intuition, constructing a national aggregate WARN indicator from state-level data. They demonstrated that this "WARN Act Factor" significantly improves forecasts of the unemployment rate and private employment, particularly during the Great Recession, reducing root mean squared prediction errors (RMSPE) by up to 10\% at horizons beyond one month. However, their analysis treated all layoffs equally, aggregating notices into a single scalar index. This approach abstracts away from the sectoral composition of layoffs, potentially discarding valuable information. Layoffs in the manufacturing sector might signal different macroeconomic developments than layoffs in the service sector. For instance, manufacturing downturns often precede broader recessions, while service sector weakness might imply more persistent demand shortfalls.
+
+This paper addresses this limitation by systematically classifying the industry composition of WARN notices to determine if sectoral heterogeneity can enhance forecasting performance. A primary hurdle to this analysis has been data quality: WARN data are collected by individual states with inconsistent formatting, and most states do not report industry codes. K\&L addressed this by manually classifying a small subset of data (one year, $\sim$2,500 notices) for validation but could not scale this to their full multi-decade sample.
+
+I overcome this barrier by employing Large Language Models (LLMs) to automatically classify the full sample of approximately 80,000 WARN notices from 1990 to present. Using a cost-effective model (Google Gemini 2.0 Flash Lite), I achieve an estimated classification accuracy of 76.4\% across 20 NAICS sectors. This allows me to construct precise, high-frequency time series of layoffs for Goods-Producing and Service-Providing super-sectors.
+
+My analysis yields two main results. First, I document the shifting sectoral composition of layoffs over the last two decades. Second, in a pseudo-real-time forecasting exercise following the K\&L methodology, I find that augmenting the standard forecasting models with industry-specific WARN indicators improves predictive accuracy for the unemployment rate at short-to-medium horizons (0 to 6 months) relative to models using only the aggregate WARN factor. However, consistent with K\&L's findings, the aggregate "WARN Hat" (their implied national level variable) remains the dominant predictor at longer horizons (12 to 24 months). This suggests that while the aggregate volume of layoffs is the primary signal for long-run trends, the sectoral mix contains relevant information for near-term dynamics.
+
+The remainder of this paper is organized as follows. Section \ref{sec:data} describes the WARN dataset and the LLM classification methodology. Section \ref{sec:methodology} outlines the construction of sectoral series and the forecasting framework. Section \ref{sec:results} presents the results of the forecasting exercise. Section \ref{sec:conclusion} concludes.
+
+\section{Data} \label{sec:data}
+
+\subsection{WARN Context and Data Source}
+The WARN Act requires employers to provide 60 days of advance notice to employees and state dislocated worker units before a plant closing or mass layoff. This requirement generally applies to employers with 100 or more full-time employees, provided the layoff affects at least 50 employees at a single site of employment. Because these notices are filed in advance of the actual separation, they theoretically lead other labor market indicators like UI claims or the establishment survey (CES) employment counts.
+
+The data for this paper are sourced from \textcite{arain2025warn} via LayoffData.com, comprising approximately 80,000 individual notices collected from state government websites. The dataset covers varying time periods for different states, with major states like California and New York dating back to the 1990s or early 2000s. While rich in coverage, the raw data are administratively messy. Company names are often inconsistent (e.g., "Verizon", "Verizon Wireless", "Verizon New York Inc."), and crucially, industry classifications are missing for the vast majority of records.
+
+\subsection{LLM-Enhanced Industry Classification}
+To unlock the sectoral information within these notices, I implement an automated classification pipeline using Large Language Models. The challenge is to map unstructured company names (e.g., "Oshkosh Defense, LLC") to structured North American Industry Classification System (NAICS) codes.
+
+I utilize the Google Gemini 2.0 Flash model, accessed via the OpenRouter API. This model was selected for its balance of high reasoning capability and extremely low cost (less than \$0.01 per 1,000 notices), making it feasible to process the entire historical dataset and update it in real-time.
+
+The classification process relies on a sophisticated prompt engineering strategy that combines Bayesian reasoning with pattern matching. The prompt provides the model with multiple input features for each notice:
+\begin{itemize}
+    \item \textbf{Company Name:} Both raw and cleaned versions (standardized casing, removed legal suffixes)
+    \item \textbf{Industry Field:} When available from source data (often missing or vague)
+    \item \textbf{Geographic Context:} State, city, and county information
+    \item \textbf{Additional Metadata:} Temporary status, union affiliation, and layoff size
+\end{itemize}
+
+The prompt then instructs the model to execute a structured reasoning process:
+\begin{enumerate}
+    \item \textbf{Pattern Matching:} Check if the company name matches known entities from a curated "pattern library" of major employers (e.g., Boeing $\rightarrow$ Manufacturing, Marriott $\rightarrow$ Accommodation). High-confidence assignments (0.85--0.95) are made for exact matches.
+    \item \textbf{Keyword Extraction:} For unknown entities, extract semantic keywords from the name and industry fields (e.g., "warehouse", "hospital", "consulting").
+    \item \textbf{Bayesian Posterior Calculation:} Combine keyword likelihoods with empirical base rate priors derived from the labeled training data. The prompt includes explicit prior probabilities: Manufacturing (26.8\%), Retail (15.0\%), Food Service (8.6\%), Health Care (8.4\%), and so forth.
+    \item \textbf{Confidence Calibration:} Assign calibrated confidence scores based on evidence strength---exact pattern matches receive 0.90--0.95, strong keyword evidence 0.70--0.90, and ambiguous cases default to the highest-prior category (Manufacturing) with low confidence (0.30--0.50).
+    \item \textbf{Structured Output:} Return a JSON array containing the NAICS code and confidence score.
+\end{enumerate}
+
+The prompt also encodes domain-specific disambiguation rules to handle common edge cases. For example, a company like "Aramark at Memorial Hospital" is correctly classified as Food Service (NAICS 72) rather than Health Care (NAICS 62), because Aramark's primary business is catering regardless of the establishment location. Similarly, "XYZ Logistics" is classified as Transportation/Warehousing (NAICS 48--49), but a generic "XYZ Distribution Center" is assigned based on its parent company's industry.
+
+To minimize hallucinations and enforce consistency, the system prompt explicitly forbids chain-of-thought reasoning tokens in the final response and requires strict JSON output formatting.
+
+\subsection{Hyperparameter Tuning}
+Before applying the classifier to the full dataset, I conducted systematic hyperparameter tuning to optimize classification accuracy. The tuning process followed a five-stage pipeline:
+
+\begin{enumerate}
+    \item \textbf{Prompt Selection:} I tested 10 different prompt formulations, ranging from simple keyword-based approaches to sophisticated Bayesian reasoning templates with embedded pattern libraries. The ``bayesian\_patterns'' prompt, which combines explicit base rate priors with a curated company pattern library, achieved the highest accuracy.
+
+    \item \textbf{Model Selection:} I evaluated 7 different LLMs available through the OpenRouter API, including models from Google (Gemini 2.0 Flash, Gemini 2.5 Flash Lite), OpenAI (GPT-4.1-mini), and others. The Google Gemini 2.0 Flash model provided the best accuracy-to-cost ratio.
+
+    \item \textbf{Batch Size:} I tested batch sizes of 5, 10, and 20 notices per API call. Larger batches reduce API overhead but can degrade accuracy due to context length limitations. A batch size of 10 proved optimal.
+
+    \item \textbf{Temperature:} I tested temperature values of 0.0, 0.5, and 1.0. Lower temperatures produce more deterministic outputs, while higher values introduce randomness. A temperature of 0.5 balanced consistency with the ability to handle ambiguous cases.
+
+    \item \textbf{Nucleus Sampling (Top-p):} I tested top-p values of 0.01, 0.1, 0.5, and 0.95. A very restrictive top-p of 0.01 yielded the best results by constraining the model's output distribution to high-probability tokens.
+\end{enumerate}
+
+Each stage used 100 labeled notices from the validation set, with the best configuration from each stage carried forward to the next. The final tuned configuration achieved 76.4\% accuracy on the held-out test set.
+
+\subsection{Validation}
+To validate this approach, I utilized the hand-coded subset of data from \textcite{krolikowski2023forecasting}, which covers the year 2019. I split this labeled dataset into a tuning set (for prompt refinement) and a hold-out test set.
+
+Figure \ref{fig:validation} presents the validation metrics. The model achieved an overall accuracy of 76.4\% on the test set. The confusion matrix reveals that the model performs exceptionally well on distinct sectors like Manufacturing (NAICS 31-33) and Retail Trade (NAICS 44-45). Confusion is highest among semantically similar service sectors, such as differentiating ``Professional, Scientific, and Technical Services'' (NAICS 54) from ``Administrative and Support Services'' (NAICS 56). This pattern is intuitive: a company providing ``business solutions'' or ``consulting services'' could plausibly fall into either category based on the specific nature of its work, which is often not discernible from the company name alone.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{explore/figures/combined_validation_metrics.png}
+    \caption{LLM Classification Validation Metrics. The left panel shows the confusion matrix for the predicted vs. actual NAICS codes on the 2019 test set. The right panel displays the distribution of industries in the validation sample.}
+    \label{fig:validation}
+\end{figure}
+
+Given the 76.4\% accuracy rate, I proceed with the analysis acknowledging some measurement error. However, by aggregating these noisy micro-level classifications into broader ``Super-Sectors,'' individual classification errors tend to average out. This aggregation approach is standard in the measurement error literature: while idiosyncratic classification errors introduce noise at the micro level, they do not systematically bias the macro-level sectoral trends, provided errors are not correlated with the target variable (unemployment).
+
+\section{Methodology} \label{sec:methodology}
+
+\subsection{Constructing Sectoral Series}
+With the raw notices classified, I construct aggregate time series for analysis. Following the literature, I aggregate the number of workers affected by WARN notices by state, month, and industry.
+
+To ensure consistency with Bureau of Labor Statistics (BLS) definitions, I map the 20 NAICS sectors into two broad Super-Sectors:
+\begin{itemize}
+    \item \textbf{Goods-Producing:} Mining \& Logging (NAICS 21), Construction (NAICS 23), and Manufacturing (NAICS 31--33).
+    \item \textbf{Service-Providing:} Trade, Transportation, \& Utilities (NAICS 42, 44--49); Information (NAICS 51); Financial Activities (NAICS 52--53); Professional \& Business Services (NAICS 54--56); Education \& Health Services (NAICS 61--62); Leisure \& Hospitality (NAICS 71--72); and Other Services (NAICS 81).
+\end{itemize}
+
+I then aggregate these state-level sectoral series into national indicators. A key challenge is the ``ragged edge'' problem: states report WARN data with different lags and have varying historical coverage. Simple summation of raw state-level counts would be biased because the composition of reporting states changes over time.
+
+\subsection{Dynamic Factor Model}
+To address the ragged edge problem and extract a common national signal from heterogeneous state-level data, I employ a Dynamic Factor Model (DFM) following \textcite{krolikowski2023forecasting}. The DFM assumes that the observed state-level WARN series $z_{it}$ are driven by a common unobserved latent factor $f_t$:
+\begin{equation}
+    z_{it} = \lambda_i f_t + e_{it}
+\end{equation}
+where $\lambda_i$ is the factor loading for state $i$, capturing the state's sensitivity to national layoff conditions, and $e_{it}$ is an idiosyncratic error term that is iid normal with mean zero and state-specific variance $\sigma^2_i$. The latent factor follows an AR(1) process:
+\begin{equation}
+    f_t = \rho f_{t-1} + u_t
+\end{equation}
+where $u_t \sim N(0, \sigma^2_u)$.
+
+The model is estimated using the Expectation-Maximization (EM) algorithm, which iterates between:
+\begin{enumerate}
+    \item \textbf{E-step:} Given current parameter estimates, use the Kalman filter and smoother to compute the expected value of the latent factor $E[f_t | Z]$ and its variance.
+    \item \textbf{M-step:} Given the expected factor path, update the factor loadings $\lambda_i$, the AR coefficient $\rho$, and the variance parameters $\sigma^2_i$ and $\sigma^2_u$ to maximize the expected log-likelihood.
+\end{enumerate}
+
+A key advantage of this approach is that the Kalman filter naturally handles missing observations via selection matrices. When state $i$ does not report in month $t$, the corresponding row is simply dropped from the observation equation for that period. This allows the model to extract factor estimates even from an unbalanced panel.
+
+To construct the implied national layoff series ``WARN Hat'' ($\widehat{WARN}_t$), I aggregate the factor-implied state-level values:
+\begin{equation}
+    \widehat{WARN}_t = \sum_{i=1}^{N} \hat{\lambda}_i \hat{f}_t
+\end{equation}
+This national series filters out idiosyncratic state-level noise while capturing the common cyclical component of layoff activity.
+
+\subsection{Seasonal Adjustment}
+Before DFM estimation, each state-level series is seasonally adjusted using a state-space model following \textcite{wright2013unseasonal}. The observed series $x_t$ is decomposed as:
+\begin{equation}
+    x_t = \tau_t + \gamma_t + \nu_t
+\end{equation}
+where $\tau_t$ is a trend component with time-varying slope, $\gamma_t$ is a seasonal component constrained to sum to zero over 12 months, and $\nu_t$ is irregular noise. The trend evolves as:
+\begin{align}
+    \tau_t &= \tau_{t-1} + \beta_{t-1} + \epsilon_{1,t} \\
+    \beta_t &= \beta_{t-1} + \epsilon_{2,t}
+\end{align}
+where $\beta_t$ is a local slope component. The seasonal component follows:
+\begin{equation}
+    \gamma_t = -\sum_{j=1}^{11} \gamma_{t-j} + \epsilon_{3,t}
+\end{equation}
+
+This formulation defines a 13-dimensional state vector $S_t = [\tau_t, \beta_t, \gamma_t, \gamma_{t-1}, \ldots, \gamma_{t-10}]'$. The variance parameters for the four innovation terms ($\nu_t, \epsilon_{1,t}, \epsilon_{2,t}, \epsilon_{3,t}$) are estimated via EM, and the Kalman smoother provides the seasonally adjusted series $\hat{x}_t - \hat{\gamma}_t$.
+
+This approach has two advantages over standard X-13ARIMA-SEATS: (1) it handles the highly volatile WARN data, which often contains zeros or extreme spikes, better than ARIMA-based methods; and (2) it can be applied consistently to series with different start dates and missing observations.
+
+\subsection{Forecasting Framework}
+To evaluate the predictive content of these new indicators, I employ the pseudo-real-time forecasting framework established by K\&L. The baseline model is a Vector Autoregression (VAR) with 2 lags ($p=2$), specified as:
+\begin{equation}
+    Y_t = c + A_1 Y_{t-1} + A_2 Y_{t-2} + \epsilon_t
+\end{equation}
+where $Y_t$ is a vector of labor market variables.
+
+I compare three model specifications by varying the composition of $Y_t$:
+\begin{enumerate}
+    \item \textbf{Baseline (No WARN):} Includes the change in the unemployment rate ($\Delta ur$), change in log private employment ($\Delta emp$), log job separation rate ($flows$), and log initial UI claims ($claims$).
+    $$ Y_t^{base} = [\Delta ur_t, \Delta emp_t, flows_t, claims_t]' $$
+
+    \item \textbf{K\&L Aggregate Model:} Adds the change in the aggregate ``WARN Hat'' variable ($\Delta \widehat{WARN}$), which is K\&L's implied national level of WARN layoffs derived from their factor model.
+    $$ Y_t^{agg} = [Y_t^{base}, \Delta \widehat{WARN}_t]' $$
+
+    \item \textbf{Sectoral Extension Model:} Adds the changes in the constructed Goods-Producing and Service-Providing layoff series ($\Delta Goods, \Delta Services$) alongside the aggregate WARN factor. This tests whether the specific decomposition adds information beyond the aggregate level.
+    $$ Y_t^{sect} = [Y_t^{base}, \Delta \widehat{WARN}_t, \Delta Goods_t, \Delta Services_t]' $$
+\end{enumerate}
+
+The labor flows variable is constructed following \textcite{barnichon2014building}, who provide a method for computing monthly separation and job-finding rates from published BLS data. Specifically, I compute the job separation rate $s_t$ and job-finding rate $f_t$ from the unemployment rate, the number of unemployed for less than 5 weeks, and the civilian labor force.
+
+\subsection{Pseudo-Real-Time Estimation}
+A critical feature of the forecasting exercise is the pseudo-real-time constraint. At each forecast origin date $T$, the model is estimated using only data available through $T-1$, strictly respecting the information set that would have been available to a forecaster in real time. This means:
+
+\begin{enumerate}
+    \item \textbf{Recursive Estimation:} Parameters are re-estimated at each forecast origin, allowing the model to adapt to new information.
+    \item \textbf{COVID Exclusion:} To prevent the extreme volatility of 2020--2021 from distorting parameter estimates, I exclude the COVID period (January 2020 through December 2021) from the training sample for forecasts made in 2022 and later. This allows the model to capture ``normal'' labor market dynamics while still evaluating out-of-sample performance in the post-COVID period.
+    \item \textbf{Minimum Data Requirements:} Each state must have at least 36 months of WARN data history to be included in the DFM estimation, and the VAR requires at least 30 observations of macro data.
+\end{enumerate}
+
+Multi-step-ahead forecasts are generated iteratively: the $h$-step forecast uses the $(h-1)$-step forecast as input, propagating the VAR dynamics forward. I evaluate forecast accuracy using the Root Mean Squared Prediction Error (RMSPE):
+\begin{equation}
+    RMSPE_h = \sqrt{\frac{1}{T} \sum_{t=1}^{T} (y_{t+h} - \hat{y}_{t+h|t})^2}
+\end{equation}
+where $\hat{y}_{t+h|t}$ is the $h$-step-ahead forecast of variable $y$ made at time $t$.
+
+\section{Results} \label{sec:results}
+
+\subsection{Descriptive Trends}
+Figure \ref{fig:sectoral_trends} displays the evolution of WARN layoffs for the Goods-Producing and Service-Providing super-sectors. The two series exhibit distinct dynamics that illuminate the changing structure of the U.S. labor market over the past three decades.
+
+Goods-producing layoffs (driven largely by manufacturing) show sharp spikes leading into the 2001 and 2008 recessions, consistent with the view of manufacturing as a cyclical leader. The 2001 recession, which was particularly concentrated in the technology and manufacturing sectors following the dot-com bust, shows a pronounced goods-sector spike that preceded the official NBER recession start date by several months. Similarly, the 2008--2009 Great Recession saw manufacturing layoffs accelerate sharply in late 2008, months before the labor market trough.
+
+Service-providing layoffs, while also cyclical, display different patterns. The service sector was less affected by the 2001 recession but saw significant increases during 2008--2009, reflecting the broader nature of that downturn. More notably, service layoffs have become increasingly prominent in the post-2010 period, reflecting the structural shift of the economy towards services. By the late 2010s, service-sector WARN notices began to rival goods-sector notices in magnitude, a reversal from the early 2000s when manufacturing dominated.
+
+The COVID-19 period (2020--2021) represents an unprecedented shock to both sectors, with service industries---particularly leisure and hospitality---experiencing catastrophic layoffs. This period is excluded from the forecasting analysis to avoid contaminating parameter estimates with these extreme outliers.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{explore/figures/supersector_trends.png}
+    \caption{Sectoral WARN Trends. The figure plots the 3-month moving average of aggregated WARN layoffs for Goods-Producing (blue) and Service-Providing (orange) sectors. Shaded regions indicate NBER recessions.}
+    \label{fig:sectoral_trends}
+\end{figure}
+
+\subsection{Forecasting Performance}
+The core results of the paper are presented in Figure \ref{fig:forecast_comparison}, which compares the RMSPE of the different models relative to the Baseline (No WARN) model. A value below 1.0 indicates an improvement over the baseline.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1.0\textwidth]{analysis/figures/model_comparison_full_sample.png}
+    \caption{Forecast Evaluation. The figure reports the ratio of the RMSPE for each WARN-augmented model relative to the Baseline (No WARN) model. Panels show results for the Unemployment Rate (left), Private Employment (center), and Initial Claims (right). The x-axis represents the forecast horizon in months.}
+    \label{fig:forecast_comparison}
+\end{figure}
+
+Two key patterns emerge from the unemployment rate forecasts (left panel):
+
+\paragraph{Short-Term Improvement from Sectors.} At short horizons ($h=0$ to $h=6$), the Sectoral Extension Model (orange line) outperforms the K\&L Aggregate Model (blue line). This suggests that in the immediate term, knowing \textit{where} layoffs are occurring helps refine the trajectory of the unemployment rate. Several mechanisms could explain this pattern:
+
+\begin{itemize}
+    \item \textbf{Differential Labor Market Frictions:} Service sector workers may transition to unemployment more quickly than manufacturing workers, who often receive longer notice periods, severance packages, or transition assistance. A spike in service layoffs may therefore translate to unemployment increases within 1--3 months, while manufacturing layoffs may take 3--6 months to fully materialize.
+
+    \item \textbf{Sectoral Composition Effects:} The relative mix of goods vs. service layoffs may signal different underlying economic conditions. A goods-heavy layoff pattern might indicate a manufacturing-specific shock (e.g., trade disruption) with limited spillovers, while a service-heavy pattern might indicate broader consumer demand weakness.
+
+    \item \textbf{Geographic Concentration:} Manufacturing layoffs tend to be geographically concentrated in industrial regions, while service layoffs are more dispersed. This geographic variation may affect the speed and pattern of aggregate unemployment response.
+\end{itemize}
+
+\paragraph{Long-Term Dominance of Aggregate.} At longer horizons ($h=12$ to $h=24$), the K\&L Aggregate Model dominates, providing substantial reductions in RMSPE (up to 20\% improvement over baseline). The Sectoral Model performs worse here, likely due to parameter proliferation---estimating coefficients for multiple sectoral series adds noise that degrades long-run stability. This finding has a natural interpretation: at long horizons, the \textit{level} of layoff activity matters more than its \textit{composition}. A large wave of layoffs, regardless of sector, signals deteriorating labor market conditions that will eventually affect aggregate unemployment.
+
+\subsection{Robustness and Limitations}
+Several caveats apply to these results. First, the classification accuracy of 76.4\% introduces measurement error into the sectoral series. While aggregation mitigates this concern, some signal is inevitably lost. Second, the post-COVID sample is relatively short (2022--present), limiting the statistical power for detecting sectoral differences in the most recent period. Third, the forecasting exercise treats all WARN notices equally, ignoring potential heterogeneity in notice quality or compliance across states.
+
+Despite these limitations, the results provide suggestive evidence that sectoral disaggregation adds value for short-horizon forecasting. Future work with longer post-COVID samples and improved classification methods may sharpen these findings.
+
+These patterns suggest a hybrid utility for WARN data: use granular sectoral breakdowns for nowcasting and near-term adjustments (within 6 months), but rely on the robust aggregate signal for identifying longer-term cyclical turning points.
+
+\section{Conclusion} \label{sec:conclusion}
+This paper demonstrates that the predictive power of WARN Act data can be enhanced by accounting for the industry composition of layoffs. By applying cost-effective Large Language Models to a massive administrative dataset, I successfully classified decades of layoff notices, overcoming the ``missing data'' problem that has previously hindered sectoral analysis.
+
+The methodological contribution of this paper is twofold. First, I develop and validate an LLM-based classification pipeline that achieves 76.4\% accuracy on industry classification, at a cost of less than \$0.01 per 1,000 notices. This demonstrates the feasibility of using modern AI tools to enhance administrative microdata at scale. Second, I show how to integrate these classified data into a principled forecasting framework, combining Dynamic Factor Models for signal extraction with Vector Autoregressions for multi-step prediction.
+
+The empirical results confirm that while the aggregate volume of WARN notices is the primary driver of long-run forecasting gains (as found by \textcite{krolikowski2023forecasting}), industry-specific indicators provide complementary information that improves forecast accuracy in the short run. At horizons of 0--6 months, the sectoral model reduces RMSPE relative to the aggregate-only specification, suggesting that the composition of layoffs contains relevant information for near-term labor market dynamics. At longer horizons (12--24 months), the aggregate model dominates, indicating that the sheer volume of layoffs---regardless of sector---is the primary signal for identifying cyclical turning points.
+
+These findings have practical implications for policymakers and forecasters. For real-time monitoring and nowcasting, incorporating sectoral WARN data can sharpen short-term unemployment projections. For longer-term forecasting and recession prediction, the aggregate WARN factor remains the most robust indicator. A hybrid approach---using sectoral data for the near term and aggregate data for the long term---may offer the best of both worlds.
+
+Several avenues remain for future research:
+\begin{itemize}
+    \item \textbf{Finer Sectoral Disaggregation:} The Service-Providing super-sector is highly heterogeneous, encompassing everything from retail to healthcare to professional services. Further disaggregation might reveal that certain sub-sectors (e.g., retail vs. professional services) have distinct leading indicator properties.
+
+    \item \textbf{Geographic Variation:} Incorporating state-level or regional variation in sectoral composition could improve forecasts of local labor markets and help identify the geographic propagation of economic shocks.
+
+    \item \textbf{Improved Classification:} As LLMs continue to advance, classification accuracy will likely improve. Fine-tuning models on WARN-specific data, or incorporating additional context (e.g., company websites, news articles), could push accuracy above 90\%.
+
+    \item \textbf{Real-Time Implementation:} The pipeline developed here can be run in real time as new WARN notices are posted, enabling continuous updating of the sectoral indicators. Future work could evaluate the value of this real-time updating for policy applications.
+\end{itemize}
+
+As LLMs continue to improve in accuracy and decline in cost, the potential for turning unstructured administrative records into structured economic data will only grow. This paper provides a template for how such tools can be deployed to enhance traditional economic indicators, offering policymakers sharper tools for real-time labor market monitoring.
+
+\printbibliography
+
+\end{document}

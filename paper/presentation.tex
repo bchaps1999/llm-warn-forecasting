@@ -1,0 +1,207 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{moloch} % Use Moloch theme
+\setbeamercovered{transparent}
+
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+% Bibliography
+\usepackage[style=authoryear,backend=bibtex,maxbibnames=99]{biblatex}
+\addbibresource{references.bib}
+
+% Define path for images - pointing to results directory
+\graphicspath{{../results/}}
+
+\title{Industry Classification of WARN Notices}
+\subtitle{LLM-Enhanced Layoff Notices for Improved Unemployment Forecasting}
+\author{Brendan Chapuis}
+\institute{Econ 2460 - Brown University}
+\date{\today}
+
+\begin{document}
+
+% Title Slide
+\maketitle
+
+% Overview Slide
+\begin{frame}{Overview}
+    \textbf{Motivation}
+    \begin{itemize}
+        \item WARN Act (1988) requires 60-day advance notice of mass layoffs, making it a legally mandated \textbf{leading indicator} of labor market conditions.
+        \item \textcite{krolikowski2023forecasting} show aggregate WARN data improves unemployment forecasts by up to 10\%.
+        \item However, their analysis treats all layoffs equally—cannot identify industry-specific shocks, which may be important for forecasting.
+    \end{itemize}
+
+    \vspace{0.3cm} \pause
+    \textbf{Research Question}
+    \begin{itemize}
+        \item Can industry-disaggregated WARN indicators improve unemployment and employment forecasts beyond the aggregate WARN factor?
+    \end{itemize}
+\end{frame}
+
+% Data Slide
+\begin{frame}{Data}
+    \textbf{Data Source}
+    \begin{itemize}
+        \item $\sim$80,000 WARN notices from \textcite{arain2025warn} via LayoffData.com.
+        \item State-level data aggregated monthly, inconsistent industry classification.
+        \item \textbf{Approach for classification:} Use LLMs to generate labels based on notice text, validate using \textcite{krolikowski2023forecasting} hand-labeled dataset for 2019.
+        \item Use one subset of validation data to tune LLM prompts and select model, other subset to assess classification accuracy.
+    \end{itemize}
+
+    \vspace{0.3cm} \pause
+    \textbf{Industry Classification via LLM}
+    \begin{itemize}
+        \item Google Gemini 2.0 Flash Lite performed best on validation data.
+        \item \textbf{Overall accuracy: 76.4\%} across $\sim$20 NAICS sectors.
+        \item Prompt engineering: Bayesian reasoning with industry priors + pattern matching.
+        \item Cost-effective: $<\$0.01$ per 1,000 notices.
+    \end{itemize}
+\end{frame}
+
+% Validation Slide
+\begin{frame}{LLM Classification: Validation}
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.8\textheight,keepaspectratio]{explore/figures/combined_validation_metrics.png}
+\end{frame}
+
+% Data Aggregation Slide
+\begin{frame}{Aggregation Strategy}
+    \textbf{State-Sector Series Construction}
+    \begin{itemize}
+        \item Aggregate layoff counts by state, month, and NAICS sector.
+        \item Map NAICS classifications to CES sectors for consistency with BLS data.
+        \item Weight state-sector aggregates by CES employment shares.
+    \end{itemize}
+
+    \vspace{0.3cm} \pause
+    \textbf{Super-Sector Classification}
+    \begin{itemize}
+        \item \textbf{Goods-Producing}: Mining \& Logging, Construction, Manufacturing
+        \item \textbf{Services-Providing}: Trade/Transportation/Utilities, Information, Financial Activities, Professional \& Business Services, Education \& Health, Leisure \& Hospitality, Other Services
+    \end{itemize}
+
+    \vspace{0.3cm} \pause
+    \textbf{Focus on K\&L States}
+    \begin{itemize}
+        \item Following \textcite{krolikowski2023forecasting}, use 28 states with consistent reporting.
+    \end{itemize}
+\end{frame}
+
+% Top 3 Industries Slide
+\begin{frame}{Top 3 Industries by Layoff Volume}
+    \centering
+    \includegraphics[height=0.78\textheight]{explore/figures/industry_trends_top3_other.png}
+\end{frame}
+
+% Data Visualization Slide
+\begin{frame}{Sectoral Dynamics: Goods vs. Services}
+    \centering
+    \includegraphics[height=0.75\textheight]{explore/figures/supersector_trends.png}
+\end{frame}
+
+% Methodology: K&L Baseline
+\begin{frame}{Methodology: The K\&L (2023) Framework}
+    \textbf{1. Dynamic Factor Model (DFM)}
+    \begin{itemize}
+        \item Aggregates noisy state-level data into a single latent factor ($f_t$).
+        \item Handles ``ragged edges'' (states reporting at different speeds).
+    \end{itemize}
+
+    \pause
+    \textbf{2. The ``WARN Hat'' ($\hat{WARN}_t$)}
+    \begin{itemize}
+        \item K\&L found the raw factor was difficult to interpret.
+        \item Project the factor back into ``worker units'' to create the \textbf{Implied National Level}.
+        \item \textit{This variable ($\hat{WARN}_t$) is their best predictor.}
+    \end{itemize}
+\end{frame}
+
+% Methodology: Our Extension
+\begin{frame}{Methodology: Sectoral Extension}
+    Estimate Vector Autoregressions (VAR) with 2 lags ($p=2$), following K\&L (2023):
+    
+    $$ Y_t = c + A_1 Y_{t-1} + A_2 Y_{t-2} + \epsilon_t $$
+
+    \pause
+    The distinction lies in the \textbf{composition of the vector $Y_t$}:
+
+    \begin{itemize}
+        \item \textbf{Baseline (No WARN)}: 
+        $$ Y_t = [\Delta ur, \Delta emp, \text{flows}, \text{claims}]' $$
+        
+        \item \textbf{K\&L Model (Aggregate)}: 
+        $$ Y_t = [\text{Baseline}, \mathbf{\Delta \hat{WARN}}]' $$
+        
+        \item \textbf{New Extension (Sectoral)}: 
+        $$ Y_t = [\text{Baseline}, \Delta \hat{WARN}, \mathbf{\Delta Goods, \Delta Services}]' $$
+
+        \item \textbf{Additional Variation:} Also test new \textbf{Goods/Services} aggregate (sum across sectors) to replace WARN Hat.
+    \end{itemize}
+\end{frame}
+
+% Results Slide
+\begin{frame}{Results: Pseudo-Real-Time Forecasts}
+    \centering
+    \includegraphics[width=0.95\textwidth]{analysis/figures/model_comparison_full_sample.png}
+
+    \vspace{0.2cm} \pause
+    \begin{itemize}
+        \item WARN Hat outperforms all models at long horizons ($h = 12$ to $h = 24$) across all three outcomes.
+        \item Adding sectoral indicators (Goods/Services) to WARN Hat improves short-to-medium term forecasts ($h = 0$ to $h = 6$) for unemployment.
+    \end{itemize}
+\end{frame}
+
+% Results Interpretation Slide
+\begin{frame}{Interpreting the Results}
+    \textbf{Unemployment Rate (Left Two Panels)}
+    \begin{itemize}
+        \item WARN Hat + Goods/Services (orange) \textit{improves} upon WARN Hat alone at short-to-medium horizons ($h = 0$ to $h = 6$).
+        \item WARN Hat (blue) dominates at long horizons ($h = 12$ to $h = 24$), reducing RMSPE by 15-20\%.
+        \item WARN Aggregate (black) underperforms WARN Hat models.
+    \end{itemize}
+
+    \vspace{0.3cm} \pause
+    \textbf{Private Employment (Right Panel)}
+    \begin{itemize}
+        \item WARN Hat + Goods/Services shows modest gains at horizons $h = 2$ to $h = 4$.
+        \item WARN Hat alone is the clear winner at long horizons.
+    \end{itemize}
+\end{frame}
+
+% Current Period Forecast Slide
+\begin{frame}{Application: Current Period Forecast}
+    \centering
+    \includegraphics[width=0.95\textwidth]{analysis/figures/forecast_trajectory_2025-09-01.png}
+\end{frame}
+
+% Conclusion
+\begin{frame}{Conclusion}
+    \textbf{Answer to Research Question}
+    \begin{itemize}
+        \item Industry-disaggregated WARN indicators \textit{do} improve short-to-medium term unemployment forecasts ($h = 0$ to $h = 6$).
+        \item However, WARN Hat remains superior at long horizons ($h = 12$ to $h = 24$) across all outcomes.
+    \end{itemize}
+
+    \vspace{0.15cm} \pause
+    \textbf{Broader Context}
+    \begin{itemize}
+        \item Demonstrates potential of LLMs for enriching messy administrative data at scale, yielding real benefits for forecasting and other analyses.
+    \end{itemize}
+
+    \vspace{0.15cm} \pause
+    \textbf{Next Steps}
+    \begin{itemize}
+        \item Test alternative aggregation methods and specifications.
+        \item Augment LLM classification with search results to improve accuracy.
+    \end{itemize}
+\end{frame}
+
+% References (not counted in slide total)
+\begin{frame}[allowframebreaks]{References}
+    \printbibliography[heading=none]
+\end{frame}
+
+\end{document}

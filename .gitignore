@@ -3,7 +3,6 @@
 venv
 .Rhistory
 warn.Rproj
-paper
 literature
 __pycache__
 data/

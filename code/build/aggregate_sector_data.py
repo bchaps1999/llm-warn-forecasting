@@ -17,6 +17,19 @@ OUTPUT_DIR = os.path.join(PROJECT_ROOT, "results/build/aggregate")
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
+# K&L (2023) use 28 states in their DFM estimation
+KL_STATES = [
+    # Northeast
+    'Connecticut', 'New Jersey', 'New York', 'Pennsylvania',
+    # Midwest
+    'Iowa', 'Illinois', 'Indiana', 'Kansas', 'Michigan', 'Minnesota', 'Missouri', 'Ohio', 'Wisconsin',
+    # South
+    'Alabama', 'Florida', 'Louisiana', 'Maryland', 'Mississippi', 'North Carolina',
+    'South Carolina', 'Tennessee', 'Texas', 'Virginia',
+    # West
+    'Arizona', 'California', 'Colorado', 'Oregon', 'Washington'
+]
+
 # State Mapping
 US_STATE_ABBREV = {
     'Alabama': 'AL', 'Alaska': 'AK', 'Arizona': 'AZ', 'Arkansas': 'AR', 'California': 'CA',
@@ -64,6 +77,33 @@ def get_ces_sector_from_label(naics_label):
     else:
         return "Unclassified"
 
+# Super-Sector Definitions
+GOODS_SECTORS = [
+    "Mining and Logging",
+    "Construction",
+    "Manufacturing"
+]
+
+SERVICES_SECTORS = [
+    "Trade, Transportation, and Utilities",
+    "Information",
+    "Financial Activities",
+    "Professional and Business Services",
+    "Private Education and Health Services",
+    "Leisure and Hospitality",
+    "Other Services",
+    "Government"
+]
+
+def get_supersector(sector):
+    """Map CES sector to Super-Sector."""
+    if sector in GOODS_SECTORS:
+        return "Goods"
+    elif sector in SERVICES_SECTORS:
+        return "Services"
+    else:
+        return "Other"
+
 
 
 def main():
@@ -71,9 +111,16 @@ def main():
     
     # Load state-sector-month aggregates
     warn_state_sector = pd.read_csv(os.path.join(OUTPUT_DIR, "warn_state_sector_month.csv"))
-    
+
+    # Filter to K&L 28 states
+    initial_count = len(warn_state_sector)
+    warn_state_sector = warn_state_sector[warn_state_sector['state'].isin(KL_STATES)]
+    filtered_count = len(warn_state_sector)
+    print(f"Filtered to K&L 28 states: {initial_count} -> {filtered_count} rows ({initial_count - filtered_count} excluded)")
+
     # Load active windows
     state_windows = pd.read_csv(os.path.join(OUTPUT_DIR, "state_active_windows.csv"))
+    state_windows = state_windows[state_windows['state'].isin(KL_STATES)]
     
     # Load CES data
     ces_df = pd.read_csv(os.path.join(CLEAN_DATA_DIR, "ces_data.csv"))
@@ -179,20 +226,94 @@ def main():
     warn_sector_month = warn_sector_month.rename(columns={'ces_sector': 'sector'})
     warn_sector_month = warn_sector_month.drop(columns=['sector_y'], errors='ignore') # Drop duplicate sector col if exists
     
-    # Filter by Minimum Active States
+    # Filter by Minimum Active States (>= 5)
     print("Filtering by minimum active states (>= 5)...")
     # Calculate active states per month
     active_states_per_month = warn_state_sector.groupby('month')['state'].nunique().reset_index()
     active_states_per_month.columns = ['month', 'n_active_states']
     
-    # Filter sector data
+    # Filter sector data (National)
     warn_sector_month = warn_sector_month.merge(active_states_per_month, on='month', how='left')
-    warn_sector_month = warn_sector_month[warn_sector_month['n_active_states'] >= 10]
+    warn_sector_month = warn_sector_month[warn_sector_month['n_active_states'] >= 5]
+
+    # Filter state-sector data (for State Super-Sector Aggregates)
+    warn_state_sector = warn_state_sector.merge(active_states_per_month, on='month', how='left')
+    warn_state_sector = warn_state_sector[warn_state_sector['n_active_states'] >= 5]
     
     # Export
     print("Exporting data...")
     
     warn_sector_month.to_csv(os.path.join(OUTPUT_DIR, "warn_sector_month.csv"), index=False)
+    
+    print("Success!")
+
+    # 6. Calculate Super-Sector Aggregates
+    print("Calculating Super-Sector aggregates...")
+    
+    # Add super-sector column
+    warn_sector_month['supersector'] = warn_sector_month['sector'].apply(get_supersector)
+    
+    # Filter out 'Other'
+    warn_supersector = warn_sector_month[warn_sector_month['supersector'] != 'Other'].copy()
+    
+    # Aggregate to Super-Sector-Month
+    # We need to re-aggregate observed values and national employment
+    # National employment for super-sector is sum of sector national employments
+    
+    warn_supersector_month = warn_supersector.groupby(['month', 'supersector']).agg(
+        observed_layoffs=('observed_layoffs', 'sum'),
+        observed_employment=('observed_employment', 'sum'),
+        notice_count=('notice_count', 'sum'),
+        national_employment=('national_employment', 'sum'),
+        # n_active_states is same for all sectors in a month, so mean/min/max works
+        n_active_states=('n_active_states', 'max') 
+    ).reset_index()
+    
+    # Calculate rates and implied layoffs for super-sectors
+    warn_supersector_month['layoff_rate_per_1k'] = np.where(
+        warn_supersector_month['observed_employment'] > 0,
+        (warn_supersector_month['observed_layoffs'] / warn_supersector_month['observed_employment']) * 1000,
+        0
+    )
+    
+    warn_supersector_month['implied_national_layoffs'] = np.where(
+        warn_supersector_month['observed_employment'] > 0,
+        (warn_supersector_month['observed_layoffs'] / warn_supersector_month['observed_employment']) * warn_supersector_month['national_employment'],
+        warn_supersector_month['observed_layoffs']
+    )
+    
+    # Export National Super-Sector Data
+    print("Exporting national super-sector data...")
+    warn_supersector_month.to_csv(os.path.join(OUTPUT_DIR, "warn_supersector_month.csv"), index=False)
+    
+    # 7. Calculate State-Super-Sector Aggregates (for DFM)
+    print("Calculating State-Super-Sector aggregates...")
+    
+    # We need to aggregate by month, state, and supersector
+    # Join with CES data again? Or just aggregate warn_state_sector?
+    # warn_state_sector has 'sector' and 'state'.
+    # We need to map 'sector' to 'supersector'.
+    
+    warn_state_sector['supersector'] = warn_state_sector['sector'].apply(get_supersector)
+    warn_state_super = warn_state_sector[warn_state_sector['supersector'] != 'Other'].copy()
+    
+    warn_state_super_month = warn_state_super.groupby(['month', 'state', 'supersector']).agg(
+        observed_layoffs=('layoffs_announced', 'sum'),
+        notice_count=('notice_count', 'sum')
+    ).reset_index()
+    
+    # We don't necessarily need employment for the DFM factor estimation (it uses log layoffs),
+    # but it's good to have. But getting state-sector employment and summing it up is a bit more work
+    # because we need the CES data at state-sector level.
+    # We have 'warn_ces' dataframe earlier which has state-sector employment.
+    
+    # Let's use warn_ces if possible, but it was merged and processed.
+    # Let's just stick to layoffs for now as that's what DFM uses (log(layoffs)).
+    # Wait, DFM uses SA series. SA uses raw values.
+    
+    # Export State Super-Sector Data
+    print("Exporting state super-sector data...")
+    warn_state_super_month.to_csv(os.path.join(OUTPUT_DIR, "warn_state_supersector_month.csv"), index=False)
     
     print("Success!")
 

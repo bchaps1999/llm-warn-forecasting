@@ -10,6 +10,13 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 from scipy import stats
+import warnings
+
+# Suppress warnings
+warnings.filterwarnings('ignore', category=RuntimeWarning)
+warnings.filterwarnings('ignore', message='Degrees of freedom')
+warnings.filterwarnings('ignore', message='divide by zero')
+warnings.filterwarnings('ignore', message='invalid value encountered')
 
 # Set style
 sns.set_style("whitegrid")
@@ -142,23 +149,19 @@ def bootstrap_ci(actual, pred_model, pred_base, n_boot=1000, block_size=12):
 def calculate_metrics(errors_df, sample_name, date_filter_mask):
     """Calculate RMSPE, P-values, and CIs for a given sample."""
     sample_df = errors_df[date_filter_mask].copy()
-    print(f"DEBUG: {sample_name} - Rows: {len(sample_df)}")
-    if not sample_df.empty:
-        print(f"DEBUG: {sample_name} - Date Range: {sample_df['target_date'].min()} to {sample_df['target_date'].max()}")
-    
+
     # Get unique horizons and models
     horizons = sorted(sample_df['horizon'].unique())
     models = sample_df['model'].unique()
-    
+
     results = []
-    
+
     for h in horizons:
         df_h = sample_df[sample_df['horizon'] == h]
-        
+
         # Get Baseline errors for this horizon
         base_df = df_h[df_h['model'] == 'Baseline']
         if base_df.empty:
-            print(f"DEBUG: No Baseline for horizon {h}")
             continue
             
         # We need to ensure alignment by target_date
@@ -179,27 +182,24 @@ def calculate_metrics(errors_df, sample_name, date_filter_mask):
             
             # Baseline data
             if 'Baseline' not in pivoted[err_col].columns:
-                print(f"DEBUG: Baseline missing in pivoted columns for {metric_name} at h={h}")
                 continue
-                
+
             e_base = pivoted[err_col]['Baseline'].dropna()
             # Common index for all models
             common_idx = e_base.index
-            
+
             # Calculate Baseline RMSPE
             rmspe_base = np.sqrt(np.mean(e_base**2))
-            
+
             for m in models:
                 if m not in pivoted[err_col].columns:
-                    # print(f"DEBUG: Model {m} not in columns for {metric_name} at h={h}")
                     continue
-                
+
                 e_model = pivoted[err_col][m].reindex(common_idx).dropna()
                 # Intersect indices
                 idx = e_base.index.intersection(e_model.index)
-                
+
                 if len(idx) < 2: # Minimum sample size check
-                    # print(f"DEBUG: Insufficient sample size for {m} at h={h} (n={len(idx)})")
                     continue
                     
                 e_b = e_base.loc[idx]
@@ -251,13 +251,11 @@ def calculate_metrics(errors_df, sample_name, date_filter_mask):
 
 def create_comparison_plot(metrics_df, title, subtitle, filename):
     """Create and save comparison plot (Relative RMSPE) with CIs."""
-    print(f"DEBUG: metrics_df columns: {metrics_df.columns}")
     if metrics_df.empty:
-        print("DEBUG: metrics_df is empty!")
         return
-        
-    # Filter out Baseline AND WARN_factor from plotting
-    plot_data = metrics_df[~metrics_df['model'].isin(['Baseline', 'WARN_factor'])].copy()
+
+    # Filter out Baseline from plotting (it's the reference line)
+    plot_data = metrics_df[~metrics_df['model'].isin(['Baseline'])].copy()
     
     plot_data['metric_label'] = plot_data['metric'].map({
         'RMSPE_UR': 'Unemployment Rate (SSUR)',
@@ -267,57 +265,69 @@ def create_comparison_plot(metrics_df, title, subtitle, filename):
     
     # Format Model Names
     model_label_map = {
+        "WARN_factor": "WARN Factor",
+        "WARN_factor_goods": "WARN Factor (Goods)",
         "WARN_hat": "WARN Hat",
-        "WARN_hat_sectors": "WARN Hat + Sectors",
-        "WARN_hat_goods_services": "WARN Hat + Goods/Services",
+        "WARN_hat_goods": "WARN Hat (Goods)",
+        "WARN_hat_plus_goods": "WARN Hat + Goods",
+        "WARN_hat_services": "WARN Hat (Services)",
         "WARN_agg": "WARN Aggregate",
-        "WARN_agg_sectors": "WARN Aggregate + Sectors",
-        "WARN_agg_goods_services": "WARN Aggregate + Goods/Services"
+        "Goods_Services": "Goods/Services (Agg)",
+        "WARN_hat_plus_goods_services": "WARN Hat + G/S (Agg)",
+        "WARN_agg_goods_services": "WARN Agg + Goods/Services",
+        "WARN_hat_goods_services": "WARN Hat + Goods/Services"
     }
 
     plot_data['model_name'] = plot_data['model'].map(model_label_map)
 
-    # Define Color Palette (Colorblind Friendly)
+    # Drop any models not in our label map (keeps only the models we want to plot)
+    plot_data = plot_data.dropna(subset=['model_name'])
+
+    # Define Color Palette (Colorblind Friendly - using distinct colors)
     custom_palette = {
-        "WARN Hat": "#56B4E9",                      # Sky Blue
-        "WARN Hat + Sectors": "#0072B2",            # Blue
-        "WARN Hat + Goods/Services": "#009E73",     # Green
-        "WARN Aggregate": "#E69F00",                # Orange
-        "WARN Aggregate + Sectors": "#D55E00",      # Vermilion
-        "WARN Aggregate + Goods/Services": "#CC79A7" # Purple
+        "WARN Factor": "#E69F00",                   # Orange
+        "WARN Factor (Goods)": "#D55E00",           # Vermilion
+        "WARN Hat": "#0072B2",                      # Blue (was sky blue, now darker for contrast)
+        "WARN Hat (Goods)": "#D55E00",              # Vermilion
+        "WARN Hat + Goods": "#CC79A7",              # Reddish Purple
+        "WARN Hat (Services)": "#CC79A7",           # Reddish Purple
+        "WARN Aggregate": "#000000",                # Black (was dark blue, now black for clarity)
+        "Goods/Services (Agg)": "#009E73",          # Green
+        "WARN Hat + G/S (Agg)": "#E69F00",          # Orange
+        "WARN Agg + Goods/Services": "#F0E442",     # Yellow
+        "Goods/Services": "#009E73",                # Green
+        "WARN Hat + Goods/Services": "#E69F00"      # Orange
     }
 
     # Order models
-    model_order = [model_label_map[m] for m in ["WARN_hat", "WARN_hat_sectors", "WARN_hat_goods_services", "WARN_agg", "WARN_agg_sectors", "WARN_agg_goods_services"] if m in model_label_map]
+    model_order = [model_label_map[m] for m in [
+        "WARN_hat", "WARN_hat_plus_goods_services", "WARN_agg", "Goods_Services"
+    ] if m in model_label_map]
     plot_data['model_name'] = pd.Categorical(plot_data['model_name'], categories=model_order, ordered=True)
     
     # Plot
-    g = sns.relplot(
-        data=plot_data, kind="line",
-        x="horizon", y="rmspe", hue="model_name", col="metric_label",
-        palette=custom_palette, height=5, aspect=1.2, 
-        marker='o', markersize=8, linewidth=2.5,
-        facet_kws={'sharey': False}
-    )
+    with sns.axes_style("whitegrid", {"grid.linestyle": ":", "axes.edgecolor": "0.3"}):
+        g = sns.relplot(
+            data=plot_data, kind="line",
+            x="horizon", y="rmspe", hue="model_name", col="metric_label",
+            palette=custom_palette, height=5, aspect=1.2, 
+            marker='o', markersize=9, linewidth=3,
+            facet_kws={'sharey': False, 'legend_out': False}
+        )
     
     # Add Confidence Intervals (Shading)
     # Iterate over axes and models to add fill_between
-    # We need to map metric_label to axes
     axes = g.axes.flat
-    metric_labels = plot_data['metric_label'].unique()
-    # Ensure order matches columns
-    # relplot columns are sorted by the col variable usually?
-    # Let's check the titles or data in axes
     
-    # Better way: iterate over the FacetGrid
-    for ax_idx, ax in enumerate(axes):
+    for ax in axes:
         # Get the title to identify the metric
-        # seaborn sets title as "metric_label = ..." or just value if set_titles used
-        # We used set_titles("{col_name}") so title is the metric label
         title = ax.get_title()
+        # Clean title if it still has "metric_label =" (seaborn sometimes keeps it)
+        clean_title = title.replace("metric_label = ", "")
+        ax.set_title(clean_title, fontsize=14, fontweight='bold', pad=15)
         
         # Filter data for this metric
-        subset = plot_data[plot_data['metric_label'] == title]
+        subset = plot_data[plot_data['metric_label'] == clean_title]
         
         for model_name in model_order:
             model_subset = subset[subset['model_name'] == model_name]
@@ -333,27 +343,51 @@ def create_comparison_plot(metrics_df, title, subtitle, filename):
                 model_subset['ci_lower'],
                 model_subset['ci_upper'],
                 color=custom_palette[model_name],
-                alpha=0.2
+                alpha=0.15
             )
+            
+        # Add reference line
+        ax.axhline(1.0, color='black', linestyle='--', linewidth=1.5, alpha=0.7)
+        
+        # Customize ticks
+        ax.tick_params(axis='both', which='major', labelsize=12)
+        ax.grid(True, linestyle=':', alpha=0.6)
+
+    # Clean up titles (already done in loop, but ensure seaborn doesn't overwrite)
+    # g.set_titles("{col_name}") 
     
-    # Clean up titles
-    g.set_titles("{col_name}")
+    g.fig.suptitle(f"{subtitle}", y=1.08, fontsize=18, fontweight='bold')
+    g.set_axis_labels("Forecast Horizon (Months)", "Relative RMSPE (Ratio to Baseline)", fontsize=14)
     
-    # Add reference line at 1.0
-    for ax in g.axes.flat:
-        ax.axhline(1.0, color='k', linestyle='--', linewidth=1)
-    
-    g.fig.suptitle(f"{title}\n{subtitle}", y=1.05, fontsize=16, fontweight='bold')
-    g.set_axis_labels("Forecast Horizon (Months)", "Relative RMSPE (Ratio to Baseline)")
-    g._legend.set_title("Model")
-    
-    # Move legend to bottom
-    sns.move_legend(g, "lower center", bbox_to_anchor=(0.5, -0.15), ncol=4, title=None, frameon=False)
-    g.fig.subplots_adjust(bottom=0.2) # Make room for legend
-    
+    # Legend
+    # Remove default legend and create a custom one at the bottom
+    if g._legend:
+        g._legend.remove()
+        
+    handles, labels = axes[0].get_legend_handles_labels()
+    # Filter handles/labels to match model_order
+    ordered_handles = []
+    ordered_labels = []
+    for model_name in model_order:
+        if model_name in labels:
+            idx = labels.index(model_name)
+            ordered_handles.append(handles[idx])
+            ordered_labels.append(model_name)
+            
+    g.fig.legend(ordered_handles, ordered_labels, loc='lower center', bbox_to_anchor=(0.5, -0.15),
+                 ncol=4, frameon=False, fontsize=13, title_fontsize=14)
+
+    # Add caption below legend
+    g.fig.text(0.5, -0.22,
+               'RMSPE ratios relative to AR baseline. Values < 1.0 indicate outperformance.',
+               ha='center', fontsize=11, style='italic', color='#333333')
+
+    g.fig.subplots_adjust(bottom=0.25, top=0.85, wspace=0.15) # Make room for legend, caption, and title
+
     output_path = os.path.join(OUTPUT_DIR, filename)
     g.savefig(output_path, bbox_inches='tight')
-    print(f"Saved {output_path}")
+    g.savefig(output_path.replace(".pdf", ".png"), bbox_inches='tight', dpi=300)
+    print(f"Saved {output_path} and PNG")
     plt.close()
 
 def save_relative_rmspe_table(metrics_df, filename):
@@ -408,8 +442,7 @@ def save_relative_rmspe_table(metrics_df, filename):
     all_ratios = pd.concat([ratios_a, ratios_b, ratios_c])
     
     # Reorder columns if needed (to match model_order)
-    model_order = ["Baseline", "WARN_factor", "WARN_hat", "WARN_hat_sectors", "WARN_hat_goods_services",
-                   "WARN_agg", "WARN_agg_sectors", "WARN_agg_goods_services"]
+    model_order = ["Baseline", "WARN_hat", "WARN_hat_plus_goods_services", "WARN_agg", "Goods_Services"]
     # Filter cols that exist
     cols = [c for c in model_order if c in all_ratios.columns] + ['Panel']
     all_ratios = all_ratios[cols]
@@ -422,62 +455,37 @@ def main():
     if not os.path.exists(ERRORS_FILE):
         print("Forecast errors file not found. Run forecasting exercise first.")
         return
-        
+
     print("Loading forecast errors...")
     errors_df = pd.read_csv(ERRORS_FILE)
-    errors_df['origin_date'] = pd.to_datetime(errors_df['origin_date'])
-    errors_df['target_date'] = pd.to_datetime(errors_df['target_date'])
-    
-    # 1. K&L Sample (2008-2019) - Primary comparison, matches K&L paper
-    print("Generating K&L Sample plot...")
-    mask_kl = (errors_df['target_date'] >= '2008-01-01') & (errors_df['target_date'] <= '2019-12-01')
-    metrics_kl = calculate_metrics(errors_df, "K&L Sample", mask_kl)
+    errors_df['origin_date'] = pd.to_datetime(errors_df['origin_date'], format='mixed')
+    errors_df['target_date'] = pd.to_datetime(errors_df['target_date'], format='mixed')
 
-    create_comparison_plot(
-        metrics_kl,
-        "Forecast Accuracy Comparison (RMSPE)",
-        "K&L Sample: 2008-2019 (pre-COVID)",
-        "model_comparison_kl_sample.pdf"
-    )
-
-    # Save Table 4 Replication for K&L Sample
-    save_relative_rmspe_table(metrics_kl, "table4_replication_kl_sample.csv")
-
-    # 2. Post-COVID Sample (2022+)
-    print("Generating Post-COVID Sample plot...")
-    mask_post = (errors_df['target_date'] >= '2022-01-01')
-    metrics_post = calculate_metrics(errors_df, "Post-COVID Sample", mask_post)
-
-    create_comparison_plot(
-        metrics_post,
-        "Forecast Accuracy Comparison (RMSPE)",
-        "Post-COVID Sample: 2022-Present",
-        "model_comparison_post_covid.pdf"
-    )
-
-    # 3. Combined Sample (excluding COVID period 2020-2021)
-    print("Generating Combined Sample (ex COVID) plot...")
+    # Full Sample: 2008-2019 + 2022-2023 (excluding COVID period 2020-2021)
+    print("Generating full sample plot (2008-2019 + 2022-2023)...")
     # Exclude 2020-2021 from both origins and targets for consistency
-    mask_combined = (
+    mask_full = (
         (errors_df['target_date'] >= '2008-01-01') &
         (errors_df['target_date'].dt.year != 2020) &
         (errors_df['target_date'].dt.year != 2021) &
         (errors_df['origin_date'].dt.year != 2020) &
         (errors_df['origin_date'].dt.year != 2021)
     )
-    metrics_combined = calculate_metrics(errors_df, "Combined (ex COVID)", mask_combined)
+    metrics_full = calculate_metrics(errors_df, "Full Sample", mask_full)
 
     create_comparison_plot(
-        metrics_combined,
+        metrics_full,
         "Forecast Accuracy Comparison (RMSPE)",
-        "Combined Sample: 2008-2019 + 2022-Present (excluding COVID)",
-        "model_comparison_combined.pdf"
+        "Full Sample: 2008-2019 + 2022-2023 (excluding COVID)",
+        "model_comparison_full_sample.pdf"
     )
 
-    # Save combined metrics
-    all_metrics = pd.concat([metrics_kl, metrics_post, metrics_combined], ignore_index=True)
-    all_metrics.to_csv(os.path.join(OUTPUT_DIR, "model_metrics_by_sample.csv"), index=False)
-    print("Saved combined metrics.")
+    # Save Table 4 Replication
+    save_relative_rmspe_table(metrics_full, "table4_replication_full_sample.csv")
+
+    # Save metrics
+    metrics_full.to_csv(os.path.join(OUTPUT_DIR, "model_metrics_by_sample.csv"), index=False)
+    print("Saved metrics.")
 
 if __name__ == '__main__':
     main()

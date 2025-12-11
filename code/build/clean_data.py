@@ -160,7 +160,14 @@ def main():
     mask_start = (df_raw['start_effective_date'].isnull()) | (df_raw['start_effective_date'].dt.year >= 1990)
     mask_end = (df_raw['end_effective_date'].isnull()) | (df_raw['end_effective_date'].dt.year <= 2030)
     
-    df = df_raw[mask_start & mask_end].copy()
+    # Filter out future received dates
+    # Use current time for "today"
+    now = pd.Timestamp.now()
+    mask_received = (df_raw['warn_received_date'].isnull()) | (df_raw['warn_received_date'] <= now)
+    
+    df = df_raw[mask_start & mask_end & mask_received].copy()
+    
+    print(f"Filtered out {(~mask_received).sum()} future notices.")
     
     print("Identifying temporary layoffs and updates...")
     # Sort

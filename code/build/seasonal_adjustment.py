@@ -6,6 +6,7 @@ Replaces code/build/03_aggregate/03_seasonal_adjustment.R
 
 import os
 import sys
+import argparse
 import pandas as pd
 import numpy as np
 
@@ -68,7 +69,9 @@ def run_sa(df, id_col, value_col, series_type):
         
         try:
             # SA Parameters
-            nloop = 5000 # Increased to 5000 to allow convergence
+            # SA Parameters
+            nloop = 5000
+            thresh_sa = 1e-3
             thresh_sa = 1e-3
             
             # sa_func returns the seasonally adjusted series (back-transformed)
@@ -100,45 +103,105 @@ def run_sa(df, id_col, value_col, series_type):
         return pd.DataFrame()
 
 def main():
+    parser = argparse.ArgumentParser(description="Run Seasonal Adjustment on WARN data.")
+    parser.add_argument("--mode", choices=['all', 'state', 'sector', 'supersector'], default='all', help="Which series to adjust")
+    args = parser.parse_args()
+    
     print("Loading data...")
     
-    # Load State Data
-    state_path = os.path.join(INPUT_DIR, "warn_state_month.csv")
-    if os.path.exists(state_path):
-        state_df = pd.read_csv(state_path)
-        state_df['month'] = pd.to_datetime(state_df['month'])
+    results_list = []
+    
+    # 1. State Data
+    if args.mode in ['all', 'state']:
+        state_path = os.path.join(INPUT_DIR, "warn_state_month.csv")
+        if os.path.exists(state_path):
+            state_df = pd.read_csv(state_path)
+            state_df['month'] = pd.to_datetime(state_df['month'])
+            
+            print("Processing State data...")
+            
+            # Filter by Minimum Active States (>= 5) to match other series
+            active_counts = state_df.groupby('month')['state'].nunique()
+            valid_months = active_counts[active_counts >= 5].index
+            if not valid_months.empty:
+                start_date = valid_months.min()
+                print(f"  Filtering state data to start from {start_date.date()} (>= 5 active states)")
+                state_df = state_df[state_df['month'] >= start_date]
+            
+            print("Running State SA...")
+            state_sa = run_sa(state_df, 'state', 'layoffs_announced', 'State')
+            results_list.append(state_sa)
         
-        print("Processing State data (Skipping SA)...")
-        # We skip SA for states in the build pipeline as it's done in the forecasting pipeline.
-        # We just need the raw data passed through for counting active states in national_aggregate.py
-        state_sa = state_df.copy()
-        state_sa['value_raw'] = state_df['layoffs_announced']
-        state_sa['value_sa'] = np.nan # No SA value
-        state_sa['series_type'] = 'State'
-        state_sa['series_id'] = state_df['state']
-        state_sa = state_sa.rename(columns={'month': 'date'})
-        state_sa = state_sa[['series_type', 'series_id', 'date', 'value_raw', 'value_sa']]
-        
-    # Load Sector Data
-    sector_path = os.path.join(INPUT_DIR, "warn_sector_month.csv")
-    if os.path.exists(sector_path):
-        sector_df = pd.read_csv(sector_path)
-        sector_df['month'] = pd.to_datetime(sector_df['month'])
-        
-        print("Running Sector SA...")
-        # Use implied_national_layoffs for sectors
-        sector_sa = run_sa(sector_df, 'sector', 'implied_national_layoffs', 'Sector')
-    else:
-        sector_sa = pd.DataFrame()
-        
+    # 2. Sector Data
+    if args.mode in ['all', 'sector']:
+        sector_path = os.path.join(INPUT_DIR, "warn_sector_month.csv")
+        if os.path.exists(sector_path):
+            sector_df = pd.read_csv(sector_path)
+            sector_df['month'] = pd.to_datetime(sector_df['month'])
+            
+            print("Running Sector SA...")
+            sector_sa = run_sa(sector_df, 'sector', 'implied_national_layoffs', 'Sector')
+            results_list.append(sector_sa)
+            
+    # 3. Super-Sector Data (National)
+    if args.mode in ['all', 'supersector']:
+        super_path = os.path.join(INPUT_DIR, "warn_supersector_month.csv")
+        if os.path.exists(super_path):
+            super_df = pd.read_csv(super_path)
+            super_df['month'] = pd.to_datetime(super_df['month'])
+            
+            print("Running National Super-Sector SA...")
+            super_sa = run_sa(super_df, 'supersector', 'implied_national_layoffs', 'SuperSector_National')
+            results_list.append(super_sa)
+        else:
+            print(f"Warning: {super_path} not found.")
+
+    # 4. State-Super-Sector Data (for DFM)
+    if args.mode in ['all', 'supersector']:
+        state_super_path = os.path.join(INPUT_DIR, "warn_state_supersector_month.csv")
+        if os.path.exists(state_super_path):
+            state_super_df = pd.read_csv(state_super_path)
+            state_super_df['month'] = pd.to_datetime(state_super_df['month'])
+            
+            # Create composite ID
+            state_super_df['id'] = state_super_df['supersector'] + "_" + state_super_df['state']
+            
+            print("Running State Super-Sector SA...")
+            # Use observed_layoffs as we don't have implied national for state-level
+            state_super_sa = run_sa(state_super_df, 'id', 'observed_layoffs', 'SuperSector_State')
+            results_list.append(state_super_sa)
+        else:
+            print(f"Warning: {state_super_path} not found.")
+
     # Combine
-    final_df = pd.concat([state_sa, sector_sa], ignore_index=True)
-    
-    # Export
-    output_path = os.path.join(OUTPUT_DIR, "warn_sa_series.csv")
-    final_df.to_csv(output_path, index=False)
-    
-    print(f"Saved {len(final_df)} SA records to {output_path}")
+    if results_list:
+        final_df = pd.concat(results_list, ignore_index=True)
+        
+        # If running in specific mode, we might want to append to existing file or overwrite?
+        # For simplicity, if 'all', we overwrite. If specific, we load existing and update/append.
+        # But the requirement says "modify the SA script to do both the state and sectors series when run independently".
+        # Let's just overwrite for now or append if careful. 
+        # Actually, safest is to read existing if not 'all', filter out what we are updating, and concat.
+        
+        output_path = os.path.join(OUTPUT_DIR, "warn_sa_series.csv")
+        
+        if args.mode != 'all' and os.path.exists(output_path):
+            print(f"Updating existing results in {output_path}...")
+            existing_df = pd.read_csv(output_path)
+            
+            # Remove existing entries for the types we just processed
+            types_processed = []
+            if args.mode == 'state': types_processed = ['State']
+            if args.mode == 'sector': types_processed = ['Sector']
+            if args.mode == 'supersector': types_processed = ['SuperSector_National', 'SuperSector_State']
+            
+            existing_df = existing_df[~existing_df['series_type'].isin(types_processed)]
+            final_df = pd.concat([existing_df, final_df], ignore_index=True)
+        
+        final_df.to_csv(output_path, index=False)
+        print(f"Saved {len(final_df)} SA records to {output_path}")
+    else:
+        print("No data processed.")
 
 if __name__ == '__main__':
     main()
