@@ -148,7 +148,7 @@ def load_macro_data(start_date):
     
     return df.dropna()
 
-def seasonal_adjust_series(series_data, name="Series", nloop=20000, thresh=1e-3):
+def seasonal_adjust_series(series_data, name="Series", nloop=10000, thresh=1e-3):
     # series_data: numpy array (T, 1)
     # Returns: sa_data (T, 1)
     
@@ -850,10 +850,11 @@ def main():
 
     # Parallel Execution
     print(f"Starting forecasts for {len(eval_dates)} vintages using parallel execution...")
-    
+
     total_vintages = len(eval_dates)
-    # Use n_jobs=-2 to use all CPUs except one, to prevent overheating/lag
-    results_lists = Parallel(n_jobs=-2, verbose=0)(
+    # Use n_jobs=4 to balance performance and resource usage
+    # This leaves plenty of CPU headroom to prevent system overload
+    results_lists = Parallel(n_jobs=4, verbose=0)(
         delayed(process_vintage)(
             curr_date, df_state, df_sector, df_state_sector, df_macro, horizons, models, i+1, total_vintages, args.test_mode
         ) for i, curr_date in enumerate(eval_dates)

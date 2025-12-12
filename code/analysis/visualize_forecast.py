@@ -2,6 +2,7 @@
 """
 Visualize Forecast Trajectories
 Plots history and forecast for Baseline, WARN Hat, and WARN Hat + Goods/Services.
+Fixed vintage: December 2024 (h=0), showing all available real data during forecast period.
 """
 
 import os
@@ -10,21 +11,17 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
-import argparse
-import subprocess
 from datetime import datetime
 from dateutil.relativedelta import relativedelta
-
-# Add path to load_macro_data
-# current_dir = os.path.dirname(os.path.abspath(__file__))
-# sys.path.append(current_dir)
-# from forecasting_exercise import load_macro_data
 
 # Configuration
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../'))
 ERRORS_FILE = os.path.join(PROJECT_ROOT, "results/analysis/forecasts/forecast_errors.csv")
 OUTPUT_DIR = os.path.join(PROJECT_ROOT, "results/analysis/figures")
 os.makedirs(OUTPUT_DIR, exist_ok=True)
+
+# Fixed vintage for this script
+VINTAGE_DATE = pd.Timestamp("2024-12-01")
 
 def get_history_from_errors(df_errors, end_date, months=12):
     """
@@ -80,95 +77,42 @@ def calculate_rmspe(df_errors):
     
     return quantiles
 
-def run_forecasting_for_vintage(vintage_date):
-    """
-    Run the forecasting exercise for a specific vintage.
-    """
-    print(f"Running forecasting exercise for {vintage_date.date()}...")
-    script_path = os.path.join(os.path.dirname(PROJECT_ROOT), "warn/code/analysis/forecasting_exercise.py")
-    
-    # Use the same python interpreter as the current process
-    python_executable = sys.executable
-    
-    cmd = [python_executable, script_path, "--only_vintage", str(vintage_date.date())]
-    
-    try:
-        subprocess.check_call(cmd)
-        print("Forecasting completed successfully.")
-        return True
-    except subprocess.CalledProcessError as e:
-        print(f"Error running forecasting script: {e}")
-        return False
-
-def plot_forecast_trajectories(vintage_date=None, auto_run=False):
+def plot_forecast_trajectories():
     print("Loading forecast errors...")
     try:
         df_errors = pd.read_csv(ERRORS_FILE)
         df_errors['origin_date'] = pd.to_datetime(df_errors['origin_date'], format='mixed')
         df_errors['target_date'] = pd.to_datetime(df_errors['target_date'], format='mixed')
     except FileNotFoundError:
-        df_errors = pd.DataFrame(columns=['origin_date', 'target_date', 'model', 'horizon', 'pred_ur', 'pred_d_uspriv', 'act_ur', 'act_uspriv'])
-        print(f"Warning: {ERRORS_FILE} not found. Will attempt to run forecasting.")
+        print(f"Error: {ERRORS_FILE} not found.")
+        print(f"Please run: python code/analysis/forecasting_exercise.py --only_vintage 2024-12-01")
+        return
 
-    # Select Vintage
-    if vintage_date is None:
-        # Default to the last available September vintage
-        # "Sept = h = 0"
-        if not df_errors.empty:
-            sept_vintages = df_errors[df_errors['origin_date'].dt.month == 9]['origin_date'].unique()
-            if len(sept_vintages) > 0:
-                vintage_date = sept_vintages.max()
-                print(f"Selected latest September vintage: {pd.to_datetime(vintage_date).date()}")
-            else:
-                vintage_date = df_errors['origin_date'].max()
-                print(f"No September vintage found. Defaulting to latest: {pd.to_datetime(vintage_date).date()}")
-        else:
-            print("No existing data found.")
-            if not auto_run:
-                return
-            # If no date provided and no data, default to a recent September?
-            # Let's say Sept 2025 as requested
-            vintage_date = pd.Timestamp("2025-09-01")
-    else:
-        vintage_date = pd.to_datetime(vintage_date)
-
-    # Check if data exists for this vintage
-    has_data = False
-    if not df_errors.empty:
-        models_to_plot = ['Baseline', 'WARN_hat', 'WARN_hat_plus_goods_services']
-        # Check if we have at least one of the models
-        vintage_data = df_errors[df_errors['origin_date'] == vintage_date]
-        if not vintage_data.empty:
-            has_data = True
+    # Use fixed vintage: December 2024 with h=0
+    vintage_date = VINTAGE_DATE
     
-    if not has_data:
+    # Check if data exists for this vintage
+    models_to_plot = ['Baseline', 'WARN_hat', 'WARN_hat_plus_goods_services']
+    vintage_data = df_errors[df_errors['origin_date'] == vintage_date]
+    
+    if vintage_data.empty:
         print(f"No data found for vintage {vintage_date.date()}")
-        if auto_run:
-            success = run_forecasting_for_vintage(vintage_date)
-            if success:
-                # Reload errors
-                df_errors = pd.read_csv(ERRORS_FILE)
-                df_errors['origin_date'] = pd.to_datetime(df_errors['origin_date'], format='mixed')
-                df_errors['target_date'] = pd.to_datetime(df_errors['target_date'], format='mixed')
-            else:
-                return
-        else:
-            print("Use --auto_run to automatically run the forecasting script.")
-            return
+        print(f"Please run: python code/analysis/forecasting_exercise.py --only_vintage 2024-12-01")
+        return
 
-    print(f"Plotting for vintage: {vintage_date.date()}")
+    print(f"Plotting for vintage: {vintage_date.date()} (December 2024 = h=0)")
 
     # Filter for vintage and models
-    models_to_plot = ['Baseline', 'WARN_hat', 'WARN_hat_plus_goods_services']
+    # Include h=0 and forecast horizons up to 12
     df_vintage = df_errors[
         (df_errors['origin_date'] == vintage_date) &
         (df_errors['model'].isin(models_to_plot)) &
-        (df_errors['horizon'] > 0) & # Remove h=0 as requested
-        (df_errors['horizon'] <= 12) # Only show 12 months of forecast
+        (df_errors['horizon'] >= 0) & # Include h=0 (December 2024)
+        (df_errors['horizon'] <= 12) # Show 12 months of forecast
     ]
 
     if df_vintage.empty:
-        print(f"No data found for vintage {vintage_date.date()} after reload.")
+        print(f"No data found for vintage {vintage_date.date()}")
         return
 
     # Calculate Quantiles for Asymmetric CIs
@@ -218,111 +162,129 @@ def plot_forecast_trajectories(vintage_date=None, auto_run=False):
     
     # 1. Unemployment Rate
     ax = axes[0]
-    
-    # Filter history for plot (exclude the extra month used for diff)
+
+    # Combine history and actual data into one continuous series
+    # Get history before vintage
     df_hist_plot = df_history[df_history.index >= (vintage_date - relativedelta(months=12))]
+    df_hist_plot = df_hist_plot[df_hist_plot.index < vintage_date]
+
+    # Get actual data from h=0 onwards (forecast period)
+    df_actuals_forecast = df_vintage[
+        (df_vintage['model'] == 'Baseline') & 
+        (df_vintage['act_ur'].notna())
+    ][['target_date', 'act_ur']].drop_duplicates().set_index('target_date')
     
-    # Plot History
-    ax.plot(df_hist_plot.index, df_hist_plot['act_ur'], color='black', linewidth=2, label='History')
+    # Combine into single series
+    all_actuals_ur = pd.concat([
+        df_hist_plot[['act_ur']],
+        df_actuals_forecast
+    ]).sort_index()
     
-    # Plot Forecasts
-    # Connect forecast to last history point
-    if not df_hist_plot.empty:
-        last_hist_date = df_hist_plot.index[-1]
-        last_hist_val = df_hist_plot['act_ur'].iloc[-1]
-    else:
-        last_hist_date = vintage_date
-        last_hist_val = np.nan # Should not happen if history exists
+    # Plot as single continuous line
+    ax.plot(all_actuals_ur.index, all_actuals_ur['act_ur'], 
+            color='black', linewidth=2, label='Actual', zorder=10)
     
-    # colors and styles defined above
-    
+    # Get last PRE-VINTAGE actual point for connecting forecasts (November 2024)
+    last_pre_vintage_date = df_hist_plot.index[-1]
+    last_pre_vintage_ur = df_hist_plot['act_ur'].iloc[-1]
+
+    # Plot Forecasts (connect from last pre-vintage month to forecast)
     for model in models_to_plot:
         df_model = df_vintage[df_vintage['model'] == model].sort_values('horizon').reset_index(drop=True)
         if df_model.empty:
             continue
-            
-        # Prepend last history point for continuity
-        dates = [last_hist_date] + df_model['target_date'].tolist()
-        values = [last_hist_val] + df_model['pred_ur'].tolist()
-        
+
+        # Prepend last pre-vintage actual point for continuity
+        dates = [last_pre_vintage_date] + df_model['target_date'].tolist()
+        values = [last_pre_vintage_ur] + df_model['pred_ur'].tolist()
+
         color = colors.get(model, 'blue')
         label = label_map.get(model, model)
-        ax.plot(dates, values, color=color, linestyle=styles.get(model, '-'), 
+        ax.plot(dates, values, color=color, linestyle=styles.get(model, '-'),
                 linewidth=2, label=label)
-        
-        # Add Confidence Intervals (90% Asymmetric: 5th to 95th percentile)
+
+        # Add Confidence Intervals (68% Asymmetric: 16th to 84th percentile)
         model_quantiles = quantiles_df[quantiles_df['model'] == model]
         if not model_quantiles.empty:
             # Merge to get Quantiles
             df_model_ci = df_model.merge(model_quantiles[['horizon', 'ur_q05', 'ur_q95']], on='horizon', how='left')
-            
+
             # CI = Forecast - Error Quantile
             # Error = Forecast - Actual => Actual = Forecast - Error
             # Lower Bound of Actual corresponds to subtracting the largest positive error (95th percentile)
             # Upper Bound of Actual corresponds to subtracting the largest negative error (5th percentile)
-            ci_lower = [last_hist_val] + (df_model['pred_ur'] - df_model_ci['ur_q95']).tolist()
-            ci_upper = [last_hist_val] + (df_model['pred_ur'] - df_model_ci['ur_q05']).tolist()
-            
-            ax.fill_between(dates, ci_lower, ci_upper, color=color, alpha=0.15, edgecolor='none')
-            
-            # Add a slightly darker border to CI for definition
-            # ax.plot(dates, ci_lower, color=color, alpha=0.3, linewidth=0.5)
-            # ax.plot(dates, ci_upper, color=color, alpha=0.3, linewidth=0.5)
+            ci_lower = [last_pre_vintage_ur] + (df_model['pred_ur'] - df_model_ci['ur_q95']).tolist()
+            ci_upper = [last_pre_vintage_ur] + (df_model['pred_ur'] - df_model_ci['ur_q05']).tolist()
 
-    ax.set_title(f"Unemployment Rate Forecast (SSUR)\n(Vintage: {vintage_date.strftime('%b %Y')})")
+            ax.fill_between(dates, ci_lower, ci_upper, color=color, alpha=0.15, edgecolor='none')
+
+    ax.set_title(f"Unemployment Rate Forecast (SSUR)\n(December 2024 = h=0)")
     ax.set_ylabel("Unemployment Rate (%)")
     ax.set_xlabel("")
     
     # Improve Legend
-    ax.legend(frameon=True, framealpha=0.9, loc='upper left')
+    ax.legend(frameon=True, framealpha=0.9, loc='best')
     
     # Remove top and right spines
     sns.despine(ax=ax)
     
     # 2. Private Employment Change (d_uspriv)
     ax = axes[1]
-    
+
     # Calculate actual changes for history
     df_history['d_uspriv'] = df_history['act_uspriv'].diff()
     df_hist_diff = df_history[df_history.index >= (vintage_date - relativedelta(months=12))]
+    df_hist_diff = df_hist_diff[df_hist_diff.index < vintage_date]
+
+    # Get actual employment changes from h=0 onwards (forecast period)
+    df_actuals_emp_forecast = df_vintage[
+        (df_vintage['model'] == 'Baseline') & 
+        (df_vintage['act_d_uspriv'].notna())
+    ][['target_date', 'act_d_uspriv']].drop_duplicates().set_index('target_date')
     
-    # Plot History
-    ax.plot(df_hist_diff.index, df_hist_diff['d_uspriv'], color='black', linewidth=2, label='History')
+    # Combine into single series
+    all_actuals_emp = pd.concat([
+        df_hist_diff[['d_uspriv']].rename(columns={'d_uspriv': 'act_d_uspriv'}),
+        df_actuals_emp_forecast
+    ]).sort_index()
     
-    # Plot Forecasts
-    if not df_hist_diff.empty:
-        last_hist_diff = df_hist_diff['d_uspriv'].iloc[-1]
-    else:
-        last_hist_diff = np.nan
+    # Plot as single continuous line
+    ax.plot(all_actuals_emp.index, all_actuals_emp['act_d_uspriv'], 
+            color='black', linewidth=2, label='Actual', zorder=10)
     
+    # Get last PRE-VINTAGE actual point for connecting forecasts (November 2024)
+    last_pre_vintage_date_emp = df_hist_diff.index[-1]
+    last_pre_vintage_emp = df_hist_diff['d_uspriv'].iloc[-1]
+
+    # Plot Forecasts (connect from last pre-vintage month to forecast)
     for model in models_to_plot:
         df_model = df_vintage[df_vintage['model'] == model].sort_values('horizon').reset_index(drop=True)
         if df_model.empty:
             continue
-            
-        # Prepend last history point
-        dates = [last_hist_date] + df_model['target_date'].tolist()
-        values = [last_hist_diff] + df_model['pred_d_uspriv'].tolist()
-        
+
+        # Prepend last pre-vintage actual point for continuity
+        dates = [last_pre_vintage_date_emp] + df_model['target_date'].tolist()
+        values = [last_pre_vintage_emp] + df_model['pred_d_uspriv'].tolist()
+
         color = colors.get(model, 'blue')
         label = label_map.get(model, model)
-        ax.plot(dates, values, color=color, linestyle=styles.get(model, '-'), 
+        ax.plot(dates, values, color=color, linestyle=styles.get(model, '-'),
                 linewidth=2, label=label)
-        
-        # Add Confidence Intervals (90% Asymmetric)
+
+        # Add Confidence Intervals (68% Asymmetric)
         model_quantiles = quantiles_df[quantiles_df['model'] == model]
         if not model_quantiles.empty:
             df_model_ci = df_model.merge(model_quantiles[['horizon', 'uspriv_q05', 'uspriv_q95']], on='horizon', how='left')
-            
-            ci_lower = [last_hist_diff] + (df_model['pred_d_uspriv'] - df_model_ci['uspriv_q95']).tolist()
-            ci_upper = [last_hist_diff] + (df_model['pred_d_uspriv'] - df_model_ci['uspriv_q05']).tolist()
-            
+
+            ci_lower = [last_pre_vintage_emp] + (df_model['pred_d_uspriv'] - df_model_ci['uspriv_q95']).tolist()
+            ci_upper = [last_pre_vintage_emp] + (df_model['pred_d_uspriv'] - df_model_ci['uspriv_q05']).tolist()
+
             ax.fill_between(dates, ci_lower, ci_upper, color=color, alpha=0.15, edgecolor='none')
         
-    ax.set_title(f"Private Employment Change Forecast (VAR)\n(Vintage: {vintage_date.strftime('%b %Y')})")
+    ax.set_title(f"Private Employment Change Forecast (VAR)\n(December 2024 = h=0)")
     ax.set_ylabel("Monthly Change (Thousands)")
     ax.set_xlabel("")
-    ax.legend(frameon=True, framealpha=0.9, loc='upper left')
+    ax.legend(frameon=True, framealpha=0.9, loc='best')
     
     # Remove top and right spines
     sns.despine(ax=ax)
@@ -339,9 +301,4 @@ def plot_forecast_trajectories(vintage_date=None, auto_run=False):
     print(f"Saved plot to {output_path}")
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("date", nargs="?", help="Vintage date (YYYY-MM-DD)")
-    parser.add_argument("--auto_run", action="store_true", help="Automatically run forecasting if data is missing")
-    args = parser.parse_args()
-    
-    plot_forecast_trajectories(args.date, args.auto_run)
+    plot_forecast_trajectories()

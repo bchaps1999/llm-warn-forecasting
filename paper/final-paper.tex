@@ -265,6 +265,45 @@ Two key patterns emerge from the unemployment rate forecasts (left panel):
 
 \paragraph{Long-Term Dominance of Aggregate.} At longer horizons ($h=12$ to $h=24$), the K\&L Aggregate Model dominates, providing substantial reductions in RMSPE (up to 20\% improvement over baseline). The Sectoral Model performs worse here, likely due to parameter proliferation---estimating coefficients for multiple sectoral series adds noise that degrades long-run stability. This finding has a natural interpretation: at long horizons, the \textit{level} of layoff activity matters more than its \textit{composition}. A large wave of layoffs, regardless of sector, signals deteriorating labor market conditions that will eventually affect aggregate unemployment.
 
+\subsection{Direct Comparison: Sectoral vs. Aggregate WARN}
+To isolate the marginal contribution of sectoral information, Figure \ref{fig:gs_comparison} presents a direct comparison between the Sectoral Extension Model and the K\&L Aggregate (WARN Hat) Model. Here, the WARN Hat model serves as the benchmark (dashed line at 1.0), and values below 1.0 indicate that adding sectoral indicators improves forecast accuracy.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1.0\textwidth]{analysis/figures/model_comparison_goods_services_vs_warn_hat.png}
+    \caption{Sectoral Model Performance Relative to WARN Hat. The figure reports the ratio of RMSPE for the Sectoral Extension Model (WARN Hat + Goods/Services) relative to the WARN Hat model alone. The dashed line at 1.0 represents equal performance. Values below 1.0 indicate improvement from adding sectoral indicators. Shaded regions represent 95\% bootstrap confidence intervals.}
+    \label{fig:gs_comparison}
+\end{figure}
+
+The results reveal important heterogeneity across forecast targets. The sectoral model delivers the strongest improvements for the SSUR unemployment rate specification (left panel), achieving RMSPE ratios of 0.94--0.96 at horizons 1--5, representing 4--6\% gains over the aggregate-only model. For the VAR unemployment rate specification (middle panel), improvements are more modest (ratios of 0.97--0.98 at horizons 1--5), indicating 2--3\% gains. Notably, the sectoral model provides no improvement for private employment change forecasts (right panel), with RMSPE ratios near or above 1.0 at all horizons.
+
+This differential performance suggests that sectoral composition contains information relevant for unemployment dynamics but not for aggregate employment levels. One explanation is that unemployment responds more immediately to layoff announcements, while employment changes reflect the net effect of both separations and hires, diluting the signal from layoffs alone. Additionally, WARN notices capture only mass layoffs, which may be more predictive of unemployment spikes than of aggregate employment trends.
+
+\paragraph{Statistical Inference.} I assess the statistical significance of forecast accuracy differences between the Sectoral Extension Model (WARN Hat + Goods/Services) and the WARN Hat model using two complementary approaches. First, I employ the \textcite{diebold1995comparing} test with the \textcite{harvey1997testing} small-sample correction, which tests whether the mean difference in squared forecast errors between the two models is significantly different from zero. Second, I construct 95\% confidence intervals for the RMSPE ratio using a circular block bootstrap with block length 12 (to preserve serial correlation in forecast errors).
+
+These two approaches differ in important ways. The Diebold-Mariano (DM) test evaluates whether the \textit{expected} loss differential is zero, providing a p-value for the null hypothesis of equal predictive accuracy. The bootstrap confidence intervals, by contrast, characterize uncertainty around the \textit{ratio} of RMSPEs---if the interval excludes 1.0, we reject equal accuracy at the 5\% level.
+
+For the SSUR unemployment rate forecasts, the evidence is strongest. At horizon $h=1$, both methods strongly agree: the DM test is highly significant (p $=$ 0.009) and the bootstrap CI [0.93, 0.99] clearly excludes 1.0, providing robust evidence that adding sectoral indicators improves short-term forecasts. At horizons $h=2$ to $h=5$, the methods partially diverge: the bootstrap confidence intervals exclude 1.0 (upper bounds ranging from 0.995 to 0.999), but the DM test yields only marginal significance (p-values of 0.05--0.11). This divergence arises because the bootstrap tests whether the \textit{ratio} excludes 1.0, while the DM test evaluates whether the absolute difference in squared errors is large enough to reject zero---with ratios around 0.95, the CI can exclude 1.0 even when the absolute improvement is modest. At horizons $h \geq 6$, both methods agree there is no significant difference.
+
+For the VAR unemployment specification, the results are weaker: only horizon $h=1$ shows marginal significance (p $=$ 0.07), and the bootstrap confidence intervals are wider, consistent with the smaller RMSPE improvements. For employment change forecasts, neither method detects significant differences at any horizon, confirming that sectoral disaggregation does not improve these forecasts.
+
+\subsection{Illustrative Forecast Trajectories}
+
+To visualize the practical forecasting performance of these models, Figure \ref{fig:forecast_trajectory} presents forecast trajectories for a representative vintage: December 2024 (where $h=0$). This allows us to observe how the models perform in a pseudo-real-time setting, comparing forecast paths against subsequently realized outcomes.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1.0\textwidth]{analysis/figures/forecast_trajectory_2024-12-01.png}
+    \caption{Forecast Trajectories for December 2024 Vintage. The left panel shows unemployment rate forecasts using the SSUR specification, and the right panel shows private employment change forecasts using the VAR specification. The solid black line represents actual data (history before December 2024 plus realized values through September 2025). Colored lines show the three model forecasts: Baseline (no WARN data), WARN Hat (aggregate WARN factor), and WARN Hat + Goods/Services (sectoral extension). Shaded regions denote 68\% asymmetric confidence intervals based on historical forecast errors. December 2024 corresponds to $h=0$.}
+    \label{fig:forecast_trajectory}
+\end{figure}
+
+The figure reveals several notable patterns. For unemployment forecasts (left panel), the three models diverge from December 2024 onward. The Baseline model (grey dashed) predicts a steady decline in the unemployment rate, while the WARN Hat model (blue) and WARN Hat + Goods/Services model (orange) both forecast a flatter trajectory, more consistent with the actual data through September 2025. The sectoral model tracks the realized unemployment path most closely in early 2025, demonstrating the short-horizon gains documented in the aggregate statistics.
+
+For employment change forecasts (right panel), the models exhibit greater agreement, though the WARN-augmented models again show less volatility than the Baseline. The high variance in month-to-month employment changes makes visual assessment more challenging, consistent with the finding that WARN data provide less incremental value for employment forecasts than for unemployment forecasts.
+
+This visualization underscores the practical value of incorporating WARN data: while no model perfectly anticipates month-to-month fluctuations, the WARN-augmented specifications provide more realistic bounds on near-term labor market dynamics. The sectoral model's superior performance at short horizons is visible in its tighter tracking of actual unemployment through mid-2025.
+
 \subsection{Robustness and Limitations}
 Several caveats apply to these results. First, the classification accuracy of 76.4\% introduces measurement error into the sectoral series. While aggregation mitigates this concern, some signal is inevitably lost. Second, the post-COVID sample is relatively short (2022--present), limiting the statistical power for detecting sectoral differences in the most recent period. Third, the forecasting exercise treats all WARN notices equally, ignoring potential heterogeneity in notice quality or compliance across states.
 

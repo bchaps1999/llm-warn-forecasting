@@ -22,44 +22,44 @@ Database file #2: references.bib
 Biblatex version: 3.21
 Reallocated wiz_functions (elt_size=4) to 9000 items from 6000.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
-You've used 5 entries,
+You've used 7 entries,
             6402 wiz_defined-function locations,
-            1233 strings with 9544 characters,
-and the built_in function-call counts, 28752 in all, are:
-= -- 2145
-> -- 492
-< -- 137
-+ -- 647
-- -- 174
-* -- 2112
-:= -- 3095
+            1246 strings with 9880 characters,
+and the built_in function-call counts, 46527 in all, are:
+= -- 3572
+> -- 766
+< -- 221
++ -- 1126
+- -- 279
+* -- 3491
+:= -- 5033
 add.period$ -- 0
-call.type$ -- 5
-change.case$ -- 80
+call.type$ -- 7
+change.case$ -- 127
 chr.to.int$ -- 44
-cite$ -- 8
-duplicate$ -- 2623
-empty$ -- 2687
-format.name$ -- 230
-if$ -- 6063
+cite$ -- 12
+duplicate$ -- 4382
+empty$ -- 4239
+format.name$ -- 386
+if$ -- 9717
 int.to.chr$ -- 0
-int.to.str$ -- 10
+int.to.str$ -- 16
 missing$ -- 0
-newline$ -- 139
-num.names$ -- 205
-pop$ -- 1411
+newline$ -- 213
+num.names$ -- 316
+pop$ -- 2130
 preamble$ -- 1
-purify$ -- 94
+purify$ -- 154
 quote$ -- 0
-skip$ -- 864
+skip$ -- 1313
 stack$ -- 0
-substring$ -- 4073
-swap$ -- 638
-text.length$ -- 123
-text.prefix$ -- 4
+substring$ -- 6773
+swap$ -- 1010
+text.length$ -- 187
+text.prefix$ -- 6
 top$ -- 1
-type$ -- 158
+type$ -- 226
 warning$ -- 0
-while$ -- 354
+while$ -- 572
 width$ -- 0
-write$ -- 135
+write$ -- 207

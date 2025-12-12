@@ -96,20 +96,20 @@ def bootstrap_ci(actual, pred_model, pred_base, n_boot=1000, block_size=12):
     """
     e_model = (actual - pred_model).dropna()
     e_base = (actual - pred_base).dropna()
-    
+
     # Align indices
     idx = e_model.index.intersection(e_base.index)
     e_model = e_model.loc[idx]
     e_base = e_base.loc[idx]
-    
+
     T = len(e_model)
     if T < 2:
         return np.nan, np.nan
-    
+
     ratios = []
     e_model_values = e_model.values
     e_base_values = e_base.values
-    
+
     # Circular Block Bootstrap
     for _ in range(n_boot):
         indices = []
@@ -118,31 +118,83 @@ def bootstrap_ci(actual, pred_model, pred_base, n_boot=1000, block_size=12):
             # Wrap around indices
             block = [ (start_idx + i) % T for i in range(block_size) ]
             indices.extend(block)
-        
+
         indices = indices[:T] # Trim to size
-        
+
         e_m_boot = e_model_values[indices]
         e_b_boot = e_base_values[indices]
-        
+
         # Handle all-NaN slice (though we dropped NaNs earlier, bootstrap might pick empty if T=0)
         if len(e_m_boot) == 0:
             ratios.append(np.nan)
             continue
-            
+
         rmspe_m = np.sqrt(np.mean(e_m_boot**2))
         rmspe_b = np.sqrt(np.mean(e_b_boot**2))
-        
+
         if rmspe_b == 0 or np.isnan(rmspe_b):
             ratios.append(np.nan)
         else:
             ratios.append(rmspe_m / rmspe_b)
-    
+
     # Remove NaNs from ratios before percentile
     ratios = [r for r in ratios if not np.isnan(r)]
-    
+
     if len(ratios) < n_boot * 0.1: # If too many failures
         return np.nan, np.nan
-            
+
+    return np.percentile(ratios, 2.5), np.percentile(ratios, 97.5)
+
+def bootstrap_ci_from_errors(e_model, e_base, n_boot=1000, block_size=12):
+    """
+    Block Bootstrap for Relative RMSPE Confidence Intervals from error series directly.
+    Returns (lower, upper) bounds of 95% CI.
+    """
+    # Align indices
+    idx = e_model.index.intersection(e_base.index)
+    e_model = e_model.loc[idx]
+    e_base = e_base.loc[idx]
+
+    T = len(e_model)
+    if T < 2:
+        return np.nan, np.nan
+
+    ratios = []
+    e_model_values = e_model.values
+    e_base_values = e_base.values
+
+    # Circular Block Bootstrap
+    for _ in range(n_boot):
+        indices = []
+        while len(indices) < T:
+            start_idx = np.random.randint(0, T)
+            # Wrap around indices
+            block = [(start_idx + i) % T for i in range(block_size)]
+            indices.extend(block)
+
+        indices = indices[:T]  # Trim to size
+
+        e_m_boot = e_model_values[indices]
+        e_b_boot = e_base_values[indices]
+
+        if len(e_m_boot) == 0:
+            ratios.append(np.nan)
+            continue
+
+        rmspe_m = np.sqrt(np.mean(e_m_boot**2))
+        rmspe_b = np.sqrt(np.mean(e_b_boot**2))
+
+        if rmspe_b == 0 or np.isnan(rmspe_b):
+            ratios.append(np.nan)
+        else:
+            ratios.append(rmspe_m / rmspe_b)
+
+    # Remove NaNs from ratios before percentile
+    ratios = [r for r in ratios if not np.isnan(r)]
+
+    if len(ratios) < n_boot * 0.1:  # If too many failures
+        return np.nan, np.nan
+
     return np.percentile(ratios, 2.5), np.percentile(ratios, 97.5)
 
 
@@ -390,39 +442,225 @@ def create_comparison_plot(metrics_df, title, subtitle, filename):
     print(f"Saved {output_path} and PNG")
     plt.close()
 
+def calculate_metrics_relative_to_model(errors_df, sample_name, date_filter_mask, baseline_model='WARN_hat'):
+    """Calculate RMSPE, P-values, and CIs relative to a specific model (not Baseline)."""
+    sample_df = errors_df[date_filter_mask].copy()
+
+    # Get unique horizons and models
+    horizons = sorted(sample_df['horizon'].unique())
+    models = sample_df['model'].unique()
+
+    results = []
+
+    for h in horizons:
+        df_h = sample_df[sample_df['horizon'] == h]
+
+        # Get baseline model errors for this horizon
+        base_df = df_h[df_h['model'] == baseline_model]
+        if base_df.empty:
+            continue
+
+        # Process each metric type
+        metric_map = {
+            'RMSPE_UR': ('error_ur', 'act_ur', 'pred_ur'),
+            'RMSPE_UR_VAR': ('error_ur_var', 'act_ur', 'pred_ur_var'),
+            'RMSPE_D_USPRIV': ('error_d_uspriv', 'act_d_uspriv', 'pred_d_uspriv')
+        }
+
+        for metric_name, (err_col, act_col, pred_col) in metric_map.items():
+            # Pivot to get errors for all models at this horizon
+            pivoted = df_h.pivot(index='target_date', columns='model', values=[err_col, act_col, pred_col])
+
+            # Baseline model data
+            if baseline_model not in pivoted[err_col].columns:
+                continue
+
+            e_base = pivoted[err_col][baseline_model].dropna()
+            common_idx = e_base.index
+
+            # Calculate baseline model RMSPE
+            rmspe_base = np.sqrt(np.mean(e_base**2))
+
+            for m in models:
+                if m not in pivoted[err_col].columns:
+                    continue
+
+                e_model = pivoted[err_col][m].reindex(common_idx).dropna()
+                # Intersect indices
+                idx = e_base.index.intersection(e_model.index)
+
+                if len(idx) < 2:
+                    continue
+
+                e_b = e_base.loc[idx]
+                e_m = e_model.loc[idx]
+
+                # RMSPE
+                rmspe_m = np.sqrt(np.mean(e_m**2))
+                rmspe_b_aligned = np.sqrt(np.mean(e_b**2))
+
+                ratio = rmspe_m / rmspe_b_aligned
+
+                # Stats
+                if m == baseline_model:
+                    p_val = np.nan
+                    ci_lower, ci_upper = np.nan, np.nan
+                else:
+                    lag_h = max(1, h)
+                    p_val = dm_test(np.zeros(len(e_m)), -e_m.values, -e_b.values, lag_h)
+                    ci_lower, ci_upper = bootstrap_ci_from_errors(e_m, e_b, n_boot=1000)
+
+                results.append({
+                    'horizon': h,
+                    'model': m,
+                    'metric': metric_name,
+                    'rmspe': ratio,
+                    'p_value': p_val,
+                    'ci_lower': ci_lower,
+                    'ci_upper': ci_upper,
+                    'sample': sample_name
+                })
+
+    return pd.DataFrame(results)
+
+def create_goods_services_comparison_plot(metrics_df, title, subtitle, filename):
+    """Create comparison plot showing Goods/Services augmented model vs WARN Hat."""
+    if metrics_df.empty:
+        return
+
+    # Only plot WARN_hat_plus_goods_services (WARN_hat is the reference line at 1.0)
+    plot_data = metrics_df[metrics_df['model'] == 'WARN_hat_plus_goods_services'].copy()
+
+    plot_data['metric_label'] = plot_data['metric'].map({
+        'RMSPE_UR': 'Unemployment Rate (SSUR)',
+        'RMSPE_UR_VAR': 'Unemployment Rate (VAR)',
+        'RMSPE_D_USPRIV': 'Private Employment Change'
+    })
+
+    # Format Model Names
+    model_label_map = {
+        "WARN_hat_plus_goods_services": "WARN Hat + Goods/Services"
+    }
+
+    plot_data['model_name'] = plot_data['model'].map(model_label_map)
+    plot_data = plot_data.dropna(subset=['model_name'])
+
+    # Color Palette
+    custom_palette = {
+        "WARN Hat + Goods/Services": "#E69F00"      # Orange
+    }
+
+    # Order models
+    model_order = ["WARN Hat + Goods/Services"]
+    plot_data['model_name'] = pd.Categorical(plot_data['model_name'], categories=model_order, ordered=True)
+
+    # Plot
+    with sns.axes_style("whitegrid", {"grid.linestyle": ":", "axes.edgecolor": "0.3"}):
+        g = sns.relplot(
+            data=plot_data, kind="line",
+            x="horizon", y="rmspe", hue="model_name", col="metric_label",
+            palette=custom_palette, height=5, aspect=1.2,
+            marker='o', markersize=9, linewidth=3,
+            facet_kws={'sharey': False, 'legend_out': False}
+        )
+
+    # Add Confidence Intervals
+    axes = g.axes.flat
+
+    for ax in axes:
+        title = ax.get_title()
+        clean_title = title.replace("metric_label = ", "")
+        ax.set_title(clean_title, fontsize=14, fontweight='bold', pad=15)
+
+        subset = plot_data[plot_data['metric_label'] == clean_title]
+
+        for model_name in model_order:
+            model_subset = subset[subset['model_name'] == model_name]
+            if model_subset.empty:
+                continue
+
+            model_subset = model_subset.sort_values('horizon')
+
+            # Plot CI
+            ax.fill_between(
+                model_subset['horizon'],
+                model_subset['ci_lower'],
+                model_subset['ci_upper'],
+                color=custom_palette[model_name],
+                alpha=0.15
+            )
+
+        # Add reference line at 1.0
+        ax.axhline(1.0, color='black', linestyle='--', linewidth=1.5, alpha=0.7)
+
+        ax.tick_params(axis='both', which='major', labelsize=12)
+        ax.grid(True, linestyle=':', alpha=0.6)
+
+    g.fig.suptitle(f"{subtitle}", y=1.08, fontsize=18, fontweight='bold')
+    g.set_axis_labels("Forecast Horizon (Months)", "Relative RMSPE (Ratio to WARN Hat)", fontsize=14)
+
+    # Legend
+    if g._legend:
+        g._legend.remove()
+
+    handles, labels = axes[0].get_legend_handles_labels()
+    ordered_handles = []
+    ordered_labels = []
+    for model_name in model_order:
+        if model_name in labels:
+            idx = labels.index(model_name)
+            ordered_handles.append(handles[idx])
+            ordered_labels.append(model_name)
+
+    g.fig.legend(ordered_handles, ordered_labels, loc='lower center', bbox_to_anchor=(0.5, -0.15),
+                 ncol=1, frameon=False, fontsize=13, title_fontsize=14)
+
+    # Add caption
+    g.fig.text(0.5, -0.22,
+               'RMSPE ratios relative to WARN Hat model (dashed line at 1.0). Values < 1.0 indicate outperformance.',
+               ha='center', fontsize=11, style='italic', color='#333333')
+
+    g.fig.subplots_adjust(bottom=0.25, top=0.85, wspace=0.15)
+
+    output_path = os.path.join(OUTPUT_DIR, filename)
+    g.savefig(output_path, bbox_inches='tight')
+    g.savefig(output_path.replace(".pdf", ".png"), bbox_inches='tight', dpi=300)
+    print(f"Saved {output_path} and PNG")
+    plt.close()
+
 def save_relative_rmspe_table(metrics_df, filename):
     """Save Relative RMSPE table (Table 4 replication) with significance stars."""
-    
+
     def format_val(row):
         val = row['rmspe']
         p = row['p_value']
-        
+
         if pd.isna(val):
             return ""
-            
+
         s = f"{val:.2f}"
-        
+
         if pd.isna(p):
             return s
-            
+
         if p < 0.01:
             s += "***"
         elif p < 0.05:
             s += "**"
         elif p < 0.1:
             s += "*"
-            
+
         return s
 
     metrics_df['formatted'] = metrics_df.apply(format_val, axis=1)
-    
+
     # Pivot using formatted values
     # Panel A: SSUR Models (RMSPE_UR)
     rmse_ur = metrics_df[metrics_df['metric'] == 'RMSPE_UR'].pivot(index='horizon', columns='model', values='formatted')
-    
+
     # Panel B: VAR Models (RMSPE_UR_VAR)
     rmse_ur_var = metrics_df[metrics_df['metric'] == 'RMSPE_UR_VAR'].pivot(index='horizon', columns='model', values='formatted')
-    
+
     # Panel C: Employment Change (RMSPE_D_USPRIV)
     rmse_pe = metrics_df[metrics_df['metric'] == 'RMSPE_D_USPRIV'].pivot(index='horizon', columns='model', values='formatted')
 
@@ -437,16 +675,16 @@ def save_relative_rmspe_table(metrics_df, filename):
     # Panel C
     ratios_c = rmse_pe.copy()
     ratios_c['Panel'] = 'Panel C: Employment Change'
-    
+
     # Combine
     all_ratios = pd.concat([ratios_a, ratios_b, ratios_c])
-    
+
     # Reorder columns if needed (to match model_order)
     model_order = ["Baseline", "WARN_hat", "WARN_hat_plus_goods_services", "WARN_agg", "Goods_Services"]
     # Filter cols that exist
     cols = [c for c in model_order if c in all_ratios.columns] + ['Panel']
     all_ratios = all_ratios[cols]
-    
+
     output_path = os.path.join(OUTPUT_DIR, filename)
     all_ratios.to_csv(output_path)
     print(f"Saved Relative RMSPE table to {output_path}")
@@ -486,6 +724,26 @@ def main():
     # Save metrics
     metrics_full.to_csv(os.path.join(OUTPUT_DIR, "model_metrics_by_sample.csv"), index=False)
     print("Saved metrics.")
+
+    # Generate Goods/Services augmented model comparison (relative to WARN Hat)
+    print("\nGenerating Goods/Services augmented model comparison...")
+    metrics_gs = calculate_metrics_relative_to_model(
+        errors_df,
+        "Full Sample",
+        mask_full,
+        baseline_model='WARN_hat'
+    )
+
+    create_goods_services_comparison_plot(
+        metrics_gs,
+        "Goods/Services Augmented Model Performance",
+        "Performance Relative to WARN Hat: 2008-2019 + 2022-2023 (excluding COVID)",
+        "model_comparison_goods_services_vs_warn_hat.pdf"
+    )
+
+    # Save the metrics for this comparison
+    metrics_gs.to_csv(os.path.join(OUTPUT_DIR, "model_metrics_gs_vs_warn_hat.csv"), index=False)
+    print("Saved Goods/Services comparison metrics.")
 
 if __name__ == '__main__':
     main()

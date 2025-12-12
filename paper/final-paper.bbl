@@ -74,6 +74,80 @@
     \field{year}{2010}
   \endentry
 
+  \entry{diebold1995comparing}{article}{}{}
+    \name{author}{2}{}{%
+      {{hash=DFX}{%
+         family={Diebold},
+         familyi={D\bibinitperiod},
+         given={Francis\bibnamedelima X.},
+         giveni={F\bibinitperiod\bibinitdelim X\bibinitperiod},
+      }}%
+      {{hash=MRS}{%
+         family={Mariano},
+         familyi={M\bibinitperiod},
+         given={Roberto\bibnamedelima S.},
+         giveni={R\bibinitperiod\bibinitdelim S\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Taylor \& Francis}%
+    }
+    \strng{namehash}{DFXMRS1}
+    \strng{fullhash}{DFXMRS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{1995}
+    \field{labeldatesource}{}
+    \field{sortinit}{D}
+    \field{sortinithash}{D}
+    \field{number}{3}
+    \field{pages}{253\bibrangedash 263}
+    \field{title}{Comparing predictive accuracy}
+    \field{volume}{13}
+    \field{journaltitle}{Journal of Business \& Economic Statistics}
+    \field{year}{1995}
+  \endentry
+
+  \entry{harvey1997testing}{article}{}{}
+    \name{author}{3}{}{%
+      {{hash=HD}{%
+         family={Harvey},
+         familyi={H\bibinitperiod},
+         given={David},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=LS}{%
+         family={Leybourne},
+         familyi={L\bibinitperiod},
+         given={Stephen},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=NP}{%
+         family={Newbold},
+         familyi={N\bibinitperiod},
+         given={Paul},
+         giveni={P\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Elsevier}%
+    }
+    \strng{namehash}{HDLSNP1}
+    \strng{fullhash}{HDLSNP1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{1997}
+    \field{labeldatesource}{}
+    \field{sortinit}{H}
+    \field{sortinithash}{H}
+    \field{number}{2}
+    \field{pages}{281\bibrangedash 291}
+    \field{title}{Testing the equality of prediction mean squared errors}
+    \field{volume}{13}
+    \field{journaltitle}{International Journal of Forecasting}
+    \field{year}{1997}
+  \endentry
+
   \entry{krolikowski2023forecasting}{article}{}{}
     \name{author}{2}{}{%
       {{hash=KPM}{%
