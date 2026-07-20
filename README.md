@@ -4,6 +4,8 @@ The Worker Adjustment and Retraining Notification (WARN) Act requires employers 
 
 The best-performing model combines K&L's aggregate WARN series with a tradable/non-tradable sector split, improving relative RMSPE by 4.7 percentage points over the aggregate-only model at short horizons (0–6 months).
 
+This project also led to the creation of the [WARN Notice Register](https://bchaps1999.github.io/warn-notice-register/), an open-access dataset of WARN notices scraped directly from state government websites, built after the original data source moved most of its data behind a paywall (see [Data](#data)).
+
 **Full write-up:** [`paper/final-paper.pdf`](paper/final-paper.pdf)
 
 ![Model comparison](results/analysis/figures/paper/model_comparison_full_sample.png)
@@ -50,10 +52,12 @@ The `data/` directory is not distributed. To reproduce from scratch you need:
 
 | Input | Source | How to get it |
 |---|---|---|
-| Raw WARN notices (`data/raw/warn_raw*.csv`) | [LayoffData.com](https://layoffdata.com/) (Arain, 2025) | Manual download |
+| Raw WARN notices (`data/raw/warn_raw*.csv`) | [LayoffData.com](https://layoffdata.com/) (Arain, 2025) | Manual download; most access is now paywalled — see the open-access [WARN Notice Register](https://bchaps1999.github.io/warn-notice-register/) below |
 | CES employment (`data/clean/ces_data.csv`) | BLS API | `python code/build/get_ces_data.py` (needs `BLS_API_KEY`) |
 | Unemployment / claims series | FRED | Fetched live by `forecasting_exercise.py` (needs `FRED_API_KEY`) |
 | K&L WARN factor data (`data/factor/`) | K&L JAE replication package | See `data/factor/README.txt` |
+
+This analysis used WARN notice data from LayoffData.com, which has since put most of its data behind a paywall. As an open-access alternative, I maintain the [WARN Notice Register](https://bchaps1999.github.io/warn-notice-register/), a dataset of WARN notices scraped directly from state government websites. Note that `clean_data.py` was written for the LayoffData.com extract, so running the pipeline on the register data may require adjusting column names.
 
 The LLM classification step calls OpenRouter (paid; needs `OPENROUTER_API_KEY`). Key intermediate outputs (forecast metrics, validation predictions, paper figures) are committed under `results/`, so the figure-generation and evaluation steps can be run without any API keys.
 
@@ -84,4 +88,5 @@ The classifier validation figure additionally requires `code/build/enhance/test_
 ## References
 
 - Krolikowski, P. M., & Lunsford, K. G. (2024). Advance layoff notices and aggregate job loss. *Journal of Applied Econometrics*, 39(3), 462–480. [doi:10.1002/jae.3032](https://doi.org/10.1002/jae.3032). The DFM/seasonal-adjustment modules in `code/analysis/dfm/modules/` are adapted from their replication package.
-- WARN notice data compiled by [LayoffData.com](https://layoffdata.com/).
+- WARN notice data compiled by [LayoffData.com](https://layoffdata.com/) (now largely paywalled).
+- [WARN Notice Register](https://bchaps1999.github.io/warn-notice-register/) — open-access WARN notice dataset scraped from state websites, maintained by this repo's author.
