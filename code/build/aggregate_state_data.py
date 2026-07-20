@@ -5,6 +5,7 @@ Replaces code/build/03_aggregate/02a_aggregate_state_data.R
 """
 
 import os
+import sys
 import pandas as pd
 import numpy as np
 from datetime import datetime
@@ -17,19 +18,8 @@ OUTPUT_DIR = os.path.join(PROJECT_ROOT, "results/build/aggregate")
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-# K&L (2023) use 28 states in their DFM estimation
-KL_STATES = [
-    # Northeast
-    'Connecticut', 'New Jersey', 'New York', 'Pennsylvania',
-    # Midwest
-    'Iowa', 'Illinois', 'Indiana', 'Kansas', 'Michigan', 'Minnesota', 'Missouri', 'Ohio', 'Wisconsin',
-    # South
-    'Alabama', 'Florida', 'Louisiana', 'Maryland', 'Mississippi', 'North Carolina',
-    'South Carolina', 'Tennessee', 'Texas', 'Virginia',
-    # West
-    'Arizona', 'California', 'Colorado', 'Oregon', 'Washington'
-]
-
+sys.path.insert(0, os.path.join(PROJECT_ROOT, 'code'))
+from constants import KL_STATE_NAMES as KL_STATES
 
 
 def main():

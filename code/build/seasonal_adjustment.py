@@ -14,17 +14,14 @@ import numpy as np
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../'))
 INPUT_DIR = os.path.join(PROJECT_ROOT, "results/build/aggregate")
 OUTPUT_DIR = os.path.join(PROJECT_ROOT, "results/build/aggregate")
-MODULES_DIR = os.path.join(PROJECT_ROOT, "code/dfm_replicate/modules")
 
 # Add path to modules
-current_dir = os.path.dirname(os.path.abspath(__file__))
-project_root = os.path.abspath(os.path.join(current_dir, '../../'))
-sys.path.append(os.path.join(project_root, 'code/analysis/dfm'))
+sys.path.append(os.path.join(PROJECT_ROOT, 'code/analysis/dfm'))
 
 try:
     from modules.seasonal_module import sa_func
 except ImportError:
-    print("Error: Could not import seasonal_module. Ensure code/dfm/modules exists.")
+    print("Error: Could not import seasonal_module. Ensure code/analysis/dfm/modules exists.")
     sys.exit(1)
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)

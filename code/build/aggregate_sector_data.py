@@ -5,6 +5,7 @@ Replaces code/build/03_aggregate/02b_aggregate_sector_data.R
 """
 
 import os
+import sys
 import pandas as pd
 import numpy as np
 from datetime import datetime
@@ -17,33 +18,9 @@ OUTPUT_DIR = os.path.join(PROJECT_ROOT, "results/build/aggregate")
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-# K&L (2023) use 28 states in their DFM estimation
-KL_STATES = [
-    # Northeast
-    'Connecticut', 'New Jersey', 'New York', 'Pennsylvania',
-    # Midwest
-    'Iowa', 'Illinois', 'Indiana', 'Kansas', 'Michigan', 'Minnesota', 'Missouri', 'Ohio', 'Wisconsin',
-    # South
-    'Alabama', 'Florida', 'Louisiana', 'Maryland', 'Mississippi', 'North Carolina',
-    'South Carolina', 'Tennessee', 'Texas', 'Virginia',
-    # West
-    'Arizona', 'California', 'Colorado', 'Oregon', 'Washington'
-]
+sys.path.insert(0, os.path.join(PROJECT_ROOT, 'code'))
+from constants import KL_STATE_NAMES as KL_STATES, US_STATE_ABBREV
 
-# State Mapping
-US_STATE_ABBREV = {
-    'Alabama': 'AL', 'Alaska': 'AK', 'Arizona': 'AZ', 'Arkansas': 'AR', 'California': 'CA',
-    'Colorado': 'CO', 'Connecticut': 'CT', 'Delaware': 'DE', 'Florida': 'FL', 'Georgia': 'GA',
-    'Hawaii': 'HI', 'Idaho': 'ID', 'Illinois': 'IL', 'Indiana': 'IN', 'Iowa': 'IA',
-    'Kansas': 'KS', 'Kentucky': 'KY', 'Louisiana': 'LA', 'Maine': 'ME', 'Maryland': 'MD',
-    'Massachusetts': 'MA', 'Michigan': 'MI', 'Minnesota': 'MN', 'Mississippi': 'MS', 'Missouri': 'MO',
-    'Montana': 'MT', 'Nebraska': 'NE', 'Nevada': 'NV', 'New Hampshire': 'NH', 'New Jersey': 'NJ',
-    'New Mexico': 'NM', 'New York': 'NY', 'North Carolina': 'NC', 'North Dakota': 'ND', 'Ohio': 'OH',
-    'Oklahoma': 'OK', 'Oregon': 'OR', 'Pennsylvania': 'PA', 'Rhode Island': 'RI', 'South Carolina': 'SC',
-    'South Dakota': 'SD', 'Tennessee': 'TN', 'Texas': 'TX', 'Utah': 'UT', 'Vermont': 'VT',
-    'Virginia': 'VA', 'Washington': 'WA', 'West Virginia': 'WV', 'Wisconsin': 'WI', 'Wyoming': 'WY',
-    'District of Columbia': 'DC'
-}
 
 def get_ces_sector_from_label(naics_label):
     """Map NAICS label to CES Sector."""

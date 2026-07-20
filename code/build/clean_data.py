@@ -27,7 +27,6 @@ def clean_names(df):
 def clean_company_name(name):
     """
     Clean company names for standardization.
-    Clean company names for standardization.
     """
     if pd.isna(name):
         return ""

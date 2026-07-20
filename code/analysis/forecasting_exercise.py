@@ -30,13 +30,16 @@ warnings.filterwarnings("ignore")
 current_dir = os.path.dirname(os.path.abspath(__file__))
 project_root = os.path.abspath(os.path.join(current_dir, '../../'))
 sys.path.append(os.path.join(project_root, 'code/analysis/dfm'))
+sys.path.insert(0, os.path.join(project_root, 'code'))
 
 try:
     from modules.seasonal_module import sa_func
     from modules.dfm_em_module import make_autocov, make_guess, em_func
 except ImportError:
-    print("Error: Could not import replication modules. Ensure code/dfm/modules exists.")
+    print("Error: Could not import replication modules. Ensure code/analysis/dfm/modules exists.")
     sys.exit(1)
+
+from constants import US_STATE_ABBREV, KL_STATE_ABBREVS as KL_STATES
 
 # Configuration
 from dotenv import load_dotenv
@@ -52,32 +55,6 @@ STATE_INPUT_FILE = os.path.join(INPUT_DIR, "warn_state_month.csv")
 SECTOR_INPUT_FILE = os.path.join(INPUT_DIR, "warn_sector_month.csv")
 STATE_SECTOR_INPUT_FILE = os.path.join(INPUT_DIR, "warn_state_sector_month.csv")
 
-# State Mapping
-US_STATE_ABBREV = {
-    'Alabama': 'AL', 'Alaska': 'AK', 'Arizona': 'AZ', 'Arkansas': 'AR', 'California': 'CA',
-    'Colorado': 'CO', 'Connecticut': 'CT', 'Delaware': 'DE', 'Florida': 'FL', 'Georgia': 'GA',
-    'Hawaii': 'HI', 'Idaho': 'ID', 'Illinois': 'IL', 'Indiana': 'IN', 'Iowa': 'IA',
-    'Kansas': 'KS', 'Kentucky': 'KY', 'Louisiana': 'LA', 'Maine': 'ME', 'Maryland': 'MD',
-    'Massachusetts': 'MA', 'Michigan': 'MI', 'Minnesota': 'MN', 'Mississippi': 'MS', 'Missouri': 'MO',
-    'Montana': 'MT', 'Nebraska': 'NE', 'Nevada': 'NV', 'New Hampshire': 'NH', 'New Jersey': 'NJ',
-    'New Mexico': 'NM', 'New York': 'NY', 'North Carolina': 'NC', 'North Dakota': 'ND', 'Ohio': 'OH',
-    'Oklahoma': 'OK', 'Oregon': 'OR', 'Pennsylvania': 'PA', 'Rhode Island': 'RI', 'South Carolina': 'SC',
-    'South Dakota': 'SD', 'Tennessee': 'TN', 'Texas': 'TX', 'Utah': 'UT', 'Vermont': 'VT',
-    'Virginia': 'VA', 'Washington': 'WA', 'West Virginia': 'WV', 'Wisconsin': 'WI', 'Wyoming': 'WY',
-    'District of Columbia': 'DC'
-}
-
-# K&L (2023) use 28 states in their DFM estimation
-KL_STATES = [
-    # Northeast
-    'CT', 'NJ', 'NY', 'PA',
-    # Midwest
-    'IA', 'IL', 'IN', 'KS', 'MI', 'MN', 'MO', 'OH', 'WI',
-    # South
-    'AL', 'FL', 'LA', 'MD', 'MS', 'NC', 'SC', 'TN', 'TX', 'VA',
-    # West
-    'AZ', 'CA', 'CO', 'OR', 'WA'
-]
 EXCLUDED_STATES = [s for s in US_STATE_ABBREV.values() if s not in KL_STATES]
 
 # =============================================================================

@@ -26,27 +26,11 @@ OUTPUT_DIR = os.path.join(PROJECT_ROOT, "results/dfm/figures")
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-# K&L states (28 states)
-KL_STATES = [
-    'CT', 'NJ', 'NY', 'PA',  # Northeast
-    'IA', 'IL', 'IN', 'KS', 'MI', 'MN', 'MO', 'OH', 'WI',  # Midwest
-    'AL', 'FL', 'LA', 'MD', 'MS', 'NC', 'SC', 'TN', 'TX', 'VA',  # South
-    'AZ', 'CA', 'CO', 'OR', 'WA'  # West
-]
+sys.path.insert(0, os.path.join(PROJECT_ROOT, 'code'))
+from constants import KL_STATE_ABBREVS as KL_STATES, US_STATE_ABBREV
 
 # Goods sectors
 GOODS_SECTORS = ['Construction', 'Manufacturing', 'Mining and Logging']
-
-# State mapping (full names to abbreviations)
-US_STATE_ABBREV = {
-    'Alabama': 'AL', 'Arizona': 'AZ', 'California': 'CA', 'Colorado': 'CO',
-    'Connecticut': 'CT', 'Florida': 'FL', 'Illinois': 'IL', 'Indiana': 'IN',
-    'Iowa': 'IA', 'Kansas': 'KS', 'Louisiana': 'LA', 'Maryland': 'MD',
-    'Michigan': 'MI', 'Minnesota': 'MN', 'Mississippi': 'MS', 'Missouri': 'MO',
-    'New Jersey': 'NJ', 'New York': 'NY', 'North Carolina': 'NC', 'Ohio': 'OH',
-    'Oregon': 'OR', 'Pennsylvania': 'PA', 'South Carolina': 'SC', 'Tennessee': 'TN',
-    'Texas': 'TX', 'Virginia': 'VA', 'Washington': 'WA'
-}
 
 def estimate_dfm_factor(df_sa, label="All", detrend=False):
     """Estimate DFM factor and WARN_hat from SA data."""

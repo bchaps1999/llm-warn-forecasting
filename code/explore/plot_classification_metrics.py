@@ -1,3 +1,12 @@
+# -*- coding: utf-8 -*-
+"""
+Explore: LLM Classification Validation Metrics
+
+Builds the combined validation-metrics figure (accuracy by industry, confusion
+matrix) from the held-out test predictions produced by
+code/build/enhance/test_model.py. This figure is used in the paper.
+"""
+
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -7,7 +16,7 @@ from sklearn.metrics import confusion_matrix, accuracy_score
 
 # Configuration
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../'))
-DATA_FILE = os.path.join(PROJECT_ROOT, "code/build/enhance/results/test_predictions.csv")
+DATA_FILE = os.path.join(PROJECT_ROOT, "results/enhance/test_predictions.csv")
 OUTPUT_DIR = os.path.join(PROJECT_ROOT, "results/explore/figures")
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)

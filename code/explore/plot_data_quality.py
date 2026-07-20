@@ -1,3 +1,11 @@
+# -*- coding: utf-8 -*-
+"""
+Explore: WARN Data Quality Diagnostics
+
+Plots coverage and classification-quality diagnostics for the cleaned and
+LLM-enhanced WARN data. Outputs go to results/explore/figures/.
+"""
+
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt

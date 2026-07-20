@@ -38,7 +38,7 @@ PROJECT_ROOT = SCRIPT_DIR.parents[2]
 DATA_DIR = PROJECT_ROOT / "data" / "clean"
 DEFAULT_INPUT_PATH = DATA_DIR / "warn_clean.csv"
 DEFAULT_OUTPUT_PATH = DATA_DIR / "warn_clean_ind_enhanced.csv"
-DEFAULT_TUNING_RESULTS = SCRIPT_DIR / "results" / "tuning_results.csv"
+DEFAULT_TUNING_RESULTS = PROJECT_ROOT / "results" / "enhance" / "tuning_results.csv"
 DEFAULT_PROMPT_FILE = "prompts/bayesian_patterns.txt"
 DEFAULT_INCLUDE_COLS = [
     "company_name_clean",

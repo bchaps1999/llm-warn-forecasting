@@ -40,15 +40,9 @@ TRADABLE_SECTORS = [
     'Mining, Quarrying, and Oil and Gas Extraction'
 ]
 
-# K&L states (28 states used in the original paper)
-KL_STATES = [
-    'Connecticut', 'New Jersey', 'New York', 'Pennsylvania',  # Northeast
-    'Iowa', 'Illinois', 'Indiana', 'Kansas', 'Michigan', 'Minnesota',
-    'Missouri', 'Ohio', 'Wisconsin',  # Midwest
-    'Alabama', 'Florida', 'Louisiana', 'Maryland', 'Mississippi',
-    'North Carolina', 'South Carolina', 'Tennessee', 'Texas', 'Virginia',  # South
-    'Arizona', 'California', 'Colorado', 'Oregon', 'Washington'  # West
-]
+# K&L states (states used in the original paper)
+sys.path.insert(0, os.path.join(PROJECT_ROOT, 'code'))
+from constants import KL_STATE_NAMES as KL_STATES
 
 # NBER recession dates
 NBER_RECESSIONS = [

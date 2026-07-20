@@ -1,3 +1,11 @@
+# -*- coding: utf-8 -*-
+"""
+Explore: Industry-Level WARN Trends
+
+Plots layoff-notice trends for the top industries and supersectors from the
+LLM-enhanced WARN data. Outputs go to results/explore/figures/.
+"""
+
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
