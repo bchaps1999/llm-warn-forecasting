@@ -12,7 +12,7 @@ Entry point for the project's empirical record. [AGENTS.md](../AGENTS.md) says h
 ## Current state — 2026-10-02
 
 - The paper's results (EXP-002) are not yet a valid basis for its claims. The EXP-003 audit found a COVID-gap bug in the VAR inputs, defective significance tests and a missing control (DEC-005); the T/NT gain appears only for 2008–17 origins.
-- In progress on branch `audit-fixes`: layout migration (EXP-004), then fixes and a rerun (EXP-005).
+- On branch `audit-fixes`: layout migrated (EXP-004); fixes and full rerun done (EXP-005). The T/NT gain over K&L mostly comes from adding a second aggregate WARN measure; the split adds ~2% at short horizons in 2008–17 only; no WARN gain after 2022. Independent review pending; paper text not yet updated (figures in `output/figures/paper/` now come from `2026-10-02_full`).
 - Classification (EXP-001) is usable but its validation inputs are missing and the paper misreports its configuration.
 
 - EXP-008: inventory of state coverage evidence and date usability in frozen LayoffData and warn-live sources; no state sample adopted yet.

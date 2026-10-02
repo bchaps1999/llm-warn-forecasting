@@ -1,6 +1,6 @@
 # EXP-005 — Fix COVID gap, add K&L + total control, correct tests; rerun forecasts
 
-**Status:** running (full run). **Purpose:** confirmatory (replaces EXP-002 as the basis for the paper). **Date:** 2026-10-02. **Owner/reviewer:** primary agent; independent review before results go into the paper.
+**Status:** completed (full run); independent review pending before any result enters the paper. **Purpose:** confirmatory (replaces EXP-002 as the basis for the paper). **Date:** 2026-10-02. **Owner/reviewer:** primary agent; independent review before results go into the paper.
 
 ## Question and plan
 
@@ -29,6 +29,8 @@ Checks planned before seeing results:
   - `run_forecasts.py --test_mode --n_jobs 2` → `output/tables/forecasts/2026-10-02_test/` (7 origins, 2009; 68 s; log `output/reports/logs/2026-10-02_test.log`)
   - `run_forecasts.py --subsample --n_jobs 4 --fred_snapshot 2026-10-02 --run_label 2026-10-02_subsample` (28 origins: 20 in 2008–17, 8 in 2022-04..2025-10; ~15 min)
   - `evaluate_forecasts.py --run_label 2026-10-02_subsample`
+  - Full: `run_forecasts.py --n_jobs 4 --fred_snapshot 2026-10-02 --run_label 2026-10-02_full` at code `caf5bb9` (later commits change notes only; `git diff caf5bb9 -- code` empty). 164 origins (120 in 2008–17, 44 in 2022-04..2025-11), 39 models; ~14:19–16:36 (2 h 15 min); log `output/reports/logs/2026-10-02_full.log`.
+  - `evaluate_forecasts.py --run_label 2026-10-02_full` → `evaluation.csv`; `make_paper_figures.py --run_label 2026-10-02_full` → `output/figures/paper/` (paper text not updated).
 
 ## What happened
 
@@ -38,4 +40,30 @@ Checks planned before seeing results:
 - Subsample SSUR, all 28 origins: K&L + T/NT vs K&L ratio 0.97–1.04 at h ≤ 5 (CW p 0.11–0.40) and K&L + T/NT vs KL_Agg 0.98–1.03 (CW p ≥ 0.20). Noisy (n ≈ 28) and not comparable to EXP-002's 165-origin sample; the full run decides.
 - DM/HLN returned NaN in some small-sample cells (rectangular long-run variance ≤ 0). Added a Bartlett fallback (unit-tested). Failed-series names now logged in `run_diagnostics.csv`.
 
+### Full run
+
+- Diagnostics: 0 DFM, VAR or model-skip failures. 20 seasonal-adjustment failures, all in states not yet eligible for the K&L panel: 12–13-month histories (LA, AZ, IN, CA, MS, VA, OR, TN, NC, CT, CO, WI) or Illinois at 30–36 calendar months, which is ≤12 months outside the masked window. All are excluded by the 36-month rule, so the panel is unaffected.
+- 2008–17 forecasts vs EXP-002 (59,280 forecasts): median |Δ SSUR UR| 0.0007 pp, max 0.215 pp (origin 2009-01), as in the subsample: FRED revisions.
+- **SSUR relative RMSPE, all origins** (`*` = lower RMSPE and one-sided CW p < 0.10):
+
+| Comparison | h=1 | h=3 | h=5 | h=9 | h=12 | h=24 |
+|---|---|---|---|---|---|---|
+| K&L / Baseline | 0.968* | 0.918* | 0.895* | 0.872* | 0.867* | 0.880* |
+| KL_Agg / K&L | 0.962* | 0.962* | 0.946* | 0.983* | 1.001 | 1.068 |
+| K&L + T/NT / K&L | 0.950* | 0.942* | 0.926* | 0.967* | 0.996 | 1.125 |
+| K&L + T/NT / KL_Agg | 0.987* | 0.979* | 0.980* | 0.984 | 0.994 | 1.053 |
+| K&L + G/S / KL_Agg | 0.997 | 1.000 | 0.999 | 0.995* | 0.993* | 0.985* |
+
+  Most of the T/NT gain over K&L comes from adding the total CES-weighted aggregate (DEC-005): at h=5, 5.4 of the 7.4% reduction. The T/NT split adds a further ~2% at h=1–6, significant by CW in 2008–17. G/S adds nothing at short horizons. Same pattern for VAR UR. For payrolls, WARN helps vs Baseline; the split adds nothing over KL_Agg.
+- **2022+ (44 origins; 29 at h=24):** no WARN model beats Baseline beyond h=1. K&L / Baseline 1.07–1.23 at h=2–24; the split models are worse than KL_Agg at every horizon (1.01–1.03).
+  - On identical origins and realized targets (42 origins), the fix alone moves K&L / Baseline from 0.98–1.00 (EXP-002 code) to 1.05–1.16. **The COVID-gap bug was flattering the WARN models after 2022.**
+  - By origin year: WARN models help in 2022 (K&L / Baseline 0.94 at h=3, 0.88 at h=9) and hurt in 2023–25 (1.06–1.43). In 2023–25 all models under-predict unemployment and the WARN models more so, which is consistent with a rise in unemployment driven by weak job finding rather than layoffs. EXP-006 tests this.
+
 ## Verification and interpretation
+
+- Unit tests (20) pass; hygiene test passes.
+- Identical origin sets: 164 for all 39 models.
+- Independent recomputation from `forecast_errors.csv`: KL_Agg / K&L SSUR RMSPE at h=5 = 0.9458 (evaluation table: 0.946).
+- 2008–17 forecasts reproduce EXP-002 up to FRED revisions (planned check passed).
+- **Interpretation (provisional, pending review):** the evidence for a *sectoral composition* effect is weak: a ~2% short-horizon gain of T/NT over K&L + total in 2008–17, none for G/S, and none after 2022. The paper's headline (T/NT beats K&L) mostly reflects adding a second aggregate WARN measure. EXP-002's post-2022 support for WARN was an artefact of the COVID-gap bug. The concentration of the EXP-002 gain in ~10 origins (EXP-003) should be rechecked on these errors. DEC-007 (same-panel benchmark) would make KL_Agg-type comparisons the main test.
+- Next: independent review (reviewer subagent recomputing key cells from saved errors); then EXP-006 (flow decomposition); then decide paper framing with the user.

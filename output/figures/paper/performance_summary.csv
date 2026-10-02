@@ -1,6 +1,6 @@
 Model,Avg_6month,Avg_All,Improvement_6mo_%,Improvement_All_%
-K&L + T/NT Aggregate,0.88,0.8789,12.0,12.11
-K&L + G/S Aggregate,0.8916,0.8805,10.84,11.95
-All Three (Agg G/S),0.8916,0.8805,10.84,11.95
-K&L + G/S DFM,0.9216,0.8776,7.84,12.24
-K&L WARN Hat,0.9266,0.8995,7.34,10.05
+K&L + T/NT Aggregate,0.8837,0.8834,11.63,11.66
+K&L + G/S Aggregate,0.8961,0.8852,10.39,11.48
+All Three (Agg G/S),0.8961,0.8852,10.39,11.48
+K&L + G/S DFM,0.9295,0.8873,7.05,11.27
+K&L WARN Hat,0.933,0.906,6.7,9.4

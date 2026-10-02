@@ -21,3 +21,14 @@ Execution evidence for checks. A check listed here ran; anything else is unverif
 | Rebuilt aggregates vs `c68dfdb` committed copies | 6 identical; `warn_sa_series`, `warn_national_aggregate` differ ≤1.5e-9 relative | Library-version float noise |
 | `.venv/bin/python -m unittest discover -s code/tests` | 10 tests OK | Repository hygiene rules |
 | Shared lists in `code/lib/sectors.py`, `geography.py` vs originals | Identical, same order | Constants used by forecasts |
+
+## 2026-10-02 (EXP-005 full run `2026-10-02_full`, code `caf5bb9`)
+
+| Check | Outcome | Scope |
+|---|---|---|
+| Unit and hygiene tests | 20 OK | `code/lib/var_model.py`, `forecast_tests.py`, repo rules |
+| Origins per model | 164 for all 39 models | Equal evaluation samples |
+| Failure diagnostics | 0 DFM/VAR/model-skip; 20 SA failures, all in states excluded by the 36-month rule | `run_diagnostics.csv` with series names |
+| 2008–17 forecasts vs EXP-002 | median abs. diff 0.0007 pp, max 0.215 pp; Baseline also moves | Attributed to FRED revisions (realized UR identical) |
+| Independent recomputation | KL_Agg / K&L SSUR RMSPE h=5: 0.9458 vs table 0.946 | From raw errors |
+| Post-2022, identical origins and targets, EXP-002 vs EXP-005 | K&L / Baseline 0.98–1.00 → 1.05–1.16 | Isolates the COVID-gap fix |
