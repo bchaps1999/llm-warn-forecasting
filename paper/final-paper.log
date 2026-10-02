@@ -1,9 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.12.1)  12 DEC 2025 14:14
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.12.1)  2 JAN 2026 14:02
 entering extended mode
  restricted \write18 enabled.
+ file:line:error style messages enabled.
  %&-line parsing enabled.
-**final-paper.tex
-(./final-paper.tex
+**"/Users/brendanchapuis/Courses/Text Analysis/warn/paper/final-paper.tex"
+(/Users/brendanchapuis/Courses/Text Analysis/warn/paper/final-paper.tex
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-09-02>
 (/Users/brendanchapuis/Library/TinyTeX/texmf-dist/tex/latex/base/article.cls
@@ -410,6 +411,13 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \@thisruleclass=\count431
 \@lastruleclass=\count432
 \@thisrulewidth=\dimen180
+) (/Users/brendanchapuis/Library/TinyTeX/texmf-dist/tex/latex/float/float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count433
+\float@exts=\toks26
+\float@box=\box55
+\@float@everytoks=\toks27
+\@floatcapt=\box56
 ) (/Users/brendanchapuis/Library/TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty
 Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
  (/Users/brendanchapuis/Library/TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
@@ -425,13 +433,13 @@ Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
 ) (/Users/brendanchapuis/Library/TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
 Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
-\c@section@level=\count433
+\c@section@level=\count434
 ) (/Users/brendanchapuis/Library/TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
 )
 \@linkdim=\dimen181
-\Hy@linkcounter=\count434
-\Hy@pagecounter=\count435
+\Hy@linkcounter=\count435
+\Hy@pagecounter=\count436
  (/Users/brendanchapuis/Library/TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def
 File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
 Now handling font encoding PD1 ...
@@ -439,7 +447,7 @@ Now handling font encoding PD1 ...
 ) (/Users/brendanchapuis/Library/TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
-\Hy@SavedSpaceFactor=\count436
+\Hy@SavedSpaceFactor=\count437
  (/Users/brendanchapuis/Library/TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def
 File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
 Now handling font encoding PU ...
@@ -452,7 +460,7 @@ Package hyperref Info: Plain pages OFF on input line 4210.
 Package hyperref Info: Backreferencing OFF on input line 4215.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4462.
-\c@Hy@tempcnt=\count437
+\c@Hy@tempcnt=\count438
 LaTeX Info: Redefining \url on input line 4801.
 \XeTeXLinkMargin=\dimen182
  (/Users/brendanchapuis/Library/TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty
@@ -460,7 +468,7 @@ Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
  (/Users/brendanchapuis/Library/TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
 ))
-\Fld@menulength=\count438
+\Fld@menulength=\count439
 \Field@Width=\dimen183
 \Fld@charsize=\dimen184
 Package hyperref Info: Hyper figures OFF on input line 6078.
@@ -470,15 +478,15 @@ Package hyperref Info: backreferencing OFF on input line 6093.
 Package hyperref Info: Link coloring OFF on input line 6098.
 Package hyperref Info: Link coloring with OCG OFF on input line 6103.
 Package hyperref Info: PDF/A mode OFF on input line 6108.
-\Hy@abspage=\count439
-\c@Item=\count440
-\c@Hfootnote=\count441
+\Hy@abspage=\count440
+\c@Item=\count441
+\c@Hfootnote=\count442
 )
 Package hyperref Info: Driver (autodetected): hpdftex.
  (/Users/brendanchapuis/Library/TinyTeX/texmf-dist/tex/latex/hyperref/hpdftex.def
 File: hpdftex.def 2025-07-12 v7.01o Hyperref driver for pdfTeX
-\Fld@listcount=\count442
-\c@bookmark@seq@number=\count443
+\Fld@listcount=\count443
+\c@bookmark@seq@number=\count444
  (/Users/brendanchapuis/Library/TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
 Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
  (/Users/brendanchapuis/Library/TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
@@ -503,44 +511,45 @@ Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
 \caption@hangindent=\dimen192
 Package caption Info: Standard document class detected.
 )
-\c@caption@flags=\count444
-\c@continuedfloat=\count445
+\c@caption@flags=\count445
+\c@continuedfloat=\count446
+Package caption Info: float package is loaded.
 Package caption Info: hyperref package is loaded.
 ) (/Users/brendanchapuis/Library/TinyTeX/texmf-dist/tex/latex/titlesec/titlesec.sty
 Package: titlesec 2025/01/04 v2.17 Sectioning titles
-\ttl@box=\box55
+\ttl@box=\box57
 \beforetitleunit=\skip79
 \aftertitleunit=\skip80
 \ttl@plus=\dimen193
 \ttl@minus=\dimen194
-\ttl@toksa=\toks26
+\ttl@toksa=\toks28
 \titlewidth=\dimen195
 \titlewidthlast=\dimen196
 \titlewidthfirst=\dimen197
 )
-\@quotelevel=\count446
-\@quotereset=\count447
+\@quotelevel=\count447
+\@quotereset=\count448
  (./final-paper.aux)
 \openout1 = `final-paper.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -598,9 +607,9 @@ Package biblatex Info: Data encoding 'utf8' specified.
 Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'final-paper.bbl' found.
  (./final-paper.bbl)
-Package biblatex Info: Reference section=0 on input line 38.
-Package biblatex Info: Reference segment=0 on input line 38.
-Package hyperref Info: Link coloring OFF on input line 38.
+Package biblatex Info: Reference section=0 on input line 36.
+Package biblatex Info: Reference segment=0 on input line 36.
+Package hyperref Info: Link coloring OFF on input line 36.
  (./final-paper.out) (./final-paper.out)
 \@outlinefile=\write4
 \openout4 = `final-paper.out'.
@@ -614,92 +623,95 @@ Package caption Info: End \AtBeginDocument code.
 {/Users/brendanchapuis/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
 
 [2]
-
-[3]
-
-[4]
-<../results/explore/figures/combined_validation_metrics.png, id=127, 1445.4pt x 867.24pt>
+<../results/explore/figures/combined_validation_metrics.png, id=125, 1445.4pt x 867.24pt>
 File: ../results/explore/figures/combined_validation_metrics.png Graphic file (type png)
 <use ../results/explore/figures/combined_validation_metrics.png>
-Package pdftex.def Info: ../results/explore/figures/combined_validation_metrics.png  used on input line 126.
-(pdftex.def)             Requested size: 446.26582pt x 267.75652pt.
+Package pdftex.def Info: ../results/explore/figures/combined_validation_metrics.png  used on input line 81.
+(pdftex.def)             Requested size: 399.29463pt x 239.57022pt.
 
 
-[5 <../results/explore/figures/combined_validation_metrics.png>]
+[3 <../results/explore/figures/combined_validation_metrics.png>]
 
-[6]
-
-[7]
-Overfull \hbox (4.95119pt too wide) in paragraph at lines 205--206
-\T1/cmr/m/n/12 and Service-Providing lay-off se-ries ($\OT1/cmr/m/n/12 ^^A\OML/cmm/m/it/12 Goods; \OT1/cmr/m/n/12 ^^A\OML/cmm/m/it/12 Services$\T1/cmr/m/n/12 ) along-side the ag-gre-gate WARN
+[4]
+Overfull \hbox (18.13953pt too wide) in paragraph at lines 138--139
+[]\T1/cmr/bx/n/12 Sector-Level DFMs: \T1/cmr/m/n/12 I es-ti-mate sep-a-rate DFMs for Goods-Producing, Service-Providing,
  []
 
 
 
+[5]
+<../results/analysis/figures/paper/industry_tradable_nontradable_trends.png, id=162, 856.6404pt x 711.3777pt>
+File: ../results/analysis/figures/paper/industry_tradable_nontradable_trends.png Graphic file (type png)
+<use ../results/analysis/figures/paper/industry_tradable_nontradable_trends.png>
+Package pdftex.def Info: ../results/analysis/figures/paper/industry_tradable_nontradable_trends.png  used on input line 173.
+(pdftex.def)             Requested size: 399.29463pt x 331.5796pt.
+
+
+[6]
+
+[7 <../results/analysis/figures/paper/industry_tradable_nontradable_trends.png>]
+<../results/analysis/figures/paper/model_comparison_full_sample.png, id=185, 856.3995pt x 992.7489pt>
+File: ../results/analysis/figures/paper/model_comparison_full_sample.png Graphic file (type png)
+<use ../results/analysis/figures/paper/model_comparison_full_sample.png>
+Package pdftex.def Info: ../results/analysis/figures/paper/model_comparison_full_sample.png  used on input line 190.
+(pdftex.def)             Requested size: 399.29463pt x 462.86562pt.
+<../results/analysis/figures/paper/all_models_vs_kl.png, id=187, 856.6404pt x 992.7489pt>
+File: ../results/analysis/figures/paper/all_models_vs_kl.png Graphic file (type png)
+<use ../results/analysis/figures/paper/all_models_vs_kl.png>
+Package pdftex.def Info: ../results/analysis/figures/paper/all_models_vs_kl.png  used on input line 205.
+(pdftex.def)             Requested size: 422.77664pt x 489.95042pt.
+
+
 [8]
-<../results/explore/figures/supersector_trends.png, id=176, 867.24pt x 578.16pt>
-File: ../results/explore/figures/supersector_trends.png Graphic file (type png)
-<use ../results/explore/figures/supersector_trends.png>
-Package pdftex.def Info: ../results/explore/figures/supersector_trends.png  used on input line 239.
-(pdftex.def)             Requested size: 422.77664pt x 281.85406pt.
+
+[9 <../results/analysis/figures/paper/model_comparison_full_sample.png>]
+
+[10 <../results/analysis/figures/paper/all_models_vs_kl.png>]
+<../results/analysis/figures/paper/forecast_trajectory_2024-12-01.png, id=207, 1156.32pt x 505.89pt>
+File: ../results/analysis/figures/paper/forecast_trajectory_2024-12-01.png Graphic file (type png)
+<use ../results/analysis/figures/paper/forecast_trajectory_2024-12-01.png>
+Package pdftex.def Info: ../results/analysis/figures/paper/forecast_trajectory_2024-12-01.png  used on input line 222.
+(pdftex.def)             Requested size: 422.77664pt x 184.96094pt.
 
 
-[9]
+[11 <../results/analysis/figures/paper/forecast_trajectory_2024-12-01.png>]
 
-[10 <../results/explore/figures/supersector_trends.png>]
-<../results/analysis/figures/model_comparison_full_sample.png, id=190, 1296.7647pt x 486.3771pt>
-File: ../results/analysis/figures/model_comparison_full_sample.png Graphic file (type png)
-<use ../results/analysis/figures/model_comparison_full_sample.png>
-Package pdftex.def Info: ../results/analysis/figures/model_comparison_full_sample.png  used on input line 249.
-(pdftex.def)             Requested size: 469.75502pt x 176.18658pt.
-
-
-[11 <../results/analysis/figures/model_comparison_full_sample.png>]
-<../results/analysis/figures/model_comparison_goods_services_vs_warn_hat.png, id=199, 1296.7647pt x 486.618pt>
-File: ../results/analysis/figures/model_comparison_goods_services_vs_warn_hat.png Graphic file (type png)
-<use ../results/analysis/figures/model_comparison_goods_services_vs_warn_hat.png>
-Package pdftex.def Info: ../results/analysis/figures/model_comparison_goods_services_vs_warn_hat.png  used on input line 273.
-(pdftex.def)             Requested size: 469.75502pt x 176.27383pt.
-
-
-[12 <../results/analysis/figures/model_comparison_goods_services_vs_warn_hat.png>]
-<../results/analysis/figures/forecast_trajectory_2024-12-01.png, id=209, 1156.32pt x 505.89pt>
-File: ../results/analysis/figures/forecast_trajectory_2024-12-01.png Graphic file (type png)
-<use ../results/analysis/figures/forecast_trajectory_2024-12-01.png>
-Package pdftex.def Info: ../results/analysis/figures/forecast_trajectory_2024-12-01.png  used on input line 296.
-(pdftex.def)             Requested size: 469.75502pt x 205.5173pt.
-
+[12]
 
 [13]
 
-[14 <../results/analysis/figures/forecast_trajectory_2024-12-01.png>]
+[14]
 
-[15]
-
-[16] (./final-paper.aux)
+[15] (./final-paper.aux)
  ***********
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-09-02>
  ***********
 Package rerunfilecheck Info: File `final-paper.out' has not changed.
-(rerunfilecheck)             Checksum: E6C30564035053AD969451BCA9C76FCF;3103.
+(rerunfilecheck)             Checksum: AAF570FBCCA775C78721594F4FB4E87A;3978.
 Package logreq Info: Writing requests to 'final-paper.run.xml'.
 \openout1 = `final-paper.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 18910 strings out of 469686
- 335292 string characters out of 5474425
- 961095 words of memory out of 5000000
- 47105 multiletter control sequences out of 15000+600000
- 640465 words of font info for 68 fonts, out of 8000000 for 9000
+ 18980 strings out of 469686
+ 336574 string characters out of 5474425
+ 961231 words of memory out of 5000000
+ 47168 multiletter control sequences out of 15000+600000
+ 643980 words of font info for 74 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
- 63i,8n,67p,1877b,1298s stack positions out of 10000i,1000n,20000p,200000b,200000s
- </Users/brendanchapuis/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/eccc1200.600pk> </Users/brendanchapuis/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1200.600pk> </Users/brendanchapuis/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti1200.600pk> </Users/brendanchapuis/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1200.600pk> </Users/brendanchapuis/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1200.600pk> </Users/brendanchapuis/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1200.600pk> </Users/brendanchapuis/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1440.600pk> </Users/brendanchapuis/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1095.600pk> </Users/brendanchapuis/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1095.600pk> </Users/brendanchapuis/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1440.600pk> </Users/brendanchapuis/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm2074.600pk> </Users/brendanchapuis/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx2074.600pk></Users/brendanchapuis/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></Users/brendanchapuis/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/brendanchapuis/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></Users/brendanchapuis/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></Users/brendanchapuis/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/brendanchapuis/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></Users/brendanchapuis/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></Users/brendanchapuis/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/brendanchapuis/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
-Output written on final-paper.pdf (16 pages, 2825184 bytes).
+ 63i,8n,67p,1934b,1372s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+pdfTeX warning (dest): name{Hfootnote.2} has been referenced but does not exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{Hfootnote.1} has been referenced but does not exist, replaced by a fixed one
+
+ </Users/brendanchapuis/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/eccc1200.600pk> </Users/brendanchapuis/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1200.600pk> </Users/brendanchapuis/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti1200.600pk> </Users/brendanchapuis/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1200.600pk> </Users/brendanchapuis/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1000.600pk> </Users/brendanchapuis/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0700.600pk> </Users/brendanchapuis/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0800.600pk> </Users/brendanchapuis/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1200.600pk> </Users/brendanchapuis/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1200.600pk> </Users/brendanchapuis/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1440.600pk> </Users/brendanchapuis/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1095.600pk> </Users/brendanchapuis/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1095.600pk> </Users/brendanchapuis/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1440.600pk> </Users/brendanchapuis/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx2074.600pk></Users/brendanchapuis/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></Users/brendanchapuis/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/brendanchapuis/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></Users/brendanchapuis/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></Users/brendanchapuis/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></Users/brendanchapuis/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/brendanchapuis/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></Users/brendanchapuis/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></Users/brendanchapuis/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/brendanchapuis/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
+Output written on final-paper.pdf (15 pages, 3883836 bytes).
 PDF statistics:
- 727 PDF objects out of 1000 (max. 8388607)
- 285 compressed objects within 3 object streams
- 74 named destinations out of 1000 (max. 500000)
- 178 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 784 PDF objects out of 1000 (max. 8388607)
+ 305 compressed objects within 4 object streams
+ 72 named destinations out of 1000 (max. 500000)
+ 202 words of extra memory for PDF output out of 10000 (max. 10000000)
 
