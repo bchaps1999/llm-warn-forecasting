@@ -382,7 +382,8 @@ def process_vintage(curr_date, df_state, df_sector, df_state_sector, df_macro, h
     curr_state.loc[in_covid(curr_state['month']), 'layoffs_announced'] = 0.0
     curr_sector.loc[in_covid(curr_sector['month']), 'implied_national_layoffs'] = 0.0
     curr_state_sector.loc[in_covid(curr_state_sector['month']), 'layoffs_announced'] = 0.0
-    diag = {'origin_date': curr_date, 'sa_failed': 0, 'dfm_failed': 0, 'var_failed': 0, 'models_skipped': 0}
+    diag = {'origin_date': curr_date, 'sa_failed': 0, 'dfm_failed': 0, 'var_failed': 0, 'models_skipped': 0,
+            'sa_failed_series': ''}
 
     if len(curr_macro) < 30:
         if verbose:
@@ -412,6 +413,7 @@ def process_vintage(curr_date, df_state, df_sector, df_state_sector, df_macro, h
         sa_vals = seasonal_adjust_warn(s_data_observed, test_mode=test_mode)
         if sa_vals is None:
             diag['sa_failed'] += 1
+            diag['sa_failed_series'] += f"{state_abbr}({len(s_data_observed)}m);"
             continue
         sa_state_data[state_abbr] = sa_vals
 
@@ -456,6 +458,7 @@ def process_vintage(curr_date, df_state, df_sector, df_state_sector, df_macro, h
         sa_vals = seasonal_adjust_warn(s_data_observed, test_mode=test_mode)
         if sa_vals is None:
             diag['sa_failed'] += 1
+            diag['sa_failed_series'] += f"{sector}({len(s_data_observed)}m);"
             continue
         sa_sector_data[sector] = sa_vals
 

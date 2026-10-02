@@ -56,6 +56,20 @@ class TestForecastTests(unittest.TestCase):
         self.assertAlmostEqual(s, stat)
         self.assertAlmostEqual(p, 1 - stats.norm.cdf(stat))
 
+    def test_dm_bartlett_fallback(self):
+        # Alternating differentials make the rectangular long-run variance negative
+        e_b = np.array([2.0, 0.0] * 10) + np.linspace(0, 0.6, 20)
+        e_m = np.array([0.0, 1.0] * 10)
+        d = e_b ** 2 - e_m ** 2
+        T, dc = len(d), d - d.mean()
+        rect = np.mean(dc * dc) + 2 * np.mean(dc[1:] * dc[:-1])
+        self.assertLessEqual(rect, 0)
+        self.assertGreater(np.mean(dc * dc) + np.mean(dc[1:] * dc[:-1]), 0)
+        bart = np.mean(dc * dc) + 2 * 0.5 * np.mean(dc[1:] * dc[:-1])
+        expected = d.mean() / np.sqrt(bart / T) * np.sqrt((T + 1 - 4 + 2 / T) / T)
+        s, _ = dm_hln(e_b, e_m, 1)
+        self.assertAlmostEqual(s, expected)
+
     def test_short_sample_returns_nan(self):
         s, p = dm_hln(E_BENCH[:5], E_MODEL[:5], 0)
         self.assertTrue(np.isnan(s) and np.isnan(p))

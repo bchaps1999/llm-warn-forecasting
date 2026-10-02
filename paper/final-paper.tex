@@ -58,7 +58,7 @@ Accurately forecasting labor market turning points is a central challenge for po
 
 This paper addresses this gap by systematically classifying WARN notices by industry. A primary hurdle has been data quality: states collect WARN data with inconsistent formatting, and most do not report industry codes. K\&L manually classified a small subset ($\sim$2,500 notices from one year) for validation but could not scale this approach. 
 
-I overcome this barrier using Large Language Models (LLMs) to classify approximately 80,000 WARN notices from 1996 to present. Using Google Gemini 2.0 Flash Lite, I achieve 76.4\% classification accuracy across 20 NAICS sectors, enabling construction of industry-specific layoff time series.
+I overcome this barrier using Large Language Models (LLMs) to classify approximately 80,000 WARN notices from 1996 to present. Using Google Gemini 2.0 Flash, I achieve 76.4\% classification accuracy across 20 NAICS sectors, enabling construction of industry-specific layoff time series.
 
 My analysis yields two main findings. First, I document the shifting sectoral composition of layoffs over two decades. Second, in a pseudo-real-time forecasting exercise, augmenting standard models with industry-specific WARN indicators improves unemployment predictions at horizons 0--6 months, with no improvements for employment. The best specification combines K\&L's aggregate WARN factor with a Tradable/Non-Tradable split, achieving a 4.7 percentage point improvement in relative RMSPE over K\&L alone, with statistically significant gains at horizons 1--5 months (Diebold-Mariano test, $p < 0.10$). These improvements reverse at longer horizons, where DFM-based specifications perform better. This suggests that while aggregate layoff volume drives long-run trends, sectoral composition contains distinct information for near-term dynamics.
 
@@ -83,7 +83,7 @@ For validation, I use the hand-coded subset from \textcite{krolikowski2024foreca
     \label{fig:validation}
 \end{figure}
 
-Through systematic tuning, I arrived at an optimized configuration using the cost-effective Google Gemini 2.0 Flash Lite with a Bayesian-reasoning prompt, achieving 76.4\% accuracy on the held-out test set (Figure \ref{fig:validation}). The model performs well on common sectors like Manufacturing and Retail Trade, with confusion highest among semantically similar service sectors. By grouping industries into broader super-sectors (Goods/Services, Tradable/Non-Tradable), effective accuracy increases further, as many misclassifications occur within the same super-sector. The total cost of tuning and classifying all notices was under \$5.
+Through systematic tuning, I arrived at an optimized configuration using the low-cost Google Gemini 2.0 Flash with a Bayesian-reasoning prompt, achieving 76.4\% accuracy on the held-out test set (Figure \ref{fig:validation}). The model performs well on common sectors like Manufacturing and Retail Trade, with confusion highest among semantically similar service sectors. By grouping industries into broader super-sectors (Goods/Services, Tradable/Non-Tradable), effective accuracy increases further, as many misclassifications occur within the same super-sector. The total cost of tuning and classifying all notices was under \$5.
 
 \section{Methodology} \label{sec:methodology}
 
@@ -101,7 +101,7 @@ With the raw notices classified by NAICS sector, I map the 20 NAICS codes into B
 \paragraph{Tradable/Non-Tradable Classification.} Motivated by international trade theory:
 \begin{itemize}
     \item \textbf{Tradable Sectors:} Manufacturing, Mining \& Logging, Information, and Financial Activities---exposed to international competition and global demand shocks.
-    \item \textbf{Non-Tradable Sectors:} Construction, Retail Trade, Transportation \& Warehousing, Education \& Health Services, Leisure \& Hospitality, Government, and Other Services---primarily serving local demand.
+    \item \textbf{Non-Tradable Sectors:} Construction; Trade, Transportation \& Utilities (including wholesale trade); Professional \& Business Services; Education \& Health Services; Leisure \& Hospitality; Government; and Other Services---primarily serving local demand.
 \end{itemize}
 
 The tradable/non-tradable distinction has strong economic foundations. Tradable sectors tend to be more cyclically sensitive due to their exposure to global demand fluctuations, trade policy changes, and exchange rate movements. Non-tradable sectors, by contrast, are more closely tied to local labor market conditions and domestic consumption. This distinction may provide different forecasting signals: tradable sector layoffs might lead aggregate unemployment during trade-related downturns, while non-tradable sector layoffs might signal broader domestic demand weakness.
@@ -145,7 +145,7 @@ To evaluate the predictive content of these indicators, I employ the pseudo-real
 \begin{equation}
     Y_t = c + A_1 Y_{t-1} + A_2 Y_{t-2} + \epsilon_t
 \end{equation}
-where $Y_t$ is a vector of labor market variables including the change in log unemployment rate ($\Delta \ln ur$), change in log private employment ($\Delta \ln emp$), log job-finding rate ($\ln f$), log job-separation rate ($\ln s$), and log initial UI claims ($\ln claims$). Labor flows are constructed following \textcite{barnichon2012ins}.
+where $Y_t$ is a vector of labor market variables including the change in log unemployment rate ($\Delta \ln ur$), change in private payroll employment ($\Delta emp$, in thousands, as in K\&L), log job-finding rate ($\ln f$), log job-separation rate ($\ln s$), and log initial UI claims ($\ln claims$). Labor flows are constructed following \textcite{barnichon2012ins}.
 
 Following K\&L, I forecast the unemployment rate using two methods. The first directly iterates the VAR forecast of $\Delta \ln ur$. The second uses the Steady-State Unemployment Rate (SSUR) model from Barnichon and Nekarda, which relates unemployment to labor market flows:
 \begin{equation}
@@ -162,7 +162,7 @@ I compare four families of model specifications by augmenting the baseline with 
 \end{enumerate}
 
 \subsection{Pseudo-Real-Time Estimation}
-A critical feature of the forecasting exercise is the pseudo-real-time constraint.\footnote{This analysis uses final revised data rather than real-time vintages. Future work could incorporate historical data vintages for a fully real-time evaluation.} At each forecast origin date $T$, the model is estimated using only data available through $T-1$, strictly respecting the information set that would have been available to a forecaster in real time. Parameters are re-estimated recursively at each origin. To prevent the extreme volatility of 2020--2021 from distorting parameter estimates, I exclude the COVID period from the training sample for forecasts made in 2022 and later. Multi-step-ahead forecasts are generated iteratively, with accuracy measured by Root Mean Squared Prediction Error (RMSPE).
+A critical feature of the forecasting exercise is the pseudo-real-time constraint.\footnote{This analysis uses current-vintage macroeconomic data (FRED, retrieved on the run date), the current WARN snapshot (which includes notices filed or posted after their received date), current CES employment weights, and state reporting windows defined from the full WARN sample, rather than real-time vintages. Future work could incorporate historical data vintages for a fully real-time evaluation.} At each forecast origin date $T$, the model is estimated using only data available through $T-1$, strictly respecting the information set that would have been available to a forecaster in real time. Parameters are re-estimated recursively at each origin. To prevent the extreme volatility of 2020--2021 from distorting parameter estimates, I exclude the COVID period from the training sample for forecasts made in 2022 and later. Multi-step-ahead forecasts are generated iteratively, with accuracy measured by Root Mean Squared Prediction Error (RMSPE).
 
 \section{Results} \label{sec:results}
 
@@ -261,18 +261,18 @@ This appendix provides full details of the LLM-based industry classification pip
 The tuning process followed a five-stage pipeline, with each stage using a 100-notice tuning set to evaluate configurations and select the best-performing option:
 
 \begin{enumerate}
-    \item \textbf{Prompt Selection:} I tested 10 different prompt formulations, ranging from simple keyword-based approaches to sophisticated Bayesian reasoning templates with embedded pattern libraries. A Bayesian reasoning prompt, which combines explicit base rate priors for the tuning set with a curated company pattern library, achieved the highest accuracy.
+    \item \textbf{Prompt Selection:} With Gemini 2.0 Flash, batch size 10, temperature 0.5 and top-p 0.01 held fixed, I tested 10 prompt formulations, ranging from simple keyword-based approaches to Bayesian reasoning templates with embedded pattern libraries. The Bayesian prompt with a curated company pattern library (80 of 100 correct) scored highest; the other prompts scored 71--77.
 
-    \item \textbf{Model Selection:} I evaluated 7 different LLMs available through the OpenRouter API, including models from Google (Gemini 2.0 Flash Lite), OpenAI (GPT-4.1-mini), and others. I selected models with costs in the range of 30--50 cents per million output tokens. The Google Gemini 2.0 Flash Lite model provided the best accuracy.
+    \item \textbf{Model Selection:} I evaluated 7 LLMs available through the OpenRouter API, with costs of roughly 30--50 cents per million output tokens, including Google Gemini 2.0 Flash and 2.5 Flash Lite, OpenAI GPT-4.1-mini and GPT-5-nano, and xAI Grok 4 Fast. Gemini 2.0 Flash scored highest (80 of 100); Grok 4 Fast, Gemini 2.5 Flash Lite and GPT-4.1-mini each scored 79.
 
-    \item \textbf{Batch Size:} I tested batch sizes of 5, 10, and 20 notices per API call. Larger batches reduce API overhead but can degrade accuracy due to context length limitations. A batch size of 10 proved optimal.
+    \item \textbf{Batch Size:} I tested batch sizes of 5, 10, and 20 notices per API call (77, 80 and 80 correct). Larger batches reduce API overhead; I carried a batch size of 20 forward.
 
-    \item \textbf{Temperature:} I tested temperature values of 0.0, 0.5, and 1.0. Temperature controls the randomness in token selection by scaling the logit distribution before sampling, where lower values (near 0) make the model more deterministic by concentrating probability mass on the highest-likelihood tokens, while higher values (near 1) flatten the distribution to allow more diverse outputs. A temperature of 0.5 balanced consistency with the ability to handle ambiguous cases where multiple NAICS codes might be plausible.
+    \item \textbf{Temperature:} I tested temperature values of 0.0, 0.5, and 1.0, which scale the logit distribution before sampling (lower values make output more deterministic). All three scored 80 of 100; I carried a temperature of 0.0 forward.
 
-    \item \textbf{Nucleus Sampling (Top-p):} I tested top-p values of 0.01, 0.1, 0.5, and 0.95. Top-p sampling restricts the model to consider only the smallest set of tokens whose cumulative probability exceeds the threshold $p$, filtering out low-probability options. A very restrictive top-p of 0.01 yielded the best results by constraining the model's output distribution to only the most confident predictions, effectively preventing the model from selecting unlikely NAICS codes.
+    \item \textbf{Nucleus Sampling (Top-p):} Top-p sampling restricts the model to the smallest set of tokens whose cumulative probability exceeds $p$. I tested top-p values of 0.1, 0.5, and 0.95 (80, 81 and 79 correct) and selected 0.5.
 \end{enumerate}
 
-The best configuration from each stage was carried forward to the next, yielding a final optimized pipeline: Google Gemini 2.0 Flash Lite with a Bayesian reasoning prompt (which included the distribution of notices in the tuning set), batch size of 10, temperature of 0.5, and top-p of 0.01.
+The best configuration from each stage was carried forward to the next, yielding the final pipeline: Google Gemini 2.0 Flash (\texttt{gemini-2.0-flash-001}) with the Bayesian pattern-library prompt, batch size 20, temperature 0.0, and top-p 0.5. Most differences between configurations are one or two notices out of 100, which is within sampling noise for a 100-notice tuning set, so the tuning mainly rules out clearly worse prompts rather than identifying a uniquely best configuration.
 
 \subsection{Classification Prompt Design}
 
@@ -288,7 +288,7 @@ The prompt instructs the model to execute a structured reasoning process:
 \begin{enumerate}
     \item \textbf{Pattern Matching:} Check if the company name matches known entities from a curated ``pattern library'' of major employers (e.g., Boeing $\rightarrow$ Manufacturing, Marriott $\rightarrow$ Accommodation). High-confidence assignments (0.85--0.95) are made for exact matches.
     \item \textbf{Keyword Extraction:} For unknown entities, extract semantic keywords from the name and industry fields (e.g., ``warehouse'', ``hospital'', ``consulting'').
-    \item \textbf{Bayesian Posterior Calculation:} Combine keyword likelihoods with empirical base rate priors derived from the labeled training data. The prompt includes explicit prior probabilities: Manufacturing (26.8\%), Retail (15.0\%), Food Service (8.6\%), Health Care (8.4\%), and so forth.
+    \item \textbf{Bayesian Posterior Calculation:} Combine keyword likelihoods with base-rate priors stated in the prompt: Manufacturing (26.8\%), Retail (15.0\%), Food Service (8.6\%), Health Care (8.4\%), and so forth.% TODO: document the source of these priors (the prompt says 500 WARN notices); confirm they do not come from the 924-notice test set.
     \item \textbf{Confidence Calibration:} Assign calibrated confidence scores based on evidence strength, where exact pattern matches receive 0.90--0.95, strong keyword evidence 0.70--0.90, and ambiguous cases default to the higher-prior categories with low confidence (0.30--0.50).
     \item \textbf{Structured Output:} Return a JSON array containing the NAICS code and confidence score.
 \end{enumerate}

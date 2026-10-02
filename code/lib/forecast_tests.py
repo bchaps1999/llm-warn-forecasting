@@ -10,7 +10,8 @@ one-sided against that alternative.
 Functions
 ---------
 dm_hln(e_bench, e_model, h)                       Diebold-Mariano with the Harvey-Leybourne-Newbold
-                                                  small-sample correction; rectangular HAC, t(T-1)
+                                                  small-sample correction; rectangular HAC, falling back
+                                                  to Newey-West (Bartlett) when that is not positive; t(T-1)
 clark_west(e_bench, e_model, f_bench, f_model, h) Clark-West (2007) adjusted MSPE test for nested
                                                   models; Newey-West (Bartlett) HAC, N(0,1)
 
@@ -35,6 +36,9 @@ def dm_hln(e_bench, e_model, h):
     if T < 10:
         return np.nan, np.nan
     lrv = _autocov(d, 0) + 2 * sum(_autocov(d, j) for j in range(1, h + 1) if j < T)
+    if lrv <= 0:  # rectangular kernel can go negative in small samples
+        lrv = _autocov(d, 0) + 2 * sum((1 - j / (h + 1)) * _autocov(d, j)
+                                       for j in range(1, h + 1) if j < T)
     if lrv <= 0:
         return np.nan, np.nan
     steps = h + 1
