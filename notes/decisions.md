@@ -4,7 +4,7 @@ Statuses describe the current research state: `proposed`, `working` (a usable co
 
 ## DEC-001 — K&L's 28-state panel
 
-**Status:** working. **Related:** EXP-002.
+**Status:** working; may be superseded by DEC-007 (proposed). **Related:** EXP-002.
 
 - **Decision:** Use the 28 states K&L list for the state DFM and the CES-weighted sector aggregates. Each state is active between its first and last notice month in the LayoffData file; months with ≥5 active states enter the sector aggregates.
 - **Motivation:** Follow K&L's state selection for comparability.
@@ -62,3 +62,13 @@ Statuses describe the current research state: `proposed`, `working` (a usable co
 - **Alternatives:** Choose by cost or robustness; tune on a larger set.
 - **Expected effect:** Tuning differences are within noise (1–2 notices), so the choice matters little; what matters is reporting it correctly.
 - **Evidence and checks:** Paper appendix disagrees (EXP-001). Prompt-prior source undocumented.
+
+## DEC-007 — Same-panel aggregate benchmark instead of the K&L 28-state replication
+
+**Date:** 2026-10-02. **Status:** proposed. **Related:** DEC-001, DEC-005, EXP-003, EXP-005.
+
+- **Decision:** Test sector information against the aggregate WARN factor estimated from the *same* notices and states as the sector series, whatever panel is adopted (panel rule still to be decided). Keep K&L in two roles only: (a) validation, comparing the rebuilt aggregate factor with K&L's published factor (`data/raw/kl_factor/`) in levels and changes; (b) a robustness benchmark for 2008–17 origins using K&L's own pseudo-real-time factors (`data/raw/kl_replication/Sections4_5_62_Appdx/section_6_2/warn_factors_rt.xlsx`, origins 2007-12..2021-11 per its README).
+- **Motivation:** The current "K&L" benchmark is K&L's state list applied to LayoffData, with thinner coverage (NY ends 2020-08, IL starts 2020-01, CO/CT 2014). Its changes correlate 0.84 with the published factor over 2008–17 (EXP-003). Sector and benchmark series currently come from differently weighted state sets, so their difference mixes composition with coverage. A same-panel benchmark isolates composition.
+- **Alternatives considered:** Keep the 28-state replication as the main benchmark (recognisable "beats K&L" framing, but an approximation of K&L and confounded with coverage); use K&L's published factor directly (full-sample smoothed, so it uses future data and is unusable in pseudo-real time).
+- **Expected effect:** The paper's claim becomes "sector composition adds information beyond aggregate WARN layoffs, and our aggregate signal matches K&L's", rather than "improves on K&L". Frees the panel choice to be a coverage decision. Main results would come from a run after EXP-005; EXP-005 (28 states) still shows whether the fixes changed the EXP-002 conclusions.
+- **Evidence and checks:** Pending. Depends on the panel rule (candidates discussed 2026-10-02: chain-linked sector aggregates over the unbalanced panel; balanced 2006+ (10 states, ~35% of employment) and 2012+ (21 states, ~70%) panels from LayoffData and warn-live combined state by state). Reading `warn_factors_rt.xlsx` needs `openpyxl` (not yet in `requirements.txt`).
