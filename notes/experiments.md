@@ -9,3 +9,5 @@ EXP-001 and EXP-002 were **backfilled from saved artifacts on 2026-10-02**. Back
 | [EXP-003](experiments/EXP-003-audit.md) | Audit of build, forecasts, tests and paper | 6 high-priority issues; gain is 2008–17 only; missing K&L + total-aggregate control | Saved outputs only; forecasts not rerun |
 | [EXP-004](experiments/EXP-004-layout-migration.md) | Layout migration to the warn-compliance conventions | 186 renames, 8 removals; original venvs lost, recreated from new `requirements.txt` | 15 rebuilt outputs byte-identical before/after; hygiene test passes |
 | [EXP-005](experiments/EXP-005-forecast-fixes-rerun.md) | Fixed COVID gap, KL_Agg control, corrected tests; rerun | Subsample done; full run in progress | Unit tests pass; 2008–17 forecasts match EXP-002 up to FRED revisions |
+| [EXP-006](experiments/EXP-006-flow-decomposition.md) | Does the sector gain come through separations or job finding? (saved VAR flow forecasts) | Planned, after EXP-005 review | — |
+| [EXP-007](experiments/EXP-007-closure-event-study.md) | County event study of WARN closures: pass-through and tradable → non-tradable spillovers (warn-live + QCEW) | Planned; design review first | — |
