@@ -1,0 +1,63 @@
+# WARN sectoral layoff notices and unemployment forecasts
+
+## Question
+
+Do industry-level WARN layoff notices, classified into NAICS sectors by an LLM,
+improve pseudo-real-time forecasts of the unemployment rate and private payroll
+growth beyond the aggregate WARN factor of Krolikowski & Lunsford (2024, JAE;
+"K&L")? WARN notices are classified with an LLM, aggregated to CES-weighted
+sector series, seasonally adjusted with the K&L state-space model, and added to
+K&L's DFM + VAR forecasting exercise.
+
+## Status
+
+Audit fixes are in progress on branch `audit-fixes`. Everything in `output/`
+predates those fixes; treat reported numbers as provisional. Project rules and
+open methodological risks are in `AGENTS.md`; the research record is in `notes/`.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `code/` | All code; `code/README.md` lists every file. `lib/` shared libraries, `build/` data build and LLM classification, `explore/` diagnostics, `run/` adopted analysis, `tests/` checks |
+| `data/raw/` | Source copies: `warn_raw.csv`, `warn_raw_2025.csv` (LayoffData.com extracts), `ces_monthly_interpolated.csv` (not read by current code), `kl_factor/` (K&L published factor and input data, 2025-11-14), `kl_replication/` (K&L replication package) |
+| `data/derived/` | `clean/` (cleaned notices with LLM NAICS predictions, CES employment), `aggregate/` (state, sector and SA series), `explore/` (frozen outputs of retired exploratory scripts) |
+| `output/` | `figures/{explore,paper,dfm,archive}`, `tables/{forecasts,classification,explore,dfm}`, `reports/`; see `output/README.md` |
+| `paper/` | `final-paper.tex`, `presentation.tex`, `references.bib`, `draft.tex`, `template.tex`; figures come from `output/figures/` via `\graphicspath` |
+| `literature/` | Reference papers (git-ignored) |
+| `notes/` | Research record (Markdown only) |
+
+Deviations from the shared research template: `paper/` and `literature/` sit at
+the top level. `data/` and `literature/` are git-ignored except `data/source_manifest.csv`,
+which lists each raw file with origin, date and SHA-256; see `notes/data_inventory.md`.
+
+## Environment
+
+- Python 3.13 in `.venv/` (the system/anaconda Python has a broken scipy):
+  `python3.13 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt`.
+- `.env` at the repository root (never commit it) holds the API keys:
+  `FRED_API_KEY` (forecasting exercise, macro data from FRED),
+  `OPENROUTER_API_KEY` (LLM classification; paid calls), and optionally
+  `BLS_API_KEY` (CES download).
+- FRED returns the current data vintage, so forecast reruns can differ from the
+  stored outputs.
+
+## Commands
+
+Run from the repository root.
+
+- Data build (no network, no paid calls; about 10 minutes, mostly seasonal adjustment):
+  `.venv/bin/python code/build/run_build.py`
+  (add `--with-llm` to re-run `code/build/classify/apply_model.py`, which makes paid OpenRouter calls)
+- CES employment download (BLS API): `.venv/bin/python code/build/get_ces_data.py`
+- National aggregate series and plot: `.venv/bin/python code/build/build_national_aggregate.py`
+- Forecasting exercise (FRED; hours in full mode; writes `output/tables/forecasts/`):
+  `.venv/bin/python code/run/run_forecasts.py [--test_mode | --subsample] [--n_jobs N]`
+- Paper figures and tables (writes `output/figures/paper/`):
+  `.venv/bin/python code/run/make_paper_figures.py`
+- K&L factor program on the state panel:
+  `.venv/bin/python code/run/estimate_warn_factor.py --input data/derived/aggregate/warn_state_month.csv --output-dir output/tables/dfm`
+- Tests: `.venv/bin/python -m unittest discover -s code/tests -v`
+
+LLM classification scripts (`code/build/classify/`) all make paid OpenRouter
+calls; see `code/build/classify/README.md` before running any of them.

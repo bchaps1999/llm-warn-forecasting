@@ -1,20 +1,35 @@
+"""
+Plot seasonally adjusted WARN layoffs for the top 3 sectors (+ other) and for supersectors.
+
+Inputs:  data/derived/aggregate/warn_sa_series.csv
+Outputs: output/figures/explore/industry_trends_top3_other.{pdf,png},
+         output/figures/explore/supersector_trends.{pdf,png}
+Network: none.
+
+Usage: .venv/bin/python code/explore/plot_industry_trends.py
+"""
+
+import sys, pathlib  # bootstrap: put code/lib on sys.path (see code/lib/project.py)
+sys.path.insert(0, str(next(p / "code" / "lib" for p in pathlib.Path(__file__).resolve().parents
+                            if (p / "code" / "lib" / "project.py").is_file())))
+
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 import os
-import sys
+
+import project
 
 # Configuration
-PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../'))
-DATA_DIR = os.path.join(PROJECT_ROOT, "results/build/aggregate")
-OUTPUT_DIR = os.path.join(PROJECT_ROOT, "results/explore/figures")
+DATA_DIR = project.data_derived("aggregate")
+OUTPUT_DIR = project.output("figures", "explore")
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 def load_data():
     """Load SA series data."""
-    sa_path = os.path.join(PROJECT_ROOT, "results/build/aggregate/warn_sa_series.csv")
+    sa_path = os.path.join(DATA_DIR, "warn_sa_series.csv")
     df = pd.read_csv(sa_path)
     df['date'] = pd.to_datetime(df['date'], format='mixed')
     return df

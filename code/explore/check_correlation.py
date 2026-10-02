@@ -1,8 +1,28 @@
+"""
+Print correlations and standard deviations of aggregate, goods and services WARN changes (2022+).
+
+Uses the raw (not seasonally adjusted) implied national sector series; prints
+to stdout only.
+
+Inputs:  data/derived/aggregate/warn_sector_month.csv
+Outputs: none (stdout).
+Network: none.
+
+Usage: .venv/bin/python code/explore/check_correlation.py
+"""
+
+import sys, pathlib  # bootstrap: put code/lib on sys.path (see code/lib/project.py)
+sys.path.insert(0, str(next(p / "code" / "lib" for p in pathlib.Path(__file__).resolve().parents
+                            if (p / "code" / "lib" / "project.py").is_file())))
+
 import pandas as pd
 import numpy as np
 
+import project
+from sectors import GOODS_SECTORS, SERVICE_SECTORS
+
 # Define paths
-SECTOR_INPUT_FILE = 'results/build/aggregate/warn_sector_month.csv'
+SECTOR_INPUT_FILE = project.data_derived("aggregate", "warn_sector_month.csv")
 
 def main():
     print("Loading Sector Data...")
@@ -12,19 +32,11 @@ def main():
     # Filter out Unclassified
     df_sector = df_sector[df_sector['sector'] != 'Unclassified']
     
-    # Define sectors
-    GOODS_SECTORS = ['Construction', 'Manufacturing', 'Mining and Logging']
-    SERVICE_SECTORS = [
-        'Financial Activities', 'Government', 'Information',
-        'Leisure and Hospitality', 'Other Services',
-        'Private Education and Health Services',
-        'Professional and Business Services',
-        'Trade, Transportation, and Utilities'
-    ]
+    # Sectors: GOODS_SECTORS / SERVICE_SECTORS from lib/sectors.py
     
     # Aggregate
     # Note: warn_sa is already seasonally adjusted in the build step? 
-    # Actually, forecasting_exercise.py does SA on the fly.
+    # Actually, run_forecasts.py does SA on the fly.
     # But warn_sector_month.csv might contain raw counts.
     # Let's check the column names in df_sector.
     # If it has 'warn_sa', use it. If 'warn', use it (and assume raw correlation is proxy).

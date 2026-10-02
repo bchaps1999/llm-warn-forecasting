@@ -1,8 +1,17 @@
 # -*- coding: utf-8 -*-
 """
-CES Data Fetcher: Fetch monthly employment data by state and sector from BLS.
-Replaces code/build/03_aggregate/01_get_ces_data.R
+Download monthly CES employment by state and supersector from the BLS API.
+
+Inputs:  .env at the repository root (BLS_API_KEY; runs keyless with a warning).
+Outputs: data/derived/clean/ces_data.csv
+Network: BLS public data API (api.bls.gov), 2000-2025, current vintage.
+
+Usage: .venv/bin/python code/build/get_ces_data.py
 """
+
+import sys, pathlib  # bootstrap: put code/lib on sys.path (see code/lib/project.py)
+sys.path.insert(0, str(next(p / "code" / "lib" for p in pathlib.Path(__file__).resolve().parents
+                            if (p / "code" / "lib" / "project.py").is_file())))
 
 import os
 import json
@@ -15,14 +24,15 @@ from datetime import datetime
 # Configuration
 from dotenv import load_dotenv
 
-load_dotenv()
+import project
+
+load_dotenv(project.path(".env"))
 BLS_KEY = os.getenv("BLS_API_KEY")
 if not BLS_KEY:
     print("Warning: BLS_API_KEY not found in environment variables.")
 START_YEAR = 2000
 END_YEAR = 2025
-PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../'))
-CLEAN_DATA_DIR = os.path.join(PROJECT_ROOT, "data/clean")
+CLEAN_DATA_DIR = project.data_derived("clean")
 
 os.makedirs(CLEAN_DATA_DIR, exist_ok=True)
 

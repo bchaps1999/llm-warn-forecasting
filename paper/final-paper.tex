@@ -24,7 +24,7 @@
 \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
 
 \addbibresource{references.bib}
-\graphicspath{{../results/}}
+\graphicspath{{../output/figures/}}
 
 \title{\textbf{Labor Market Forecasting with LLM-Enhanced WARN Data}}
 
@@ -78,7 +78,7 @@ For validation, I use the hand-coded subset from \textcite{krolikowski2024foreca
 
 \begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.85\textwidth]{explore/figures/combined_validation_metrics.png}
+    \includegraphics[width=0.85\textwidth]{explore/combined_validation_metrics.png}
     \caption{LLM classification validation: confusion matrix (left) and industry distribution (right) for the 2019 test set.}
     \label{fig:validation}
 \end{figure}
@@ -170,7 +170,7 @@ A critical feature of the forecasting exercise is the pseudo-real-time constrain
 
 \begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.85\textwidth]{analysis/figures/paper/industry_tradable_nontradable_trends.png}
+    \includegraphics[width=0.85\textwidth]{paper/industry_tradable_nontradable_trends.png}
     \caption{WARN layoff trends by industry (Panel A) and tradability (Panel B). 6-month exponential moving averages are shown above raw data. NBER recession dates are shaded.}
     \label{fig:sectoral_trends}
 \end{figure}
@@ -187,7 +187,7 @@ The core results compare four WARN-augmented forecasting models across all horiz
 
 \begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.85\textwidth]{analysis/figures/paper/model_comparison_full_sample.png}
+    \includegraphics[width=0.85\textwidth]{paper/model_comparison_full_sample.png}
     \caption{Relative RMSPE vs. baseline for four WARN models. Stars indicate $p < 0.10$. Panel A: unemployment (SSUR); Panel B: unemployment (VAR); Panel C: employment.}
     \label{fig:forecast_comparison}
 \end{figure}
@@ -202,7 +202,7 @@ To isolate the marginal contribution of sectoral information beyond the aggregat
 
 \begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.9\textwidth]{analysis/figures/paper/all_models_vs_kl.png}
+    \includegraphics[width=0.9\textwidth]{paper/all_models_vs_kl.png}
     \caption{RMSPE improvement (pp) over K\&L baseline. Positive values indicate improvement; stars indicate $p < 0.10$.}
     \label{fig:sectoral_vs_kl}
 \end{figure}
@@ -219,7 +219,7 @@ To visualize the practical forecasting performance, Figure \ref{fig:forecast_tra
 
 \begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.9\textwidth]{analysis/figures/paper/forecast_trajectory_2024-12-01.png}
+    \includegraphics[width=0.9\textwidth]{paper/forecast_trajectory_2024-12-01.png}
     \caption{Forecast trajectories for December 2024: unemployment (left) and employment (right). Black line shows realized values; shaded regions are 68\% confidence intervals.}
     \label{fig:forecast_trajectory}
 \end{figure}

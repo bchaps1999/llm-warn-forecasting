@@ -1,0 +1,30 @@
+# Data and artifact inventory
+
+`data/` is Git-ignored. The tracked [source manifest](../data/source_manifest.csv) lists every raw file with hash and line count. Row counts below are line counts minus the header; embedded newlines in quoted fields can make them differ from parsed record counts. Hashes recorded 2026-10-02.
+
+## Source data (`data/raw/`)
+
+| Source ID | File | As of / retrieved | Lines − 1 | SHA-256 | Origin and limitations |
+|---|---|---|---|---|---|
+| `layoffdata_warn_2025_11_07` | `warn_raw.csv` | file date 2025-11-07 | 76,534 | `a335a53362e8e58b553b0442ccf808224ba236c2dae4cf109801036ffb370812` | LayoffData.com (Arain 2025) WARN export. Retrieval URL and export date not recorded. Industry mostly missing. |
+| `layoffdata_warn_2025_11_30` | `warn_raw_2025.csv` | file date 2025-11-30 | 4,159 | `141256af4d131b87db10c5f05df3b20013330eb083d77b0ff8ffde1588991e80` | Supplementary 2025 export; contains received dates as late as 2026-02, so check how it is merged. |
+| `ces_state_sector_monthly` | `ces_monthly_interpolated.csv` (not read by current code; `get_ces_data.py` uses the BLS API) | file date 2025-11-19 | 16,920 | `a31b091ab2897ec724b080512ad614106a2cdec578c62e92cf7abfcd51e50ef1` | State × CES super-sector employment; builder (`get_ces_data.py`) uses current-vintage BLS data. "Interpolated" method not documented. |
+| `kl_factor_2025_11_14` | `kl_factor/WARNData_NSA_20251114.csv`, `kl_factor/WARNFactors_20251114.csv` | 2025-11-14 | 442; 352 | `4cda7619e4b244d63a7572e17fa4e85393a725fe22f0ad14948d287b835c93e8`; `25dbe2d559fd926e6d1706760bcae4d7f89ed7be1e0330dd451aef9847d25184` | K&L monthly state WARN input and published factor (Cleveland Fed). Used only as a benchmark. |
+| `kl_jae_replication` | `kl_replication/` | downloaded with the JAE paper | — | not hashed | K&L replication package: code, real-time WARN vintages 2020-01..2021-12, ALFRED vintages of UNEMPLOY, CE16OV, UEMPLT5, USPRIV, ICSA. |
+| FRED series | not stored | fetched live at run time | — | — | UNRATE, UEMPLT5, CLF16OV, USPRIV, ICSA. Current vintage only, so reruns can change results. Store a dated snapshot per run. |
+
+## Derived data (`data/derived/`)
+
+| Path | Built by | Notes |
+|---|---|---|
+| `clean/warn_clean.csv` (79,116 lines; `a4e86d23…cf07`) | `code/build/clean_warn_data.py` | Cleaned notices. Rebuilt 2026-10-02 (EXP-004); the earlier copy (`f83d4c62…`, 79,114) was stale and is lost |
+| `clean/warn_clean_ind_enhanced.csv` (79,144; `c735bd1a…0b56`) | `code/build/classify/apply_model.py` (paid OpenRouter calls) | Adds LLM NAICS code and confidence. Not reproducible without paid calls; treat as frozen. |
+| `clean/warn_companies.csv` (`05db410d…107a`) | `clean_warn_data.py` | Company list; rebuilt 2026-10-02 (earlier `9e19f414…` lost) |
+| `clean/ces_data.csv` (168,144; `d82f68eb…65ad`) | `get_ces_data.py` | CES employment for weights |
+| `aggregate/` | `aggregate_state_data.py`, `aggregate_sector_data.py`, `seasonal_adjust_series.py` | State, sector and SA monthly series used by the forecasts |
+| `explore/` | retired exploratory scripts (see [code_retirement.md](code_retirement.md)) | Frozen; no current code writes it |
+| `clean/warn_ind_validate.csv`, `clean/warn_ind_test.csv` | unknown | **Missing.** Needed to rerun EXP-001 tuning and test. |
+
+## Retrieval and preservation
+
+Raw files are not in Git. Keep a copy outside the laptop (e.g. cloud drive) and record its location here. FRED data should be snapshotted to `data/raw/fred/<date>/` by the forecast run so a rerun can reuse the same vintage.

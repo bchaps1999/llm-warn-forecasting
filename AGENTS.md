@@ -1,0 +1,99 @@
+# Research operating instructions
+
+These instructions apply to this project. The research record starts at [notes/README.md](notes/README.md). The user decides the research question; agents implement, check and document the work. Conventions follow the sibling project `warn-compliance`, adapted to a Python forecasting study.
+
+## Question
+
+Do industry-level WARN layoff notices, classified into NAICS sectors by an LLM, improve pseudo-real-time forecasts of the unemployment rate and private payroll growth beyond the aggregate WARN factor of Krolikowski & Lunsford (2024, JAE; "K&L")? This is a forecasting study, not a causal one.
+
+## Project organization
+
+- Top level holds only entry points and configuration: this file, `README.md`, `.gitignore`, `requirements.txt`. Two documented exceptions: `paper/` (LaTeX sources) and `literature/` (Git-ignored reference PDFs). The README describes the current layout, state and runnable commands only, not history; update it in the same commit as any change to files or workflow.
+- `code/`: all executable code (see **Code organization**).
+- `data/raw/`: source copies (LayoffData WARN exports, CES, K&L factor and replication package, dated FRED snapshots). `data/derived/`: cleaned, classified and aggregated datasets. `data/` is Git-ignored except `data/source_manifest.csv`, which lists every raw file with provenance, retrieval date, SHA-256 and line count.
+- `output/`: every project-produced result: `output/tables/`, `output/figures/`, `output/reports/`.
+- `notes/`: research record, Markdown only. Working CSVs belong in `data/derived/`.
+- `attic/`: only for superseded non-code documents worth keeping at hand; explain why each is kept. Superseded code is deleted and restored from Git.
+- No duplicate active copies after a move. Update links, commands, manifests, ignore rules, paper paths and README in the same commit.
+
+## Code organization
+
+- `code/` holds only `README.md` and these folders:
+  - `lib/`: shared helpers. `project.py` is the single way to locate the repo root and data/output paths; scripts load it with the bootstrap block in its header. `geography.py`, `sectors.py` hold state and sector definitions; `dfm_em.py`, `seasonal.py`, `fcast_eval.py` are the K&L Kalman/EM modules.
+  - `build/`: cleaning, CES, aggregation, seasonal adjustment; `build/run_build.py` runs the build. `build/classify/` holds the LLM classification (paid calls).
+  - `explore/`: diagnostics and descriptive plots.
+  - `run/`: adopted main analysis: `run_forecasts.py`, `make_paper_figures.py`, `estimate_warn_factor.py`.
+  - `tests/`: `tests/repo/` for repository hygiene; other test folders mirror the code areas.
+  Dependencies point one way: `lib` ← `build` ← `run`/`explore`.
+- **Folder index.** Every folder under `code/` has a `README.md` with a one-sentence purpose and a table of every file: name, kind (entry point, library, test, fixture), purpose, called by. Update it in the same commit that adds, removes, renames or repurposes a file.
+- **Names.** Entry points are `verb_object`; libraries are nouns. No experiment IDs, stage numbers or version suffixes. Basenames unique across `code/`. Tests are `code/tests/<area>/test_<target>.py`.
+- **Headers.** Every code file opens with a docstring stating what it does now, its inputs and outputs, a `Usage:` line for entry points, and any network access (FRED), paid model calls (OpenRouter) or API keys. Keep it current.
+- **Entry points and libraries.** Entry points run only under `if __name__ == "__main__":`. Libraries only define functions and constants and never parse arguments. Shared logic goes in a library, not in one script imported by another.
+- **Paths.** Only through `code/lib/project.py`; no `../..` arithmetic, no literal `code/...` or `results/...` paths, no `sys.path` hacks beyond the bootstrap block.
+- **Size.** Split files over about 800 lines unless the header carries `# hygiene: long-file <reason>`.
+
+## Codebase reflects current work
+
+- Experiments are a record-keeping structure in `notes/`, not a code structure. An experiment is a run of current code with recorded arguments and commit; experiment-specific settings go in arguments or a config file, never a new script.
+- **Replace, don't accumulate.** When code is superseded, `git rm` it in the commit that introduces its replacement, with its tests and README commands, and log it in `notes/code_retirement.md`: path, last commit containing it, experiments that used it, restore command (`git show <commit>:<path>`).
+- Moves and renames go in their own commit, after any run that needs them is committed, with a byte-identical regression check of rebuilt outputs.
+- **Hygiene check.** `code/tests/repo/test_repo_hygiene.py` enforces these rules and must pass before every commit.
+
+## Language choice
+
+- Existing code is Python; keep it working and don't rewrite it for consistency. Use R for new analysis code where suitable R tools exist; Python is preferred when extending the existing forecasting and Kalman/EM code (ported from K&L's Python replication package) or the LLM classification. Record the reason in the code header when choosing Python for new work.
+- Use `.venv/bin/python`, built with `python3.13 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt`. The system/anaconda Python has a broken scipy. The original environment was lost on 2026-10-02; pins are a fresh resolution (EXP-004).
+
+## Record every substantive attempt
+
+- Before a new data build, classification change, specification or substantive run, open an entry in `notes/experiments.md` and a note from `notes/templates/experiment.md`: question, design, planned checks, exploratory or confirmatory.
+- Afterwards record what actually ran, including failures: exact command, **code commit** (commit first if the tree is dirty), source paths and SHA-256, FRED retrieval date, origins and horizons, sample counts, results including null ones, output paths, checks and outcomes, open problems, next action. Preserve superseded results with a correction note; never silently rewrite history.
+- Record empirical choices in `notes/decisions.md` (template `notes/templates/decision.md`) with status `proposed`, `working`, `adopted` or `superseded`. A convenience rule is not a settled design choice.
+- Update `notes/data_inventory.md` and `data/source_manifest.csv` when a source changes. Use dated, immutable source snapshots. FRED data are fetched live; each forecast run should save its FRED pull to `data/raw/fred/<date>/` and record it.
+- Treat frozen outputs as immutable; write reruns to new paths and record both.
+- EXP-001 and EXP-002 are retrospective backfills; label them so until rerun or checked.
+
+## Checks at each stage
+
+Write down the planned verification before running, and the actual result before reporting numbers. Choose checks that test the research claim.
+
+1. **Ingest:** source hash and row count; required columns; valid dates; duplicates and update notices; failed retrievals kept separate from true zeros.
+2. **Classification:** accuracy at NAICS, CES and T/NT level on held-out labels; class balance of predictions vs labels; provenance of any prompt priors (no test-set information in prompts).
+3. **Aggregation:** active states by month; numerator and denominator cover the same states and sectors; CES weights' vintage; rebuilt K&L WARN_hat vs the published factor.
+4. **Forecasting:** information set strictly before each origin (including seasonal adjustment, DFM, state windows and weights); no lags spanning excluded periods; identical origin sets across compared models; sample sizes per horizon.
+5. **Evaluation:** nested-model tests (Clark–West) one-sided, with HAC lags matched to the horizon; separate p-values per outcome; results by subperiod (2008–17, 2022+); note how many specifications were searched; independent recomputation of reported numbers from saved errors.
+6. **Paper:** every number in the abstract, text, tables and appendix matches a saved output or log; the paper's configuration matches the code.
+
+Automated checks live in `code/tests/` (`.venv/bin/python -m unittest discover -s code/tests -v`); execution evidence goes in `notes/validation.md`. Don't call a result verified if a required check failed or never ran.
+
+## Machine resources
+
+The project runs on the user's laptop (16 GB RAM). `run_forecasts.py` is heavy (EM to 20,000 iterations per vintage, joblib parallel).
+- Run at most one heavy job at a time, and don't give parallel subagents overlapping heavy runs.
+- Check `memory_pressure` before a full forecast run; pause and tell the user if free memory is below about 25%.
+- Run long jobs in the background with output to a log file under `output/reports/logs/` so a session exit loses no state; use `--subsample` or `--test_mode` for quick checks.
+
+## Subagents and review
+
+- This section is standing authorization to delegate when a subagent improves accuracy or saves work, using the global roles (`scout`, `utility`, `implementer`, `architect`, `reviewer`). Give each subagent the experiment ID, input paths, applicable constraints, deliverable and files it owns.
+- Route by specification: `utility` for tests, READMEs, headers, hygiene and pre-specified runs; `implementer` for coding that needs judgment; `architect` for consequential design (estimand, sample, evaluation); `reviewer` for final checks of high-value results. Keep briefs bounded, with a checkpoint report per step.
+- Subagents make no paid model calls and no moves unless the brief names them. The primary agent owns the notes and Git: subagents report what ran (command, commit, paths, hashes, counts, check results) and leave changes staged by named path.
+- For a result about to be reported, arrange an independent review that recomputes at least one key number from saved rows and checks provenance, not just prose.
+
+## Git milestones and identity
+
+- Commit locally after a coherent milestone, not every command. Stage named paths, inspect the staged diff, run the hygiene test and relevant checks.
+- Work happens on branches off `main` (user, 2026-10-02); the current branch is `audit-fixes`.
+- Author and committer are `bchaps1999` with the user's configured email. Before every commit check effective `user.name`, `user.email` and any `GIT_AUTHOR_*`/`GIT_COMMITTER_*` overrides; stop rather than commit under another identity. Do not add agent co-author or tool-attribution trailers (such as `Co-Authored-By`). Verify author and committer on the resulting commit.
+- Don't force-push or publish a remote without the user's authorization. Don't commit raw data, `.env` or large caches.
+
+## Data sharing and external services
+
+- Secrets live in `.env` (`FRED_API_KEY`, `OPENROUTER_API_KEY`, `GOOGLE_API_KEY`); never print or commit it.
+- LLM classification sends WARN notice fields (company, location, industry text, workers) to OpenRouter. Paid calls need the user's approval with a budget; reference labels are never sent to a model scored against them.
+
+## Keeping these instructions current
+
+- These instructions and the README describe how the project works now. When a change makes a statement here out of date, update this file in the same commit.
+- When the user gives standing guidance, record it here with its date and tell the user it was recorded.
+- At each milestone commit, reread the README entry points and this file against the staged diff and fix any drift.

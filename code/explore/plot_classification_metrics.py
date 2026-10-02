@@ -1,3 +1,21 @@
+"""
+Plot LLM classification validation metrics from the test-set predictions.
+
+Confusion matrix, accuracy by industry, industry frequency (actual vs
+predicted), and a combined panel used in the paper.
+
+Inputs:  output/tables/classification/test_predictions.csv
+Outputs: output/figures/explore/{confusion_matrix,accuracy_by_industry,
+         industry_frequency,combined_validation_metrics}.{pdf,png}
+Network: none.
+
+Usage: .venv/bin/python code/explore/plot_classification_metrics.py
+"""
+
+import sys, pathlib  # bootstrap: put code/lib on sys.path (see code/lib/project.py)
+sys.path.insert(0, str(next(p / "code" / "lib" for p in pathlib.Path(__file__).resolve().parents
+                            if (p / "code" / "lib" / "project.py").is_file())))
+
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -5,10 +23,11 @@ import seaborn as sns
 import os
 from sklearn.metrics import confusion_matrix, accuracy_score
 
+import project
+
 # Configuration
-PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../'))
-DATA_FILE = os.path.join(PROJECT_ROOT, "code/build/enhance/results/test_predictions.csv")
-OUTPUT_DIR = os.path.join(PROJECT_ROOT, "results/explore/figures")
+DATA_FILE = project.output("tables", "classification", "test_predictions.csv")
+OUTPUT_DIR = project.output("figures", "explore")
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 

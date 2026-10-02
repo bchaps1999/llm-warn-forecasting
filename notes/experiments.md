@@ -1,0 +1,10 @@
+# Experiment index
+
+EXP-001 and EXP-002 were **backfilled from saved artifacts on 2026-10-02**. Backfill records what the saved files show; it does not mean the runs were repeated. Open an entry before every substantive attempt, including failed and abandoned ones.
+
+| ID | Stage / question | Result | Verification status |
+|---|---|---|---|
+| [EXP-001](experiments/EXP-001-llm-classification.md) | LLM NAICS classification: tuning on 100 K&L-labelled 2019 notices, test on 924, apply to full WARN file | Test accuracy 76.4% (NAICS-2), 80.5% CES sector, 88.3% T/NT; config `gemini-2.0-flash-001`, `bayesian_patterns.txt`, batch 20, temp 0.0, top-p 0.5 | Retrospective. Test metrics recomputed from saved predictions; validation inputs missing; prompt-prior source unknown |
+| [EXP-002](experiments/EXP-002-forecast-exercise-2025-12.md) | Pseudo-real-time DFM + VAR forecasts, 38 specifications, origins 2008–17 and 2022–25 | K&L + T/NT: 12.0% mean RMSPE gain over baseline at h=0–6 vs 7.3% for K&L | Retrospective. Headline arithmetic reproduced from saved errors; COVID-gap bug and test errors found in EXP-003 |
+| [EXP-003](experiments/EXP-003-audit.md) | Audit of build, forecasts, tests and paper | 6 high-priority issues; gain is 2008–17 only; missing K&L + total-aggregate control | Saved outputs only; forecasts not rerun |
+| [EXP-004](experiments/EXP-004-layout-migration.md) | Layout migration to the warn-compliance conventions | 186 renames, 8 removals; original venvs lost, recreated from new `requirements.txt` | 15 rebuilt outputs byte-identical before/after; hygiene test passes |

@@ -1,14 +1,28 @@
+"""
+Plot the distribution of WARN notices across LLM-predicted NAICS industries.
+
+Inputs:  data/derived/clean/warn_clean_ind_enhanced.csv
+Outputs: output/figures/explore/industry_distribution.{pdf,png}
+Network: none.
+
+Usage: .venv/bin/python code/explore/plot_data_quality.py
+"""
+
+import sys, pathlib  # bootstrap: put code/lib on sys.path (see code/lib/project.py)
+sys.path.insert(0, str(next(p / "code" / "lib" for p in pathlib.Path(__file__).resolve().parents
+                            if (p / "code" / "lib" / "project.py").is_file())))
+
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 import os
-import sys
+
+import project
 
 # Configuration
-PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../'))
-DATA_FILE = os.path.join(PROJECT_ROOT, "data/clean/warn_clean_ind_enhanced.csv")
-OUTPUT_DIR = os.path.join(PROJECT_ROOT, "results/explore/figures")
+DATA_FILE = project.data_derived("clean", "warn_clean_ind_enhanced.csv")
+OUTPUT_DIR = project.output("figures", "explore")
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 

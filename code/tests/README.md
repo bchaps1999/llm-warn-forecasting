@@ -1,0 +1,8 @@
+# code/tests/
+
+Automated checks. Run all of them with
+`.venv/bin/python -m unittest discover -s code/tests -v`.
+
+| File | Kind | Purpose | Called by |
+|---|---|---|---|
+| `repo/` | folder | Repository layout and documentation hygiene tests | unittest discovery |

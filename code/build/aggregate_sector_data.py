@@ -1,8 +1,25 @@
 # -*- coding: utf-8 -*-
 """
-WARN Data Aggregation: CES-Weighted Sector Aggregates
-Replaces code/build/03_aggregate/02b_aggregate_sector_data.R
+Build CES-weighted national sector and supersector WARN series.
+
+Maps NAICS labels to CES sectors (lib/sectors.py), scales observed layoffs in
+active K&L states up to implied national layoffs using CES employment shares,
+and aggregates to sector, goods/services supersector, and state x supersector.
+
+Inputs:  data/derived/aggregate/warn_state_sector_month.csv,
+         data/derived/aggregate/state_active_windows.csv,
+         data/derived/clean/ces_data.csv
+Outputs: data/derived/aggregate/warn_sector_month.csv,
+         data/derived/aggregate/warn_supersector_month.csv,
+         data/derived/aggregate/warn_state_supersector_month.csv
+Network: none.
+
+Usage: .venv/bin/python code/build/aggregate_sector_data.py
 """
+
+import sys, pathlib  # bootstrap: put code/lib on sys.path (see code/lib/project.py)
+sys.path.insert(0, str(next(p / "code" / "lib" for p in pathlib.Path(__file__).resolve().parents
+                            if (p / "code" / "lib" / "project.py").is_file())))
 
 import os
 import pandas as pd
@@ -10,100 +27,15 @@ import numpy as np
 from datetime import datetime
 from dateutil.relativedelta import relativedelta
 
+import project
+from geography import KL_STATE_NAMES as KL_STATES, US_STATE_ABBREV
+from sectors import get_ces_sector_from_label, get_supersector
+
 # Configuration
-PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../'))
-CLEAN_DATA_DIR = os.path.join(PROJECT_ROOT, "data/clean")
-OUTPUT_DIR = os.path.join(PROJECT_ROOT, "results/build/aggregate")
+CLEAN_DATA_DIR = project.data_derived("clean")
+OUTPUT_DIR = project.data_derived("aggregate")
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
-
-# K&L (2023) use 28 states in their DFM estimation
-KL_STATES = [
-    # Northeast
-    'Connecticut', 'New Jersey', 'New York', 'Pennsylvania',
-    # Midwest
-    'Iowa', 'Illinois', 'Indiana', 'Kansas', 'Michigan', 'Minnesota', 'Missouri', 'Ohio', 'Wisconsin',
-    # South
-    'Alabama', 'Florida', 'Louisiana', 'Maryland', 'Mississippi', 'North Carolina',
-    'South Carolina', 'Tennessee', 'Texas', 'Virginia',
-    # West
-    'Arizona', 'California', 'Colorado', 'Oregon', 'Washington'
-]
-
-# State Mapping
-US_STATE_ABBREV = {
-    'Alabama': 'AL', 'Alaska': 'AK', 'Arizona': 'AZ', 'Arkansas': 'AR', 'California': 'CA',
-    'Colorado': 'CO', 'Connecticut': 'CT', 'Delaware': 'DE', 'Florida': 'FL', 'Georgia': 'GA',
-    'Hawaii': 'HI', 'Idaho': 'ID', 'Illinois': 'IL', 'Indiana': 'IN', 'Iowa': 'IA',
-    'Kansas': 'KS', 'Kentucky': 'KY', 'Louisiana': 'LA', 'Maine': 'ME', 'Maryland': 'MD',
-    'Massachusetts': 'MA', 'Michigan': 'MI', 'Minnesota': 'MN', 'Mississippi': 'MS', 'Missouri': 'MO',
-    'Montana': 'MT', 'Nebraska': 'NE', 'Nevada': 'NV', 'New Hampshire': 'NH', 'New Jersey': 'NJ',
-    'New Mexico': 'NM', 'New York': 'NY', 'North Carolina': 'NC', 'North Dakota': 'ND', 'Ohio': 'OH',
-    'Oklahoma': 'OK', 'Oregon': 'OR', 'Pennsylvania': 'PA', 'Rhode Island': 'RI', 'South Carolina': 'SC',
-    'South Dakota': 'SD', 'Tennessee': 'TN', 'Texas': 'TX', 'Utah': 'UT', 'Vermont': 'VT',
-    'Virginia': 'VA', 'Washington': 'WA', 'West Virginia': 'WV', 'Wisconsin': 'WI', 'Wyoming': 'WY',
-    'District of Columbia': 'DC'
-}
-
-def get_ces_sector_from_label(naics_label):
-    """Map NAICS label to CES Sector."""
-    if pd.isna(naics_label):
-        return "Unclassified"
-        
-    label = str(naics_label)
-    
-    if any(x in label for x in ["Agriculture", "Mining"]):
-        return "Mining and Logging"
-    elif "Construction" in label:
-        return "Construction"
-    elif "Manufacturing" in label:
-        return "Manufacturing"
-    elif any(x in label for x in ["Retail", "Wholesale", "Transportation", "Warehousing", "Utilities"]):
-        return "Trade, Transportation, and Utilities"
-    elif "Information" in label:
-        return "Information"
-    elif any(x in label for x in ["Finance", "Insurance", "Real Estate", "Rental"]):
-        return "Financial Activities"
-    elif any(x in label for x in ["Professional", "Scientific", "Technical", "Management", "Administrative", "Support", "Waste"]):
-        return "Professional and Business Services"
-    elif any(x in label for x in ["Educational", "Health", "Social"]):
-        return "Private Education and Health Services"
-    elif any(x in label for x in ["Arts", "Entertainment", "Recreation", "Accommodation", "Food"]):
-        return "Leisure and Hospitality"
-    elif "Other Services" in label:
-        return "Other Services"
-    elif "Public Administration" in label:
-        return "Government"
-    else:
-        return "Unclassified"
-
-# Super-Sector Definitions
-GOODS_SECTORS = [
-    "Mining and Logging",
-    "Construction",
-    "Manufacturing"
-]
-
-SERVICES_SECTORS = [
-    "Trade, Transportation, and Utilities",
-    "Information",
-    "Financial Activities",
-    "Professional and Business Services",
-    "Private Education and Health Services",
-    "Leisure and Hospitality",
-    "Other Services",
-    "Government"
-]
-
-def get_supersector(sector):
-    """Map CES sector to Super-Sector."""
-    if sector in GOODS_SECTORS:
-        return "Goods"
-    elif sector in SERVICES_SECTORS:
-        return "Services"
-    else:
-        return "Other"
-
 
 
 def main():

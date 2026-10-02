@@ -1,8 +1,22 @@
 # -*- coding: utf-8 -*-
 """
-WARN Data Aggregation: State-Level Raw Aggregates
-Replaces code/build/03_aggregate/02a_aggregate_state_data.R
+Aggregate cleaned WARN notices to state-month and state-sector-month counts.
+
+Keeps the 28 K&L states, builds each state's active reporting window, and
+counts announced layoffs by state and month (and by state x NAICS label).
+
+Inputs:  data/derived/clean/warn_clean_ind_enhanced.csv
+Outputs: data/derived/aggregate/state_active_windows.csv,
+         data/derived/aggregate/warn_state_month.csv,
+         data/derived/aggregate/warn_state_sector_month.csv
+Network: none.
+
+Usage: .venv/bin/python code/build/aggregate_state_data.py
 """
+
+import sys, pathlib  # bootstrap: put code/lib on sys.path (see code/lib/project.py)
+sys.path.insert(0, str(next(p / "code" / "lib" for p in pathlib.Path(__file__).resolve().parents
+                            if (p / "code" / "lib" / "project.py").is_file())))
 
 import os
 import pandas as pd
@@ -10,25 +24,15 @@ import numpy as np
 from datetime import datetime
 from dateutil.relativedelta import relativedelta
 
+import project
+from geography import KL_STATE_NAMES as KL_STATES  # K&L 28 states (full names)
+
 # Configuration
-PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../'))
-CLEAN_DATA_DIR = os.path.join(PROJECT_ROOT, "data/clean")
-OUTPUT_DIR = os.path.join(PROJECT_ROOT, "results/build/aggregate")
+CLEAN_DATA_DIR = project.data_derived("clean")
+OUTPUT_DIR = project.data_derived("aggregate")
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-# K&L (2023) use 28 states in their DFM estimation
-KL_STATES = [
-    # Northeast
-    'Connecticut', 'New Jersey', 'New York', 'Pennsylvania',
-    # Midwest
-    'Iowa', 'Illinois', 'Indiana', 'Kansas', 'Michigan', 'Minnesota', 'Missouri', 'Ohio', 'Wisconsin',
-    # South
-    'Alabama', 'Florida', 'Louisiana', 'Maryland', 'Mississippi', 'North Carolina',
-    'South Carolina', 'Tennessee', 'Texas', 'Virginia',
-    # West
-    'Arizona', 'California', 'Colorado', 'Oregon', 'Washington'
-]
 
 
 

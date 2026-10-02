@@ -1,0 +1,12 @@
+# code/explore/
+
+Diagnostics and descriptive plots. Not part of the adopted forecasting results.
+
+| File | Kind | Purpose | Called by |
+|---|---|---|---|
+| `plot_industry_trends.py` | entry point | Top-3 sector and supersector SA layoff plots (`output/figures/explore/`) | `code/build/run_build.py` |
+| `plot_data_quality.py` | entry point | Notice counts by predicted industry (`output/figures/explore/`) | `code/build/run_build.py` |
+| `plot_classification_metrics.py` | entry point | Confusion matrix and accuracy plots from `output/tables/classification/test_predictions.csv` | `code/build/run_build.py` |
+| `plot_state_factor.py` | entry point | DFM factor and WARN_hat, all K&L states vs goods industries (`output/figures/dfm/`, `output/tables/explore/`) | `code/build/run_build.py` |
+| `check_correlation.py` | entry point | Print 2022+ correlations of aggregate, goods and services WARN changes | manual |
+| `estimate_sector_factor.py` | entry point | DFM factor from the state x tradable-sector panel (`output/figures/explore/`, `output/tables/explore/`) | manual |

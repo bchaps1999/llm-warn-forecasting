@@ -1,0 +1,18 @@
+# Direct Python dependencies of code/ (Python 3.13). Install with:
+#   python3.13 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt
+# Pins were resolved on 2026-10-02 in a fresh environment: the original .venv
+# was no longer available to freeze, so these are not guaranteed to match the
+# versions that produced the results in output/.
+fredapi==0.5.2
+joblib==1.5.2
+matplotlib==3.10.7
+numba==0.62.1
+numpy==2.3.5
+pandas==2.3.3
+python-dateutil==2.9.0.post0
+python-dotenv==1.2.1
+requests==2.32.5
+scikit-learn==1.7.2
+scipy==1.16.3
+seaborn==0.13.2
+statsmodels==0.14.5

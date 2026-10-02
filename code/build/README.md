@@ -1,0 +1,17 @@
+# code/build/
+
+Data cleaning, LLM classification, aggregation and seasonal adjustment. Outputs
+go to `data/derived/` (git-ignored). Run the standard sequence with
+`.venv/bin/python code/build/run_build.py` (add `--with-llm` to re-run the paid
+classification step).
+
+| File | Kind | Purpose | Called by |
+|---|---|---|---|
+| `run_build.py` | entry point | Run clean, aggregate, seasonal adjustment and explore plots in order | manual |
+| `clean_warn_data.py` | entry point | `data/raw/warn_raw*.csv` to `data/derived/clean/warn_clean.csv`, `warn_companies.csv` | `run_build.py` |
+| `get_ces_data.py` | entry point | BLS API download to `data/derived/clean/ces_data.csv` (network) | manual |
+| `aggregate_state_data.py` | entry point | State-month and state-sector-month counts in `data/derived/aggregate/` | `run_build.py` |
+| `aggregate_sector_data.py` | entry point | CES-weighted sector, supersector and state-supersector series | `run_build.py` |
+| `seasonal_adjust_series.py` | entry point | `data/derived/aggregate/warn_sa_series.csv` (about 10 minutes) | `run_build.py` |
+| `build_national_aggregate.py` | entry point | `data/derived/aggregate/warn_national_aggregate.csv` and plot | manual |
+| `classify/` | folder | LLM NAICS classification scripts and prompts (paid API calls) | see `classify/README.md` |

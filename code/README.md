@@ -1,0 +1,49 @@
+# code/
+
+All project code. Scripts locate files only through `lib/project.py` (see its
+docstring for the three-line bootstrap block every script starts with), so they
+run from any working directory. Run everything with `.venv/bin/python` from the
+repository root; commands below are root-relative.
+
+| Folder | Role |
+|---|---|
+| `lib/` | Shared libraries: paths, constants, K&L DFM and seasonal-adjustment ports, LLM helpers |
+| `build/` | Data cleaning, classification, aggregation and seasonal adjustment (writes `data/derived/`) |
+| `explore/` | Diagnostics and descriptive plots (writes `output/figures/explore`, `output/figures/dfm`, `output/tables/explore`) |
+| `run/` | Adopted analysis: forecasting exercise, paper figures, K&L factor program |
+| `tests/` | Automated checks (`.venv/bin/python -m unittest discover -s code/tests -v`) |
+
+## Files
+
+| File | Kind | Purpose | Called by |
+|---|---|---|---|
+| `lib/project.py` | library | Locate the repo root (folder holding AGENTS.md) and build data/output paths | every script |
+| `lib/geography.py` | library | `US_STATE_ABBREV`, K&L 28 states as names and abbreviations | build, explore, run scripts |
+| `lib/sectors.py` | library | NAICS label to CES sector map; goods/services and tradable/non-tradable lists | `build/aggregate_sector_data.py`, `explore/check_correlation.py`, `run/run_forecasts.py`, `run/make_paper_figures.py` |
+| `lib/dfm_em.py` | library | K&L Kalman filter/smoother and EM estimation of the one-factor DFM | `run/run_forecasts.py`, `run/estimate_warn_factor.py`, `explore/plot_state_factor.py`, `explore/estimate_sector_factor.py` |
+| `lib/seasonal.py` | library | K&L state-space seasonal adjustment (`sa_func`) | `build/seasonal_adjust_series.py`, `run/run_forecasts.py`, `run/estimate_warn_factor.py`, `explore/plot_state_factor.py` |
+| `lib/fcast_eval.py` | library | K&L forecast/evaluation helpers (reference port) | not imported |
+| `lib/llm_classify.py` | library | OpenRouter prompt building, calls (paid), parsing and metrics for NAICS classification | `build/classify/*.py` |
+| `build/run_build.py` | entry point | Run the build and exploratory plots in order (LLM step only with `--with-llm`) | manual |
+| `build/clean_warn_data.py` | entry point | Clean raw WARN notices; merge existing NAICS predictions | `build/run_build.py` |
+| `build/get_ces_data.py` | entry point | Download CES employment by state and supersector (BLS API) | manual |
+| `build/aggregate_state_data.py` | entry point | State-month and state-sector-month layoff counts for K&L states | `build/run_build.py` |
+| `build/aggregate_sector_data.py` | entry point | CES-weighted national sector and supersector series | `build/run_build.py` |
+| `build/seasonal_adjust_series.py` | entry point | Seasonally adjust state, sector and supersector series | `build/run_build.py` |
+| `build/build_national_aggregate.py` | entry point | National WARN series from sector SA series, with plot | manual |
+| `build/classify/tune_model.py` | entry point | Staged LLM configuration search on the validation set (paid) | manual |
+| `build/classify/test_model.py` | entry point | Evaluate the tuned classifier on the test set (paid) | manual |
+| `build/classify/try_model.py` | entry point | Quick trial of one LLM configuration (paid) | manual |
+| `build/classify/apply_model.py` | entry point | Classify every WARN notice with the tuned configuration (paid) | `build/run_build.py --with-llm` |
+| `build/classify/prompts/` | fixture | Prompt templates (`*.txt`) for the classifier | `build/classify/*.py` |
+| `explore/plot_industry_trends.py` | entry point | Top-3 sector and supersector SA layoff plots | `build/run_build.py` |
+| `explore/plot_data_quality.py` | entry point | Distribution of notices across predicted industries | `build/run_build.py` |
+| `explore/plot_classification_metrics.py` | entry point | Classification validation plots from test predictions | `build/run_build.py` |
+| `explore/plot_state_factor.py` | entry point | DFM factors for all K&L states vs goods industries | `build/run_build.py` |
+| `explore/check_correlation.py` | entry point | Print correlations of aggregate, goods and services WARN changes | manual |
+| `explore/estimate_sector_factor.py` | entry point | DFM factor from the state x tradable-sector panel | manual |
+| `run/run_forecasts.py` | entry point | Pseudo-real-time DFM + VAR forecasting exercise (FRED; hours) | manual |
+| `run/make_paper_figures.py` | entry point | Paper figures, DM tests and summary tables | manual |
+| `run/estimate_warn_factor.py` | entry point | K&L DFM program on a state-month CSV (paths from arguments) | manual |
+| `tests/repo/__init__.py` | test | Package marker for unittest discovery | unittest |
+| `tests/repo/test_repo_hygiene.py` | test | Layout, docstring, path and README checks | `.venv/bin/python -m unittest discover -s code/tests -v` |

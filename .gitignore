@@ -1,12 +1,36 @@
-.Rproj.user
+# Data and literature stay out of Git (see README.md for how to restore data/)
+data/*
+!data/source_manifest.csv
+literature/
+
+# Secrets and environments
 .env
-venv
+.venv/
+venv/
+
+# Editor / OS / R
+.Rproj.user
 .Rhistory
 warn.Rproj
-literature
-__pycache__
-data/
-output/
-logs/
 .DS_Store
+__pycache__/
+logs/
+
+# Superseded files kept outside Git history (directory currently absent)
 attic/
+
+# LaTeX build products
+*.aux
+*.log
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.run.xml
+*-blx.bib
+*.out
+*.nav
+*.snm
+*.toc
+missfont.log

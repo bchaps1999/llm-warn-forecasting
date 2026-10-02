@@ -1,0 +1,62 @@
+# Empirical decision log
+
+Statuses describe the current research state: `proposed`, `working` (a usable convention not yet final), `adopted`, `superseded`. DEC-001 to DEC-006 were reconstructed from the code and paper on 2026-10-02. Log future decisions with [templates/decision.md](templates/decision.md).
+
+## DEC-001 — K&L's 28-state panel
+
+**Status:** working. **Related:** EXP-002.
+
+- **Decision:** Use the 28 states K&L list for the state DFM and the CES-weighted sector aggregates. Each state is active between its first and last notice month in the LayoffData file; months with ≥5 active states enter the sector aggregates.
+- **Motivation:** Follow K&L's state selection for comparability.
+- **Alternatives:** All states with data; a balanced panel such as K&L's 21-state `WARN_sum`.
+- **Expected effect:** Coverage is thinner than K&L's own panel: NY ends 2020-08, IL starts 2020-01 (K&L: 1989), CO and CT start 2014. Pre-2008 sector series rest on ~5–12 states.
+- **Evidence and checks:** Full-sample rebuilt WARN_hat vs K&L's published factor: level corr 0.987, change corr 0.965 (EXP-003). Active windows use full-sample information, so they are not real time. Open: report active states by month; consider warn-live exports (used in warn-compliance) for better coverage.
+
+## DEC-002 — Exclude 2020–21 from training
+
+**Status:** working; implementation defective. **Related:** EXP-002, EXP-003.
+
+- **Decision:** Drop 2020-01..2021-12 from every training sample and from forecast origins.
+- **Motivation:** COVID observations would dominate VAR and DFM estimates.
+- **Alternatives:** Keep the data with dummies; Lenza–Primiceri-style variance scaling.
+- **Expected effect:** Post-2022 vintages train on 2000–2019 plus 2022 onward.
+- **Evidence and checks:** EXP-003 found the rows are dropped before differencing and lag construction, so 2022 observations use 2019 lags. Fix planned: compute transforms on the full calendar, then drop rows whose value or VAR lags fall in 2020–21.
+
+## DEC-003 — Sector groupings
+
+**Status:** working. **Related:** EXP-002.
+
+- **Decision:** CES super-sectors from NAICS labels. Goods = Mining & Logging, Construction, Manufacturing. Tradable = Manufacturing, Mining & Logging, Information, Financial Activities; everything else non-tradable (including Trade, Transportation & Utilities and Professional & Business Services).
+- **Motivation:** BLS goods/services convention; trade-exposure argument for T/NT.
+- **Alternatives:** Mian–Sufi style industry-level tradability; wholesale as tradable.
+- **Expected effect:** Mining & Logging numerator includes NAICS 11 (agriculture), but the CES denominator doesn't.
+- **Evidence and checks:** The paper's T/NT list disagrees with the code (EXP-003). The groupings were chosen after seeing forecast results, so T/NT is not a pre-specified hypothesis.
+
+## DEC-004 — Forecast evaluation tests
+
+**Status:** proposed. **Related:** EXP-003.
+
+- **Decision:** Test each WARN model against its nested benchmark with one-sided Clark–West tests (HAC lags = forecast steps − 1 = h for horizon h). Keep DM/HLN as a secondary non-nested comparison with the sign checked. Compute p-values separately for each outcome. Report 2008–17 and 2022+ separately and state that the headline model was selected from 38.
+- **Motivation:** The models are nested, and the current stars are two-sided, reuse SSUR p-values for all panels and use one lag too few.
+- **Alternatives:** Giacomini–White conditional tests; model confidence set across all 38 specifications.
+- **Expected effect:** Changes which horizons are starred; selection caveat narrows the headline claim.
+- **Evidence and checks:** EXP-003 recomputation: corrected tests make K&L + T/NT vs K&L *more* significant at h ≤ 9 on the saved errors.
+
+## DEC-005 — K&L + total-aggregate control
+
+**Status:** proposed. **Related:** EXP-003.
+
+- **Decision:** Add `KL_Agg` (K&L WARN_hat + total CES-weighted aggregate) to the model set. Attribute gains to sectoral composition only if a split model beats `KL_Agg`.
+- **Motivation:** Any one extra WARN series added to K&L captures most of the T/NT gain, so the gain may come from a second WARN measure.
+- **Alternatives:** Compare with a K&L + random-split placebo.
+- **Expected effect:** May remove the sectoral interpretation of the headline result.
+
+## DEC-006 — Classification configuration
+
+**Status:** working. **Related:** EXP-001.
+
+- **Decision:** Use the `idxmax` accuracy row of the tuning log: `gemini-2.0-flash-001`, `bayesian_patterns.txt`, batch 20, temperature 0.0, top-p 0.5.
+- **Motivation:** Best in sequential tuning on 100 notices.
+- **Alternatives:** Choose by cost or robustness; tune on a larger set.
+- **Expected effect:** Tuning differences are within noise (1–2 notices), so the choice matters little; what matters is reporting it correctly.
+- **Evidence and checks:** Paper appendix disagrees (EXP-001). Prompt-prior source undocumented.

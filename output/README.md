@@ -1,0 +1,16 @@
+# output/
+
+Generated figures, tables and reports (tracked in Git). Everything here predates
+the audit fixes on branch `audit-fixes`.
+
+| Path | Contents | Written by |
+|---|---|---|
+| `figures/paper/` | Paper figures plus `best_model_summary_table.{csv,tex}` and `performance_summary.csv` (the `.tex` table is not written by current code) | `code/run/make_paper_figures.py` |
+| `figures/explore/` | Exploratory and classification-validation figures (some from retired scripts) | `code/explore/*.py`, `code/build/build_national_aggregate.py` |
+| `figures/dfm/` | K&L-style state and goods factor figures | `code/explore/plot_state_factor.py` (some from retired scripts) |
+| `figures/archive/` | Frozen figures and tables from superseded analyses | retired scripts (see notes) |
+| `tables/forecasts/` | Forecast errors, RMSPE metrics, Table 4 replication (`*_dfm_sectors.csv` from a retired script) | `code/run/run_forecasts.py` |
+| `tables/classification/` | LLM tuning results, test predictions and metrics | `code/build/classify/*.py` |
+| `tables/explore/` | CSV outputs of exploratory scripts | `code/explore/*.py` (some from retired scripts) |
+| `tables/dfm/` | `warn_dfm_results.csv` from the K&L factor program | `code/run/estimate_warn_factor.py` |
+| `reports/` | Shareable reports (none yet) | |
