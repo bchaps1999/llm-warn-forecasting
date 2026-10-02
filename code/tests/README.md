@@ -5,4 +5,5 @@ Automated checks. Run all of them with
 
 | File | Kind | Purpose | Called by |
 |---|---|---|---|
+| `lib/` | folder | Unit tests for `code/lib/` | unittest discovery |
 | `repo/` | folder | Repository layout and documentation hygiene tests | unittest discovery |

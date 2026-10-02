@@ -12,6 +12,8 @@ documented in `project.py`; modules in this folder import each other directly.
 | `dfm_em.py` | library | K&L one-factor DFM: autocovariances, initial guess, Kalman smoother, EM | `run/run_forecasts.py`, `run/estimate_warn_factor.py`, `explore/plot_state_factor.py`, `explore/estimate_sector_factor.py` |
 | `seasonal.py` | library | K&L state-space seasonal adjustment (`sa_func`); uses numba when available | `build/seasonal_adjust_series.py`, `run/run_forecasts.py`, `run/estimate_warn_factor.py`, `explore/plot_state_factor.py` |
 | `fcast_eval.py` | library | K&L VAR/flows forecast and t-statistic helpers (reference port) | not imported |
+| `var_model.py` | library | VAR(p) with constant by OLS on an explicit row mask, so excluded months (2020–21) never enter estimation | `run/run_forecasts.py` |
+| `forecast_tests.py` | library | One-sided Clark–West and DM/HLN tests with horizon-matched HAC lags | `run/evaluate_forecasts.py` |
 | `llm_classify.py` | library | OpenRouter batch prompts and calls (paid), response validation, NAICS mapping, metrics; reads `OPENROUTER_API_KEY` from `.env` | `build/classify/*.py` |
 
 `dfm_em.py`, `seasonal.py` and `fcast_eval.py` are ports of the K&L replication

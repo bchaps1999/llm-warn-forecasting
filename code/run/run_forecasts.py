@@ -1,32 +1,33 @@
 # -*- coding: utf-8 -*-
 """
-Forecasting Exercise: Unified WARN Forecasting with Multiple Model Specifications
+Pseudo-real-time WARN forecasting exercise: K&L state DFM plus sector extensions.
 
-Combines K&L (2023) replication with extensions:
-1. K&L State-Level DFM (original paper approach)
-2. Aggregate sector splits (goods/services, tradable/nontradable)
-3. DFM-based sector factors (tradable/nontradable sector DFMs)
-
-All factors are re-estimated at each vintage using only data available up to T-1.
-Recursive VAR(2) forecasts of the unemployment rate and private payrolls are
-compared with realized values to produce forecast errors and RMSPE tables.
+At each origin T (monthly, 2008-01..2017-12 and 2022-04..2025-11), using data
+through T-1 only: seasonally adjust every state and sector WARN series, estimate
+the K&L state DFM and four sector DFMs, build CES-weighted sector aggregates,
+fit each VAR(2) specification by OLS and iterate forecasts for h = 0..9, 12, 18,
+24 (h=0 forecasts month T). 2020-21 is excluded from training without breaking
+the calendar: WARN values are masked as missing and VAR rows touching the window
+are dropped (DEC-002). Unemployment is forecast directly (VAR) and through the
+steady-state flow identity (SSUR).
 
 Inputs:  data/derived/aggregate/warn_state_month.csv,
          data/derived/aggregate/warn_sector_month.csv,
          data/derived/aggregate/warn_state_sector_month.csv,
-         .env at the repository root (FRED_API_KEY)
-Outputs: output/tables/forecasts/forecast_errors.csv (replaced, or updated in
-         place with --only_vintage), output/tables/forecasts/metrics.csv,
-         output/tables/forecasts/table4_replication.csv
-Network: FRED API (UNRATE, UEMPLT5, CLF16OV, USPRIV, ICSA); returns the current
-  data vintage, so reruns can differ from earlier outputs.
-Runtime: hours in full mode (seasonal adjustment and EM per vintage, --n_jobs
-  parallel workers); --test_mode / --subsample are faster.
+         .env at the repository root (FRED_API_KEY), or a saved FRED snapshot
+Outputs: data/raw/fred/<date>/fred_monthly.csv (+ retrieved_at.txt) for a fresh pull;
+         output/tables/forecasts/<run_label>/forecast_errors.csv, metrics.csv,
+         table4_replication.csv, run_diagnostics.csv (failed SA/DFM/VAR counts per origin)
+Network: FRED API (UNRATE, UEMPLT5, CLF16OV, USPRIV, ICSA) unless --fred_snapshot is
+  given; FRED returns the current vintage.
+Runtime: hours in full mode (EM to 20,000 iterations per vintage, --n_jobs
+  parallel workers); --test_mode / --subsample are faster. First used in EXP-002;
+  COVID handling, KL_Agg and diagnostics added in EXP-005.
 
-Usage: .venv/bin/python code/run/run_forecasts.py [--test_mode] [--subsample] [--only_vintage YYYY-MM-DD] [--n_jobs N]
+Usage: .venv/bin/python code/run/run_forecasts.py [--test_mode | --subsample | --only_vintage YYYY-MM-DD] [--n_jobs N] [--run_label NAME] [--fred_snapshot YYYY-MM-DD]
 """
 
-# hygiene: long-file process_vintage() builds every model's factors per vintage in one pass; split deferred to the bug-fix phase so the layout change cannot alter results
+# hygiene: long-file process_vintage() builds every model's factors per vintage in one pass; split after the EXP-005 rerun so refactoring cannot alter its results
 
 import sys, pathlib  # bootstrap: put code/lib on sys.path (see code/lib/project.py)
 sys.path.insert(0, str(next(p / "code" / "lib" for p in pathlib.Path(__file__).resolve().parents
@@ -40,7 +41,6 @@ import time
 from datetime import datetime
 from dateutil.relativedelta import relativedelta
 from fredapi import Fred
-from statsmodels.tsa.api import VAR
 import warnings
 from joblib import Parallel, delayed
 
@@ -48,6 +48,7 @@ from joblib import Parallel, delayed
 warnings.filterwarnings("ignore")
 
 import project
+from var_model import excluded_row_mask, fit_var, forecast_var
 from seasonal import sa_func
 from dfm_em import make_autocov, make_guess, em_func
 from geography import US_STATE_ABBREV, KL_STATE_ABBREVS as KL_STATES  # K&L 28 states (abbreviations)
@@ -68,6 +69,14 @@ SECTOR_INPUT_FILE = os.path.join(INPUT_DIR, "warn_sector_month.csv")
 STATE_SECTOR_INPUT_FILE = os.path.join(INPUT_DIR, "warn_state_sector_month.csv")
 
 EXCLUDED_STATES = [s for s in US_STATE_ABBREV.values() if s not in KL_STATES]
+
+# Months excluded from training (DEC-002). A VAR(2) row at t in first
+# differences uses levels back to t-3, so rows t in [COVID_START, COVID_END + 3
+# months] are dropped; post-COVID origins start when their conditioning rows
+# (t-1, t-2) are clear of the window, i.e. 2022-04.
+COVID_START = pd.Timestamp('2020-01-01')
+COVID_END = pd.Timestamp('2021-12-01')
+EXCLUDED_ROW_LAGS = 3
 
 
 def load_warn_data():
@@ -95,8 +104,19 @@ def load_warn_data():
     return df_state, df_sector, df_state_sector
 
 
-def load_macro_data(start_date):
-    """Load macro data from FRED."""
+def load_macro_data(start_date, snapshot_dir, reuse_snapshot=False):
+    """Load macro data from FRED, or from a saved snapshot of an earlier pull.
+
+    Every fresh pull is saved to snapshot_dir (fred_monthly.csv with the
+    monthly series and ICSA's monthly mean, plus retrieved_at.txt), so a rerun
+    can reuse the same data vintage with --fred_snapshot.
+    """
+    monthly_path = os.path.join(snapshot_dir, "fred_monthly.csv")
+    if reuse_snapshot:
+        print(f"Loading Macro data from snapshot {monthly_path}...")
+        df = pd.read_csv(monthly_path, index_col=0, parse_dates=True)
+        return df[df.index >= pd.Timestamp(start_date)].dropna()
+
     print("Loading Macro data from FRED...")
     fred = Fred(api_key=FRED_API_KEY)
 
@@ -110,46 +130,44 @@ def load_macro_data(start_date):
 
     data = {}
     for name, sid in series_ids.items():
-        try:
-            s = fred.get_series(sid, observation_start=start_date)
-            data[name] = s
-        except Exception as e:
-            print(f"Error fetching {sid}: {e}")
+        # A failed download must stop the run rather than silently drop a series
+        data[name] = fred.get_series(sid, observation_start=start_date)
 
     df = pd.DataFrame(data)
 
-    # Fetch ICSA separately and resample to monthly mean
-    icsa = fred.get_series('ICSA', observation_start=start_date)
-    icsa_monthly = icsa.resample('MS').mean()
-    df['ICSA'] = icsa_monthly
-
-    # Forward fill or align
+    # ICSA is weekly: use its monthly mean
+    icsa_monthly = data['ICSA'].resample('MS').mean()
     df = df.resample('MS').first()
     df['ICSA'] = icsa_monthly.reindex(df.index)
+
+    os.makedirs(snapshot_dir, exist_ok=True)
+    df.to_csv(monthly_path)
+    with open(os.path.join(snapshot_dir, "retrieved_at.txt"), "w") as fh:
+        fh.write(datetime.now().isoformat(timespec="seconds") + "\n")
+    print(f"Saved FRED snapshot to {snapshot_dir}")
 
     return df.dropna()
 
 
-def seasonal_adjust_series(series_data, name="Series", nloop=10000, thresh=1e-3):
-    """Seasonal adjust a series using K&L methodology."""
-    if len(series_data) < 12:
-        return series_data
-
-    try:
-        sa_data = sa_func(series_data, loopmax=nloop, crit=thresh, str_name=name)
-        return sa_data
-    except Exception as e:
-        return series_data
-
-
 def seasonal_adjust_warn(series, test_mode=False):
-    """Seasonal adjust a WARN series (pandas Series wrapper)."""
+    """Seasonally adjust a WARN series with the K&L state-space model.
+
+    Values below 1 (true zeros and the masked 2020-21 months) are treated as
+    missing by sa_func and returned as 0. Returns None if the adjustment
+    fails, so the caller can count and skip the series instead of silently
+    passing on unadjusted (or, previously, log-transformed) data.
+    """
     nloop = 100 if test_mode else 20000
     thresh = 0.1 if test_mode else 1e-3
 
     series = series.sort_index()
-    data_np = series.values.reshape(-1, 1)
-    sa_data_np = seasonal_adjust_series(data_np, str(series.name), nloop, thresh)
+    if len(series) < 12:
+        return None
+    data_np = series.to_numpy(dtype=float, copy=True).reshape(-1, 1)  # sa_func edits its input in place
+    try:
+        sa_data_np = sa_func(data_np, loopmax=nloop, crit=thresh, str_name=str(series.name))
+    except Exception:
+        return None
 
     return pd.Series(sa_data_np.flatten(), index=series.index, name=series.name)
 
@@ -308,9 +326,14 @@ def calc_labor_flows(df_macro):
     return df.dropna()
 
 
-def run_var_forecast(data, lags=2, horizon=12):
-    """Run VAR forecast."""
-    std = data.std()
+def run_var_forecast(data, lags=2, horizon=12, row_ok=None):
+    """Fit a VAR(lags) by OLS on the rows allowed by row_ok and forecast.
+
+    data must be on the full monthly calendar; rows excluded by row_ok or with
+    missing values never enter estimation. Returns None if the fit fails.
+    """
+    used = data[row_ok] if row_ok is not None else data
+    std = used.std()
     valid_cols = std[std > 1e-6].index
     if len(valid_cols) < 2:
         return None
@@ -318,12 +341,10 @@ def run_var_forecast(data, lags=2, horizon=12):
     data_subset = data[valid_cols]
 
     try:
-        model = VAR(data_subset)
-        results = model.fit(lags)
-        lag_order = results.k_ar
-        forecast = results.forecast(data_subset.values[-lag_order:], steps=horizon)
-        return pd.DataFrame(forecast, columns=valid_cols)
-    except Exception as e:
+        coefs, cols = fit_var(data_subset, lags=lags, row_ok=row_ok)
+        forecast = forecast_var(coefs, data_subset.to_numpy()[-lags:], lags, horizon)
+        return pd.DataFrame(forecast, columns=cols)
+    except (ValueError, np.linalg.LinAlgError):
         return None
 
 
@@ -352,19 +373,22 @@ def process_vintage(curr_date, df_state, df_sector, df_state_sector, df_macro, h
     curr_state_sector = df_state_sector[df_state_sector['month'] <= est_date].copy()
     curr_macro = df_macro[df_macro.index <= est_date].copy()
 
-    # Remove COVID period from training
-    covid_start = pd.Timestamp('2020-01-01')
-    covid_end = pd.Timestamp('2021-12-31')
-    curr_state = curr_state[(curr_state['month'] < covid_start) | (curr_state['month'] > covid_end)]
-    curr_sector = curr_sector[(curr_sector['month'] < covid_start) | (curr_sector['month'] > covid_end)]
-    curr_state_sector = curr_state_sector[(curr_state_sector['month'] < covid_start) | (curr_state_sector['month'] > covid_end)]
-    curr_macro = curr_macro[(curr_macro.index < covid_start) | (curr_macro.index > covid_end)]
+    # Exclude 2020-21 from training without breaking the monthly calendar
+    # (DEC-002): WARN values are set to 0, which the seasonal and DFM code
+    # treat as missing; macro rows stay so that flows and differences are
+    # computed on true month-to-month changes, and the VAR drops every row
+    # whose value or lags touch the window (see EXCLUDED_ROW_LAGS).
+    in_covid = lambda m: (m >= COVID_START) & (m <= COVID_END)
+    curr_state.loc[in_covid(curr_state['month']), 'layoffs_announced'] = 0.0
+    curr_sector.loc[in_covid(curr_sector['month']), 'implied_national_layoffs'] = 0.0
+    curr_state_sector.loc[in_covid(curr_state_sector['month']), 'layoffs_announced'] = 0.0
+    diag = {'origin_date': curr_date, 'sa_failed': 0, 'dfm_failed': 0, 'var_failed': 0, 'models_skipped': 0}
 
     if len(curr_macro) < 30:
         if verbose:
             log(f"  SKIP: Insufficient macro data")
             print("".join(logs), flush=True)
-        return []
+        return [], diag
 
     min_history_months = 36
 
@@ -385,16 +409,19 @@ def process_vintage(curr_date, df_state, df_sector, df_state_sector, df_macro, h
         if len(s_data_observed) < 12:
             continue
 
-        try:
-            sa_vals = seasonal_adjust_warn(s_data_observed, test_mode=test_mode)
-            sa_state_data[state_abbr] = sa_vals
-        except Exception:
+        sa_vals = seasonal_adjust_warn(s_data_observed, test_mode=test_mode)
+        if sa_vals is None:
+            diag['sa_failed'] += 1
             continue
+        sa_state_data[state_abbr] = sa_vals
 
     # Filter states with sufficient history
     states_to_keep = []
     for state, series in sa_state_data.items():
-        start = series.dropna().index.min()
+        # History counts from the first month outside the excluded window, as
+        # when those months were dropped
+        observed = series.dropna().index
+        start = observed[~in_covid(observed)].min()
         history_length = (est_date - start).days / 30.0
         if history_length >= min_history_months:
             states_to_keep.append(state)
@@ -404,6 +431,8 @@ def process_vintage(curr_date, df_state, df_sector, df_state_sector, df_macro, h
     if len(states_to_keep) >= 5:
         df_state_sa = pd.DataFrame({s: sa_state_data[s] for s in states_to_keep})
         kl_warn_hat, kl_factor = estimate_dfm_factor(df_state_sa, test_mode=test_mode, detrend=False)
+        if kl_factor is None:
+            diag['dfm_failed'] += 1
 
     if verbose:
         status = "OK" if kl_factor is not None else "SKIP"
@@ -424,11 +453,11 @@ def process_vintage(curr_date, df_state, df_sector, df_state_sector, df_macro, h
         if len(s_data_observed) < 12:
             continue
 
-        try:
-            sa_vals = seasonal_adjust_warn(s_data_observed, test_mode=test_mode)
-            sa_sector_data[sector] = sa_vals
-        except Exception:
+        sa_vals = seasonal_adjust_warn(s_data_observed, test_mode=test_mode)
+        if sa_vals is None:
+            diag['sa_failed'] += 1
             continue
+        sa_sector_data[sector] = sa_vals
 
     df_sector_sa = pd.DataFrame(sa_sector_data)
 
@@ -454,6 +483,8 @@ def process_vintage(curr_date, df_state, df_sector, df_state_sector, df_macro, h
     if len(goods_sectors) >= 2:
         df_goods = pd.DataFrame({s: sa_sector_data[s] for s in goods_sectors})
         goods_warn_hat, goods_factor = estimate_dfm_factor(df_goods, test_mode=test_mode, detrend=True)
+        if goods_factor is None:
+            diag['dfm_failed'] += 1
         if verbose:
             status = "OK" if goods_factor is not None else "FAIL"
             log(f"       Goods DFM ({len(goods_sectors)} sectors): {status}")
@@ -464,6 +495,8 @@ def process_vintage(curr_date, df_state, df_sector, df_state_sector, df_macro, h
     if len(services_sectors) >= 3:
         df_services = pd.DataFrame({s: sa_sector_data[s] for s in services_sectors})
         services_warn_hat, services_factor = estimate_dfm_factor(df_services, test_mode=test_mode, detrend=True)
+        if services_factor is None:
+            diag['dfm_failed'] += 1
         if verbose:
             status = "OK" if services_factor is not None else "FAIL"
             log(f"       Services DFM ({len(services_sectors)} sectors): {status}")
@@ -474,6 +507,8 @@ def process_vintage(curr_date, df_state, df_sector, df_state_sector, df_macro, h
     if len(tradable_sectors) >= 2:
         df_tradable = pd.DataFrame({s: sa_sector_data[s] for s in tradable_sectors})
         tradable_warn_hat, tradable_factor = estimate_dfm_factor(df_tradable, test_mode=test_mode, detrend=True)
+        if tradable_factor is None:
+            diag['dfm_failed'] += 1
         if verbose:
             status = "OK" if tradable_factor is not None else "FAIL"
             log(f"       Tradable DFM ({len(tradable_sectors)} sectors): {status}")
@@ -484,6 +519,8 @@ def process_vintage(curr_date, df_state, df_sector, df_state_sector, df_macro, h
     if len(nontradable_sectors) >= 3:
         df_nontradable = pd.DataFrame({s: sa_sector_data[s] for s in nontradable_sectors})
         nontradable_warn_hat, nontradable_factor = estimate_dfm_factor(df_nontradable, test_mode=test_mode, detrend=True)
+        if nontradable_factor is None:
+            diag['dfm_failed'] += 1
         if verbose:
             status = "OK" if nontradable_factor is not None else "FAIL"
             log(f"       NonTradable DFM ({len(nontradable_sectors)} sectors): {status}")
@@ -542,7 +579,7 @@ def process_vintage(curr_date, df_state, df_sector, df_state_sector, df_macro, h
         if verbose:
             log(f" SKIP (insufficient data)")
             print("".join(logs), flush=True)
-        return []
+        return [], diag
 
     # =========================================================================
     # 5. VAR Forecasting
@@ -551,21 +588,25 @@ def process_vintage(curr_date, df_state, df_sector, df_state_sector, df_macro, h
     last_ur = curr_macro['UNRATE'].iloc[-1]
 
     results = []
+    row_ok = excluded_row_mask(var_data_full.index, COVID_START, COVID_END, EXCLUDED_ROW_LAGS)
 
     for m_name, cols in models.items():
         # Check if all required columns exist
         missing_cols = [c for c in cols if c not in var_data_full.columns]
         if missing_cols:
+            diag['models_skipped'] += 1
             continue
 
-        var_data = var_data_full[cols].dropna()
+        var_data = var_data_full[cols]
 
-        if len(var_data) < 12:
+        if var_data[row_ok].dropna().shape[0] < 12:
+            diag['models_skipped'] += 1
             continue
 
-        fc_df = run_var_forecast(var_data, lags=2, horizon=max_steps)
+        fc_df = run_var_forecast(var_data, lags=2, horizon=max_steps, row_ok=row_ok)
 
         if fc_df is None:
+            diag['var_failed'] += 1
             continue
 
         pred_d_pe = fc_df['d_uspriv'].values
@@ -622,7 +663,7 @@ def process_vintage(curr_date, df_state, df_sector, df_state_sector, df_macro, h
         log(f"  Vintage complete in {time.time()-vintage_start:.1f}s")
         print("".join(logs), flush=True)
 
-    return results
+    return results, diag
 
 
 def main():
@@ -631,9 +672,17 @@ def main():
     parser.add_argument("--subsample", action="store_true", help="Run on a subsample of dates (every 6 months)")
     parser.add_argument("--only_vintage", type=str, help="Run for a single specific vintage (YYYY-MM-DD)")
     parser.add_argument("--n_jobs", type=int, default=4, help="Number of parallel jobs (default: 4)")
+    parser.add_argument("--run_label", type=str, default=None,
+                        help="Output folder under output/tables/forecasts/ (default: <today>_<mode>)")
+    parser.add_argument("--fred_snapshot", type=str, default=None,
+                        help="Reuse data/raw/fred/<DATE>/ instead of pulling FRED (default: pull and save under today)")
     args = parser.parse_args()
 
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    mode = "test" if args.test_mode else "subsample" if args.subsample else "single" if args.only_vintage else "full"
+    run_label = args.run_label or f"{datetime.now():%Y-%m-%d}_{mode}"
+    out_dir = os.path.join(OUTPUT_DIR, run_label)
+    os.makedirs(out_dir, exist_ok=True)
+    print(f"Writing outputs to {out_dir}")
 
     print("=" * 80)
     print("Unified Forecasting Exercise: K&L + Sector Extensions")
@@ -650,7 +699,9 @@ def main():
     df_sector = df_sector[df_sector['month'] >= valid_start]
     df_state_sector = df_state_sector[df_state_sector['month'] >= valid_start]
 
-    df_macro = load_macro_data(valid_start)
+    snapshot_date = args.fred_snapshot or f"{datetime.now():%Y-%m-%d}"
+    df_macro = load_macro_data(valid_start, str(project.data_raw("fred", snapshot_date)),
+                               reuse_snapshot=args.fred_snapshot is not None)
 
     # 2. Define Models
     base_cols = ['ln_find', 'ln_sep', 'd_ln_ur', 'ln_uic', 'd_uspriv']
@@ -665,6 +716,10 @@ def main():
 
         # Simple Aggregate
         'Agg': base_cols + ['d_warn_agg'],
+
+        # K&L + total CES-weighted aggregate: control for adding a second WARN
+        # level measure, against which the split models are compared (DEC-005)
+        'KL_Agg': base_cols + ['d_KL_WARN_hat', 'd_warn_agg'],
 
         # =====================================================================
         # Aggregate Goods/Services Split
@@ -748,11 +803,11 @@ def main():
         eval_dates = pd.date_range("2009-04-01", "2009-10-01", freq='MS')
     elif args.subsample:
         dates_pre = pd.date_range("2008-01-01", "2017-12-01", freq='6MS')
-        dates_post = pd.date_range("2022-01-01", "2025-11-01", freq='6MS')
+        dates_post = pd.date_range("2022-04-01", "2025-11-01", freq='6MS')
         eval_dates = dates_pre.union(dates_post)
     else:
         dates_pre = pd.date_range("2008-01-01", "2017-12-01", freq='MS')
-        dates_post = pd.date_range("2022-01-01", "2025-11-01", freq='MS')
+        dates_post = pd.date_range("2022-04-01", "2025-11-01", freq='MS')
         eval_dates = dates_pre.union(dates_post)
 
     horizons = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 18, 24]
@@ -769,7 +824,11 @@ def main():
         ) for i, curr_date in enumerate(eval_dates)
     )
 
-    results_list = [item for sublist in results_lists for item in sublist]
+    results_list = [item for sublist, _ in results_lists for item in sublist]
+    df_diag = pd.DataFrame([diag for _, diag in results_lists])
+    df_diag.to_csv(os.path.join(out_dir, "run_diagnostics.csv"), index=False)
+    print("\nFailure counts over all vintages (sa_failed, dfm_failed, var_failed, models_skipped):")
+    print(df_diag[['sa_failed', 'dfm_failed', 'var_failed', 'models_skipped']].sum().to_dict())
 
     # 4. Evaluation
     if not results_list:
@@ -791,7 +850,7 @@ def main():
     df_eval['error_d_uspriv'] = df_eval['pred_d_uspriv'] - df_eval['act_d_uspriv']
 
     # Save forecast errors
-    output_file = os.path.join(OUTPUT_DIR, "forecast_errors.csv")
+    output_file = os.path.join(out_dir, "forecast_errors.csv")
 
     if args.only_vintage and os.path.exists(output_file):
         print(f"\nAppending results for {args.only_vintage} to existing file...")
@@ -813,7 +872,7 @@ def main():
         'error_d_uspriv': lambda x: np.sqrt(np.mean(x**2))
     }).rename(columns={'error_ur': 'RMSPE_UR', 'error_ur_var': 'RMSPE_UR_VAR', 'error_d_uspriv': 'RMSPE_D_USPRIV'})
 
-    metrics.to_csv(os.path.join(OUTPUT_DIR, "metrics.csv"))
+    metrics.to_csv(os.path.join(out_dir, "metrics.csv"))
 
     # Table 4 Replication (Ratios relative to Baseline)
     rmse_ur = metrics['RMSPE_UR'].unstack(level=0)
@@ -826,11 +885,11 @@ def main():
         print("Relative RMSPE (Unemployment Rate)")
         print("=" * 80)
         print(ratios.round(3))
-        ratios.to_csv(os.path.join(OUTPUT_DIR, "table4_replication.csv"))
+        ratios.to_csv(os.path.join(out_dir, "table4_replication.csv"))
     else:
         print("Baseline model missing, cannot compute ratios.")
 
-    print(f"\nResults saved to {OUTPUT_DIR}")
+    print(f"\nResults saved to {out_dir}")
 
 
 if __name__ == '__main__':

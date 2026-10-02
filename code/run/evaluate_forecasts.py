@@ -1,0 +1,120 @@
+"""
+Evaluate saved forecast errors: RMSPE ratios and one-sided forecast-comparison tests.
+
+For each outcome (SSUR unemployment rate, VAR unemployment rate, change in
+private payrolls), period (all origins, 2008-17, 2022+), horizon and
+benchmark/model pair, compares the model's forecasts with its nested benchmark
+on their common target dates: RMSPE ratio (model / benchmark), one-sided
+Clark-West test (primary; DEC-004) and one-sided DM/HLN test (secondary), both
+with h autocovariance lags for horizon h. Positive statistics mean the model is
+more accurate. Pairs: every WARN model vs Baseline; models containing the K&L
+WARN_hat vs KL_WARN_hat; K&L plus split aggregates vs KL_Agg (K&L plus the total
+aggregate, which each split sums to).
+
+Inputs:  output/tables/forecasts/<run_label>/forecast_errors.csv
+Outputs: output/tables/forecasts/<run_label>/evaluation.csv
+No network access. First used in EXP-005.
+
+Usage: .venv/bin/python code/run/evaluate_forecasts.py --run_label <run_label>
+"""
+
+import sys, pathlib  # bootstrap: put code/lib on sys.path (see code/lib/project.py)
+sys.path.insert(0, str(next(p / "code" / "lib" for p in pathlib.Path(__file__).resolve().parents
+                            if (p / "code" / "lib" / "project.py").is_file())))
+
+import argparse
+
+import numpy as np
+import pandas as pd
+
+import project
+from forecast_tests import clark_west, dm_hln
+
+OUTCOMES = {
+    'ur_ssur': ('pred_ur', 'act_ur'),
+    'ur_var': ('pred_ur_var', 'act_ur'),
+    'd_uspriv': ('pred_d_uspriv', 'act_d_uspriv'),
+}
+
+PERIODS = {
+    'all': (None, None),
+    '2008-2017': (None, '2019-12-01'),
+    '2022+': ('2022-01-01', None),
+}
+
+KL_SPLIT_MODELS = ['KL_Agg_Tradable_NonTradable', 'KL_Agg_Goods_Services',
+                   'All_Three_Agg_TN', 'All_Three_Agg_GS']
+
+
+def model_pairs(models):
+    """Return (benchmark, model) pairs in which the benchmark is nested in the model."""
+    pairs = [('Baseline', m) for m in models if m != 'Baseline']
+    kl_models = [m for m in models if (m.startswith('KL_') or m.startswith('All_Three'))
+                 and m not in ('KL_WARN_hat', 'KL_Factor')]
+    pairs += [('KL_WARN_hat', m) for m in kl_models]
+    if 'KL_Agg' in models:
+        pairs += [('KL_Agg', m) for m in KL_SPLIT_MODELS if m in models]
+    return pairs
+
+
+def compare(df_h, bench, model, pred_col, act_col, h):
+    """Statistics for one benchmark/model pair at one horizon."""
+    b = df_h[df_h['model'] == bench].set_index('target_date')[[pred_col, act_col]]
+    m = df_h[df_h['model'] == model].set_index('target_date')[[pred_col]]
+    j = b.join(m, rsuffix='_m', how='inner').dropna().sort_index()
+    if j.empty:
+        return None
+    e_b = (j[act_col] - j[pred_col]).to_numpy()
+    e_m = (j[act_col] - j[pred_col + '_m']).to_numpy()
+    rmspe_b, rmspe_m = np.sqrt(np.mean(e_b ** 2)), np.sqrt(np.mean(e_m ** 2))
+    cw_s, cw_p = clark_west(e_b, e_m, j[pred_col].to_numpy(), j[pred_col + '_m'].to_numpy(), h)
+    dm_s, dm_p = dm_hln(e_b, e_m, h)
+    return dict(n=len(j), rmspe_bench=rmspe_b, rmspe_model=rmspe_m, ratio=rmspe_m / rmspe_b,
+                cw_stat=cw_s, cw_p=cw_p, dm_stat=dm_s, dm_p=dm_p)
+
+
+def evaluate(df):
+    """Return the evaluation table for a forecast_errors DataFrame."""
+    models = sorted(df['model'].unique())
+    pairs = model_pairs(models)
+    rows = []
+    for period, (lo, hi) in PERIODS.items():
+        d = df
+        if lo:
+            d = d[d['origin_date'] >= lo]
+        if hi:
+            d = d[d['origin_date'] <= hi]
+        for h, df_h in d.groupby('horizon'):
+            for outcome, (pred_col, act_col) in OUTCOMES.items():
+                for bench, model in pairs:
+                    r = compare(df_h, bench, model, pred_col, act_col, int(h))
+                    if r:
+                        rows.append(dict(outcome=outcome, period=period, horizon=int(h),
+                                         benchmark=bench, model=model, **r))
+    out = pd.DataFrame(rows)
+    out.attrs['n_models'] = len(models)
+    return out
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("--run_label", required=True, help="Folder under output/tables/forecasts/")
+    args = parser.parse_args()
+
+    run_dir = project.output("tables", "forecasts", args.run_label)
+    df = pd.read_csv(run_dir / "forecast_errors.csv", parse_dates=['origin_date', 'target_date'])
+    out = evaluate(df)
+    out.to_csv(run_dir / "evaluation.csv", index=False)
+    print(f"{out.attrs['n_models']} models, {len(out)} comparisons -> {run_dir / 'evaluation.csv'}")
+
+    key = out[(out.outcome == 'ur_ssur') & (out.period == 'all')]
+    for bench, model in [('Baseline', 'KL_WARN_hat'), ('KL_WARN_hat', 'KL_Agg'),
+                         ('KL_WARN_hat', 'KL_Agg_Tradable_NonTradable'), ('KL_Agg', 'KL_Agg_Tradable_NonTradable')]:
+        k = key[(key.benchmark == bench) & (key.model == model)]
+        if len(k):
+            print(f"\n{model} vs {bench} (SSUR, all origins)")
+            print(k[['horizon', 'n', 'ratio', 'cw_p', 'dm_p']].round(3).to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()

@@ -9,7 +9,7 @@ the audit fixes on branch `audit-fixes`.
 | `figures/explore/` | Exploratory and classification-validation figures (some from retired scripts) | `code/explore/*.py`, `code/build/build_national_aggregate.py` |
 | `figures/dfm/` | K&L-style state and goods factor figures | `code/explore/plot_state_factor.py` (some from retired scripts) |
 | `figures/archive/` | Frozen figures and tables from superseded analyses | retired scripts (see notes) |
-| `tables/forecasts/` | Forecast errors, RMSPE metrics, Table 4 replication (`*_dfm_sectors.csv` from a retired script) | `code/run/run_forecasts.py` |
+| `tables/forecasts/<run_label>/` | One folder per forecast run: forecast errors, RMSPE metrics, Table 4 replication, run diagnostics, `evaluation.csv`. `2025-12-12_full/` is EXP-002 (its `*_dfm_sectors.csv` came from a retired script) | `code/run/run_forecasts.py`, `code/run/evaluate_forecasts.py` |
 | `tables/classification/` | LLM tuning results, test predictions and metrics | `code/build/classify/*.py` |
 | `tables/explore/` | CSV outputs of exploratory scripts | `code/explore/*.py` (some from retired scripts) |
 | `tables/dfm/` | `warn_dfm_results.csv` from the K&L factor program | `code/run/estimate_warn_factor.py` |

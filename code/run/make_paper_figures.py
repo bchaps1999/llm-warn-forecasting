@@ -1,29 +1,24 @@
 # -*- coding: utf-8 -*-
 """
-Generate All Paper Figures
-
-Single consolidated script to generate all figures used in the final paper,
-including Diebold-Mariano tests of the best model against K&L.
+Paper figures and tables from one forecast run.
 
 Figures/tables written by main() (PNG and PDF for figures):
 1. industry_tradable_nontradable_trends - top-3 industries and T/NT WARN series
-2. model_comparison_full_sample - Main K&L replication (3-panel)
-3. all_models_vs_kl - every WARN model relative to K&L
-4. forecast_trajectory_2024-12-01 - Example forecast paths (PNG only)
-5. Tables: best_model_summary_table.csv, performance_summary.csv
-(figure_sectoral_trends and figure_three_model_comparison are defined but not
-called; best_model_summary_table.tex is not written by this script.)
+2. model_comparison_full_sample - relative RMSPE vs Baseline, 3 panels (SSUR UR, VAR UR, payrolls)
+3. all_models_vs_kl - improvement over K&L, including the K&L + total-aggregate control
+4. forecast_trajectory_2024-12-01 - example forecast paths (PNG only)
+5. Tables: best_model_summary_table.csv, performance_summary.csv; SOURCE_RUN.txt names the run
+Stars mark a lower RMSPE than the benchmark with one-sided Clark-West p < 0.10
+(evaluate_forecasts.py), computed for each panel's own outcome. Clark-West can
+reject when the model's sample RMSPE is higher, so both conditions are required.
 
-Inputs:  output/tables/forecasts/forecast_errors.csv,
-         output/tables/forecasts/metrics.csv,
+Inputs:  output/tables/forecasts/<run_label>/{forecast_errors,metrics,evaluation}.csv,
          data/derived/aggregate/warn_sa_series.csv
 Outputs: output/figures/paper/ (files listed above)
-Network: none.
+Network: none. Significance from code/run/evaluate_forecasts.py since EXP-005.
 
-Usage: .venv/bin/python code/run/make_paper_figures.py
+Usage: .venv/bin/python code/run/make_paper_figures.py --run_label <run_label>
 """
-
-# hygiene: long-file one figure function per paper exhibit sharing style constants; split deferred to avoid changing outputs during the layout phase
 
 import sys, pathlib  # bootstrap: put code/lib on sys.path (see code/lib/project.py)
 sys.path.insert(0, str(next(p / "code" / "lib" for p in pathlib.Path(__file__).resolve().parents
@@ -35,7 +30,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 import warnings
-from scipy import stats
+import argparse
 
 import project
 from sectors import TRADABLE_SECTORS, NONTRADABLE_SECTORS as _NONTRADABLE_SECTORS
@@ -46,8 +41,6 @@ warnings.filterwarnings('ignore')
 # Configuration
 # ============================================================================
 
-ERRORS_FILE = project.output("tables", "forecasts", "forecast_errors.csv")
-METRICS_FILE = project.output("tables", "forecasts", "metrics.csv")
 SA_FILE = project.data_derived("aggregate", "warn_sa_series.csv")
 OUTPUT_DIR = project.output("figures", "paper")
 
@@ -68,6 +61,7 @@ MODEL_LABELS = {
     'KL_Agg_Tradable_NonTradable': 'K&L + T/NT Aggregate',
     'KL_Agg_Goods_Services': 'K&L + G/S Aggregate',
     'KL_DFM_Goods_Services': 'K&L + G/S DFM',
+    'KL_Agg': 'K&L + Total Aggregate',
     'All_Three_Agg_GS': 'All Three (Agg G/S)',
 }
 
@@ -77,6 +71,7 @@ MODEL_COLORS = {
     'K&L + T/NT Aggregate': '#0173B2',       # Blue
     'K&L + G/S Aggregate': '#ECA154',        # Orange
     'K&L + G/S DFM': '#029E73',              # Teal/cyan
+    'K&L + Total Aggregate': '#882255',      # Wine
     'Baseline VAR': '#808080',               # Gray
 }
 
@@ -86,6 +81,7 @@ MODEL_LINESTYLES = {
     'K&L + T/NT Aggregate': '-',
     'K&L + G/S Aggregate': '--',
     'K&L + G/S DFM': '-.',
+    'K&L + Total Aggregate': ':',
     'Baseline VAR': ':',
 }
 
@@ -115,14 +111,18 @@ def add_recession_bars(ax, alpha=0.15, color='gray'):
 # Utility Functions
 # ============================================================================
 
-def load_data():
-    """Load forecasting results."""
-    print("Loading forecast data...")
-    df_metrics = pd.read_csv(METRICS_FILE)
-    df_errors = pd.read_csv(ERRORS_FILE)
+def load_data(run_dir):
+    """Load forecast errors, RMSPE metrics and the evaluate_forecasts.py table for one run."""
+    print(f"Loading forecast data from {run_dir}...")
+    df_metrics = pd.read_csv(run_dir / "metrics.csv")
+    df_errors = pd.read_csv(run_dir / "forecast_errors.csv")
+    eval_path = run_dir / "evaluation.csv"
+    if not eval_path.exists():
+        raise SystemExit(f"{eval_path} missing: run code/run/evaluate_forecasts.py --run_label {run_dir.name} first")
+    df_eval = pd.read_csv(eval_path)
     df_errors['origin_date'] = pd.to_datetime(df_errors['origin_date'])
     df_errors['target_date'] = pd.to_datetime(df_errors['target_date'])
-    return df_metrics, df_errors
+    return df_metrics, df_errors, df_eval
 
 
 def get_relative_rmspe(df_metrics, metric_col='RMSPE_UR'):
@@ -134,116 +134,21 @@ def get_relative_rmspe(df_metrics, metric_col='RMSPE_UR'):
     return df_pivoted.div(baseline, axis=1)
 
 
-def dm_test(actual, pred1, pred2, h):
-    """Diebold-Mariano test with HLN correction."""
-    e1 = actual - pred1
-    e2 = actual - pred2
-    d = e1**2 - e2**2
-    d = d[~np.isnan(d)]
-    T = len(d)
-
-    if T < 2:
-        return np.nan
-
-    d_mean = np.mean(d)
-    d_var = np.var(d, ddof=1)
-
-    if d_var == 0:
-        return np.nan
-
-    gamma = np.zeros(max(1, h))
-    gamma[0] = d_var
-
-    for lag in range(1, h):
-        if len(d) <= lag:
-            break
-        try:
-            cov = np.cov(d[lag:], d[:-lag])[0, 1]
-            gamma[lag] = cov
-        except:
-            gamma[lag] = 0
-
-    lrv = gamma[0] + 2 * np.sum(gamma[1:])
-    if lrv <= 0:
-        return np.nan
-
-    se = np.sqrt(lrv / T)
-    if se == 0:
-        return np.nan
-
-    dm_stat = d_mean / se
-    k = (T + 1 - 2*h + h*(h-1)/T) / T
-    adj_dm_stat = dm_stat * np.sqrt(k)
-    p_value = 2 * (1 - stats.t.cdf(abs(adj_dm_stat), df=T-1))
-
-    return p_value
+# Panel metric -> outcome name in evaluation.csv
+METRIC_OUTCOME = {'RMSPE_UR': 'ur_ssur', 'RMSPE_UR_VAR': 'ur_var', 'RMSPE_D_USPRIV': 'd_uspriv'}
+SIG_LEVEL = 0.10
+SIG_NOTE = 'lower RMSPE and one-sided Clark-West p < 0.10'
 
 
-def calculate_significance_vs_baseline(df_errors, model):
-    """Calculate DM test p-values for model vs Baseline at each horizon."""
-    df_errors = df_errors[df_errors['target_date'] >= '2008-01-01'].copy()
-    pvals = {}
-    horizons = df_errors['horizon'].unique()
-
-    for horizon in sorted(horizons):
-        df_h = df_errors[df_errors['horizon'] == horizon]
-
-        df_base = df_h[df_h['model'] == 'Baseline'][['target_date', 'pred_ur', 'act_ur']].copy()
-        df_model = df_h[df_h['model'] == model][['target_date', 'pred_ur']].copy()
-
-        df_base.columns = ['target_date', 'pred_base', 'actual']
-        df_model.columns = ['target_date', 'pred_model']
-
-        df_merged = df_base.merge(df_model, on='target_date', how='inner')
-
-        if len(df_merged) < 10:
-            pvals[horizon] = np.nan
-            continue
-
-        actual = df_merged['actual'].values
-        pred_base = df_merged['pred_base'].values
-        pred_model = df_merged['pred_model'].values
-
-        pvals[horizon] = dm_test(actual, pred_model, pred_base, max(1, horizon))
-
-    return pvals
+def get_pvals(df_eval, benchmark, model, outcome, period='all'):
+    """One-sided Clark-West p-values by horizon from evaluate_forecasts.py output."""
+    sel = df_eval[(df_eval['benchmark'] == benchmark) & (df_eval['model'] == model)
+                  & (df_eval['outcome'] == outcome) & (df_eval['period'] == period)]
+    return dict(zip(sel['horizon'].astype(int), sel['cw_p']))
 
 
-def calculate_significance_vs_kl(df_errors, model, baseline='KL_WARN_hat'):
-    """Calculate DM test p-values for model vs K&L at each horizon."""
-    df_errors = df_errors[df_errors['target_date'] >= '2008-01-01'].copy()
-    pvals = {}
-    horizons = df_errors['horizon'].unique()
 
-    for horizon in sorted(horizons):
-        df_h = df_errors[df_errors['horizon'] == horizon]
-
-        df_kl = df_h[df_h['model'] == baseline][['target_date', 'pred_ur', 'act_ur']].copy()
-        df_model = df_h[df_h['model'] == model][['target_date', 'pred_ur']].copy()
-
-        df_kl.columns = ['target_date', 'pred_kl', 'actual']
-        df_model.columns = ['target_date', 'pred_model']
-
-        df_merged = df_kl.merge(df_model, on='target_date', how='inner')
-
-        if len(df_merged) < 10:
-            pvals[horizon] = np.nan
-            continue
-
-        actual = df_merged['actual'].values
-        pred_kl = df_merged['pred_kl'].values
-        pred_model = df_merged['pred_model'].values
-
-        pvals[horizon] = dm_test(actual, pred_model, pred_kl, max(1, horizon))
-
-    return pvals
-
-
-# ============================================================================
-# Figure 1: Model Comparison Full Sample - 3 Vertical Panels (All Outcomes)
-# ============================================================================
-
-def figure_model_comparison_full_sample(df_metrics, df_errors):
+def figure_model_comparison_full_sample(df_metrics, df_eval):
     """
     3-panel vertical figure comparing all 4 models vs baseline across all outcome variables.
     Shows significance markers for each model vs baseline.
@@ -263,11 +168,6 @@ def figure_model_comparison_full_sample(df_metrics, df_errors):
         ('KL_DFM_Goods_Services', 'K&L + G/S DFM', 'd'),
     ]
 
-    # Calculate significance vs baseline for each model (using UR)
-    pvals_map = {}
-    for model_id, _, _ in models_config:
-        pvals_map[model_id] = calculate_significance_vs_baseline(df_errors, model_id)
-
     fig, axes = plt.subplots(3, 1, figsize=(12, 14))
 
     for ax, (metric_col, title, ylabel) in zip(axes, metrics):
@@ -283,7 +183,7 @@ def figure_model_comparison_full_sample(df_metrics, df_errors):
             values = df_rmspe.loc[model_id].values
             color = MODEL_COLORS.get(label, 'gray')
             linestyle = MODEL_LINESTYLES.get(label, '-')
-            pvals = pvals_map.get(model_id, {})
+            pvals = get_pvals(df_eval, 'Baseline', model_id, METRIC_OUTCOME[metric_col])
 
             # Plot line
             ax.plot(horizons, values, linestyle, linewidth=2.5, color=color, alpha=0.85, label=label)
@@ -291,7 +191,7 @@ def figure_model_comparison_full_sample(df_metrics, df_errors):
             # Add markers: stars for significant vs baseline
             for i, h in enumerate(horizons):
                 p_val = pvals.get(h, np.nan)
-                if pd.notna(p_val) and p_val < 0.10:
+                if pd.notna(p_val) and p_val < SIG_LEVEL and values[i] < 1:
                     ax.plot(h, values[i], '*', markersize=12, color=color, zorder=15)
                 else:
                     ax.plot(h, values[i], marker, markersize=6, color=color, zorder=12)
@@ -303,7 +203,7 @@ def figure_model_comparison_full_sample(df_metrics, df_errors):
         ax.set_title(title, fontweight='bold', fontsize=12)
         ax.set_xticks(horizons)
         ax.grid(True, alpha=0.3)
-        ax.set_ylim(0.80, 1.05)
+        ax.set_ylim(min(0.80, ax.get_ylim()[0]), max(1.05, ax.get_ylim()[1]))
 
     # Single legend at top
     handles, labels = axes[0].get_legend_handles_labels()
@@ -311,7 +211,7 @@ def figure_model_comparison_full_sample(df_metrics, df_errors):
                bbox_to_anchor=(0.5, 0.98), framealpha=0.95)
 
     # Add note about stars
-    fig.text(0.5, 0.01, '★ = significantly better than Baseline (p < 0.10, DM test with HLN correction)',
+    fig.text(0.5, 0.01, f'Stars: better than Baseline ({SIG_NOTE}; each panel tested on its own outcome)',
              ha='center', fontsize=10, style='italic')
 
     plt.tight_layout(rect=[0, 0.03, 1, 0.95])
@@ -324,7 +224,7 @@ def figure_model_comparison_full_sample(df_metrics, df_errors):
 # Figure 2: All Models vs K&L (with significance) - 3 Panels for All Outcomes
 # ============================================================================
 
-def figure_all_models_vs_kl(df_metrics, df_errors):
+def figure_all_models_vs_kl(df_metrics, df_eval):
     """
     3-panel vertical figure showing all sectoral models' improvement over K&L
     with significance markers across all outcome variables.
@@ -338,15 +238,11 @@ def figure_all_models_vs_kl(df_metrics, df_errors):
     ]
 
     models_config = [
+        ('KL_Agg', 'K&L + Total Aggregate', 'x'),
         ('KL_Agg_Tradable_NonTradable', 'K&L + T/NT Aggregate', 's'),
         ('KL_Agg_Goods_Services', 'K&L + G/S Aggregate', '^'),
         ('KL_DFM_Goods_Services', 'K&L + G/S DFM', 'd'),
     ]
-
-    # Calculate significance vs K&L for each model (using UR)
-    pvals_map = {}
-    for model_id, _, _ in models_config:
-        pvals_map[model_id] = calculate_significance_vs_kl(df_errors, model_id, KL_MODEL)
 
     fig, axes = plt.subplots(3, 1, figsize=(12, 14))
 
@@ -365,7 +261,7 @@ def figure_all_models_vs_kl(df_metrics, df_errors):
             improvement = (kl_values - model_values) * 100  # percentage points
             color = MODEL_COLORS.get(label, 'gray')
             linestyle = MODEL_LINESTYLES.get(label, '-')
-            pvals = pvals_map.get(model_id, {})
+            pvals = get_pvals(df_eval, KL_MODEL, model_id, METRIC_OUTCOME[metric_col])
 
             # Plot line
             ax.plot(horizons, improvement, linestyle, linewidth=2.5, color=color, alpha=0.85, label=label)
@@ -373,7 +269,7 @@ def figure_all_models_vs_kl(df_metrics, df_errors):
             # Add markers: stars for significant vs K&L
             for i, h in enumerate(horizons):
                 p_val = pvals.get(h, np.nan)
-                if pd.notna(p_val) and p_val < 0.10:
+                if pd.notna(p_val) and p_val < SIG_LEVEL and improvement[i] > 0:
                     ax.plot(h, improvement[i], '*', markersize=12, color=color, zorder=15)
                 else:
                     ax.plot(h, improvement[i], marker, markersize=6, color=color, zorder=12)
@@ -391,7 +287,7 @@ def figure_all_models_vs_kl(df_metrics, df_errors):
                bbox_to_anchor=(0.5, 0.98), framealpha=0.95)
 
     # Add note about stars
-    fig.text(0.5, 0.01, '★ = significantly better than K&L WARN Hat (p < 0.10, DM test with HLN correction)',
+    fig.text(0.5, 0.01, f'Stars: better than K&L WARN Hat ({SIG_NOTE}; each panel tested on its own outcome)',
              ha='center', fontsize=10, style='italic')
 
     plt.tight_layout(rect=[0, 0.03, 1, 0.95])
@@ -403,67 +299,6 @@ def figure_all_models_vs_kl(df_metrics, df_errors):
 # ============================================================================
 # Figure 3: Three Model Comparison
 # ============================================================================
-
-def figure_three_model_comparison(df_rmspe, df_errors):
-    """
-    Compare K&L, T/NT Agg, G/S Agg, and G/S DFM models across all horizons.
-    Shows significance vs baseline with star markers.
-    """
-    print("Generating: three_model_comparison...")
-
-    fig, ax = plt.subplots(figsize=(12, 7))
-
-    horizons = [int(h) for h in df_rmspe.columns]
-
-    models_config = [
-        ('KL_WARN_hat', 'K&L State Aggregate', 'o'),
-        ('KL_Agg_Tradable_NonTradable', 'K&L + T/NT Aggregate', 's'),
-        ('KL_Agg_Goods_Services', 'K&L + G/S Aggregate', '^'),
-        ('KL_DFM_Goods_Services', 'K&L + G/S DFM', 'd'),
-    ]
-
-    # Calculate significance vs baseline for each model
-    pvals_map = {}
-    for model_id, _, _ in models_config:
-        if model_id in df_rmspe.index:
-            pvals_map[model_id] = calculate_significance_vs_baseline(df_errors, model_id)
-
-    for model_id, label, marker in models_config:
-        if model_id not in df_rmspe.index:
-            continue
-        values = df_rmspe.loc[model_id].values
-        pvals = pvals_map.get(model_id, {})
-        color = MODEL_COLORS.get(label, 'gray')
-        linestyle = MODEL_LINESTYLES.get(label, '-')
-
-        # Plot line
-        ax.plot(horizons, values, linestyle, linewidth=2.5, color=color, alpha=0.85, label=label)
-
-        # Add markers: stars for significant vs baseline
-        for i, h in enumerate(horizons):
-            p_val = pvals.get(h, np.nan)
-            if pd.notna(p_val) and p_val < 0.10:
-                ax.plot(h, values[i], '*', markersize=14, color=color, zorder=15)
-            else:
-                ax.plot(h, values[i], marker, markersize=7, color=color, zorder=12)
-
-    ax.axhline(y=1.0, color='black', linestyle='--', linewidth=1.5,
-               label='Baseline VAR', alpha=0.7)
-
-    ax.set_xlabel('Forecast Horizon (months)', fontsize=12, fontweight='bold')
-    ax.set_ylabel('Relative RMSPE (vs. Baseline VAR)', fontsize=12, fontweight='bold')
-    ax.set_title('Model Comparison Across All Horizons\n★ = significantly better than Baseline (p < 0.10)',
-                 fontsize=14, fontweight='bold', pad=15)
-    ax.legend(loc='upper right', fontsize=10, framealpha=0.95)
-    ax.set_xticks(horizons)
-    ax.grid(True, alpha=0.3)
-    ax.set_ylim(0.80, 1.02)
-
-    plt.tight_layout()
-    plt.savefig(os.path.join(OUTPUT_DIR, 'three_model_comparison.png'), dpi=300, bbox_inches='tight')
-    plt.savefig(os.path.join(OUTPUT_DIR, 'three_model_comparison.pdf'), bbox_inches='tight')
-    plt.close()
-
 
 # ============================================================================
 # Figure 4: Forecast Trajectory
@@ -700,94 +535,6 @@ assert set(NONTRADABLE_SECTORS) == set(_NONTRADABLE_SECTORS)
 # Top 3 industries for aggregate layoff series
 TOP_3_INDUSTRIES = ['Manufacturing', 'Leisure and Hospitality', 'Information']
 
-def figure_sectoral_trends():
-    """
-    Plot Tradable vs Non-Tradable WARN layoff trends.
-    Uses raw aggregated sector counts with 6-month EMA, matching the G/S figure style.
-    """
-    print("Generating: sectoral_warn_trends...")
-
-    # Load the SA series data (same source as the G/S figure)
-    sa_path = SA_FILE
-
-    if not os.path.exists(sa_path):
-        print(f"  Warning: {sa_path} not found, skipping sectoral trends figure")
-        return
-
-    df = pd.read_csv(sa_path)
-    df['date'] = pd.to_datetime(df['date'], format='mixed')
-
-    # Filter for Sector data
-    df_sector = df[df['series_type'] == 'Sector'].copy()
-
-    # Pivot to get SA and Raw values by sector
-    df_sa = df_sector.pivot(index='date', columns='series_id', values='value_sa').fillna(0)
-    df_raw = df_sector.pivot(index='date', columns='series_id', values='value_raw').fillna(0)
-
-    # Aggregate sectors into Tradable and Non-Tradable
-    available_tradable = [s for s in TRADABLE_SECTORS if s in df_sa.columns]
-    available_nontradable = [s for s in NONTRADABLE_SECTORS if s in df_sa.columns]
-
-    print(f"  Tradable sectors ({len(available_tradable)}): {available_tradable}")
-    print(f"  Non-Tradable sectors ({len(available_nontradable)}): {available_nontradable}")
-
-    # Sum up the sectors
-    df_sa['Tradable'] = df_sa[available_tradable].sum(axis=1)
-    df_sa['Non-Tradable'] = df_sa[available_nontradable].sum(axis=1)
-    df_raw['Tradable'] = df_raw[available_tradable].sum(axis=1)
-    df_raw['Non-Tradable'] = df_raw[available_nontradable].sum(axis=1)
-
-    # Calculate 6-month EMA of SA values
-    cols = ['Tradable', 'Non-Tradable']
-    df_ema = df_sa[cols].ewm(span=6, adjust=False).mean()
-
-    # Plot
-    fig, axes = plt.subplots(2, 1, figsize=(12, 8), sharex=True)
-
-    # Colors (colorblind-friendly)
-    colors = {'Tradable': '#D55E00', 'Non-Tradable': '#0072B2'}
-
-    for i, col in enumerate(cols):
-        ax = axes[i]
-        color = colors[col]
-
-        # Raw series (light)
-        ax.plot(df_raw.index, df_raw[col], color=color, alpha=0.25, label='Raw')
-
-        # EMA of SA (dark)
-        ax.plot(df_ema.index, df_ema[col], color=color, linewidth=2.5, label='6-Month EMA (SA)')
-
-        # Scale Y-axis (0 to 10% higher than highest SA value outside 2020-2021)
-        mask_valid = ~df_sa.index.year.isin([2020, 2021])
-        max_val = df_sa.loc[mask_valid, col].max()
-
-        if pd.notna(max_val) and max_val > 0:
-            ax.set_ylim(0, max_val * 1.1)
-
-        # Title
-        ax.set_title(f"{col} Sectors", fontweight='bold', fontsize=12)
-        ax.set_ylabel('WARN Layoffs', fontsize=11)
-        ax.grid(True, alpha=0.3)
-
-        # Add recession bars
-        add_recession_bars(ax)
-
-        # Legend only on first subplot
-        if i == 0:
-            ax.legend(loc='upper left', framealpha=0.9)
-
-    axes[-1].set_xlabel('Date', fontsize=11)
-    plt.tight_layout()
-
-    plt.savefig(os.path.join(OUTPUT_DIR, 'sectoral_warn_trends.png'), dpi=300, bbox_inches='tight')
-    plt.savefig(os.path.join(OUTPUT_DIR, 'sectoral_warn_trends.pdf'), bbox_inches='tight')
-    plt.close()
-
-
-# ============================================================================
-# Figure: Top 3 Industries Aggregate Layoff Series
-# ============================================================================
-
 def figure_industry_and_tradable_nontradable():
     """
     Plot aggregate WARN layoff trends in two panels:
@@ -969,8 +716,13 @@ def main():
     print("Generating All Paper Figures")
     print("=" * 70)
 
+    parser = argparse.ArgumentParser(description="Paper figures and tables from one forecast run")
+    parser.add_argument("--run_label", required=True, help="Folder under output/tables/forecasts/")
+    args = parser.parse_args()
+    run_dir = project.output("tables", "forecasts", args.run_label)
+
     # Load data
-    df_metrics, df_errors = load_data()
+    df_metrics, df_errors, df_eval = load_data(run_dir)
     df_rmspe = get_relative_rmspe(df_metrics, 'RMSPE_UR')
 
     if df_rmspe is None:
@@ -979,17 +731,20 @@ def main():
 
     # Calculate significance for best model
     print("\nCalculating significance tests...")
-    pvals = calculate_significance_vs_kl(df_errors, BEST_MODEL, KL_MODEL)
+    pvals = get_pvals(df_eval, KL_MODEL, BEST_MODEL, 'ur_ssur')
 
     # Generate figures
     print("\nGenerating figures...")
     figure_industry_and_tradable_nontradable()
-    figure_model_comparison_full_sample(df_metrics, df_errors)
-    figure_all_models_vs_kl(df_metrics, df_errors)
+    figure_model_comparison_full_sample(df_metrics, df_eval)
+    figure_all_models_vs_kl(df_metrics, df_eval)
     figure_forecast_trajectory(df_errors, '2024-12-01')
 
     # Generate tables
     generate_tables(df_rmspe, pvals)
+
+    with open(os.path.join(OUTPUT_DIR, 'SOURCE_RUN.txt'), 'w') as fh:
+        fh.write(f"Built from output/tables/forecasts/{args.run_label}/\n")
 
     print(f"\n{'='*70}")
     print(f"All figures saved to: {OUTPUT_DIR}")

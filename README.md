@@ -51,10 +51,11 @@ Run from the repository root.
   (add `--with-llm` to re-run `code/build/classify/apply_model.py`, which makes paid OpenRouter calls)
 - CES employment download (BLS API): `.venv/bin/python code/build/get_ces_data.py`
 - National aggregate series and plot: `.venv/bin/python code/build/build_national_aggregate.py`
-- Forecasting exercise (FRED; hours in full mode; writes `output/tables/forecasts/`):
-  `.venv/bin/python code/run/run_forecasts.py [--test_mode | --subsample] [--n_jobs N]`
+- Forecasting exercise (FRED, or `--fred_snapshot DATE`; hours in full mode; writes `output/tables/forecasts/<run_label>/`):
+  `.venv/bin/python code/run/run_forecasts.py [--test_mode | --subsample] [--n_jobs N] [--run_label NAME]`
+- Forecast evaluation (Clark–West/DM tables): `.venv/bin/python code/run/evaluate_forecasts.py --run_label <label>`
 - Paper figures and tables (writes `output/figures/paper/`):
-  `.venv/bin/python code/run/make_paper_figures.py`
+  `.venv/bin/python code/run/make_paper_figures.py --run_label <label>`
 - K&L factor program on the state panel:
   `.venv/bin/python code/run/estimate_warn_factor.py --input data/derived/aggregate/warn_state_month.csv --output-dir output/tables/dfm`
 - Tests: `.venv/bin/python -m unittest discover -s code/tests -v`

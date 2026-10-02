@@ -23,6 +23,8 @@ repository root; commands below are root-relative.
 | `lib/dfm_em.py` | library | K&L Kalman filter/smoother and EM estimation of the one-factor DFM | `run/run_forecasts.py`, `run/estimate_warn_factor.py`, `explore/plot_state_factor.py`, `explore/estimate_sector_factor.py` |
 | `lib/seasonal.py` | library | K&L state-space seasonal adjustment (`sa_func`) | `build/seasonal_adjust_series.py`, `run/run_forecasts.py`, `run/estimate_warn_factor.py`, `explore/plot_state_factor.py` |
 | `lib/fcast_eval.py` | library | K&L forecast/evaluation helpers (reference port) | not imported |
+| `lib/var_model.py` | library | Masked OLS VAR fit and forecasts | `run/run_forecasts.py` |
+| `lib/forecast_tests.py` | library | Clark–West and DM/HLN forecast-comparison tests | `run/evaluate_forecasts.py` |
 | `lib/llm_classify.py` | library | OpenRouter prompt building, calls (paid), parsing and metrics for NAICS classification | `build/classify/*.py` |
 | `build/run_build.py` | entry point | Run the build and exploratory plots in order (LLM step only with `--with-llm`) | manual |
 | `build/clean_warn_data.py` | entry point | Clean raw WARN notices; merge existing NAICS predictions | `build/run_build.py` |
@@ -43,7 +45,11 @@ repository root; commands below are root-relative.
 | `explore/check_correlation.py` | entry point | Print correlations of aggregate, goods and services WARN changes | manual |
 | `explore/estimate_sector_factor.py` | entry point | DFM factor from the state x tradable-sector panel | manual |
 | `run/run_forecasts.py` | entry point | Pseudo-real-time DFM + VAR forecasting exercise (FRED; hours) | manual |
-| `run/make_paper_figures.py` | entry point | Paper figures, DM tests and summary tables | manual |
+| `run/evaluate_forecasts.py` | entry point | RMSPE ratios and Clark–West/DM tests by outcome, period and horizon for one run | manual |
+| `run/make_paper_figures.py` | entry point | Paper figures and summary tables for one run | manual |
 | `run/estimate_warn_factor.py` | entry point | K&L DFM program on a state-month CSV (paths from arguments) | manual |
+| `tests/lib/__init__.py` | test | Package marker for unittest discovery | unittest |
+| `tests/lib/test_var_model.py` | test | Masked VAR vs statsmodels; exclusion mask | `.venv/bin/python -m unittest discover -s code/tests -v` |
+| `tests/lib/test_forecast_tests.py` | test | CW and DM vs hand calculations | `.venv/bin/python -m unittest discover -s code/tests -v` |
 | `tests/repo/__init__.py` | test | Package marker for unittest discovery | unittest |
 | `tests/repo/test_repo_hygiene.py` | test | Layout, docstring, path and README checks | `.venv/bin/python -m unittest discover -s code/tests -v` |

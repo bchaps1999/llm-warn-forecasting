@@ -20,7 +20,8 @@ Statuses describe the current research state: `proposed`, `working` (a usable co
 - **Motivation:** COVID observations would dominate VAR and DFM estimates.
 - **Alternatives:** Keep the data with dummies; Lenza–Primiceri-style variance scaling.
 - **Expected effect:** Post-2022 vintages train on 2000–2019 plus 2022 onward.
-- **Evidence and checks:** EXP-003 found the rows are dropped before differencing and lag construction, so 2022 observations use 2019 lags. Fix planned: compute transforms on the full calendar, then drop rows whose value or VAR lags fall in 2020–21.
+- **Evidence and checks:** EXP-003 found the rows are dropped before differencing and lag construction, so 2022 observations use 2019 lags.
+- **Revision (EXP-005, working):** keep the calendar; WARN 2020–21 values masked as missing for SA and DFM; VAR rows t in 2020-01..2022-03 dropped (a VAR(2) row in differences uses levels to t−3); post-COVID origins start 2022-04 so conditioning rows are clear of the window (was 2022-01; 3 fewer origins).
 
 ## DEC-003 — Sector groupings
 
@@ -34,13 +35,14 @@ Statuses describe the current research state: `proposed`, `working` (a usable co
 
 ## DEC-004 — Forecast evaluation tests
 
-**Status:** proposed. **Related:** EXP-003.
+**Status:** working (implemented in `code/run/evaluate_forecasts.py`, EXP-005). **Related:** EXP-003.
 
 - **Decision:** Test each WARN model against its nested benchmark with one-sided Clark–West tests (HAC lags = forecast steps − 1 = h for horizon h). Keep DM/HLN as a secondary non-nested comparison with the sign checked. Compute p-values separately for each outcome. Report 2008–17 and 2022+ separately and state that the headline model was selected from 38.
 - **Motivation:** The models are nested, and the current stars are two-sided, reuse SSUR p-values for all panels and use one lag too few.
 - **Alternatives:** Giacomini–White conditional tests; model confidence set across all 38 specifications.
 - **Expected effect:** Changes which horizons are starred; selection caveat narrows the headline claim.
 - **Evidence and checks:** EXP-003 recomputation: corrected tests make K&L + T/NT vs K&L *more* significant at h ≤ 9 on the saved errors.
+- **Figure convention (2026-10-02):** a star needs both a lower RMSPE and CW p < 0.10. CW tests whether the WARN terms carry predictive content and can reject when the larger model's sample RMSPE is higher (estimation noise), so CW alone does not mean "better" (seen at h=18–24 on the EXP-002 errors).
 
 ## DEC-005 — K&L + total-aggregate control
 
