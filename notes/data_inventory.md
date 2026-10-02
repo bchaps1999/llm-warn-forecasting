@@ -28,3 +28,11 @@
 ## Retrieval and preservation
 
 Raw files are not in Git. Keep a copy outside the laptop (e.g. cloud drive) and record its location here. FRED data should be snapshotted to `data/raw/fred/<date>/` by the forecast run so a rerun can reuse the same vintage.
+
+## EXP-008 local warn-live snapshot (2026-10-02)
+
+`data/raw/warn_live/2026-10-02/` preserves the local national gzipped export, source observations, v1.3 release manifest, replay candidate report and exception ledger, registry, health snapshot, rebuild contract and release note. Original checkout: `/Users/brendanchapuis/Projects/warn-live`, commit `39a59ae5c00c324e6aa655883fa1fddbc3347922`, clean at inspection. Hashes and physical line counts for CSV sources are in `data/source_manifest.csv`; parsed counts are in EXP-008 outputs. Local retrieval date differs from release date (2026-09-30).
+
+The replay candidate and released export are distinct stages (the release adds a daily scrape). Candidate exception rows include repeated observations and version accounting, so they are not a lost-notice denominator. The older v10 coverage summaries were inspected but excluded: they belong to a superseded build containing third-party inputs. A current release hash match is checked by the inventory. Sources are profiled independently; no LayoffData/warn-live concatenation or entity matching is authorized by this inventory.
+
+Notice, effective, agency-received and collection dates have different roles. `first_seen` after historical reconstruction does not establish earlier public availability. Source-level complete-year labels are retained as annual evidence, not inferred monthly zeros. No historical policy database has yet been assembled.

@@ -72,3 +72,14 @@ Statuses describe the current research state: `proposed`, `working` (a usable co
 - **Alternatives considered:** Keep the 28-state replication as the main benchmark (recognisable "beats K&L" framing, but an approximation of K&L and confounded with coverage); use K&L's published factor directly (full-sample smoothed, so it uses future data and is unusable in pseudo-real time).
 - **Expected effect:** The paper's claim becomes "sector composition adds information beyond aggregate WARN layoffs, and our aggregate signal matches K&L's", rather than "improves on K&L". Frees the panel choice to be a coverage decision. Main results would come from a run after EXP-005; EXP-005 (28 states) still shows whether the fixes changed the EXP-002 conclusions.
 - **Evidence and checks:** Pending. Depends on the panel rule (candidates discussed 2026-10-02: chain-linked sector aggregates over the unbalanced panel; balanced 2006+ (10 states, ~35% of employment) and 2012+ (21 states, ~70%) panels from LayoffData and warn-live combined state by state). Reading `warn_factors_rt.xlsx` needs `openpyxl` (not yet in `requirements.txt`).
+
+## DEC-008 — Evidence-led state sample and warn-live migration
+
+**Date:** 2026-10-02. **Status:** proposed. **Related:** DEC-001, DEC-007, EXP-008.
+
+- **Direction:** user favors hand-built warn-live for future project versions; profile it before replacing inputs. K&L's 28 states remain a replication comparison, rather than an eligibility rule justified by our source coverage.
+- **Inventory rule (working):** distinguish observed activity, verified source coverage, reporting-policy regimes and historical availability. A no-row month is not a confirmed zero. Date roles remain separate; current scraper health and first/last notice endpoints cannot certify historical completeness.
+- **Candidate designs:** long fixed (2006–2025), short fixed (2012–2025), and origin-aware expanding panel. Annual-activity screens are triage only, not final sample eligibility. Selection must precede comparing forecast gains. Future expanding eligibility requires documented usable history known at the origin, not merely elapsed months since the first notice.
+- **Comparability:** aggregate and sector inputs use identical eligible notice universes, geography and classification/private-sector exclusions. No sample migration in EXP-005.
+- **Aggregation:** paired-month chain-linking remains a candidate to study, not adopted; sparse cells, drift and changes in sector composition require checks.
+- **Pending:** audit date-role usability and archive completeness, research policy changes, settle source matching and denominators, then choose a panel in a separate experiment.

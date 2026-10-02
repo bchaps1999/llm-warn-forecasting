@@ -10,4 +10,6 @@ EXP-001 and EXP-002 were **backfilled from saved artifacts on 2026-10-02**. Back
 | [EXP-004](experiments/EXP-004-layout-migration.md) | Layout migration to the warn-compliance conventions | 186 renames, 8 removals; original venvs lost, recreated from new `requirements.txt` | 15 rebuilt outputs byte-identical before/after; hygiene test passes |
 | [EXP-005](experiments/EXP-005-forecast-fixes-rerun.md) | Fixed COVID gap, KL_Agg control, corrected tests; rerun | Subsample done; full run in progress | Unit tests pass; 2008–17 forecasts match EXP-002 up to FRED revisions |
 | [EXP-006](experiments/EXP-006-flow-decomposition.md) | Does the sector gain come through separations or job finding? (saved VAR flow forecasts) | Planned, after EXP-005 review | — |
-| [EXP-007](experiments/EXP-007-closure-event-study.md) | County event study of WARN closures: pass-through and tradable → non-tradable spillovers (warn-live + QCEW) | Planned; design review first | — |
+| [EXP-007](experiments/EXP-007-closure-event-study.md) | County event study of WARN closures: pass-through and tradable → non-tradable spillovers (warn-live + QCEW) | Moved to separate project `warn_event_study/` (proposal written 2026-10-02) | — |
+
+| [EXP-008](experiments/EXP-008-state-coverage-inventory.md) | State-period coverage inventory using LayoffData and warn-live; defensible sample options | Planned | Source audit and independent count check planned |

@@ -14,3 +14,5 @@ Entry point for the project's empirical record. [AGENTS.md](../AGENTS.md) says h
 - The paper's results (EXP-002) are not yet a valid basis for its claims. The EXP-003 audit found a COVID-gap bug in the VAR inputs, defective significance tests and a missing control (DEC-005); the T/NT gain appears only for 2008–17 origins.
 - In progress on branch `audit-fixes`: layout migration (EXP-004), then fixes and a rerun (EXP-005).
 - Classification (EXP-001) is usable but its validation inputs are missing and the paper misreports its configuration.
+
+- EXP-008: inventory of state coverage evidence and date usability in frozen LayoffData and warn-live sources; no state sample adopted yet.

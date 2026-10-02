@@ -1,6 +1,6 @@
 # EXP-007 — Local employment effects of WARN closures by sector (design stage)
 
-**Status:** planned; design to be reviewed (architect) before any data work. **Purpose:** exploratory until pre-trends and pass-through are established. **Date opened:** 2026-10-02. **Owner/reviewer:** primary agent; architect for design.
+**Status:** moved to a separate project (2026-10-02): proposal at `../warn_event_study/PROPOSAL.md`, implemented there, not in this repository. **Purpose:** exploratory until pre-trends and pass-through are established. **Date opened:** 2026-10-02. **Owner/reviewer:** primary agent; architect for design.
 
 ## Question and plan
 
