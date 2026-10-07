@@ -30,6 +30,8 @@ sys.path.insert(0, str(next(p / "code" / "lib" for p in pathlib.Path(__file__).r
 import os
 import pandas as pd
 import numpy as np
+import matplotlib
+matplotlib.use("Agg")  # Batch figures; never initialize a macOS GUI backend.
 import matplotlib.pyplot as plt
 import seaborn as sns
 import warnings
@@ -721,6 +723,7 @@ def main():
 
     parser = argparse.ArgumentParser(description="Paper figures and tables from one forecast run")
     parser.add_argument("--run_label", required=True, help="Folder under output/tables/forecasts/")
+    parser.add_argument("--output-dir", help="NEW output directory for rebuilt panel figures")
     args = parser.parse_args()
     run_dir = project.output("tables", "forecasts", args.run_label)
 
@@ -728,7 +731,7 @@ def main():
     if "panel" in errors.columns:
         from forecast_plots import plot_rebuilt
         evaluation = pd.read_csv(run_dir / "evaluation.csv")
-        plot_rebuilt(evaluation, project.output("figures", "forecasts", args.run_label), args.run_label)
+        plot_rebuilt(evaluation, project.path(args.output_dir) if args.output_dir else project.output("figures", "forecasts", args.run_label), args.run_label)
         return
 
     # Load data

@@ -32,6 +32,8 @@ def plot_rebuilt(evaluation, folder, run_label):
             handles,labels=axes[0].get_legend_handles_labels()
             fig.legend(handles,labels,loc='lower center',ncol=3,frameon=False)
             fig.suptitle(f'{panel.capitalize()} state panel · {period} origins')
+            if period=='2008-2017':
+                fig.text(.5,.89,'Historical ratios affected by explosive early VAR forecasts; not evidence of predictive gains',ha='center',color='#B22222',fontsize=9)
             fig.text(.02,.01,'Conditional pseudo-real-time; current source vintages, fixed states. Sample size varies with horizon. K&L archive unavailable for 2022+.',fontsize=8)
             fig.tight_layout(rect=(0,.17,1,.94))
             for extension in ['png','pdf']:fig.savefig(folder/f'{panel}_{period}.{extension}',dpi=180)
