@@ -55,3 +55,5 @@ EXP-001 and EXP-002 were **backfilled from saved artifacts on 2026-10-02**. Back
 | [EXP-029](experiments/EXP-029-hat-sector-forecasts.md) | Incremental sector composition beyond WARN-hat change and level | Completed; exploratory | Recent four-group payroll gain; historical/unemployment nulls;3237comparisons verified |
 
 | [EXP-030](experiments/EXP-030-full-forecast-figures.md) | Full baseline-relative forecast plots including hat-sector models | Completed |936baseline ratios checked; full historical/recent PNG/PDF figures |
+
+| [EXP-031](experiments/EXP-031-historical-gain-audit.md) | Diagnose large historical baseline-relative gains | Planned | Saved-error subperiod and absolute-error diagnostics only |
