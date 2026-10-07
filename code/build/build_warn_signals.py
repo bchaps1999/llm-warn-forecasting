@@ -48,7 +48,7 @@ def plots(factors,output,main_states,last):
     axs[2].legend(frameon=False);axs[2].set_ylabel('All-WARN factor (model SD)')
     for ax in axs:
         ax.axhline(0,color='gray',lw=.6);ax.grid(alpha=.15)
-    fig.supxlabel('All-WARN totals and probability-weighted sectors; full-sample smoothing. Gaps remain missing.')
+    fig.supxlabel('All-WARN totals and probability-weighted sectors; full-sample smoothing. Input gaps are masked; factors are model estimates.')
     fig.savefig(output/'warn_signals.png',dpi=180);fig.savefig(output/'warn_signals.pdf');plt.close(fig)
     fig,axs=plt.subplots(5,2,figsize=(13,13),sharex=True,layout='constrained')
     for ax,sector in zip(axs.flat,signals.CES_CODES):

@@ -1,0 +1,31 @@
+{
+  "summary": {
+    "attempts": 87153,
+    "counts": {
+      "completed": 87134,
+      "failure": 19,
+      "reused": 1152
+    },
+    "halt_reason": "",
+    "local_accounted_usd": "4.988959014",
+    "mode": "execute",
+    "pause_reason": "",
+    "project_accounted_usd": "5.16110526",
+    "reused": 1152,
+    "run_fingerprint": "2d96fbd65d2162121d0d0323766a77280ce1f6158262c7707d7253c38266728f",
+    "status": "complete",
+    "unknown_usage_n": 19
+  },
+  "counts": {
+    "completed": 87134,
+    "failure": 19,
+    "reused": 1152
+  },
+  "local_accounted_nanos": 4988959014,
+  "additional_recovery_reservation_nanos": 28500000,
+  "project_worst_case_nanos": 5189605260,
+  "files": {
+    "summary.json": "0fa54860cd5ddb228f5f7a0d680ad50b71496d7706c2ac8ade170ebb66eb9885",
+    "predictions.csv": "ff760ef2d97d455027f41fdcddc069296e381201767a27acdcb636a23141fdda"
+  }
+}
