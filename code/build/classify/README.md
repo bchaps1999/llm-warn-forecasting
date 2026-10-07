@@ -6,7 +6,7 @@ makes paid OpenRouter calls. No empirical industry priors or tuning search.
 
 | File | Kind | Purpose | Called by |
 |---|---|---|---|
-| `prepare_classification.py` | entry point | Freeze masked source packets or full/labelled/paired matched validation with explicit sampling and exposure policy | manual |
+| `prepare_classification.py` | entry point | Freeze masked inputs, complete rich warn-live production or full/labelled/paired matched validation | manual |
 | `apply_model.py` | entry point | Budgeted serial Jev/chat execution, dry run, replay, receipts and compatibility export | manual |
 | `evaluate_classification.py` | entry point | Score by reference pool/split with optional benchmark strata, confusion and employer-group sampling-stability intervals | manual |
 | `build_match_candidates.py` | entry point | Audit K&L/LayoffData candidates or corroborate K&L/warn-live pairs | manual |
@@ -98,6 +98,10 @@ EXP-015 adds an optional fixed `--prompt-profile definitions` to `apply_model.py
 `code/explore/audit_probability_adjustments.py` separately scores the fixed uniform-mixture grid from frozen evaluation reports. Mixing is explicit and label independent; it is not calibration or a 2019-share prior. NAICS argmax is unchanged, while grouped argmax can change. It does not overwrite predictions or feed production aggregation.
 
 ## Realistic matched validation
+
+Rich production preparation uses `prepare_classification.py --source warn-live EXPORT.csv.gz - --raw-evidence SNAPSHOT.json.gz --seed EXP-019 --output NEW_DIR`. This freezes every unique export notice by its actual `dedupe_key`, with the identical rich evidence/alignment logic used for matched benchmark packets. No K&L match, date/state/scope/amendment eligibility or employer reuse filters apply. All references are unlabelled with blank industry codes; original date roles/precision, scope and amendment/version facts remain in packets. Use explicit `--split all` for a complete classification run and apply analysis eligibility later.
+
+The production metadata records export/raw-evidence hashes and row counts, alignment statuses, field coverage/missing fields, unsupported containers and excluded source fields. A hashed `evidence_provenance.jsonl` preserves every row's field provenance. Standard source path/hash metadata supports compatibility export by `dedupe_key`. Invalid/duplicate notice IDs or malformed required evidence fail preparation without publishing; rows are never silently dropped. Publication is atomic and refuses existing destinations. Warn-live preparation without `--raw-evidence` retains the older masked adapter.
 
 Optional evaluation `--diagnostics --bootstrap-replicates 2000 --bootstrap-seed EXP-018` adds public-benchmark diagnostics to the new report; default reports are unchanged. It samples G employer groups G times with replacement, preserving all notices and multiplicity per group draw. Notice/worker accuracy includes failed and missing predictions; Brier, clipped log loss and exact log loss condition on valid probabilities with explicit row/worker coverage. The 95% nearest-rank percentile intervals describe benchmark sampling stability, not population generalization. Infinite exact-loss replicates remain in percentile order with endpoint infinity flags and an infinity fraction; only undefined denominators are omitted, with their fraction recorded.
 

@@ -1,4 +1,4 @@
-"""Freeze paired realistic/sparse validation from corroborated notice matches.
+"""Freeze matched validation or complete rich warn-live production packets.
 
 Python extends the existing LLM preparation and grouped splits. Inputs: immutable
 matching bundle, optional version-aligned raw evidence snapshot, prior exposure
@@ -8,6 +8,8 @@ benchmark, paired sampled bundles, exposure CSVs and evidence provenance. The
 default new-test policy excludes prior groups; all-labelled flags exposure and
 samples across partitions. Labels and exposure never enter model packets.
 No network, API keys or paid calls. No score/sector-based sampling or label repair.
+Production inputs are frozen warn-live CSV/gzip and aligned raw evidence; all
+dedupe-keyed rows remain, with unlabelled references and per-row provenance.
 """
 
 import gzip
@@ -55,6 +57,66 @@ def aligned_extra(row, extras):
     if left != right:
         return None, 'core_or_version_conflict'
     return candidate.get('raw_extra'), 'aligned'
+
+
+def rich_packet(row, extras):
+    """Identical evidence construction for benchmark and production notice IDs."""
+    raw, alignment = aligned_extra(row, extras)
+    facts, provenance = evidence.rich_facts(row, raw)
+    packet = dict(id=row['dedupe_key'], schema=evidence.RICH_SCHEMA, evidence={'notice': facts})
+    data.validate_packet(packet)
+    return packet, dict(raw_evidence_alignment=alignment, **provenance)
+
+
+def prepare_warn_live(source, destination, *, raw_evidence, seed='EXP-019'):
+    """Freeze every unique notice, no matching/analysis filter or employer reuse."""
+    source, destination = data.resolve(source), data.resolve(destination)
+    if destination.exists() or destination.is_symlink():
+        raise FileExistsError(destination)
+    digest = data.file_hash(source)
+    rows = data.read_csv(source)
+    if data.file_hash(source) != digest:
+        raise ValueError('Source changed during read')
+    data.unique(rows, 'dedupe_key')
+    extras, extra_metadata = raw_snapshot(data.resolve(raw_evidence))
+    records, provenance = [], []
+    for ordinal, row in enumerate(rows, 1):
+        packet, field_provenance = rich_packet(row, extras)
+        facts = packet['evidence']['notice']
+        reference = dict(id=packet['id'], source='warn-live', source_row=ordinal,
+                         source_id=packet['id'], group='', pool='unlabelled', naics='',
+                         naics_level='', naics_basis='', workers=facts.get('workers', ''))
+        records.append(dict(packet=packet, reference=reference,
+            employer_group=data.normalize_employer(facts['employer']),
+            employer_key=row.get('employer_key', '').strip(), family='', exposed=False))
+        provenance.append(dict(id=packet['id'], source_row=ordinal, **field_provenance))
+    splits = data.grouped_splits(records, seed)
+    coverage = Counter(k for r in records for k in r['packet']['evidence']['notice'])
+    source_fields = Counter(k for r in records for k in r['packet']['evidence']['notice'].get('source_fields', {}))
+    sources = [dict(adapter='warn-live', path=str(source), sha256=digest, rows=len(rows),
+                    id_column='dedupe_key', exposed=False, sparse_input=False, reliable_notice_link=True),
+               dict(adapter='aligned-raw-evidence', **extra_metadata)]
+    summary = dict(split_rule='employer name/key union; hash 60/20/20; all notices retained; classify with split all',
+        preparation='complete rich warn-live export; no K&L matching or analysis eligibility filter',
+        reference_policy='All references unlabelled; exported industry/NAICS/SIC are never gold labels',
+        raw_evidence_alignment=dict(Counter(p['raw_evidence_alignment'] for p in provenance)),
+        field_coverage=dict(coverage), source_field_coverage=dict(source_fields),
+        missing_fields={k: len(rows) - coverage[k] for k in (*evidence.FIELDS, 'employer', 'workers', 'source_fields')},
+        unsupported_source_containers=dict(Counter(k for p in provenance for k in p['unsupported_source_containers'])),
+        excluded_source_fields=dict(Counter(k for p in provenance for k in p['excluded_source_fields'])))
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=destination.parent) as temp:
+        staging = Path(temp) / 'production'
+        metadata = write_prepared(staging, records, splits, sources, seed, evidence.RICH_SCHEMA, summary)
+        provenance_path = staging / 'evidence_provenance.jsonl'
+        provenance_path.write_text(''.join(data.canonical(p) + '\n' for p in provenance))
+        metadata['files'][provenance_path.name] = data.file_hash(provenance_path)
+        (staging / 'metadata.json').write_text(data.canonical(metadata) + '\n')
+        for frozen in sources:
+            if data.file_hash(data.resolve(frozen['path'])) != frozen['sha256']:
+                raise ValueError('Source changed before publication')
+        matching.publish_new_directory(staging, destination)
+    return metadata
 
 
 def write_prepared(destination, records, splits, sources, seed, schema, extra_metadata=None, exposures=None):
@@ -109,11 +171,9 @@ def prepare_matched(matches, destination, *, raw_evidence=None, exclude_bundles=
             raise ValueError('Non-corroborated adoption')
         if pair['kl_row_id'] != row['kl_row_id'] or pair['dedupe_key'] != row['dedupe_key']:
             raise ValueError('Adopted identity disagreement')
-        raw, alignment = aligned_extra(row, extras)
-        statuses[alignment] += 1
-        facts, field_provenance = evidence.rich_facts(row, raw)
-        packet = dict(id=row['dedupe_key'], schema=evidence.RICH_SCHEMA, evidence={'notice': facts})
-        data.validate_packet(packet)
+        packet, field_provenance = rich_packet(row, extras)
+        statuses[field_provenance['raw_evidence_alignment']] += 1
+        facts = packet['evidence']['notice']
         ref = references.get(pair['kl_row_id'], {})
         code = data.sector_code(ref.get('code', '')) if ref.get('code_status') == 'valid' else ''
         employer = data.normalize_employer(facts['employer'])
@@ -124,7 +184,7 @@ def prepare_matched(matches, destination, *, raw_evidence=None, exclude_bundles=
         records.append(dict(packet=packet, reference=reference, employer_group=employer,
                             employer_key=row.get('employer_key', '').strip(), family='', exposed=False))
         provenance.append(dict(id=packet['id'], pair_id=ident, kl_row_id=pair['kl_row_id'], tier=pair['tier'],
-                               raw_evidence_alignment=alignment, **field_provenance))
+                               **field_provenance))
     data.unique([r['packet'] for r in records])
     splits = data.grouped_splits(records, seed)
     split_map = data.unique(splits)

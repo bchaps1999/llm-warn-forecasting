@@ -17,6 +17,7 @@ import sqlite3
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import classification_data as data
 import classification_validation as validation
@@ -220,6 +221,94 @@ class NoticeEvidenceTest(unittest.TestCase):
         self.assertEqual(validation.aligned_extra(row,extra)[1],'aligned')
         extra['n']['core_fields']['current_version']='2'
         self.assertEqual(validation.aligned_extra(row,extra),(None,'core_or_version_conflict'))
+
+    def test_production_rich_packets_identical_to_matched_without_label_or_employer_reuse(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp); match = root / 'match'; rows = self.matching_bundle(match)
+            # Same employer at distinct notices still produces independent packets.
+            rows[1]['employer_name'] = rows[0]['employer_name']
+            rows[1].update(state='PA', notice_date_precision='month', worker_count_scope='workforce_region',
+                           is_amended='1', current_version='2')
+            path = match / 'adopted_notices.csv'; path.write_text(data.csv_text(rows, list(dict.fromkeys(k for r in rows for k in r))))
+            manifest = json.loads((match / 'manifest.json').read_text())
+            manifest['output_sha256']['adopted_notices.csv'] = data.file_hash(path)
+            (match / 'manifest.json').write_text(data.canonical(manifest))
+            source = root / 'export.csv.gz'
+            fields = list(dict.fromkeys([*(k for r in rows for k in r), 'naics', 'naics_level', 'naics_basis']))
+            with gzip.open(source, 'wt') as stream:
+                stream.write(data.csv_text([dict(r, naics='31-33', naics_level='establishment', naics_basis='source')
+                                            for r in rows], fields))
+            raw = root / 'raw.json.gz'
+            extras = [dict(dedupe_key=r['dedupe_key'], core_fields={k: r.get(k, '') for k in validation.CORE_FIELDS},
+                           raw_extra={'Industry': 'Construction', 'NAICS': '31'}) for r in rows]
+            extras[2]['core_fields']['current_version'] = 'updated'
+            extras[3]['raw_extra'] = [1, 2, 3]
+            raw.write_bytes(gzip.compress(data.canonical(dict(records=extras, metadata={'fixture': True})).encode()))
+            metadata = validation.prepare_warn_live(source, root / 'production', raw_evidence=raw)
+            validation.prepare_matched(match, root / 'validation', raw_evidence=raw,
+                                       sampling_policy='all-labelled', sample_size=5)
+            production, references, _, _ = data.load_bundle(root / 'production')
+            benchmark = data.load_bundle(root / 'validation' / 'full')[0]
+            self.assertEqual(data.unique(production), data.unique(benchmark))
+            self.assertEqual(len(production), 80)
+            self.assertTrue(all(r['pool'] == 'unlabelled' and not r['naics'] and not r['naics_basis'] for r in references))
+            packets = data.unique(production)
+            self.assertEqual(packets['n1']['evidence']['notice']['notice_date_precision'], 'month')
+            self.assertEqual(packets['n1']['evidence']['notice']['is_amended'], '1')
+            self.assertNotIn('Industry', data.canonical(packets['n2']))
+            self.assertEqual(metadata['raw_evidence_alignment']['core_or_version_conflict'], 1)
+            self.assertEqual(metadata['unsupported_source_containers'], {'notice_versions.raw_extra': 1})
+            self.assertEqual(metadata['sources'][0]['sha256'], data.file_hash(source))
+            self.assertEqual(metadata['sources'][0]['rows'], 80)
+            self.assertEqual(metadata['missing_fields']['effective_date'], 0)
+            self.assertEqual(metadata['missing_fields']['site_address'], 80)
+            prediction = dict(id='n0', status='completed', choice='23', run_fingerprint='fixture',
+                              packet_hash=data.fingerprint(packets['n0']))
+            data.compatibility_export(source, [prediction], root / 'exported.csv', bundle=root / 'production')
+            exported = data.read_csv(root / 'exported.csv')
+            self.assertEqual(len(exported), 80)
+            self.assertEqual(exported[0]['predicted_naics_code'], '23')
+            self.assertEqual(exported[1]['classification_status'], 'missing')
+            with self.assertRaises(FileExistsError):
+                validation.prepare_warn_live(source, root / 'production', raw_evidence=raw)
+
+    def test_production_cli_ids_and_source_publication_guards(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp); source = root / 'source.csv'; raw = root / 'raw.json'
+            row = dict(dedupe_key='notice', employer_name='Employer', employees_affected='0',
+                       notice_date='', effective_date='', current_version='2', is_amended='1')
+            source.write_text(data.csv_text([row], list(row)))
+            raw.write_text(data.canonical(dict(records=[])))
+            script = project.path('code', 'build', 'classify', 'prepare_classification.py')
+            command = [sys.executable, str(script), '--source', 'warn-live', str(source), '-',
+                       '--raw-evidence', str(raw), '--output', str(root / 'cli')]
+            result = subprocess.run(command, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout)['rows'], 1)
+            self.assertEqual(json.loads(result.stdout)['raw_evidence_alignment'], {'absent': 1})
+            self.assertEqual(data.load_bundle(root / 'cli')[0][0]['evidence']['notice']['workers'], 0)
+            source.write_text(data.csv_text([row, row], list(row)))
+            with self.assertRaises(ValueError):
+                validation.prepare_warn_live(source, root / 'duplicates', raw_evidence=raw)
+            source.write_text(data.csv_text([dict(row, dedupe_key='')], list(row)))
+            with self.assertRaises(ValueError):
+                validation.prepare_warn_live(source, root / 'missing-id', raw_evidence=raw)
+            source.write_text(data.csv_text([row], list(row)))
+            original = data.file_hash; calls = 0
+
+            def changed(path):
+                nonlocal calls
+                digest = original(path)
+                if Path(path).resolve() == source.resolve():
+                    calls += 1
+                    if calls == 3:
+                        return 'changed'
+                return digest
+
+            with patch.object(data, 'file_hash', side_effect=changed):
+                with self.assertRaisesRegex(ValueError, 'before publication'):
+                    validation.prepare_warn_live(source, root / 'changed', raw_evidence=raw)
+            self.assertFalse((root / 'changed').exists())
 
     def test_snapshot_reads_database_without_modifying_it(self):
         with tempfile.TemporaryDirectory() as temp:

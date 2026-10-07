@@ -44,7 +44,7 @@ repository root; commands below are root-relative.
 | `build/aggregate_sector_data.py` | entry point | CES-weighted national sector and supersector series | `build/run_build.py` |
 | `build/seasonal_adjust_series.py` | entry point | Seasonally adjust state, sector and supersector series | `build/run_build.py` |
 | `build/build_national_aggregate.py` | entry point | National WARN series from sector SA series, with plot | manual |
-| `build/classify/prepare_classification.py` | entry point | Prepare frozen masked packets and separate reference sets | manual |
+| `build/classify/prepare_classification.py` | entry point | Prepare frozen masked, matched benchmark or complete rich warn-live packets with separate references | manual |
 | `build/classify/apply_model.py` | entry point | Guarded notice-specific classification, dry run/replay and explicit export | manual |
 | `build/classify/evaluate_classification.py` | entry point | Evaluate by split and reference provenance | manual |
 | `explore/plot_industry_trends.py` | entry point | Top-3 sector and supersector SA layoff plots | `build/run_build.py` |
@@ -69,6 +69,6 @@ repository root; commands below are root-relative.
 | `explore/audit_probability_adjustments.py` | entry point | Audit predeclared probability mixtures on frozen score reports | manual |
 | `tests/classify/test_probability_sensitivity.py` | test | Mixture algebra, coverage and unchanged NAICS argmax | unittest |
 | `lib/notice_evidence.py` | library | Rich source notice facts with provenance and label masking | classification preparation |
-| `lib/classification_validation.py` | library | Corroborated matched notice validation with paired evidence | build/classify/prepare_classification.py |
+| `lib/classification_validation.py` | library | Shared rich evidence and immutable matched benchmark/complete unlabelled production preparation | build/classify/prepare_classification.py |
 | `build/classify/snapshot_notice_evidence.py` | entry point | Freeze versioned raw source evidence from read-only SQLite | manual |
-| `tests/classify/test_notice_evidence.py` | test | Rich evidence, paired validation and source snapshots | unittest |
+| `tests/classify/test_notice_evidence.py` | test | Rich production/benchmark identity, provenance, unlabelled export and immutable preparation | unittest |
