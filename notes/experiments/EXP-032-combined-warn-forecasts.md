@@ -1,0 +1,5 @@
+# EXP-032 — Complementarity of archived K&L and rebuilt WARN-hat
+
+**Status:** planned. **Purpose:** exploratory. **Date:** 2026-10-07.
+
+Test user-requested K&L alone, own WARN-hat alone, both, and both plus existing four-group composition. Changes primary; own hat levels retained as sensitivity, K&L always differenced as before. Fixed2009–2017 requested origins intersect exact K&L archived origin columns. Same frozen EXP-029 inputs,137-calendar-month VAR2 and13horizons. No new data/model calls. Combined model retains both single benchmarks' columns; sector augmentation retains combination columns. CW for nested pairs, DM for nonnested single-aggregate comparison. No tuning/default adoption. Planned checks: exact column nesting, prior forecasts unchanged, identical nested training samples, source/cutoff and independent evaluation checks, convergence/stability, raw ratios by horizon and recession concentration. One-origin pilot then full108origins. Independent review-agent attempt failed at session thread limit; arithmetic review remains required.

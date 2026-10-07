@@ -32,6 +32,10 @@ def plot_rebuilt(evaluation, folder, run_label, configuration=None):
                     if (configuration or {}).get('hat_sectors'):
                         lines += [('CountHat_'+mode+'_'+suffix,'Hat '+mode.lower()+' + '+label,color,style)
                                   for suffix,label,color in [('TNT','T/NT','#56B4E9'),('Four','four groups','#A64B00')]]
+            if (configuration or {}).get('kl_combination'):
+                lines += [('CountHat_'+mode+suffix,'K&L + hat '+mode.lower()+label,color,style)
+                          for mode,style in [('Change','-'),('Level','--')]
+                          for suffix,label,color in [('_KL','','#AA4499'),('_KL_Four',' + four groups','#332288')]]
             fig,axes=plt.subplots(1,3,figsize=(16,6) if full_hat else (14,4.5),sharex=True)
             for ax,(outcome,title) in zip(axes,[('ur_ssur','Unemployment: flow method'),('ur_var','Unemployment: direct VAR'),('d_uspriv','Private payroll change')]):
                 for model,label,color,style in lines:
@@ -69,6 +73,7 @@ def plot_rebuilt(evaluation, folder, run_label, configuration=None):
     if (configuration or {}).get('with_hat'):
         for period in ['2008-2017','2022+']:
             part=evaluation[(evaluation.period==period)&(evaluation.benchmark=='Aggregate')]
+            if part.empty:continue
             fig,axes=plt.subplots(1,3,figsize=(14,4.5))
             for ax,(outcome,title) in zip(axes,[('ur_ssur','Unemployment: flow method'),('ur_var','Unemployment: direct VAR'),('d_uspriv','Private payroll change')]):
                 for model,label,color,style in [('CountHat_Change','Our count hat: change','#0072B2','-'),('CountHat_Level','Our count hat: level','#009E73','-'),
@@ -91,6 +96,7 @@ def plot_rebuilt(evaluation, folder, run_label, configuration=None):
             for period in ('2008-2017','2022+'):
                 benchmark='CountHat_'+mode
                 part=evaluation[(evaluation.period==period)&(evaluation.benchmark==benchmark)]
+                if part.empty:continue
                 fig,axes=plt.subplots(1,3,figsize=(14,4.5))
                 for ax,(outcome,title) in zip(axes,[('ur_ssur','Unemployment: flow method'),('ur_var','Unemployment: direct VAR'),('d_uspriv','Private payroll change')]):
                     for suffix,label,color in [('TNT','Hat + T/NT','#009E73'),('Four','Hat + four groups','#D55E00')]:
@@ -105,4 +111,20 @@ def plot_rebuilt(evaluation, folder, run_label, configuration=None):
                 fig.tight_layout(rect=(0,.16,1,.94))
                 for extension in ['png','pdf']:fig.savefig(folder/f'hat_sectors_{mode.lower()}_{period}.{extension}',dpi=180)
                 plt.close(fig)
+    if (configuration or {}).get('kl_combination'):
+        for mode in ('Change','Level'):
+            part=evaluation[(evaluation.period=='2008-2017')&(evaluation.benchmark=='KL_ArchivedWARN')]
+            fig,axes=plt.subplots(1,3,figsize=(14,4.5))
+            for ax,(outcome,title) in zip(axes,[('ur_ssur','Unemployment: flow method'),('ur_var','Unemployment: direct VAR'),('d_uspriv','Private payroll change')]):
+                for suffix,label,color in [('', 'Own hat alone','#111111'),('_KL','K&L + own hat','#0072B2'),('_KL_Four','Both + four groups','#D55E00')]:
+                    x=part[(part.outcome==outcome)&(part.model=='CountHat_'+mode+suffix)].sort_values('horizon')
+                    ax.plot(x.horizon,x.ratio,label=label,color=color,marker='o',markersize=3)
+                ax.axhline(1,color='gray',linestyle='--');ax.set_title(title);ax.set_xlabel('Horizon (months)');ax.grid(alpha=.2)
+            axes[0].set_ylabel('RMSPE / archived K&L WARN-hat (below 1 is better)')
+            handles,labels=axes[0].get_legend_handles_labels();fig.legend(handles,labels,loc='lower center',ncol=3,frameon=False)
+            fig.suptitle('Aggregate complementarity · own hat '+mode.lower()+' · 2009–2017')
+            fig.text(.02,.01,'Same origins/windows; K&L always differenced; own current-vintage conditional reconstruction.',fontsize=8)
+            fig.tight_layout(rect=(0,.16,1,.94))
+            for extension in ['png','pdf']:fig.savefig(folder/f'combined_aggregates_{mode.lower()}.{extension}',dpi=180)
+            plt.close(fig)
     (folder/'SOURCE_RUN.txt').write_text(run_label+'\n')

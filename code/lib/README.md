@@ -32,9 +32,9 @@ documented in `project.py`; modules in this folder import each other directly.
 | `classification_retry.py` | library | Locked one-attempt credit-decline recovery with retained old caps, raw-response verification and new merged lineage | build/classify/recover_credit_declines.py |
 | `warn_composition.py` | library | Matched WARN shares, employment/intensity accounting and fixed geographic sensitivities | explore/analyze_warn_composition.py |
 | `vacancies.py` | library | Frozen FRED retrieval with optional request pacing, exact four-group accounting and vacancy level aggregation | explore/plot_sector_vacancies.py |
-| `forecast_pipeline.py` | library | Exact flows, origin-truncated factors, rolling VAR, hat-sector augmentation and archived K&L forecasts | run/run_forecasts.py |
+| `forecast_pipeline.py` | library | Exact flows, origin-truncated factors, rolling VAR, hat-sector and combined-aggregate models with archived K&L forecasts | run/run_forecasts.py |
 | `warn_history.py` | library | Historical state-month count support and K&L overlap diagnostics | explore/audit_warn_history.py, warn_signals.py, build/build_warn_signals.py |
-| `forecast_plots.py` | library | Full enabled-model baseline, composition and hat-sector RMSPE plots by panel/period | run/make_paper_figures.py |
+| `forecast_plots.py` | library | Full enabled-model baseline, composition, hat-sector and aggregate-complementarity RMSPE plots by panel/period | run/make_paper_figures.py |
 
 `dfm_em.py`, `seasonal.py` and `fcast_eval.py` are ports of the K&L replication
 package (`data/raw/kl_replication/`).

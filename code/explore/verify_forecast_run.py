@@ -51,6 +51,9 @@ def main():
         if config.get('with_hat'):
             expected_nested=row.benchmark=='Baseline' or (row.benchmark=='Aggregate' and row.model in ('Aggregate_TNT','Aggregate_Four'))
             if row.benchmark in ('CountHat_Level','CountHat_Change') and row.model in (row.benchmark+'_TNT',row.benchmark+'_Four'):expected_nested=True
+            if row.model in ('CountHat_Change_KL','CountHat_Level_KL') and row.benchmark in ('KL_ArchivedWARN',row.model[:-3]):expected_nested=True
+            if row.benchmark in ('CountHat_Change_KL','CountHat_Level_KL') and row.model==row.benchmark+'_Four':expected_nested=True
+            if row.benchmark=='KL_ArchivedWARN' and row.model in ('CountHat_Change_KL_Four','CountHat_Level_KL_Four'):expected_nested=True
             assert bool(row.nested)==expected_nested
         calculated={'ratio':float(np.sqrt(np.dot(em,em)/np.dot(eb,eb)))}
         months=j.index.year.to_numpy()*12+j.index.month.to_numpy()

@@ -15,7 +15,9 @@ Inputs:  output/tables/forecasts/<run_label>/forecast_errors.csv
 Outputs: output/tables/forecasts/<run_label>/evaluation.csv
 Rebuilt comparisons: Aggregate_TNT/Four vs Aggregate are nested; rebuilt
 Aggregate vs archived K&L is nonnested and has DM only. Panels evaluated
-separately; hat sector augmentations are nested against their matching hat benchmark. HAC uses actual monthly calendar gaps. No network access. EXP-025.
+separately; hat sector augmentations and combined-aggregate additions are nested
+against their matching single/combined benchmarks. Single aggregate alternatives
+are nonnested. HAC uses actual monthly calendar gaps. No network access. EXP-025.
 
 Usage: .venv/bin/python code/run/evaluate_forecasts.py --run_label <run_label>
 """
@@ -60,6 +62,11 @@ def model_pairs(models):
             ('CountFactor_Level','CountFactor_Change'),('CountHat_Level','CountHat_Change')] if b in models and m in models]
         pairs += [(b,b+'_'+suffix) for b in ('CountHat_Level','CountHat_Change')
                   for suffix in ('TNT','Four') if b in models and b+'_'+suffix in models]
+        for mode in ('Change','Level'):
+            own='CountHat_'+mode;combined=own+'_KL'
+            if combined in models:
+                pairs += [('KL_ArchivedWARN',own),('KL_ArchivedWARN',combined),(own,combined)]
+                if combined+'_Four' in models:pairs += [(combined,combined+'_Four'),('KL_ArchivedWARN',combined+'_Four')]
         return pairs
     kl_models = [m for m in models if (m.startswith('KL_') or m.startswith('All_Three'))
                  and m not in ('KL_WARN_hat', 'KL_Factor')]
@@ -81,6 +88,9 @@ def compare(df_h, bench, model, pred_col, act_col, h):
     rmspe_b, rmspe_m = np.sqrt(np.mean(e_b ** 2)), np.sqrt(np.mean(e_m ** 2))
     nested=(bench=='Baseline' or (bench=='Aggregate' and model in ('Aggregate_TNT','Aggregate_Four'))) if bench in ('Baseline','Aggregate') or bench.startswith(('KL_Archived','Count')) else True
     if bench in ('CountHat_Level','CountHat_Change') and model in (bench+'_TNT',bench+'_Four'):nested=True
+    if model in ('CountHat_Change_KL','CountHat_Level_KL') and bench in ('KL_ArchivedWARN',model[:-3]):nested=True
+    if bench in ('CountHat_Change_KL','CountHat_Level_KL') and model==bench+'_Four':nested=True
+    if bench=='KL_ArchivedWARN' and model in ('CountHat_Change_KL_Four','CountHat_Level_KL_Four'):nested=True
     cw_s,cw_p=(clark_west(e_b,e_m,j[pred_col].to_numpy(),j[pred_col+'_m'].to_numpy(),h,dates=j.index) if nested else (np.nan,np.nan))
     dm_s, dm_p = dm_hln(e_b, e_m, h, dates=j.index)
     return dict(n=len(j),nested=nested, rmspe_bench=rmspe_b, rmspe_model=rmspe_m, ratio=rmspe_m / rmspe_b,

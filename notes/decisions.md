@@ -208,3 +208,7 @@ User requested a K&L-like hat adjustment. EXP-028 fits logged positive expected 
 ## DEC-026 — Sector augmentation of WARN-hat (2026-10-07; working)
 
 EXP-029 adds existing T/NT and three four-group share factors to CountHat_Change (primary) and CountHat_Level (sensitivity). Reuse the prior origin-fitted sector signals, including rate-aggregate partialling, to isolate augmentation. Each model retains exactly its benchmark's macro and hat columns; test nesting with CW. Freeze all four additions before results. No period-dependent winner selection or default adoption.
+
+## DEC-027 — Combined aggregate complementarity trial (2026-10-07; working)
+
+EXP-032 adds archived K&L WARN-hat differences to own count-hat changes (primary) and levels (sensitivity), then adds existing four-group composition. Historical2009–2017 exact archived origin intersection only. Test combined versus each single aggregate and sectors versus combined with CW; compare single aggregates nonnested with DM. Keep windows, features and sources fixed; no outcome-selected winner or default change.

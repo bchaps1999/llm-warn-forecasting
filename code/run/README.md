@@ -23,3 +23,5 @@ Historical reruns use `--historical --signals output/tables/signals/exp026_histo
 Add `--with-hat` to a historical run to compare an origin-fitted log-count factor and its backtransformed fixed-state worker common component in levels and differences. This is a common-component index, not expected total layoffs; no paid calls.
 
 Add `--hat-sectors --with-hat` for EXP-029: existing T/NT and four-group share factors augment each count-hat level/change benchmark, with nested comparisons against the matching hat model. Changes are primary; levels are a sensitivity.
+
+Add `--kl-combination --historical --with-hat` for historical2009–2017 complementarity comparisons: exact archived K&L + own hat changes/levels, then four-group composition. Other controls retained; no recent-origin substitution.

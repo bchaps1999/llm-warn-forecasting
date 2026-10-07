@@ -130,3 +130,16 @@ class HatSectorTests(unittest.TestCase):
         self.assertEqual(len(extended),len(original)+4)
         self.assertNotIn('CountHat_Change_Four',pipeline.model_columns('modern',True,True))
         with self.assertRaises(ValueError):pipeline.model_columns('ragged',False,True)
+
+
+class CombinedAggregateTests(unittest.TestCase):
+    def test_both_single_benchmarks_and_sector_model_are_nested(self):
+        original=pipeline.model_columns('ragged',True,True)
+        models=pipeline.model_columns('ragged',True,True,True)
+        for key,value in original.items():self.assertEqual(models[key],value)
+        for mode in ('Change','Level'):
+            own='CountHat_'+mode;combined=own+'_KL'
+            self.assertEqual(models[combined],models[own]+['KL_ArchivedWARN'])
+            self.assertTrue(set(models['KL_ArchivedWARN'])<set(models[combined]))
+            self.assertEqual(models[combined+'_Four'],models[combined]+['Group_0','Group_1','Group_2'])
+        with self.assertRaises(ValueError):pipeline.model_columns('ragged',False,False,True)
