@@ -82,3 +82,5 @@ Optional Jev `--prompt-profile definitions` and offline fixed-mixture sensitivit
 Realistic K&L/warn-live validation uses the corroborated `--warn-live --full-history` matching route and paired rich/sparse preparation. Original source evidence is version aligned and derived labels are masked; see `code/build/classify/README.md`.
 
 EXP-016 provides realistic source-evidence validation matched to K&L labels. The full labeled benchmark retains all valid matches and flags prior employer exposure; `--sampling-policy all-labelled` draws an employer-grouped pilot across partitions. See `notes/experiments/EXP-016-realistic-notice-validation.md`.
+
+EXP-017 runs the broader 100-employer rich-input benchmark; results and exposure-stratified checks are recorded in `notes/experiments/EXP-017-broader-rich-benchmark.md`.

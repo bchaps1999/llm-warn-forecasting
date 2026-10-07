@@ -1,0 +1,18 @@
+{
+  "code_commit": "1366ab7c8a2c84b2d83d2faf1e64639b51c46dcb",
+  "command": "See notes/experiments/EXP-017-broader-rich-benchmark.md",
+  "sources": {
+    "data/derived/classification/exp016_benchmark/trial_rich/metadata.json": "b620226cc05afb85516b22fdb1341652f1c93418f0708659d3858fb4530574bd",
+    "data/derived/classification/exp016_benchmark/trial_rich/packets.jsonl": "15c373765f07631434bb290c23ae6b153a8cc8708c146a3f0cb2e8b3eb632881",
+    "data/derived/classification/exp016_benchmark/trial_rich/references.csv": "0e3e631e6ecd25a45722e094f00229c8fe066ce203b07251a90358ea842c775e",
+    "data/derived/classification/exp016_benchmark/trial_rich/splits.csv": "fe73a27d620fb1d7d1a86e7131a0e8c35836dd53bb9395c1044235fdec836fd6",
+    "data/derived/classification/exp016_benchmark/trial_rich/exposure.csv": "4c65186e177512e929651903bf28ad8f6c6a939ba1e43500c7adbe0b846fcac1",
+    "output/tables/classification/exp017_jev_rich/predictions.csv": "b86bcfc232114d5f77576339f9246b50b06b3f2e5595246ec987fbe738ad8657",
+    "output/tables/classification/exp017_jev_rich/receipts.jsonl": "7baf33322a35e9aec57a4acc5552cd3cdfc1cb70ed789b9eb4b76de51ec7e06d",
+    "output/tables/classification/exp017_jev_rich/checkpoint.json": "4f6db08649b2d0586d10a5b87f1ed7097987e55332641c4c57a02429b90c315d",
+    "output/reports/classification/exp017_rich_scores.json": "facc5945ebaad85904fa6c0db8c3b187bf6f89d915f53030bfc5c963ae414dbe"
+  },
+  "receipt_reported_cost_usd": "0.005923512",
+  "attempts": 100,
+  "reserved_usd": "0.500"
+}

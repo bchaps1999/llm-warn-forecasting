@@ -29,4 +29,4 @@ EXP-001 and EXP-002 were **backfilled from saved artifacts on 2026-10-02**. Back
 
 | [EXP-016](experiments/EXP-016-realistic-notice-validation.md) | Match original K&L labels to warn-live and test realistic notice inputs | Planned | Conservative identity matching, label-blind sample, Jev-only bounded trial |
 
-| [EXP-017](experiments/EXP-017-broader-rich-benchmark.md) | Broader100-employer rich-input public K&L benchmark, exposure flagged | Planned | Independent metrics and receipt check planned |
+| [EXP-017](experiments/EXP-017-broader-rich-benchmark.md) | Broader100-employer rich-input public K&L benchmark, exposure flagged | 76% NAICS /81% CES /94% TNT; NAICS exactloss infinite | Independent saved-row metrics, strata, hashes and costs passed |

@@ -58,3 +58,7 @@ Independent matching review passed with no blockers. Reserve $0.940 for94rich an
 ## EXP-017 allocation before execution
 
 User2026-10-07: continue. Reserve$.500 for100rich Jev attempts at$.005 each, one attempt/no retries, no additional preflight. Existing permanent reservations$4.485; maximum$4.985, leaving$.015 unreserved. Public pricing unchanged;100dry-run packets max4356bytes below24000cap. Original$5budget remains binding; no reuse of prior allowances.
+
+## EXP-017 final ledger
+
+100additionalpaidattempts, allwithreportedusage:$.005923512. Cumulative794attempts, knownreported$.094079744 plus earlierunknowncost; permanentconservative reservations$4.985, $.015unreserved. No retry or additionalpreflight. Costs/hashes independentlychecked in exp017_reviewed.json. Reservations are conservative admission limits, not claimed charges.
