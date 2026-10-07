@@ -27,6 +27,9 @@ repository root; commands below are root-relative.
 | `lib/forecast_tests.py` | library | Clark–West and DM/HLN forecast-comparison tests | `run/evaluate_forecasts.py` |
 | `lib/classification_data.py` | library | Masked notice packets, separated references, grouped splits, exports and metrics | `build/classify/*.py` |
 | `lib/llm_classify.py` | library | Typed Jev/chat backends, guarded execution and offline replay | `build/classify/apply_model.py` |
+| `lib/notice_matching.py` | library | Exact-key candidate audit; snapshot row IDs and unaudited date roles | `build/classify/build_match_candidates.py` |
+| `build/classify/build_match_candidates.py` | entry point | Build an immutable offline K&L/LayoffData candidate bundle | manual |
+| `tests/classify/test_notice_matching.py` | test | Candidate matching, ambiguity, leakage and provenance regressions | unittest |
 | `build/run_build.py` | entry point | Run the build and exploratory plots without model calls | manual |
 | `build/clean_warn_data.py` | entry point | Clean raw WARN notices with deterministic legacy IDs; no prediction feedback | `build/run_build.py` |
 | `build/get_ces_data.py` | entry point | Download CES employment by state and supersector (BLS API) | manual |

@@ -16,6 +16,7 @@ documented in `project.py`; modules in this folder import each other directly.
 | `forecast_tests.py` | library | One-sided Clark–West and DM/HLN tests with horizon-matched HAC lags | `run/evaluate_forecasts.py` |
 | `classification_data.py` | library | Masked packets, source adapters, grouped splits, frozen bundles, compatibility exports and evaluation | `build/classify/*.py` |
 | `llm_classify.py` | library | Typed Jev/chat requests, strict responses, guarded serial execution and offline replay | `build/classify/apply_model.py` |
+| `notice_matching.py` | library | Immutable offline exact-key candidate audit with date-role exclusions and separate references | `build/classify/build_match_candidates.py` |
 
 `dfm_em.py`, `seasonal.py` and `fcast_eval.py` are ports of the K&L replication
 package (`data/raw/kl_replication/`).

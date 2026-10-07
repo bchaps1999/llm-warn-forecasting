@@ -107,3 +107,9 @@ Statuses describe the current research state: `proposed`, `working` (a usable co
 - **Alternative:** Normalize generated vectors or tune prompts until they sum correctly. Rejected because this changes unsupported numeric claims and adds tuning work unrelated to establishment evidence.
 - **Checks:** Same frozen evidence/task/model; new schema tests, legacy replay, live preflight and identical-packet comparison. Validation failures stay in denominators.
 - **Limit:** Sparse company/worker evidence and exposed references still cannot establish establishment-level deployment accuracy. No source-evidence enrichment is adopted by this change.
+
+## DEC-011 — Separate candidate correspondence from verified notice identity
+
+**Date:** 2026-10-06. **Status:** working. **Related:** DEC-009, EXP-012.
+
+Build a new offline exact state/date/workers candidate pool rather than infer missing keys for the old 924 benchmark rows. Preserve ambiguous edges before effective-date guards, honor K&L's documented notice-date exclusions and keep reference codes separate. Snapshot row IDs do not imply notice identity; matching counts cannot certify date-role equivalence or establishment label units. Adoption and classification scoring require independent corroboration and are not part of this audit.

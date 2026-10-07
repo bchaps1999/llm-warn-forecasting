@@ -66,3 +66,7 @@ Classification preparation and evaluation are offline. Only explicit execution o
 See `code/build/classify/README.md` for the prepare/classify/evaluate workflow.
 The original K&L predictions remain an exposed historical benchmark; the new
 pipeline has an exploratory live pilot recorded in EXP-010; fresh establishment-level validation remains pending.
+
+## Offline notice matching audit
+
+`code/build/classify/build_match_candidates.py` builds a separate immutable K&L/LayoffData candidate bundle with configurable full-day date bounds. See `code/build/classify/README.md` for its command. Candidate row IDs identify source snapshot rows; date roles, notice identity and reference units still require verification before classification evaluation. This command makes no model calls.

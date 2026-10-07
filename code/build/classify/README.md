@@ -9,6 +9,7 @@ makes paid OpenRouter calls. No empirical industry priors or tuning search.
 | `prepare_classification.py` | entry point | Freeze masked packets, separate references, employer-group splits and source hashes | manual |
 | `apply_model.py` | entry point | Budgeted serial Jev/chat execution, dry run, replay, receipts and compatibility export | manual |
 | `evaluate_classification.py` | entry point | Score by reference pool and split, retaining failures and abstentions in denominators | manual |
+| `build_match_candidates.py` | entry point | Audit new K&L/LayoffData candidate links; no verified identity or classifier integration | manual |
 
 Inputs use explicit adapters: `saved-test` for the sparse exposed K&L predictions,
 `kl` for restored matched inputs with true notice IDs, `warn-live` for notice-keyed
@@ -63,3 +64,11 @@ readable for historical replay. Jev continues to preserve its raw typed scores.
 New prediction CSVs use deterministic notice-ID order. A completed resume keeps
 identical checkpoint, receipt and prediction files byte-identical without updating
 their modification times. EXP-011 documents the historical ordering discrepancy.
+
+The separate matching audit never creates trusted notice IDs or classification packets. Run offline with a new destination:
+
+```sh
+.venv/bin/python code/build/classify/build_match_candidates.py --kl-dir data/raw/kl_replication/Sections2_3/data/data_input/2021m12update2/state_WARN --layoffdata data/raw/warn_raw.csv --output data/derived/classification/exp012_match_candidates
+```
+
+Default dates are 2019-01-01 through 2019-12-31; adjust `--start-date` and `--end-date`. Known unsupported K&L notice-date roles are excluded, all surviving date roles remain unaudited, and original ambiguous Cartesian edges remain visible before effective-date guards. Separate references do not influence matching. Every link and reference-unit verification flag is false. Do not feed these snapshot row IDs to the `kl` classification adapter.

@@ -5,6 +5,7 @@ Offline tests for masked packets, grouped reference splits, typed decisions, adm
 | `__init__.py` | library | Enable unittest discovery | unittest |
 | `test_classification_pipeline.py` | test | Synthetic adapter, leakage, Jev/chat parsing, replay, cost, resume, export and denominator checks | unittest |
 | `classification_replay.json` | fixture | Two Jev events: classified and abstained, optional usage/model fields | CLI integration test |
+| `test_notice_matching.py` | test | Date, multiplicity, leakage, provenance and immutable candidate-bundle checks | unittest |
 
 Run `.venv/bin/python -m unittest discover -s code/tests/classify -v`.
 
