@@ -1,0 +1,2745 @@
+{
+  "baseline_sensitivity": [
+    {
+      "epsilon": 0.0,
+      "probability_metrics": [
+        {
+          "ece": 0.13662500000000005,
+          "failure_workers": 0.0,
+          "failures": 0,
+          "invalid_probability_count": 0,
+          "invalid_probability_workers": 0.0,
+          "level": "NAICS",
+          "missing_prediction_workers": 0.0,
+          "missing_predictions": 0,
+          "missing_probability_count": 0,
+          "missing_probability_workers": 0.0,
+          "missing_workers": 0,
+          "n": 100,
+          "pool": "kl_exposed_sparse",
+          "probability_coverage": 1.0,
+          "rounding_log_loss_bounds": {
+            "available_n": 0,
+            "available_workers": 0.0,
+            "coverage": 0.0,
+            "n": 100,
+            "rounding_policy": "assumed_closed_hundredth_v1",
+            "total_workers": 12337.0,
+            "unavailable_n": 100,
+            "unavailable_workers": 12337.0,
+            "unweighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            },
+            "worker_coverage": 0.0,
+            "worker_weighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            }
+          },
+          "scored_n": 100,
+          "scored_workers": 12337.0,
+          "split": "benchmark",
+          "total_workers": 12337.0,
+          "uncounted_probability_workers": 0.0,
+          "unweighted": {
+            "brier": 0.47120045,
+            "clipped_log_loss_eps_1e_15": 3.260325755351385,
+            "log_loss": null,
+            "log_loss_infinite": true,
+            "probability_argmax_accuracy": 0.66
+          },
+          "worker_coverage": 1.0,
+          "worker_ece": 0.12640471751641408,
+          "worker_weighted": {
+            "brier": 0.3926711064278187,
+            "clipped_log_loss_eps_1e_15": 2.2151975858951993,
+            "log_loss": null,
+            "log_loss_infinite": true,
+            "probability_argmax_accuracy": 0.684850449866256
+          },
+          "zero_actual_probability_count": 7,
+          "zero_actual_probability_workers": 554.0
+        },
+        {
+          "ece": 0.09208999999999999,
+          "failure_workers": 0.0,
+          "failures": 0,
+          "invalid_probability_count": 0,
+          "invalid_probability_workers": 0.0,
+          "level": "CES",
+          "missing_prediction_workers": 0.0,
+          "missing_predictions": 0,
+          "missing_probability_count": 0,
+          "missing_probability_workers": 0.0,
+          "missing_workers": 0,
+          "n": 100,
+          "pool": "kl_exposed_sparse",
+          "probability_coverage": 1.0,
+          "rounding_log_loss_bounds": {
+            "available_n": 0,
+            "available_workers": 0.0,
+            "coverage": 0.0,
+            "n": 100,
+            "rounding_policy": "assumed_closed_hundredth_v1",
+            "total_workers": 12337.0,
+            "unavailable_n": 100,
+            "unavailable_workers": 12337.0,
+            "unweighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            },
+            "worker_coverage": 0.0,
+            "worker_weighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            }
+          },
+          "scored_n": 100,
+          "scored_workers": 12337.0,
+          "split": "benchmark",
+          "total_workers": 12337.0,
+          "uncounted_probability_workers": 0.0,
+          "unweighted": {
+            "brier": 0.388386365,
+            "clipped_log_loss_eps_1e_15": 2.673603595429993,
+            "log_loss": null,
+            "log_loss_infinite": true,
+            "probability_argmax_accuracy": 0.73
+          },
+          "worker_coverage": 1.0,
+          "worker_ece": 0.0829510415822323,
+          "worker_weighted": {
+            "brier": 0.31682725768014913,
+            "clipped_log_loss_eps_1e_15": 1.820806582614131,
+            "log_loss": null,
+            "log_loss_infinite": true,
+            "probability_argmax_accuracy": 0.7989786820134555
+          },
+          "zero_actual_probability_count": 6,
+          "zero_actual_probability_workers": 473.0
+        },
+        {
+          "ece": 0.05057000000000003,
+          "failure_workers": 0.0,
+          "failures": 0,
+          "invalid_probability_count": 0,
+          "invalid_probability_workers": 0.0,
+          "level": "TNT",
+          "missing_prediction_workers": 0.0,
+          "missing_predictions": 0,
+          "missing_probability_count": 0,
+          "missing_probability_workers": 0.0,
+          "missing_workers": 0,
+          "n": 100,
+          "pool": "kl_exposed_sparse",
+          "probability_coverage": 1.0,
+          "rounding_log_loss_bounds": {
+            "available_n": 0,
+            "available_workers": 0.0,
+            "coverage": 0.0,
+            "n": 100,
+            "rounding_policy": "assumed_closed_hundredth_v1",
+            "total_workers": 12337.0,
+            "unavailable_n": 100,
+            "unavailable_workers": 12337.0,
+            "unweighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            },
+            "worker_coverage": 0.0,
+            "worker_weighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            }
+          },
+          "scored_n": 100,
+          "scored_workers": 12337.0,
+          "split": "benchmark",
+          "total_workers": 12337.0,
+          "uncounted_probability_workers": 0.0,
+          "unweighted": {
+            "brier": 0.17732238000000003,
+            "clipped_log_loss_eps_1e_15": 0.27233187005794995,
+            "log_loss": 0.27233187005794995,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.87
+          },
+          "worker_coverage": 1.0,
+          "worker_ece": 0.07155143065575095,
+          "worker_weighted": {
+            "brier": 0.14296119121342304,
+            "clipped_log_loss_eps_1e_15": 0.2153494717216967,
+            "log_loss": 0.2153494717216967,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.8878981924292778
+          },
+          "zero_actual_probability_count": 0,
+          "zero_actual_probability_workers": 0.0
+        }
+      ]
+    },
+    {
+      "epsilon": 0.01,
+      "probability_metrics": [
+        {
+          "ece": 0.13476875000000002,
+          "failure_workers": 0.0,
+          "failures": 0,
+          "invalid_probability_count": 0,
+          "invalid_probability_workers": 0.0,
+          "level": "NAICS",
+          "missing_prediction_workers": 0.0,
+          "missing_predictions": 0,
+          "missing_probability_count": 0,
+          "missing_probability_workers": 0.0,
+          "missing_workers": 0,
+          "n": 100,
+          "pool": "kl_exposed_sparse",
+          "probability_coverage": 1.0,
+          "rounding_log_loss_bounds": {
+            "available_n": 0,
+            "available_workers": 0.0,
+            "coverage": 0.0,
+            "n": 100,
+            "rounding_policy": "assumed_closed_hundredth_v1",
+            "total_workers": 12337.0,
+            "unavailable_n": 100,
+            "unavailable_workers": 12337.0,
+            "unweighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            },
+            "worker_coverage": 0.0,
+            "worker_weighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            }
+          },
+          "scored_n": 100,
+          "scored_workers": 12337.0,
+          "split": "benchmark",
+          "total_workers": 12337.0,
+          "uncounted_probability_workers": 0.0,
+          "unweighted": {
+            "brier": 0.469613732045,
+            "clipped_log_loss_eps_1e_15": 1.3791486867910234,
+            "log_loss": 1.3791486867910234,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.66
+          },
+          "worker_coverage": 1.0,
+          "worker_ece": 0.1382737480748967,
+          "worker_weighted": {
+            "brier": 0.39174972778990036,
+            "clipped_log_loss_eps_1e_15": 1.0122989438063996,
+            "log_loss": 1.0122989438063996,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.684850449866256
+          },
+          "zero_actual_probability_count": 0,
+          "zero_actual_probability_workers": 0.0
+        },
+        {
+          "ece": 0.09041910000000003,
+          "failure_workers": 0.0,
+          "failures": 0,
+          "invalid_probability_count": 0,
+          "invalid_probability_workers": 0.0,
+          "level": "CES",
+          "missing_prediction_workers": 0.0,
+          "missing_predictions": 0,
+          "missing_probability_count": 0,
+          "missing_probability_workers": 0.0,
+          "missing_workers": 0,
+          "n": 100,
+          "pool": "kl_exposed_sparse",
+          "probability_coverage": 1.0,
+          "rounding_log_loss_bounds": {
+            "available_n": 0,
+            "available_workers": 0.0,
+            "coverage": 0.0,
+            "n": 100,
+            "rounding_policy": "assumed_closed_hundredth_v1",
+            "total_workers": 12337.0,
+            "unavailable_n": 100,
+            "unavailable_workers": 12337.0,
+            "unweighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            },
+            "worker_coverage": 0.0,
+            "worker_weighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            }
+          },
+          "scored_n": 100,
+          "scored_workers": 12337.0,
+          "split": "benchmark",
+          "total_workers": 12337.0,
+          "uncounted_probability_workers": 0.0,
+          "unweighted": {
+            "brier": 0.3871393080365,
+            "clipped_log_loss_eps_1e_15": 1.0058243173496095,
+            "log_loss": 1.0058243173496095,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.73
+          },
+          "worker_coverage": 1.0,
+          "worker_ece": 0.07665330550376918,
+          "worker_weighted": {
+            "brier": 0.31634695604018803,
+            "clipped_log_loss_eps_1e_15": 0.7680022381848393,
+            "log_loss": 0.7680022381848393,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.7989786820134555
+          },
+          "zero_actual_probability_count": 0,
+          "zero_actual_probability_workers": 0.0
+        },
+        {
+          "ece": 0.04493770000000019,
+          "failure_workers": 0.0,
+          "failures": 0,
+          "invalid_probability_count": 0,
+          "invalid_probability_workers": 0.0,
+          "level": "TNT",
+          "missing_prediction_workers": 0.0,
+          "missing_predictions": 0,
+          "missing_probability_count": 0,
+          "missing_probability_workers": 0.0,
+          "missing_workers": 0,
+          "n": 100,
+          "pool": "kl_exposed_sparse",
+          "probability_coverage": 1.0,
+          "rounding_log_loss_bounds": {
+            "available_n": 0,
+            "available_workers": 0.0,
+            "coverage": 0.0,
+            "n": 100,
+            "rounding_policy": "assumed_closed_hundredth_v1",
+            "total_workers": 12337.0,
+            "unavailable_n": 100,
+            "unavailable_workers": 12337.0,
+            "unweighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            },
+            "worker_coverage": 0.0,
+            "worker_weighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            }
+          },
+          "scored_n": 100,
+          "scored_workers": 12337.0,
+          "split": "benchmark",
+          "total_workers": 12337.0,
+          "uncounted_probability_workers": 0.0,
+          "unweighted": {
+            "brier": 0.17701477703799998,
+            "clipped_log_loss_eps_1e_15": 0.273405954492315,
+            "log_loss": 0.273405954492315,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.87
+          },
+          "worker_coverage": 1.0,
+          "worker_ece": 0.07232079922185311,
+          "worker_weighted": {
+            "brier": 0.14284768068262946,
+            "clipped_log_loss_eps_1e_15": 0.21770275738882802,
+            "log_loss": 0.21770275738882802,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.8878981924292778
+          },
+          "zero_actual_probability_count": 0,
+          "zero_actual_probability_workers": 0.0
+        }
+      ]
+    },
+    {
+      "epsilon": 0.05,
+      "probability_metrics": [
+        {
+          "ece": 0.11675224999999997,
+          "failure_workers": 0.0,
+          "failures": 0,
+          "invalid_probability_count": 0,
+          "invalid_probability_workers": 0.0,
+          "level": "NAICS",
+          "missing_prediction_workers": 0.0,
+          "missing_predictions": 0,
+          "missing_probability_count": 0,
+          "missing_probability_workers": 0.0,
+          "missing_workers": 0,
+          "n": 100,
+          "pool": "kl_exposed_sparse",
+          "probability_coverage": 1.0,
+          "rounding_log_loss_bounds": {
+            "available_n": 0,
+            "available_workers": 0.0,
+            "coverage": 0.0,
+            "n": 100,
+            "rounding_policy": "assumed_closed_hundredth_v1",
+            "total_workers": 12337.0,
+            "unavailable_n": 100,
+            "unavailable_workers": 12337.0,
+            "unweighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            },
+            "worker_coverage": 0.0,
+            "worker_weighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            }
+          },
+          "scored_n": 100,
+          "scored_workers": 12337.0,
+          "split": "benchmark",
+          "total_workers": 12337.0,
+          "uncounted_probability_workers": 0.0,
+          "unweighted": {
+            "brier": 0.464554681125,
+            "clipped_log_loss_eps_1e_15": 1.2859269436613607,
+            "log_loss": 1.2859269436613607,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.66
+          },
+          "worker_coverage": 1.0,
+          "worker_ece": 0.12250021074815592,
+          "worker_weighted": {
+            "brier": 0.3893762672935073,
+            "clipped_log_loss_eps_1e_15": 0.96821073859719,
+            "log_loss": 0.96821073859719,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.684850449866256
+          },
+          "zero_actual_probability_count": 0,
+          "zero_actual_probability_workers": 0.0
+        },
+        {
+          "ece": 0.10236700000000006,
+          "failure_workers": 0.0,
+          "failures": 0,
+          "invalid_probability_count": 0,
+          "invalid_probability_workers": 0.0,
+          "level": "CES",
+          "missing_prediction_workers": 0.0,
+          "missing_predictions": 0,
+          "missing_probability_count": 0,
+          "missing_probability_workers": 0.0,
+          "missing_workers": 0,
+          "n": 100,
+          "pool": "kl_exposed_sparse",
+          "probability_coverage": 1.0,
+          "rounding_log_loss_bounds": {
+            "available_n": 0,
+            "available_workers": 0.0,
+            "coverage": 0.0,
+            "n": 100,
+            "rounding_policy": "assumed_closed_hundredth_v1",
+            "total_workers": 12337.0,
+            "unavailable_n": 100,
+            "unavailable_workers": 12337.0,
+            "unweighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            },
+            "worker_coverage": 0.0,
+            "worker_weighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            }
+          },
+          "scored_n": 100,
+          "scored_workers": 12337.0,
+          "split": "benchmark",
+          "total_workers": 12337.0,
+          "uncounted_probability_workers": 0.0,
+          "unweighted": {
+            "brier": 0.3833678869125,
+            "clipped_log_loss_eps_1e_15": 0.9267940222319296,
+            "log_loss": 0.9267940222319296,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.73
+          },
+          "worker_coverage": 1.0,
+          "worker_ece": 0.07428893572181237,
+          "worker_weighted": {
+            "brier": 0.3156853267321877,
+            "clipped_log_loss_eps_1e_15": 0.7317774522841123,
+            "log_loss": 0.7317774522841123,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.7989786820134555
+          },
+          "zero_actual_probability_count": 0,
+          "zero_actual_probability_workers": 0.0
+        },
+        {
+          "ece": 0.04769150000000013,
+          "failure_workers": 0.0,
+          "failures": 0,
+          "invalid_probability_count": 0,
+          "invalid_probability_workers": 0.0,
+          "level": "TNT",
+          "missing_prediction_workers": 0.0,
+          "missing_predictions": 0,
+          "missing_probability_count": 0,
+          "missing_probability_workers": 0.0,
+          "missing_workers": 0,
+          "n": 100,
+          "pool": "kl_exposed_sparse",
+          "probability_coverage": 1.0,
+          "rounding_log_loss_bounds": {
+            "available_n": 0,
+            "available_workers": 0.0,
+            "coverage": 0.0,
+            "n": 100,
+            "rounding_policy": "assumed_closed_hundredth_v1",
+            "total_workers": 12337.0,
+            "unavailable_n": 100,
+            "unavailable_workers": 12337.0,
+            "unweighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            },
+            "worker_coverage": 0.0,
+            "worker_weighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            }
+          },
+          "scored_n": 100,
+          "scored_workers": 12337.0,
+          "split": "benchmark",
+          "total_workers": 12337.0,
+          "uncounted_probability_workers": 0.0,
+          "unweighted": {
+            "brier": 0.17646605795,
+            "clipped_log_loss_eps_1e_15": 0.2787772669610722,
+            "log_loss": 0.2787772669610722,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.87
+          },
+          "worker_coverage": 1.0,
+          "worker_ece": 0.07580739239685505,
+          "worker_weighted": {
+            "brier": 0.1432065313236605,
+            "clipped_log_loss_eps_1e_15": 0.2278399386620906,
+            "log_loss": 0.2278399386620906,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.8878981924292778
+          },
+          "zero_actual_probability_count": 0,
+          "zero_actual_probability_workers": 0.0
+        }
+      ]
+    },
+    {
+      "epsilon": 0.1,
+      "probability_metrics": [
+        {
+          "ece": 0.1514025,
+          "failure_workers": 0.0,
+          "failures": 0,
+          "invalid_probability_count": 0,
+          "invalid_probability_workers": 0.0,
+          "level": "NAICS",
+          "missing_prediction_workers": 0.0,
+          "missing_predictions": 0,
+          "missing_probability_count": 0,
+          "missing_probability_workers": 0.0,
+          "missing_workers": 0,
+          "n": 100,
+          "pool": "kl_exposed_sparse",
+          "probability_coverage": 1.0,
+          "rounding_log_loss_bounds": {
+            "available_n": 0,
+            "available_workers": 0.0,
+            "coverage": 0.0,
+            "n": 100,
+            "rounding_policy": "assumed_closed_hundredth_v1",
+            "total_workers": 12337.0,
+            "unavailable_n": 100,
+            "unavailable_workers": 12337.0,
+            "unweighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            },
+            "worker_coverage": 0.0,
+            "worker_weighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            }
+          },
+          "scored_n": 100,
+          "scored_workers": 12337.0,
+          "split": "benchmark",
+          "total_workers": 12337.0,
+          "uncounted_probability_workers": 0.0,
+          "unweighted": {
+            "brier": 0.4611284645,
+            "clipped_log_loss_eps_1e_15": 1.2649016690638812,
+            "log_loss": 1.2649016690638812,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.66
+          },
+          "worker_coverage": 1.0,
+          "worker_ece": 0.14426331360946743,
+          "worker_weighted": {
+            "brier": 0.3893615632973981,
+            "clipped_log_loss_eps_1e_15": 0.9748106789230485,
+            "log_loss": 0.9748106789230485,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.684850449866256
+          },
+          "zero_actual_probability_count": 0,
+          "zero_actual_probability_workers": 0.0
+        },
+        {
+          "ece": 0.12989099999999995,
+          "failure_workers": 0.0,
+          "failures": 0,
+          "invalid_probability_count": 0,
+          "invalid_probability_workers": 0.0,
+          "level": "CES",
+          "missing_prediction_workers": 0.0,
+          "missing_predictions": 0,
+          "missing_probability_count": 0,
+          "missing_probability_workers": 0.0,
+          "missing_workers": 0,
+          "n": 100,
+          "pool": "kl_exposed_sparse",
+          "probability_coverage": 1.0,
+          "rounding_log_loss_bounds": {
+            "available_n": 0,
+            "available_workers": 0.0,
+            "coverage": 0.0,
+            "n": 100,
+            "rounding_policy": "assumed_closed_hundredth_v1",
+            "total_workers": 12337.0,
+            "unavailable_n": 100,
+            "unavailable_workers": 12337.0,
+            "unweighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            },
+            "worker_coverage": 0.0,
+            "worker_weighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            }
+          },
+          "scored_n": 100,
+          "scored_workers": 12337.0,
+          "split": "benchmark",
+          "total_workers": 12337.0,
+          "uncounted_probability_workers": 0.0,
+          "unweighted": {
+            "brier": 0.38139142565,
+            "clipped_log_loss_eps_1e_15": 0.9105412131196364,
+            "log_loss": 0.9105412131196364,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.73
+          },
+          "worker_coverage": 1.0,
+          "worker_ece": 0.10787841452541132,
+          "worker_weighted": {
+            "brier": 0.3176923389138364,
+            "clipped_log_loss_eps_1e_15": 0.7396134225357973,
+            "log_loss": 0.7396134225357973,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.7989786820134555
+          },
+          "zero_actual_probability_count": 0,
+          "zero_actual_probability_workers": 0.0
+        },
+        {
+          "ece": 0.03724699999999996,
+          "failure_workers": 0.0,
+          "failures": 0,
+          "invalid_probability_count": 0,
+          "invalid_probability_workers": 0.0,
+          "level": "TNT",
+          "missing_prediction_workers": 0.0,
+          "missing_predictions": 0,
+          "missing_probability_count": 0,
+          "missing_probability_workers": 0.0,
+          "missing_workers": 0,
+          "n": 100,
+          "pool": "kl_exposed_sparse",
+          "probability_coverage": 1.0,
+          "rounding_log_loss_bounds": {
+            "available_n": 0,
+            "available_workers": 0.0,
+            "coverage": 0.0,
+            "n": 100,
+            "rounding_policy": "assumed_closed_hundredth_v1",
+            "total_workers": 12337.0,
+            "unavailable_n": 100,
+            "unavailable_workers": 12337.0,
+            "unweighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            },
+            "worker_coverage": 0.0,
+            "worker_weighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            }
+          },
+          "scored_n": 100,
+          "scored_workers": 12337.0,
+          "split": "benchmark",
+          "total_workers": 12337.0,
+          "uncounted_probability_workers": 0.0,
+          "unweighted": {
+            "brier": 0.1773139678,
+            "clipped_log_loss_eps_1e_15": 0.2874551908118443,
+            "log_loss": 0.2874551908118443,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.87
+          },
+          "worker_coverage": 1.0,
+          "worker_ece": 0.06807851179379096,
+          "worker_weighted": {
+            "brier": 0.14548410334441111,
+            "clipped_log_loss_eps_1e_15": 0.24191614176889073,
+            "log_loss": 0.24191614176889073,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.8914646996838778
+          },
+          "zero_actual_probability_count": 0,
+          "zero_actual_probability_workers": 0.0
+        }
+      ]
+    }
+  ],
+  "code_commit": "894ee9540fd7b9b09428da39a0ca6d817343bb36",
+  "cumulative_permanent_reservations_usd": "3.545",
+  "cumulative_reported_cost_usd": "0.079121444",
+  "definitions_sensitivity": [
+    {
+      "epsilon": 0.0,
+      "probability_metrics": [
+        {
+          "ece": 0.16743499999999997,
+          "failure_workers": 0.0,
+          "failures": 0,
+          "invalid_probability_count": 0,
+          "invalid_probability_workers": 0.0,
+          "level": "NAICS",
+          "missing_prediction_workers": 0.0,
+          "missing_predictions": 0,
+          "missing_probability_count": 0,
+          "missing_probability_workers": 0.0,
+          "missing_workers": 0,
+          "n": 100,
+          "pool": "kl_exposed_sparse",
+          "probability_coverage": 1.0,
+          "rounding_log_loss_bounds": {
+            "available_n": 0,
+            "available_workers": 0.0,
+            "coverage": 0.0,
+            "n": 100,
+            "rounding_policy": "assumed_closed_hundredth_v1",
+            "total_workers": 12337.0,
+            "unavailable_n": 100,
+            "unavailable_workers": 12337.0,
+            "unweighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            },
+            "worker_coverage": 0.0,
+            "worker_weighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            }
+          },
+          "scored_n": 100,
+          "scored_workers": 12337.0,
+          "split": "benchmark",
+          "total_workers": 12337.0,
+          "uncounted_probability_workers": 0.0,
+          "unweighted": {
+            "brier": 0.50542455,
+            "clipped_log_loss_eps_1e_15": 3.6615448004875866,
+            "log_loss": null,
+            "log_loss_infinite": true,
+            "probability_argmax_accuracy": 0.64
+          },
+          "worker_coverage": 1.0,
+          "worker_ece": 0.16419068655264654,
+          "worker_weighted": {
+            "brier": 0.41377589892194216,
+            "clipped_log_loss_eps_1e_15": 2.424073252954458,
+            "log_loss": null,
+            "log_loss_infinite": true,
+            "probability_argmax_accuracy": 0.6671800275593742
+          },
+          "zero_actual_probability_count": 8,
+          "zero_actual_probability_workers": 611.0
+        },
+        {
+          "ece": 0.13276000000000004,
+          "failure_workers": 0.0,
+          "failures": 0,
+          "invalid_probability_count": 0,
+          "invalid_probability_workers": 0.0,
+          "level": "CES",
+          "missing_prediction_workers": 0.0,
+          "missing_predictions": 0,
+          "missing_probability_count": 0,
+          "missing_probability_workers": 0.0,
+          "missing_workers": 0,
+          "n": 100,
+          "pool": "kl_exposed_sparse",
+          "probability_coverage": 1.0,
+          "rounding_log_loss_bounds": {
+            "available_n": 0,
+            "available_workers": 0.0,
+            "coverage": 0.0,
+            "n": 100,
+            "rounding_policy": "assumed_closed_hundredth_v1",
+            "total_workers": 12337.0,
+            "unavailable_n": 100,
+            "unavailable_workers": 12337.0,
+            "unweighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            },
+            "worker_coverage": 0.0,
+            "worker_weighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            }
+          },
+          "scored_n": 100,
+          "scored_workers": 12337.0,
+          "split": "benchmark",
+          "total_workers": 12337.0,
+          "uncounted_probability_workers": 0.0,
+          "unweighted": {
+            "brier": 0.418552435,
+            "clipped_log_loss_eps_1e_15": 3.0470256266459717,
+            "log_loss": null,
+            "log_loss_infinite": true,
+            "probability_argmax_accuracy": 0.71
+          },
+          "worker_coverage": 1.0,
+          "worker_ece": 0.11564618626894702,
+          "worker_weighted": {
+            "brier": 0.33992315072546003,
+            "clipped_log_loss_eps_1e_15": 2.0294828938562772,
+            "log_loss": null,
+            "log_loss_infinite": true,
+            "probability_argmax_accuracy": 0.7813082597065737
+          },
+          "zero_actual_probability_count": 7,
+          "zero_actual_probability_workers": 530.0
+        },
+        {
+          "ece": 0.041730000000000066,
+          "failure_workers": 0.0,
+          "failures": 0,
+          "invalid_probability_count": 0,
+          "invalid_probability_workers": 0.0,
+          "level": "TNT",
+          "missing_prediction_workers": 0.0,
+          "missing_predictions": 0,
+          "missing_probability_count": 0,
+          "missing_probability_workers": 0.0,
+          "missing_workers": 0,
+          "n": 100,
+          "pool": "kl_exposed_sparse",
+          "probability_coverage": 1.0,
+          "rounding_log_loss_bounds": {
+            "available_n": 0,
+            "available_workers": 0.0,
+            "coverage": 0.0,
+            "n": 100,
+            "rounding_policy": "assumed_closed_hundredth_v1",
+            "total_workers": 12337.0,
+            "unavailable_n": 100,
+            "unavailable_workers": 12337.0,
+            "unweighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            },
+            "worker_coverage": 0.0,
+            "worker_weighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            }
+          },
+          "scored_n": 100,
+          "scored_workers": 12337.0,
+          "split": "benchmark",
+          "total_workers": 12337.0,
+          "uncounted_probability_workers": 0.0,
+          "unweighted": {
+            "brier": 0.18948482000000003,
+            "clipped_log_loss_eps_1e_15": 0.2810362545237699,
+            "log_loss": 0.2810362545237699,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.86
+          },
+          "worker_coverage": 1.0,
+          "worker_ece": 0.05165834481640582,
+          "worker_weighted": {
+            "brier": 0.1482171521439572,
+            "clipped_log_loss_eps_1e_15": 0.22151185456376524,
+            "log_loss": 0.22151185456376524,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.8878171354462187
+          },
+          "zero_actual_probability_count": 0,
+          "zero_actual_probability_workers": 0.0
+        }
+      ]
+    },
+    {
+      "epsilon": 0.01,
+      "probability_metrics": [
+        {
+          "ece": 0.15095865,
+          "failure_workers": 0.0,
+          "failures": 0,
+          "invalid_probability_count": 0,
+          "invalid_probability_workers": 0.0,
+          "level": "NAICS",
+          "missing_prediction_workers": 0.0,
+          "missing_predictions": 0,
+          "missing_probability_count": 0,
+          "missing_probability_workers": 0.0,
+          "missing_workers": 0,
+          "n": 100,
+          "pool": "kl_exposed_sparse",
+          "probability_coverage": 1.0,
+          "rounding_log_loss_bounds": {
+            "available_n": 0,
+            "available_workers": 0.0,
+            "coverage": 0.0,
+            "n": 100,
+            "rounding_policy": "assumed_closed_hundredth_v1",
+            "total_workers": 12337.0,
+            "unavailable_n": 100,
+            "unavailable_workers": 12337.0,
+            "unweighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            },
+            "worker_coverage": 0.0,
+            "worker_weighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            }
+          },
+          "scored_n": 100,
+          "scored_workers": 12337.0,
+          "split": "benchmark",
+          "total_workers": 12337.0,
+          "uncounted_probability_workers": 0.0,
+          "unweighted": {
+            "brier": 0.5033272504549999,
+            "clipped_log_loss_eps_1e_15": 1.5035572958187202,
+            "log_loss": 1.5035572958187202,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.64
+          },
+          "worker_coverage": 1.0,
+          "worker_ece": 0.16426909256707461,
+          "worker_weighted": {
+            "brier": 0.4123641949198752,
+            "clipped_log_loss_eps_1e_15": 1.089020508807553,
+            "log_loss": 1.089020508807553,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.6671800275593742
+          },
+          "zero_actual_probability_count": 0,
+          "zero_actual_probability_workers": 0.0
+        },
+        {
+          "ece": 0.14443239999999993,
+          "failure_workers": 0.0,
+          "failures": 0,
+          "invalid_probability_count": 0,
+          "invalid_probability_workers": 0.0,
+          "level": "CES",
+          "missing_prediction_workers": 0.0,
+          "missing_predictions": 0,
+          "missing_probability_count": 0,
+          "missing_probability_workers": 0.0,
+          "missing_workers": 0,
+          "n": 100,
+          "pool": "kl_exposed_sparse",
+          "probability_coverage": 1.0,
+          "rounding_log_loss_bounds": {
+            "available_n": 0,
+            "available_workers": 0.0,
+            "coverage": 0.0,
+            "n": 100,
+            "rounding_policy": "assumed_closed_hundredth_v1",
+            "total_workers": 12337.0,
+            "unavailable_n": 100,
+            "unavailable_workers": 12337.0,
+            "unweighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            },
+            "worker_coverage": 0.0,
+            "worker_weighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            }
+          },
+          "scored_n": 100,
+          "scored_workers": 12337.0,
+          "split": "benchmark",
+          "total_workers": 12337.0,
+          "uncounted_probability_workers": 0.0,
+          "unweighted": {
+            "brier": 0.41689657884349995,
+            "clipped_log_loss_eps_1e_15": 1.1029495036735988,
+            "log_loss": 1.1029495036735988,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.71
+          },
+          "worker_coverage": 1.0,
+          "worker_ece": 0.14148966118181075,
+          "worker_weighted": {
+            "brier": 0.33897281078633784,
+            "clipped_log_loss_eps_1e_15": 0.8445162598929178,
+            "log_loss": 0.8445162598929178,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.7813082597065737
+          },
+          "zero_actual_probability_count": 0,
+          "zero_actual_probability_workers": 0.0
+        },
+        {
+          "ece": 0.0505526999999997,
+          "failure_workers": 0.0,
+          "failures": 0,
+          "invalid_probability_count": 0,
+          "invalid_probability_workers": 0.0,
+          "level": "TNT",
+          "missing_prediction_workers": 0.0,
+          "missing_predictions": 0,
+          "missing_probability_count": 0,
+          "missing_probability_workers": 0.0,
+          "missing_workers": 0,
+          "n": 100,
+          "pool": "kl_exposed_sparse",
+          "probability_coverage": 1.0,
+          "rounding_log_loss_bounds": {
+            "available_n": 0,
+            "available_workers": 0.0,
+            "coverage": 0.0,
+            "n": 100,
+            "rounding_policy": "assumed_closed_hundredth_v1",
+            "total_workers": 12337.0,
+            "unavailable_n": 100,
+            "unavailable_workers": 12337.0,
+            "unweighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            },
+            "worker_coverage": 0.0,
+            "worker_weighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            }
+          },
+          "scored_n": 100,
+          "scored_workers": 12337.0,
+          "split": "benchmark",
+          "total_workers": 12337.0,
+          "uncounted_probability_workers": 0.0,
+          "unweighted": {
+            "brier": 0.189024363682,
+            "clipped_log_loss_eps_1e_15": 0.2822869898952742,
+            "log_loss": 0.2822869898952742,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.86
+          },
+          "worker_coverage": 1.0,
+          "worker_ece": 0.05447247385912275,
+          "worker_weighted": {
+            "brier": 0.14796019749214553,
+            "clipped_log_loss_eps_1e_15": 0.22378717845794865,
+            "log_loss": 0.22378717845794865,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.8878171354462187
+          },
+          "zero_actual_probability_count": 0,
+          "zero_actual_probability_workers": 0.0
+        }
+      ]
+    },
+    {
+      "epsilon": 0.05,
+      "probability_metrics": [
+        {
+          "ece": 0.13268325,
+          "failure_workers": 0.0,
+          "failures": 0,
+          "invalid_probability_count": 0,
+          "invalid_probability_workers": 0.0,
+          "level": "NAICS",
+          "missing_prediction_workers": 0.0,
+          "missing_predictions": 0,
+          "missing_probability_count": 0,
+          "missing_probability_workers": 0.0,
+          "missing_workers": 0,
+          "n": 100,
+          "pool": "kl_exposed_sparse",
+          "probability_coverage": 1.0,
+          "rounding_log_loss_bounds": {
+            "available_n": 0,
+            "available_workers": 0.0,
+            "coverage": 0.0,
+            "n": 100,
+            "rounding_policy": "assumed_closed_hundredth_v1",
+            "total_workers": 12337.0,
+            "unavailable_n": 100,
+            "unavailable_workers": 12337.0,
+            "unweighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            },
+            "worker_coverage": 0.0,
+            "worker_weighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            }
+          },
+          "scored_n": 100,
+          "scored_workers": 12337.0,
+          "split": "benchmark",
+          "total_workers": 12337.0,
+          "uncounted_probability_workers": 0.0,
+          "unweighted": {
+            "brier": 0.49625988137500004,
+            "clipped_log_loss_eps_1e_15": 1.3813019782894842,
+            "log_loss": 1.3813019782894842,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.64
+          },
+          "worker_coverage": 1.0,
+          "worker_ece": 0.1339219846802302,
+          "worker_weighted": {
+            "brier": 0.40808585265157654,
+            "clipped_log_loss_eps_1e_15": 1.0250030020557328,
+            "log_loss": 1.0250030020557328,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.6671800275593742
+          },
+          "zero_actual_probability_count": 0,
+          "zero_actual_probability_workers": 0.0
+        },
+        {
+          "ece": 0.10186199999999986,
+          "failure_workers": 0.0,
+          "failures": 0,
+          "invalid_probability_count": 0,
+          "invalid_probability_workers": 0.0,
+          "level": "CES",
+          "missing_prediction_workers": 0.0,
+          "missing_predictions": 0,
+          "missing_probability_count": 0,
+          "missing_probability_workers": 0.0,
+          "missing_workers": 0,
+          "n": 100,
+          "pool": "kl_exposed_sparse",
+          "probability_coverage": 1.0,
+          "rounding_log_loss_bounds": {
+            "available_n": 0,
+            "available_workers": 0.0,
+            "coverage": 0.0,
+            "n": 100,
+            "rounding_policy": "assumed_closed_hundredth_v1",
+            "total_workers": 12337.0,
+            "unavailable_n": 100,
+            "unavailable_workers": 12337.0,
+            "unweighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            },
+            "worker_coverage": 0.0,
+            "worker_weighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            }
+          },
+          "scored_n": 100,
+          "scored_workers": 12337.0,
+          "split": "benchmark",
+          "total_workers": 12337.0,
+          "uncounted_probability_workers": 0.0,
+          "unweighted": {
+            "brier": 0.4115116050875,
+            "clipped_log_loss_eps_1e_15": 0.9969697552505226,
+            "log_loss": 0.9969697552505226,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.71
+          },
+          "worker_coverage": 1.0,
+          "worker_ece": 0.11015398800356649,
+          "worker_weighted": {
+            "brier": 0.3364793271440585,
+            "clipped_log_loss_eps_1e_15": 0.7884641279891107,
+            "log_loss": 0.7884641279891107,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.7813082597065737
+          },
+          "zero_actual_probability_count": 0,
+          "zero_actual_probability_workers": 0.0
+        },
+        {
+          "ece": 0.0965985000000002,
+          "failure_workers": 0.0,
+          "failures": 0,
+          "invalid_probability_count": 0,
+          "invalid_probability_workers": 0.0,
+          "level": "TNT",
+          "missing_prediction_workers": 0.0,
+          "missing_predictions": 0,
+          "missing_probability_count": 0,
+          "missing_probability_workers": 0.0,
+          "missing_workers": 0,
+          "n": 100,
+          "pool": "kl_exposed_sparse",
+          "probability_coverage": 1.0,
+          "rounding_log_loss_bounds": {
+            "available_n": 0,
+            "available_workers": 0.0,
+            "coverage": 0.0,
+            "n": 100,
+            "rounding_policy": "assumed_closed_hundredth_v1",
+            "total_workers": 12337.0,
+            "unavailable_n": 100,
+            "unavailable_workers": 12337.0,
+            "unweighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            },
+            "worker_coverage": 0.0,
+            "worker_weighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            }
+          },
+          "scored_n": 100,
+          "scored_workers": 12337.0,
+          "split": "benchmark",
+          "total_workers": 12337.0,
+          "uncounted_probability_workers": 0.0,
+          "unweighted": {
+            "brier": 0.18787054005,
+            "clipped_log_loss_eps_1e_15": 0.2881004338296187,
+            "log_loss": 0.2881004338296187,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.86
+          },
+          "worker_coverage": 1.0,
+          "worker_ece": 0.09739242522493327,
+          "worker_weighted": {
+            "brier": 0.14776363215652102,
+            "clipped_log_loss_eps_1e_15": 0.23355836467804514,
+            "log_loss": 0.23355836467804514,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.8878171354462187
+          },
+          "zero_actual_probability_count": 0,
+          "zero_actual_probability_workers": 0.0
+        }
+      ]
+    },
+    {
+      "epsilon": 0.1,
+      "probability_metrics": [
+        {
+          "ece": 0.1704515,
+          "failure_workers": 0.0,
+          "failures": 0,
+          "invalid_probability_count": 0,
+          "invalid_probability_workers": 0.0,
+          "level": "NAICS",
+          "missing_prediction_workers": 0.0,
+          "missing_predictions": 0,
+          "missing_probability_count": 0,
+          "missing_probability_workers": 0.0,
+          "missing_workers": 0,
+          "n": 100,
+          "pool": "kl_exposed_sparse",
+          "probability_coverage": 1.0,
+          "rounding_log_loss_bounds": {
+            "available_n": 0,
+            "available_workers": 0.0,
+            "coverage": 0.0,
+            "n": 100,
+            "rounding_policy": "assumed_closed_hundredth_v1",
+            "total_workers": 12337.0,
+            "unavailable_n": 100,
+            "unavailable_workers": 12337.0,
+            "unweighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            },
+            "worker_coverage": 0.0,
+            "worker_weighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            }
+          },
+          "scored_n": 100,
+          "scored_workers": 12337.0,
+          "split": "benchmark",
+          "total_workers": 12337.0,
+          "uncounted_probability_workers": 0.0,
+          "unweighted": {
+            "brier": 0.4903997855,
+            "clipped_log_loss_eps_1e_15": 1.3451815848959712,
+            "log_loss": 1.3451815848959712,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.64
+          },
+          "worker_coverage": 1.0,
+          "worker_ece": 0.19596364189024879,
+          "worker_weighted": {
+            "brier": 0.4058169907311339,
+            "clipped_log_loss_eps_1e_15": 1.0212237629229763,
+            "log_loss": 1.0212237629229763,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.6671800275593742
+          },
+          "zero_actual_probability_count": 0,
+          "zero_actual_probability_workers": 0.0
+        },
+        {
+          "ece": 0.10064099999999992,
+          "failure_workers": 0.0,
+          "failures": 0,
+          "invalid_probability_count": 0,
+          "invalid_probability_workers": 0.0,
+          "level": "CES",
+          "missing_prediction_workers": 0.0,
+          "missing_predictions": 0,
+          "missing_probability_count": 0,
+          "missing_probability_workers": 0.0,
+          "missing_workers": 0,
+          "n": 100,
+          "pool": "kl_exposed_sparse",
+          "probability_coverage": 1.0,
+          "rounding_log_loss_bounds": {
+            "available_n": 0,
+            "available_workers": 0.0,
+            "coverage": 0.0,
+            "n": 100,
+            "rounding_policy": "assumed_closed_hundredth_v1",
+            "total_workers": 12337.0,
+            "unavailable_n": 100,
+            "unavailable_workers": 12337.0,
+            "unweighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            },
+            "worker_coverage": 0.0,
+            "worker_weighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            }
+          },
+          "scored_n": 100,
+          "scored_workers": 12337.0,
+          "split": "benchmark",
+          "total_workers": 12337.0,
+          "uncounted_probability_workers": 0.0,
+          "unweighted": {
+            "brier": 0.40756690235,
+            "clipped_log_loss_eps_1e_15": 0.9681124774972996,
+            "log_loss": 0.9681124774972996,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.71
+          },
+          "worker_coverage": 1.0,
+          "worker_ece": 0.15359851665720997,
+          "worker_weighted": {
+            "brier": 0.3363051938481803,
+            "clipped_log_loss_eps_1e_15": 0.7861889907513422,
+            "log_loss": 0.7861889907513422,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.7813082597065737
+          },
+          "zero_actual_probability_count": 0,
+          "zero_actual_probability_workers": 0.0
+        },
+        {
+          "ece": 0.06550699999999997,
+          "failure_workers": 0.0,
+          "failures": 0,
+          "invalid_probability_count": 0,
+          "invalid_probability_workers": 0.0,
+          "level": "TNT",
+          "missing_prediction_workers": 0.0,
+          "missing_predictions": 0,
+          "missing_probability_count": 0,
+          "missing_probability_workers": 0.0,
+          "missing_workers": 0,
+          "n": 100,
+          "pool": "kl_exposed_sparse",
+          "probability_coverage": 1.0,
+          "rounding_log_loss_bounds": {
+            "available_n": 0,
+            "available_workers": 0.0,
+            "coverage": 0.0,
+            "n": 100,
+            "rounding_policy": "assumed_closed_hundredth_v1",
+            "total_workers": 12337.0,
+            "unavailable_n": 100,
+            "unavailable_workers": 12337.0,
+            "unweighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            },
+            "worker_coverage": 0.0,
+            "worker_weighted": {
+              "log_loss_lower": null,
+              "log_loss_lower_infinite": false,
+              "log_loss_upper": null,
+              "log_loss_upper_infinite": false
+            }
+          },
+          "scored_n": 100,
+          "scored_workers": 12337.0,
+          "split": "benchmark",
+          "total_workers": 12337.0,
+          "uncounted_probability_workers": 0.0,
+          "unweighted": {
+            "brier": 0.1879762642,
+            "clipped_log_loss_eps_1e_15": 0.2969261381661237,
+            "log_loss": 0.2969261381661237,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.86
+          },
+          "worker_coverage": 1.0,
+          "worker_ece": 0.07626097916835527,
+          "worker_weighted": {
+            "brier": 0.14938824534813977,
+            "clipped_log_loss_eps_1e_15": 0.24711201377331607,
+            "log_loss": 0.24711201377331607,
+            "log_loss_infinite": false,
+            "probability_argmax_accuracy": 0.8878171354462187
+          },
+          "zero_actual_probability_count": 0,
+          "zero_actual_probability_workers": 0.0
+        }
+      ]
+    }
+  ],
+  "experiment": "EXP-015",
+  "interpretation": "K&L labels are benchmark ground truth. Same exposed100sparse packets; no untouched generalization or fitted-calibration claim. Model drift/repeat variability confounded with criteria change. Allfixedmix settings reported; no tuning or production switch.",
+  "metrics_baseline": [
+    {
+      "accuracy": 0.66,
+      "coverage": 1.0,
+      "failures": 0,
+      "level": "NAICS",
+      "macro_f1": 0.4657546074212741,
+      "missing": 0,
+      "missing_workers": 0,
+      "n": 100,
+      "pool": "kl_exposed_sparse",
+      "split": "benchmark",
+      "unknown": 0,
+      "worker_accuracy": 0.684850449866256,
+      "workers": 12337.0
+    },
+    {
+      "accuracy": 0.72,
+      "coverage": 1.0,
+      "failures": 0,
+      "level": "CES",
+      "macro_f1": 0.6486050986050986,
+      "missing": 0,
+      "missing_workers": 0,
+      "n": 100,
+      "pool": "kl_exposed_sparse",
+      "split": "benchmark",
+      "unknown": 0,
+      "worker_accuracy": 0.718894382751074,
+      "workers": 12337.0
+    },
+    {
+      "accuracy": 0.87,
+      "coverage": 1.0,
+      "failures": 0,
+      "level": "TNT",
+      "macro_f1": 0.864002510722879,
+      "missing": 0,
+      "missing_workers": 0,
+      "n": 100,
+      "pool": "kl_exposed_sparse",
+      "split": "benchmark",
+      "unknown": 0,
+      "worker_accuracy": 0.8878981924292778,
+      "workers": 12337.0
+    }
+  ],
+  "metrics_definitions": [
+    {
+      "accuracy": 0.64,
+      "coverage": 1.0,
+      "failures": 0,
+      "level": "NAICS",
+      "macro_f1": 0.41883554208115614,
+      "missing": 0,
+      "missing_workers": 0,
+      "n": 100,
+      "pool": "kl_exposed_sparse",
+      "split": "benchmark",
+      "unknown": 0,
+      "worker_accuracy": 0.6671800275593742,
+      "workers": 12337.0
+    },
+    {
+      "accuracy": 0.7,
+      "coverage": 1.0,
+      "failures": 0,
+      "level": "CES",
+      "macro_f1": 0.5985139616718563,
+      "missing": 0,
+      "missing_workers": 0,
+      "n": 100,
+      "pool": "kl_exposed_sparse",
+      "split": "benchmark",
+      "unknown": 0,
+      "worker_accuracy": 0.7012239604441922,
+      "workers": 12337.0
+    },
+    {
+      "accuracy": 0.86,
+      "coverage": 1.0,
+      "failures": 0,
+      "level": "TNT",
+      "macro_f1": 0.8553121124431583,
+      "missing": 0,
+      "missing_workers": 0,
+      "n": 100,
+      "pool": "kl_exposed_sparse",
+      "split": "benchmark",
+      "unknown": 0,
+      "worker_accuracy": 0.8944638080570642,
+      "workers": 12337.0
+    }
+  ],
+  "new_paid_attempts": 100,
+  "new_permanent_reservations_usd": "0.500",
+  "paired_n": 100,
+  "paired_workers": 12337.0,
+  "probability_metrics_baseline": [
+    {
+      "ece": 0.13662500000000005,
+      "failure_workers": 0.0,
+      "failures": 0,
+      "invalid_probability_count": 0,
+      "invalid_probability_workers": 0.0,
+      "level": "NAICS",
+      "missing_prediction_workers": 0.0,
+      "missing_predictions": 0,
+      "missing_probability_count": 0,
+      "missing_probability_workers": 0.0,
+      "missing_workers": 0,
+      "n": 100,
+      "pool": "kl_exposed_sparse",
+      "probability_coverage": 1.0,
+      "rounding_log_loss_bounds": {
+        "available_n": 100,
+        "available_workers": 12337.0,
+        "coverage": 1.0,
+        "n": 100,
+        "rounding_policy": "assumed_closed_hundredth_v1",
+        "total_workers": 12337.0,
+        "unavailable_n": 0,
+        "unavailable_workers": 0.0,
+        "unweighted": {
+          "log_loss_lower": 1.1720388727380209,
+          "log_loss_lower_infinite": false,
+          "log_loss_upper": null,
+          "log_loss_upper_infinite": true
+        },
+        "worker_coverage": 1.0,
+        "worker_weighted": {
+          "log_loss_lower": 0.8772217261008532,
+          "log_loss_lower_infinite": false,
+          "log_loss_upper": null,
+          "log_loss_upper_infinite": true
+        }
+      },
+      "scored_n": 100,
+      "scored_workers": 12337.0,
+      "split": "benchmark",
+      "total_workers": 12337.0,
+      "uncounted_probability_workers": 0.0,
+      "unweighted": {
+        "brier": 0.47120045,
+        "clipped_log_loss_eps_1e_15": 3.260325755351385,
+        "log_loss": null,
+        "log_loss_infinite": true,
+        "probability_argmax_accuracy": 0.66
+      },
+      "worker_coverage": 1.0,
+      "worker_ece": 0.12640471751641408,
+      "worker_weighted": {
+        "brier": 0.3926711064278187,
+        "clipped_log_loss_eps_1e_15": 2.2151975858951993,
+        "log_loss": null,
+        "log_loss_infinite": true,
+        "probability_argmax_accuracy": 0.684850449866256
+      },
+      "zero_actual_probability_count": 7,
+      "zero_actual_probability_workers": 554.0
+    },
+    {
+      "ece": 0.09208999999999999,
+      "failure_workers": 0.0,
+      "failures": 0,
+      "invalid_probability_count": 0,
+      "invalid_probability_workers": 0.0,
+      "level": "CES",
+      "missing_prediction_workers": 0.0,
+      "missing_predictions": 0,
+      "missing_probability_count": 0,
+      "missing_probability_workers": 0.0,
+      "missing_workers": 0,
+      "n": 100,
+      "pool": "kl_exposed_sparse",
+      "probability_coverage": 1.0,
+      "rounding_log_loss_bounds": {
+        "available_n": 100,
+        "available_workers": 12337.0,
+        "coverage": 1.0,
+        "n": 100,
+        "rounding_policy": "assumed_closed_hundredth_v1",
+        "total_workers": 12337.0,
+        "unavailable_n": 0,
+        "unavailable_workers": 0.0,
+        "unweighted": {
+          "log_loss_lower": 0.8199152226743854,
+          "log_loss_lower_infinite": false,
+          "log_loss_upper": null,
+          "log_loss_upper_infinite": true
+        },
+        "worker_coverage": 1.0,
+        "worker_weighted": {
+          "log_loss_lower": 0.644927966288483,
+          "log_loss_lower_infinite": false,
+          "log_loss_upper": null,
+          "log_loss_upper_infinite": true
+        }
+      },
+      "scored_n": 100,
+      "scored_workers": 12337.0,
+      "split": "benchmark",
+      "total_workers": 12337.0,
+      "uncounted_probability_workers": 0.0,
+      "unweighted": {
+        "brier": 0.388386365,
+        "clipped_log_loss_eps_1e_15": 2.673603595429993,
+        "log_loss": null,
+        "log_loss_infinite": true,
+        "probability_argmax_accuracy": 0.73
+      },
+      "worker_coverage": 1.0,
+      "worker_ece": 0.0829510415822323,
+      "worker_weighted": {
+        "brier": 0.31682725768014913,
+        "clipped_log_loss_eps_1e_15": 1.820806582614131,
+        "log_loss": null,
+        "log_loss_infinite": true,
+        "probability_argmax_accuracy": 0.7989786820134555
+      },
+      "zero_actual_probability_count": 6,
+      "zero_actual_probability_workers": 473.0
+    },
+    {
+      "ece": 0.05057000000000003,
+      "failure_workers": 0.0,
+      "failures": 0,
+      "invalid_probability_count": 0,
+      "invalid_probability_workers": 0.0,
+      "level": "TNT",
+      "missing_prediction_workers": 0.0,
+      "missing_predictions": 0,
+      "missing_probability_count": 0,
+      "missing_probability_workers": 0.0,
+      "missing_workers": 0,
+      "n": 100,
+      "pool": "kl_exposed_sparse",
+      "probability_coverage": 1.0,
+      "rounding_log_loss_bounds": {
+        "available_n": 100,
+        "available_workers": 12337.0,
+        "coverage": 1.0,
+        "n": 100,
+        "rounding_policy": "assumed_closed_hundredth_v1",
+        "total_workers": 12337.0,
+        "unavailable_n": 0,
+        "unavailable_workers": 0.0,
+        "unweighted": {
+          "log_loss_lower": 0.2512627966744902,
+          "log_loss_lower_infinite": false,
+          "log_loss_upper": 0.2991084529631536,
+          "log_loss_upper_infinite": false
+        },
+        "worker_coverage": 1.0,
+        "worker_weighted": {
+          "log_loss_lower": 0.1993210981553134,
+          "log_loss_lower_infinite": false,
+          "log_loss_upper": 0.23741478138496125,
+          "log_loss_upper_infinite": false
+        }
+      },
+      "scored_n": 100,
+      "scored_workers": 12337.0,
+      "split": "benchmark",
+      "total_workers": 12337.0,
+      "uncounted_probability_workers": 0.0,
+      "unweighted": {
+        "brier": 0.17732238000000003,
+        "clipped_log_loss_eps_1e_15": 0.27233187005794995,
+        "log_loss": 0.27233187005794995,
+        "log_loss_infinite": false,
+        "probability_argmax_accuracy": 0.87
+      },
+      "worker_coverage": 1.0,
+      "worker_ece": 0.07155143065575095,
+      "worker_weighted": {
+        "brier": 0.14296119121342304,
+        "clipped_log_loss_eps_1e_15": 0.2153494717216967,
+        "log_loss": 0.2153494717216967,
+        "log_loss_infinite": false,
+        "probability_argmax_accuracy": 0.8878981924292778
+      },
+      "zero_actual_probability_count": 0,
+      "zero_actual_probability_workers": 0.0
+    }
+  ],
+  "probability_metrics_definitions": [
+    {
+      "ece": 0.16743499999999997,
+      "failure_workers": 0.0,
+      "failures": 0,
+      "invalid_probability_count": 0,
+      "invalid_probability_workers": 0.0,
+      "level": "NAICS",
+      "missing_prediction_workers": 0.0,
+      "missing_predictions": 0,
+      "missing_probability_count": 0,
+      "missing_probability_workers": 0.0,
+      "missing_workers": 0,
+      "n": 100,
+      "pool": "kl_exposed_sparse",
+      "probability_coverage": 1.0,
+      "rounding_log_loss_bounds": {
+        "available_n": 100,
+        "available_workers": 12337.0,
+        "coverage": 1.0,
+        "n": 100,
+        "rounding_policy": "assumed_closed_hundredth_v1",
+        "total_workers": 12337.0,
+        "unavailable_n": 0,
+        "unavailable_workers": 0.0,
+        "unweighted": {
+          "log_loss_lower": 1.255643835387488,
+          "log_loss_lower_infinite": false,
+          "log_loss_upper": null,
+          "log_loss_upper_infinite": true
+        },
+        "worker_coverage": 1.0,
+        "worker_weighted": {
+          "log_loss_lower": 0.9262337927434628,
+          "log_loss_lower_infinite": false,
+          "log_loss_upper": null,
+          "log_loss_upper_infinite": true
+        }
+      },
+      "scored_n": 100,
+      "scored_workers": 12337.0,
+      "split": "benchmark",
+      "total_workers": 12337.0,
+      "uncounted_probability_workers": 0.0,
+      "unweighted": {
+        "brier": 0.50542455,
+        "clipped_log_loss_eps_1e_15": 3.6615448004875866,
+        "log_loss": null,
+        "log_loss_infinite": true,
+        "probability_argmax_accuracy": 0.64
+      },
+      "worker_coverage": 1.0,
+      "worker_ece": 0.16419068655264654,
+      "worker_weighted": {
+        "brier": 0.41377589892194216,
+        "clipped_log_loss_eps_1e_15": 2.424073252954458,
+        "log_loss": null,
+        "log_loss_infinite": true,
+        "probability_argmax_accuracy": 0.6671800275593742
+      },
+      "zero_actual_probability_count": 8,
+      "zero_actual_probability_workers": 611.0
+    },
+    {
+      "ece": 0.13276000000000004,
+      "failure_workers": 0.0,
+      "failures": 0,
+      "invalid_probability_count": 0,
+      "invalid_probability_workers": 0.0,
+      "level": "CES",
+      "missing_prediction_workers": 0.0,
+      "missing_predictions": 0,
+      "missing_probability_count": 0,
+      "missing_probability_workers": 0.0,
+      "missing_workers": 0,
+      "n": 100,
+      "pool": "kl_exposed_sparse",
+      "probability_coverage": 1.0,
+      "rounding_log_loss_bounds": {
+        "available_n": 100,
+        "available_workers": 12337.0,
+        "coverage": 1.0,
+        "n": 100,
+        "rounding_policy": "assumed_closed_hundredth_v1",
+        "total_workers": 12337.0,
+        "unavailable_n": 0,
+        "unavailable_workers": 0.0,
+        "unweighted": {
+          "log_loss_lower": 0.8808648442620302,
+          "log_loss_lower_infinite": false,
+          "log_loss_upper": null,
+          "log_loss_upper_infinite": true
+        },
+        "worker_coverage": 1.0,
+        "worker_weighted": {
+          "log_loss_lower": 0.6945663248535827,
+          "log_loss_lower_infinite": false,
+          "log_loss_upper": null,
+          "log_loss_upper_infinite": true
+        }
+      },
+      "scored_n": 100,
+      "scored_workers": 12337.0,
+      "split": "benchmark",
+      "total_workers": 12337.0,
+      "uncounted_probability_workers": 0.0,
+      "unweighted": {
+        "brier": 0.418552435,
+        "clipped_log_loss_eps_1e_15": 3.0470256266459717,
+        "log_loss": null,
+        "log_loss_infinite": true,
+        "probability_argmax_accuracy": 0.71
+      },
+      "worker_coverage": 1.0,
+      "worker_ece": 0.11564618626894702,
+      "worker_weighted": {
+        "brier": 0.33992315072546003,
+        "clipped_log_loss_eps_1e_15": 2.0294828938562772,
+        "log_loss": null,
+        "log_loss_infinite": true,
+        "probability_argmax_accuracy": 0.7813082597065737
+      },
+      "zero_actual_probability_count": 7,
+      "zero_actual_probability_workers": 530.0
+    },
+    {
+      "ece": 0.041730000000000066,
+      "failure_workers": 0.0,
+      "failures": 0,
+      "invalid_probability_count": 0,
+      "invalid_probability_workers": 0.0,
+      "level": "TNT",
+      "missing_prediction_workers": 0.0,
+      "missing_predictions": 0,
+      "missing_probability_count": 0,
+      "missing_probability_workers": 0.0,
+      "missing_workers": 0,
+      "n": 100,
+      "pool": "kl_exposed_sparse",
+      "probability_coverage": 1.0,
+      "rounding_log_loss_bounds": {
+        "available_n": 100,
+        "available_workers": 12337.0,
+        "coverage": 1.0,
+        "n": 100,
+        "rounding_policy": "assumed_closed_hundredth_v1",
+        "total_workers": 12337.0,
+        "unavailable_n": 0,
+        "unavailable_workers": 0.0,
+        "unweighted": {
+          "log_loss_lower": 0.26268770665712643,
+          "log_loss_lower_infinite": false,
+          "log_loss_upper": 0.3049700552082876,
+          "log_loss_upper_infinite": false
+        },
+        "worker_coverage": 1.0,
+        "worker_weighted": {
+          "log_loss_lower": 0.20708070686401026,
+          "log_loss_lower_infinite": false,
+          "log_loss_upper": 0.2425239532601073,
+          "log_loss_upper_infinite": false
+        }
+      },
+      "scored_n": 100,
+      "scored_workers": 12337.0,
+      "split": "benchmark",
+      "total_workers": 12337.0,
+      "uncounted_probability_workers": 0.0,
+      "unweighted": {
+        "brier": 0.18948482000000003,
+        "clipped_log_loss_eps_1e_15": 0.2810362545237699,
+        "log_loss": 0.2810362545237699,
+        "log_loss_infinite": false,
+        "probability_argmax_accuracy": 0.86
+      },
+      "worker_coverage": 1.0,
+      "worker_ece": 0.05165834481640582,
+      "worker_weighted": {
+        "brier": 0.1482171521439572,
+        "clipped_log_loss_eps_1e_15": 0.22151185456376524,
+        "log_loss": 0.22151185456376524,
+        "log_loss_infinite": false,
+        "probability_argmax_accuracy": 0.8878171354462187
+      },
+      "zero_actual_probability_count": 0,
+      "zero_actual_probability_workers": 0.0
+    }
+  ],
+  "production_adoption": false,
+  "reported_new_cost_usd": "0.004734996",
+  "selected_epsilon": null,
+  "source_sha256": {
+    "data/derived/classification/exp010_pilot/packets.jsonl": "8c61b0227e20d6a8755f3b91092ca873664a36bad5ca58e771795eb66dedeacd",
+    "data/derived/classification/exp010_pilot/references.csv": "e6c6d2ee6c5b8d54db1aec305babce10739dfae7767746f819a6409b96c0ae28",
+    "output/reports/classification/exp014_jev_scores_numeric.json": "f0f138127a31bc5a79e45c1247041c9daa60133d9e4a3ac20274ffb88c4ca33e",
+    "output/reports/classification/exp015_baseline_sensitivity.json": "77837948e36b25f30c5f1f07cadfd425df3bfb07a3868fd75d1533ef68665d9e",
+    "output/reports/classification/exp015_definitions_sensitivity.json": "23418d5c24995cdfdd19c2c656fe5dd366f359d44efb7553fa0e24e33ec7a116",
+    "output/reports/classification/exp015_jev_scores.json": "8f19e8ed5f919cd3bf95f346f42f52bb693f1162600eced69c450463e2cfba6b",
+    "output/tables/classification/exp014_jev_replay_numeric/predictions.csv": "45ab96a5d53da981b8fcf3200a4830710ca54f65a8dba2c14f57d67921f5a8b6",
+    "output/tables/classification/exp015_jev_definitions/checkpoint.json": "aa25778dd96e9d3b92a07cb446a162d8ffccc12c686a03008a835d9736406ad5",
+    "output/tables/classification/exp015_jev_definitions/predictions.csv": "214ab00c4f3a4e1ed8fe43547e43c404467f3aa06fced1a1ea5982b73648c3a8",
+    "output/tables/classification/exp015_jev_definitions/receipts.jsonl": "0e7357fc158e1147e21d1d878976b97643e0eee9daa1064431acb09353ff74aa"
+  },
+  "transition_counts": {
+    "corrected": 0,
+    "regressed": 2,
+    "same_choice": 95,
+    "wrong_to_wrong": 3
+  },
+  "transitions": {
+    "corrected": [],
+    "regressed": [
+      {
+        "actual": "21",
+        "baseline": "21",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:66",
+        "workers": 210.0
+      },
+      {
+        "actual": "61",
+        "baseline": "61",
+        "definitions": "51",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:99",
+        "workers": 8.0
+      }
+    ],
+    "same_choice": [
+      {
+        "actual": "62",
+        "baseline": "62",
+        "definitions": "62",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:1",
+        "workers": 4.0
+      },
+      {
+        "actual": "56",
+        "baseline": "56",
+        "definitions": "56",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:2",
+        "workers": 174.0
+      },
+      {
+        "actual": "81",
+        "baseline": "62",
+        "definitions": "62",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:3",
+        "workers": 57.0
+      },
+      {
+        "actual": "48-49",
+        "baseline": "48-49",
+        "definitions": "48-49",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:4",
+        "workers": 59.0
+      },
+      {
+        "actual": "51",
+        "baseline": "51",
+        "definitions": "51",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:5",
+        "workers": 3.0
+      },
+      {
+        "actual": "44-45",
+        "baseline": "62",
+        "definitions": "62",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:6",
+        "workers": 73.0
+      },
+      {
+        "actual": "42",
+        "baseline": "48-49",
+        "definitions": "48-49",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:7",
+        "workers": 1.0
+      },
+      {
+        "actual": "22",
+        "baseline": "22",
+        "definitions": "22",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:8",
+        "workers": 66.0
+      },
+      {
+        "actual": "44-45",
+        "baseline": "44-45",
+        "definitions": "44-45",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:9",
+        "workers": 16.0
+      },
+      {
+        "actual": "52",
+        "baseline": "52",
+        "definitions": "52",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:10",
+        "workers": 7.0
+      },
+      {
+        "actual": "31-33",
+        "baseline": "31-33",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:11",
+        "workers": 700.0
+      },
+      {
+        "actual": "31-33",
+        "baseline": "31-33",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:12",
+        "workers": 52.0
+      },
+      {
+        "actual": "53",
+        "baseline": "31-33",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:13",
+        "workers": 56.0
+      },
+      {
+        "actual": "54",
+        "baseline": "56",
+        "definitions": "56",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:14",
+        "workers": 117.0
+      },
+      {
+        "actual": "44-45",
+        "baseline": "44-45",
+        "definitions": "44-45",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:15",
+        "workers": 569.0
+      },
+      {
+        "actual": "72",
+        "baseline": "72",
+        "definitions": "72",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:16",
+        "workers": 111.0
+      },
+      {
+        "actual": "48-49",
+        "baseline": "48-49",
+        "definitions": "48-49",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:17",
+        "workers": 436.0
+      },
+      {
+        "actual": "31-33",
+        "baseline": "11",
+        "definitions": "11",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:18",
+        "workers": 63.0
+      },
+      {
+        "actual": "42",
+        "baseline": "31-33",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:19",
+        "workers": 62.0
+      },
+      {
+        "actual": "21",
+        "baseline": "21",
+        "definitions": "21",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:20",
+        "workers": 184.0
+      },
+      {
+        "actual": "81",
+        "baseline": "55",
+        "definitions": "55",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:21",
+        "workers": 136.0
+      },
+      {
+        "actual": "44-45",
+        "baseline": "81",
+        "definitions": "81",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:22",
+        "workers": 75.0
+      },
+      {
+        "actual": "72",
+        "baseline": "72",
+        "definitions": "72",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:23",
+        "workers": 282.0
+      },
+      {
+        "actual": "31-33",
+        "baseline": "31-33",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:24",
+        "workers": 108.0
+      },
+      {
+        "actual": "56",
+        "baseline": "71",
+        "definitions": "71",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:25",
+        "workers": 9.0
+      },
+      {
+        "actual": "52",
+        "baseline": "52",
+        "definitions": "52",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:26",
+        "workers": 74.0
+      },
+      {
+        "actual": "48-49",
+        "baseline": "48-49",
+        "definitions": "48-49",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:27",
+        "workers": 98.0
+      },
+      {
+        "actual": "42",
+        "baseline": "44-45",
+        "definitions": "44-45",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:28",
+        "workers": 33.0
+      },
+      {
+        "actual": "62",
+        "baseline": "62",
+        "definitions": "62",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:29",
+        "workers": 72.0
+      },
+      {
+        "actual": "44-45",
+        "baseline": "44-45",
+        "definitions": "44-45",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:30",
+        "workers": 55.0
+      },
+      {
+        "actual": "44-45",
+        "baseline": "44-45",
+        "definitions": "44-45",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:31",
+        "workers": 68.0
+      },
+      {
+        "actual": "31-33",
+        "baseline": "31-33",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:32",
+        "workers": 1.0
+      },
+      {
+        "actual": "42",
+        "baseline": "44-45",
+        "definitions": "44-45",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:33",
+        "workers": 56.0
+      },
+      {
+        "actual": "56",
+        "baseline": "56",
+        "definitions": "56",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:34",
+        "workers": 55.0
+      },
+      {
+        "actual": "54",
+        "baseline": "51",
+        "definitions": "51",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:36",
+        "workers": 45.0
+      },
+      {
+        "actual": "31-33",
+        "baseline": "31-33",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:37",
+        "workers": 68.0
+      },
+      {
+        "actual": "72",
+        "baseline": "72",
+        "definitions": "72",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:38",
+        "workers": 28.0
+      },
+      {
+        "actual": "31-33",
+        "baseline": "51",
+        "definitions": "51",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:39",
+        "workers": 203.0
+      },
+      {
+        "actual": "31-33",
+        "baseline": "31-33",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:40",
+        "workers": 151.0
+      },
+      {
+        "actual": "42",
+        "baseline": "31-33",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:41",
+        "workers": 45.0
+      },
+      {
+        "actual": "31-33",
+        "baseline": "31-33",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:42",
+        "workers": 3.0
+      },
+      {
+        "actual": "51",
+        "baseline": "51",
+        "definitions": "51",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:43",
+        "workers": 66.0
+      },
+      {
+        "actual": "44-45",
+        "baseline": "31-33",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:44",
+        "workers": 50.0
+      },
+      {
+        "actual": "52",
+        "baseline": "52",
+        "definitions": "52",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:45",
+        "workers": 205.0
+      },
+      {
+        "actual": "31-33",
+        "baseline": "31-33",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:46",
+        "workers": 104.0
+      },
+      {
+        "actual": "31-33",
+        "baseline": "44-45",
+        "definitions": "44-45",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:47",
+        "workers": 295.0
+      },
+      {
+        "actual": "31-33",
+        "baseline": "31-33",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:48",
+        "workers": 18.0
+      },
+      {
+        "actual": "72",
+        "baseline": "31-33",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:49",
+        "workers": 146.0
+      },
+      {
+        "actual": "44-45",
+        "baseline": "81",
+        "definitions": "81",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:51",
+        "workers": 47.0
+      },
+      {
+        "actual": "31-33",
+        "baseline": "31-33",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:52",
+        "workers": 118.0
+      },
+      {
+        "actual": "31-33",
+        "baseline": "31-33",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:53",
+        "workers": 85.0
+      },
+      {
+        "actual": "44-45",
+        "baseline": "44-45",
+        "definitions": "44-45",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:54",
+        "workers": 126.0
+      },
+      {
+        "actual": "56",
+        "baseline": "56",
+        "definitions": "56",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:55",
+        "workers": 311.0
+      },
+      {
+        "actual": "48-49",
+        "baseline": "48-49",
+        "definitions": "48-49",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:56",
+        "workers": 69.0
+      },
+      {
+        "actual": "44-45",
+        "baseline": "31-33",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:57",
+        "workers": 70.0
+      },
+      {
+        "actual": "44-45",
+        "baseline": "44-45",
+        "definitions": "44-45",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:58",
+        "workers": 41.0
+      },
+      {
+        "actual": "44-45",
+        "baseline": "44-45",
+        "definitions": "44-45",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:59",
+        "workers": 61.0
+      },
+      {
+        "actual": "48-49",
+        "baseline": "48-49",
+        "definitions": "48-49",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:60",
+        "workers": 111.0
+      },
+      {
+        "actual": "56",
+        "baseline": "54",
+        "definitions": "54",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:61",
+        "workers": 63.0
+      },
+      {
+        "actual": "54",
+        "baseline": "44-45",
+        "definitions": "44-45",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:62",
+        "workers": 81.0
+      },
+      {
+        "actual": "31-33",
+        "baseline": "31-33",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:63",
+        "workers": 45.0
+      },
+      {
+        "actual": "44-45",
+        "baseline": "44-45",
+        "definitions": "44-45",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:64",
+        "workers": 12.0
+      },
+      {
+        "actual": "48-49",
+        "baseline": "48-49",
+        "definitions": "48-49",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:65",
+        "workers": 18.0
+      },
+      {
+        "actual": "31-33",
+        "baseline": "31-33",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:67",
+        "workers": 113.0
+      },
+      {
+        "actual": "62",
+        "baseline": "62",
+        "definitions": "62",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:68",
+        "workers": 93.0
+      },
+      {
+        "actual": "31-33",
+        "baseline": "31-33",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:69",
+        "workers": 97.0
+      },
+      {
+        "actual": "62",
+        "baseline": "62",
+        "definitions": "62",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:70",
+        "workers": 147.0
+      },
+      {
+        "actual": "31-33",
+        "baseline": "42",
+        "definitions": "42",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:71",
+        "workers": 304.0
+      },
+      {
+        "actual": "44-45",
+        "baseline": "56",
+        "definitions": "56",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:72",
+        "workers": 55.0
+      },
+      {
+        "actual": "21",
+        "baseline": "21",
+        "definitions": "21",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:73",
+        "workers": 274.0
+      },
+      {
+        "actual": "31-33",
+        "baseline": "31-33",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:74",
+        "workers": 2.0
+      },
+      {
+        "actual": "48-49",
+        "baseline": "48-49",
+        "definitions": "48-49",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:75",
+        "workers": 100.0
+      },
+      {
+        "actual": "22",
+        "baseline": "22",
+        "definitions": "22",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:76",
+        "workers": 54.0
+      },
+      {
+        "actual": "54",
+        "baseline": "54",
+        "definitions": "54",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:77",
+        "workers": 73.0
+      },
+      {
+        "actual": "72",
+        "baseline": "72",
+        "definitions": "72",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:79",
+        "workers": 273.0
+      },
+      {
+        "actual": "62",
+        "baseline": "61",
+        "definitions": "61",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:80",
+        "workers": 150.0
+      },
+      {
+        "actual": "31-33",
+        "baseline": "31-33",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:81",
+        "workers": 1024.0
+      },
+      {
+        "actual": "54",
+        "baseline": "51",
+        "definitions": "51",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:82",
+        "workers": 70.0
+      },
+      {
+        "actual": "31-33",
+        "baseline": "54",
+        "definitions": "54",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:83",
+        "workers": 14.0
+      },
+      {
+        "actual": "51",
+        "baseline": "51",
+        "definitions": "51",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:84",
+        "workers": 144.0
+      },
+      {
+        "actual": "44-45",
+        "baseline": "44-45",
+        "definitions": "44-45",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:85",
+        "workers": 73.0
+      },
+      {
+        "actual": "31-33",
+        "baseline": "31-33",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:86",
+        "workers": 81.0
+      },
+      {
+        "actual": "31-33",
+        "baseline": "31-33",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:87",
+        "workers": 29.0
+      },
+      {
+        "actual": "31-33",
+        "baseline": "31-33",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:88",
+        "workers": 86.0
+      },
+      {
+        "actual": "22",
+        "baseline": "21",
+        "definitions": "21",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:89",
+        "workers": 77.0
+      },
+      {
+        "actual": "44-45",
+        "baseline": "44-45",
+        "definitions": "44-45",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:90",
+        "workers": 13.0
+      },
+      {
+        "actual": "44-45",
+        "baseline": "44-45",
+        "definitions": "44-45",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:91",
+        "workers": 113.0
+      },
+      {
+        "actual": "31-33",
+        "baseline": "31-33",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:92",
+        "workers": 152.0
+      },
+      {
+        "actual": "44-45",
+        "baseline": "44-45",
+        "definitions": "44-45",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:93",
+        "workers": 132.0
+      },
+      {
+        "actual": "61",
+        "baseline": "48-49",
+        "definitions": "48-49",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:94",
+        "workers": 211.0
+      },
+      {
+        "actual": "72",
+        "baseline": "56",
+        "definitions": "56",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:95",
+        "workers": 919.0
+      },
+      {
+        "actual": "72",
+        "baseline": "56",
+        "definitions": "56",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:96",
+        "workers": 20.0
+      },
+      {
+        "actual": "48-49",
+        "baseline": "48-49",
+        "definitions": "48-49",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:97",
+        "workers": 129.0
+      },
+      {
+        "actual": "31-33",
+        "baseline": "31-33",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:98",
+        "workers": 115.0
+      },
+      {
+        "actual": "44-45",
+        "baseline": "44-45",
+        "definitions": "44-45",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:100",
+        "workers": 80.0
+      }
+    ],
+    "wrong_to_wrong": [
+      {
+        "actual": "31-33",
+        "baseline": "81",
+        "definitions": "11",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:35",
+        "workers": 169.0
+      },
+      {
+        "actual": "31-33",
+        "baseline": "81",
+        "definitions": "62",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:50",
+        "workers": 36.0
+      },
+      {
+        "actual": "44-45",
+        "baseline": "55",
+        "definitions": "31-33",
+        "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:78",
+        "workers": 80.0
+      }
+    ]
+  },
+  "unknown_new_cost_attempts": 0,
+  "unreserved_budget_usd": "1.455"
+}

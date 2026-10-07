@@ -22,3 +22,5 @@ Entry point for the project's empirical record. [AGENTS.md](../AGENTS.md) says h
 - [budget.md](budget.md): cumulative $5 paid-call budget and experiment allocations.
 
 - EXP-010: live Jev/chat pilot completed on100 identical sparse K&L packets; reference matching and abstention reported separately. $5budget recorded; no model selected or downstream migration.
+
+- EXP-015: Jev definitions comparison did not improve K&L benchmark accuracy (64% vs66%); separate fixed probability-mixture sensitivity improves loss on the exposed sample. Default remains label-only, no mixing adopted.

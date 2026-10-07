@@ -26,3 +26,5 @@ EXP-012 candidate matching summaries are in `reports/classification/exp012_*.jso
 EXP-013 mandatory-probability Jev scores, coverage and budget ledger are in `reports/classification/exp013_*.json`. The chat preflight failed and stopped; the synthetic expected/hard totals under `tables/classification/exp013_synthetic_aggregate/` verify arithmetic only. Current scope is Jev; no calibrated-probability or fresh establishment-validation claim.
 
 EXP-014 offline replay and probability/reference audit are in `reports/classification/exp014_*.json`. Use `exp014_jev_scores_numeric.json` for current rounding diagnostics; the first replay is preserved. No additional paid calls.
+
+EXP-015 paired Jev definitions and fixed-mixture sensitivity are in `reports/classification/exp015_*.json`; candidate predictions in `tables/classification/exp015_jev_definitions/`. Definitions did not improve the benchmark; default remains label-only, and mixtures are diagnostic only.

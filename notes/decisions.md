@@ -134,6 +134,8 @@ For Jev's mandatory probability contract, response acceptance depends on valid t
 
 ## DEC-015 — Bounded definitions comparison and fixed probability sensitivity
 
-**Date:** 2026-10-07. **Status:** proposed. **Related:** EXP-015, DEC-012/013/014.
+**Date:** 2026-10-07. **Status:** working (diagnostics only). **Related:** EXP-015, DEC-012/013/014.
 
 Treat K&L labels as benchmark ground truth (user clarification). Test one fixed Jev taxonomy-definition profile on identical packets, preserving label-only default. No employer-specific error rules, prompt search or empirical industry-share priors. Examine predeclared uniform-mixture probabilities at epsilon0,.01,.05,.10 in separate offline diagnostics; do not select/adopt a mixing strength from exposed benchmark scores or call it calibration. Positive mixing preserves NAICS argmax and trades probability sharpness for finite zero-label loss. Current production behavior is unchanged until an explicit adoption decision.
+
+EXP-015 result: definitions failed to improve NAICS accuracy, Brier or log loss in the paired 100-notice sample; retain the label-only default. All fixed-mixture settings are reported separately. No epsilon selection or production probability change. Next accuracy work should add richer notice evidence.

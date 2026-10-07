@@ -41,4 +41,8 @@ Public pricing refreshed 2026-10-07: GPT-4.1-mini prompt $0.40/million, completi
 
 ## EXP-015 allocation (before execution)
 
-User2026-10-07: continue accuracy/logloss iteration. One fixed Jev definitions profile, same100masked packets, no separate preflight or retries. Allocate$0.500 at$0.005/attempt, max100attempts; existingpermanentreservations$3.045, maximum$3.545, unreservedafterfullrun$1.455. Public dedicated Jev pricing refreshed2026-10-07 and is byte-identical to `data/raw/openrouter/2026-10-07-jev-availability.json` (SHA256556fab0c5da201c07d4eeafd32b48250fb3fa297b69ed0f9e62a7225ca8511ba). Prompt$0.042/million, completion$0; full32000tokencontext$0.001344<$0.005. Dry-run allrequests with10000-bytecap before send. Offline fixed-mixture sensitivity has zero paid allocation and no automatic adoption.
+User 2026-10-07: continue accuracy/log-loss iteration. One fixed Jev definitions profile on the same 100 masked packets, no separate preflight or retry. Allocate $0.500 at $0.005/attempt; existing permanent reservations $3.045, maximum after the run $3.545, leaving $1.455 unreserved. Public pricing refreshed and matched the EXP-013 snapshot (SHA-256 `556fab0c5da201c07d4eeafd32b48250fb3fa297b69ed0f9e62a7225ca8511ba`). Prompt $0.042/million, completion $0; full-context cost $0.001344 below the allowance. Inspect all requests below the 10,000-byte cap before sending. Offline sensitivity has no paid allocation.
+
+## EXP-015 final execution ledger
+
+100 additional paid attempts, all with reported usage: $0.004734996 reported; $0.500 permanently reserved. Cumulative 506 paid attempts, known reported cost $0.079121444 plus the earlier unknown-cost preflight retaining its $0.01 allowance. Cumulative reservations $3.545; $1.455 unreserved from the $5 authorization. No extra preflight, retry or model sweep. Offline sensitivity is excluded. Detailed receipt hashes and costs: `output/reports/classification/exp015_summary.json`.
