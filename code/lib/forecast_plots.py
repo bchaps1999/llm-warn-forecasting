@@ -2,7 +2,8 @@
 
 Python uses the existing matplotlib plotting stack. Inputs: evaluation DataFrame
 and NEW output directory. Outputs: PNG/PDF figures by panel/period, compact
-horizon table and source run marker. No network, paid calls or API keys.
+horizon table and source run marker. Baseline plots include all enabled hat
+level/change controls and sector augmentations. No network, paid calls or API keys.
 """
 import matplotlib.pyplot as plt
 
@@ -21,22 +22,32 @@ def plot_rebuilt(evaluation, folder, run_label, configuration=None):
         for period in ['2008-2017','2022+']:
             part=evaluation[(evaluation.panel==panel)&(evaluation.period==period)&(evaluation.benchmark=='Baseline')]
             if part.empty:continue
-            fig,axes=plt.subplots(1,3,figsize=(14,4.5),sharex=True)
+            full_hat=(configuration or {}).get('with_hat',False)
+            lines=[(m,label,color,'-') for (m,label),color in zip(LABELS.items(),COLORS)]
+            if full_hat:
+                lines += [('CountFactor_'+mode,'Count factor: '+mode.lower(),'#777777',style)
+                          for mode,style in [('Change','-'),('Level','--')]]
+                for mode,style in [('Change','-'),('Level','--')]:
+                    lines += [('CountHat_'+mode,'Count hat: '+mode.lower(),'#111111',style)]
+                    if (configuration or {}).get('hat_sectors'):
+                        lines += [('CountHat_'+mode+'_'+suffix,'Hat '+mode.lower()+' + '+label,color,style)
+                                  for suffix,label,color in [('TNT','T/NT','#56B4E9'),('Four','four groups','#A64B00')]]
+            fig,axes=plt.subplots(1,3,figsize=(16,6) if full_hat else (14,4.5),sharex=True)
             for ax,(outcome,title) in zip(axes,[('ur_ssur','Unemployment: flow method'),('ur_var','Unemployment: direct VAR'),('d_uspriv','Private payroll change')]):
-                for (model,label),color in zip(LABELS.items(),COLORS):
+                for model,label,color,style in lines:
                     x=part[(part.outcome==outcome)&(part.model==model)].sort_values('horizon')
-                    if not x.empty:ax.plot(x.horizon,x.ratio,label=label,color=color,marker='o',markersize=3)
+                    if not x.empty:ax.plot(x.horizon,x.ratio,label=label,color=color,linestyle=style,marker='o',markersize=3)
                 ax.axhline(1,color='gray',linestyle='--',linewidth=1)
                 ax.set_title(title);ax.set_xlabel('Horizon (months; 0 = origin month)');ax.grid(alpha=.2)
             axes[0].set_ylabel('RMSPE / macro baseline (below 1 is better)')
             handles,labels=axes[0].get_legend_handles_labels()
-            fig.legend(handles,labels,loc='lower center',ncol=3,frameon=False)
+            fig.legend(handles,labels,loc='lower center',bbox_to_anchor=(.5,.04),ncol=4 if full_hat else 3,frameon=False,fontsize=9)
             display_period='2009–2017' if period=='2008-2017' and (configuration or {}).get('historical') else period
             fig.suptitle(f'{panel.capitalize()} state panel · {display_period} origins')
             if period=='2008-2017' and not (configuration or {}).get('historical'):
                 fig.text(.5,.89,'Historical ratios affected by explosive early VAR forecasts; not evidence of predictive gains',ha='center',color='#B22222',fontsize=9)
             fig.text(.02,.01,'Conditional pseudo-real-time; current vintages; origin-rebuilt support' if (configuration or {}).get('historical') else 'Conditional pseudo-real-time; current vintages; fixed states',fontsize=8)
-            fig.tight_layout(rect=(0,.17,1,.94))
+            fig.tight_layout(rect=(0,.25 if full_hat else .17,1,.94))
             for extension in ['png','pdf']:fig.savefig(folder/f'{panel}_{period}.{extension}',dpi=180)
             plt.close(fig)
     for period in ['2008-2017','2022+']:
