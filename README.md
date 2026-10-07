@@ -60,6 +60,7 @@ Run from the repository root.
   `.venv/bin/python code/run/make_paper_figures.py --run_label <label>`
 - K&L factor program on the state panel:
   `.venv/bin/python code/run/estimate_warn_factor.py --input data/derived/aggregate/warn_state_month.csv --output-dir output/tables/dfm`
+- Historical WARN reconstruction audit (offline, no paid calls): `.venv/bin/python code/explore/audit_warn_history.py --output output/tables/history/NEW --figure-output output/figures/history/NEW`
 - Tests: `.venv/bin/python -m unittest discover -s code/tests -v`
 
 Classification preparation and evaluation are offline. Only explicit execution of

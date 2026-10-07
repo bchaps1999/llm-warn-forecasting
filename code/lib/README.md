@@ -31,6 +31,7 @@ documented in `project.py`; modules in this folder import each other directly.
 | `warn_composition.py` | library | Matched WARN shares, employment/intensity accounting and fixed geographic sensitivities | explore/analyze_warn_composition.py |
 | `vacancies.py` | library | Frozen FRED retrieval, exact four-group accounting and vacancy level aggregation | explore/plot_sector_vacancies.py |
 | `forecast_pipeline.py` | library | Origin-truncated feature assembly, archived K&L alignment and matched VAR forecasts | run/run_forecasts.py |
+| `warn_history.py` | library | Historical state-month count support and K&L overlap diagnostics | explore/audit_warn_history.py |
 | `forecast_plots.py` | library | Saved rebuilt forecast ratios by panel/period | run/make_paper_figures.py |
 
 `dfm_em.py`, `seasonal.py` and `fcast_eval.py` are ports of the K&L replication

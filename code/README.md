@@ -106,8 +106,11 @@ repository root; commands below are root-relative.
 | `build/build_warn_signals.py` | entry point | Comparable descriptive WARN factors and verified saved-factor redraws | manual |
 | `explore/plot_sector_vacancies.py` | entry point | Selected-state WARN and national sector vacancies; dated FRED snapshots | manual |
 | `explore/verify_forecast_run.py` | entry point | Independent saved-error evaluation and source/cutoff checks | manual |
+| `explore/audit_warn_history.py` | entry point | Audit ragged WARN history against K&L inputs | manual |
 | `lib/vacancies.py` | library | Shared FRED retrieval and conserved four-group WARN/vacancy comparisons | explore/plot_sector_vacancies.py |
 | `tests/lib/test_vacancies.py` | test | Exact four-group conservation and missing retail checks | unittest |
 | `lib/forecast_pipeline.py` | library | Rebuilt vintage inputs, factors, macro transformations and VAR output | run/run_forecasts.py |
+| `lib/warn_history.py` | library | Historical state-month count support and K&L overlap | explore/audit_warn_history.py |
 | `lib/forecast_plots.py` | library | Saved rebuilt forecast ratios by panel/period | run/make_paper_figures.py |
 | `tests/lib/test_forecast_pipeline.py` | test | Origin cutoff, archived K&L timing, missing calendar and model nesting checks | unittest |
+| `tests/lib/test_warn_history.py` | test | Historical date/count/missing masks and overlap arithmetic | unittest |

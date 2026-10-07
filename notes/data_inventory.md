@@ -72,3 +72,7 @@ The frozenwarn-liveexport has202Oklahoma notices, allwithmissingemployees_affect
 ## EXP-024 four-group sources
 
 `data/raw/fred/2026-10-07-four-groups/`:34monthly NSA FRED series with metadata and observations (11JOLTS openings counts,11national CES employment,12state retail CES employment), retrieved2026-10-07. Current vintage; manifest records hashes. Retail current vintage nested within frozen TTU denominator, caveat recorded.
+
+## EXP-026 historical reconstruction source audit
+
+Existing K&L state-month NSA workbook `data/raw/kl_replication/Sections4_5_62_Appdx/data_input/WARNData_NSA_20211230.xlsx`:383monthly rows,37states,1990Jan–2021Nov; actual DFM removes9states leaving28. Original retrieval date unknown; audited2026-10-07 and registered with SHA256. The original full-sample factor workbook is also registered. Warn-live snapshot remains unchanged (88305keys); conditional archive support is not certified completeness. No new network sources or raw modifications.

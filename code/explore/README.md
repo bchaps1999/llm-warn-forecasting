@@ -14,3 +14,4 @@ Diagnostics and descriptive plots. Not part of the adopted forecasting results.
 | `analyze_warn_composition.py` | entry point | Diagnose tradable-share changes, employment mix, source support and large-event sensitivities | manual |
 | `plot_sector_vacancies.py` | entry point | Compare selected-state sector WARN rates with explicitly national JOLTS vacancies | manual |
 | `verify_forecast_run.py` | entry point | Independent saved-error evaluation and source/cutoff checks | manual |
+| `audit_warn_history.py` | entry point | Audit ragged warn-live count support against K&L monthly inputs | manual |
