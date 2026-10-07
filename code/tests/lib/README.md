@@ -8,3 +8,4 @@ Unit tests for the shared libraries in `code/lib/`.
 | `__init__.py` | test | Package marker so unittest discovery finds this folder | unittest |
 | `test_var_model.py` | test | Masked OLS VAR equals statsmodels on contiguous data; exclusion mask and masked rows | `.venv/bin/python -m unittest discover -s code/tests -v` |
 | `test_forecast_tests.py` | test | DM/HLN and Clark–West against hand calculations; sign convention | `.venv/bin/python -m unittest discover -s code/tests -v` |
+| `test_warn_composition.py` | test | Growth invariance, exact decomposition, genuine zeros, masks and fixed-geography guards | unittest |

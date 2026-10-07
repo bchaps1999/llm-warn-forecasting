@@ -1,0 +1,31 @@
+# EXP-021 — Investigate declining tradable WARN composition
+
+**Status:** planned. **Purpose:** exploratory. **Date:** 2026-10-07. **Owner:** primary agent.
+
+## Question and design
+
+Does the declining composition factor correspond to a decline in actual WARN layoff shares? How much of the observed change can be accounted for by sector employment shares versus layoffs relative to sector employment? Does it survive constant geographic weights, classification/date/scope sensitivities, large-notice exclusion and leaving individual states out?
+
+Use only verified EXP-020 frozen classifications, matched monthly rates, CES employment and saved factors. No new API calls or model fitting. Tradable means mining/logging, manufacturing, information and financial activities; it is not synonymous with goods production. Compare the 12-state long panel in 2006–2010 versus 2022–2025, and the 28-state modern panel in 2015–2019 versus 2022–2025. Annual plots include the pandemic separately and label 2026 as partial; endpoint comparisons use complete calendar years. Windows are fixed before seeing these diagnostics. Unequal window lengths are handled through employment person-month exposure, not comparisons of raw totals.
+
+Compute annual probability-weighted worker shares, matched CES employment shares and relative tradable/nontradable layoff rates. All ten sectors use identical observed state-months. Decompose endpoint share changes exactly with a two-block symmetric Shapley accounting identity: changes in ten-sector employment weights versus changes in worker/employment rates. This describes measured data and is not a causal decomposition.
+
+Compare annual counterfactual shares holding baseline sector employment weights fixed, and a separate sensitivity with fixed baseline geographic employment weights applied to observed state-sector rates. A joint fixed geographic/sector mix is supplementary. Do not renormalize away a state with an unestimable rate; label those years unavailable. These adjustments cannot recover notices missing from archives or undo informative missingness. Inspect state and sector contributions, hard labels versus probabilities, notice-date-only versus reference-date timing, inclusion of ambiguous source-state scopes, leave-one-state-out endpoint changes, and removing the five largest eligible notices in each panel-year. Large notices are ranked by source worker counts, not the industry result.
+
+## Planned verification
+
+Check frozen source/table hashes, unique state/month/sector keys, complete ten-sector masks, worker mass reconciliation, finite positive employment exposure, share bounds, tradable/nontradable odds identity, and Shapley reconstruction. Synthetic tests must show proportional economy growth cancels, pure employment reallocation and pure intensity changes decompose correctly, and missing sectors are rejected rather than filled as zero. Reconstruct notice-level eligible worker totals against saved monthly rows. Independently recompute a reported endpoint share/decomposition directly from saved rows using a separate calculation. Inspect plots and retain all results, including absence of a robust decline.
+
+Subagent architecture/review was attempted, but unavailable: the existing agent cannot be found and spawn/resume hit the tool's thread limit. Proceed with bounded primary implementation and a separate arithmetic recomputation; do not describe this attempt as externally reviewed.
+
+## Inputs and execution
+
+Primary folder: `output/tables/signals/exp020_worker_complete/` (verified EXP-020 summary and factors). Large matched monthly/sensitivity rates remain local. Frozen source: `data/raw/warn_live/2026-10-06-bc03ef628e50.csv.gz`; complete predictions: `data/derived/classification/exp019_credit_recovery/predictions.csv`.
+
+Planned command after code commit:
+
+```sh
+MPLCONFIGDIR=/private/tmp/warn-mpl .venv/bin/python code/explore/analyze_warn_composition.py --signals output/tables/signals/exp020_worker_complete --notices data/raw/warn_live/2026-10-06-bc03ef628e50.csv.gz --predictions data/derived/classification/exp019_credit_recovery/predictions.csv --output output/tables/composition/exp021_decline --figure-output output/figures/composition/exp021_decline
+```
+
+Exact code revision, input/output hashes, commands, sample/support counts and findings will follow.

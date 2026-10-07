@@ -35,3 +35,5 @@ EXP-001 and EXP-002 were **backfilled from saved artifacts on 2026-10-02**. Back
 
 | [EXP-019](experiments/EXP-019-production-classification.md) | Scalable full warn-live rich-input classification, cumulative $10 cap | Complete; independently verified | 88305valid;19manualrecoveries;USD5.162accounted |
 | [EXP-020](experiments/EXP-020-warn-live-signals.md) | Reassess states and build comparable aggregate/sector factors and plots | Complete; independently verified | 28/12states;30convergedfits;187tests;descriptiveplots |
+
+| [EXP-021](experiments/EXP-021-tradable-share-decline.md) | Diagnose raw WARN composition, employment structure and coverage behind the declining factor | Planned | Exact accounting decomposition and support/classification sensitivities; no new model calls |

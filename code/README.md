@@ -81,6 +81,9 @@ repository root; commands below are root-relative.
 | `lib/classification_retry.py` | library | Locked manual credit recovery, exact requests and merged prediction lineage | build/classify/recover_credit_declines.py |
 | `build/classify/recover_credit_declines.py` | entry point | Sequential bounded recovery of confirmed credit declines | manual |
 | `tests/classify/test_classification_retry.py` | test | Offline recovery identity, accounting and immutable history | unittest |
+| `lib/warn_composition.py` | library | Matched layoff shares and employment/intensity decomposition | explore/analyze_warn_composition.py |
+| `explore/analyze_warn_composition.py` | entry point | Diagnose tradable-share decline and measurement sensitivities | manual |
+| `tests/lib/test_warn_composition.py` | test | Synthetic composition and missingness identities | unittest |
 
 | File | Kind | Purpose | Called by |
 |---|---|---|---|

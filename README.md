@@ -102,3 +102,5 @@ The complete frozen warn-live source is prepared with the same rich evidence con
 The new directory contains source hashes, state decisions, an exclusion waterfall, rates, factors/loadings, CES vintage diagnostics and a separately specified figure directory with PNG/PDF signal and coverage plots.
 
 To redraw the saved aggregate/sector plots with both modern and historical composition factors, use `build_warn_signals.py --saved-signals output/tables/signals/exp020_worker_complete --figure-output output/figures/signals/NEW_PLOTS`. This verifies the saved factor hash and makes no new estimates or model calls.
+
+`code/explore/analyze_warn_composition.py` diagnoses actual tradable WARN shares against sector employment structure, fixed geographic weights and notice/classifier/date sensitivities from verified saved inputs. It writes new descriptive diagnostics and makes no model calls. EXP-021 records the exploratory design and results.
