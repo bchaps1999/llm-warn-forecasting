@@ -1,0 +1,39 @@
+"""Plot prespecified rebuilt forecast comparisons from saved evaluation rows.
+
+Python uses the existing matplotlib plotting stack. Inputs: evaluation DataFrame
+and NEW output directory. Outputs: PNG/PDF figures by panel/period, compact
+horizon table and source run marker. No network, paid calls or API keys.
+"""
+import matplotlib.pyplot as plt
+
+LABELS={'Aggregate':'Rebuilt aggregate','Aggregate_TNT':'Aggregate + T/NT',
+        'Aggregate_Four':'Aggregate + four groups','KL_ArchivedWARN':'K&L WARN-hat',
+        'KL_ArchivedFactor':'K&L factor'}
+COLORS=['#0072B2','#009E73','#D55E00','#CC79A7','#E69F00']
+
+
+def plot_rebuilt(evaluation, folder, run_label):
+    """Plot ratios on matched origins; do not mix archived and modern coverage."""
+    folder.mkdir(parents=True,exist_ok=False)
+    selection=evaluation[evaluation.horizon.isin([0,3,6,12,24])]
+    selection.to_csv(folder/'comparison_table.csv',index=False)
+    for panel in evaluation.panel.unique():
+        for period in ['2008-2017','2022+']:
+            part=evaluation[(evaluation.panel==panel)&(evaluation.period==period)&(evaluation.benchmark=='Baseline')]
+            if part.empty:continue
+            fig,axes=plt.subplots(1,3,figsize=(14,4.5),sharex=True)
+            for ax,(outcome,title) in zip(axes,[('ur_ssur','Unemployment: flow method'),('ur_var','Unemployment: direct VAR'),('d_uspriv','Private payroll change')]):
+                for (model,label),color in zip(LABELS.items(),COLORS):
+                    x=part[(part.outcome==outcome)&(part.model==model)].sort_values('horizon')
+                    if not x.empty:ax.plot(x.horizon,x.ratio,label=label,color=color,marker='o',markersize=3)
+                ax.axhline(1,color='gray',linestyle='--',linewidth=1)
+                ax.set_title(title);ax.set_xlabel('Horizon (months; 0 = origin month)');ax.grid(alpha=.2)
+            axes[0].set_ylabel('RMSPE / macro baseline (below 1 is better)')
+            handles,labels=axes[0].get_legend_handles_labels()
+            fig.legend(handles,labels,loc='lower center',ncol=3,frameon=False)
+            fig.suptitle(f'{panel.capitalize()} state panel · {period} origins')
+            fig.text(.02,.01,'Conditional pseudo-real-time; current source vintages, fixed states. Sample size varies with horizon. K&L archive unavailable for 2022+.',fontsize=8)
+            fig.tight_layout(rect=(0,.17,1,.94))
+            for extension in ['png','pdf']:fig.savefig(folder/f'{panel}_{period}.{extension}',dpi=180)
+            plt.close(fig)
+    (folder/'SOURCE_RUN.txt').write_text(run_label+'\n')

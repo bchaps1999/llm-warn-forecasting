@@ -281,13 +281,15 @@ def fit_factor(rates, anchor=None, transform=True, *, tolerance=1e-6, max_iterat
                 source_observation_mask=frame.notna())
 
 
-def composition_residuals(shares, aggregate):
+def composition_residuals(shares, aggregate, *, exclude_unidentified=False):
     """OLS state T shares on calendar indicators + aggregate factor, without logs.
 
     Callers supply NaN shares outside observed positive-total months; zero shares
     with positive totals are genuine observations. Only jointly observed share
     and aggregate months enter each state regression. Residuals/masks remain on
-    the full calendar. Coefficients/coverage are JSON-safe in result.attrs.
+    the full calendar. Coefficients/coverage are JSON-safe in result.attrs. With explicit
+    exclude_unidentified=True, an unidentified state remains all-NaN and is
+    recorded; the source universe/worker allocation is never changed.
     """
     frame, calendar = _panel(shares); aggregate_values = _aligned(aggregate, frame)
     observed_values = frame.to_numpy()[np.isfinite(frame.to_numpy())]
@@ -302,7 +304,12 @@ def composition_residuals(shares, aggregate):
         design = np.column_stack([*(calendar[valid] == month for month in months), aggregate_values[valid]])
         rank = np.linalg.matrix_rank(design) if valid.any() else 0
         if valid.sum() <= design.shape[1] or rank != design.shape[1]:
-            raise ValueError(f'Composition regression is unidentified or has no residual degrees of freedom: {state}')
+            if not exclude_unidentified:
+                raise ValueError(f'Composition regression is unidentified or has no residual degrees of freedom: {state}')
+            diagnostics[str(state)] = dict(excluded='unidentified_origin_regression',
+                observed_share_months=int(np.isfinite(values).sum()), fitted_months=int(valid.sum()),
+                rank=int(rank), required_columns=int(design.shape[1]))
+            continue
         coefficients = np.linalg.lstsq(design, values[valid], rcond=None)[0]
         residuals.loc[valid, state] = values[valid] - design @ coefficients
         diagnostics[str(state)] = dict(observed_share_months=int(np.isfinite(values).sum()),

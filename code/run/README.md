@@ -6,7 +6,7 @@ Adopted main analysis. A forecast run writes to `output/tables/forecasts/<run_la
 |---|---|---|---|
 | `run_forecasts.py` | entry point | Rebuilt per-origin masked factors/VAR and archived K&L benchmarks; frozen sources and checkpoints | manual |
 | `evaluate_forecasts.py` | entry point | RMSPE ratios and one-sided Clark–West/DM tests by outcome, period, horizon and nested pair; writes `evaluation.csv` in the run folder | manual |
-| `make_paper_figures.py` | entry point | Paper figures and summary tables in `output/figures/paper/` from one run | manual |
+| `make_paper_figures.py` | entry point | Legacy paper figures or rebuilt panel comparisons in NEW `output/figures/forecasts/<run_label>/` | manual |
 | `estimate_warn_factor.py` | entry point | K&L DFM program on a state-month CSV; `--input` and `--output-dir` required | manual |
 
 Commands:

@@ -56,7 +56,7 @@ Run from the repository root.
   `.venv/bin/python code/run/run_forecasts.py --run_label NAME [--test_mode | --subsample] [--resume]`
   Models compare the macro baseline, rebuilt aggregate, aggregate plus T/NT or four-group composition, and both archived K&L series. K&L comparisons end with the archive; reconstructed inputs and fixed state selection imply conditional pseudo-real-time evaluation.
 - Forecast evaluation (Clark–West/DM tables): `.venv/bin/python code/run/evaluate_forecasts.py --run_label <label>`
-- Paper figures and tables (writes `output/figures/paper/`):
+- Forecast comparison figures and tables (rebuilt runs write NEW `output/figures/forecasts/<run_label>/`; legacy runs use `output/figures/paper/`):
   `.venv/bin/python code/run/make_paper_figures.py --run_label <label>`
 - K&L factor program on the state panel:
   `.venv/bin/python code/run/estimate_warn_factor.py --input data/derived/aggregate/warn_state_month.csv --output-dir output/tables/dfm`

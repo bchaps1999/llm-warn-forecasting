@@ -12,6 +12,7 @@ import pandas as pd
 import numpy as np
 import forecast_pipeline as pipeline
 import forecast_tests
+import warn_factors
 
 
 class VintageTests(unittest.TestCase):
@@ -49,3 +50,14 @@ class VintageTests(unittest.TestCase):
         m=pipeline.model_columns('long');self.assertEqual(len(m['Aggregate_Four']),9)
         self.assertTrue(set(m['Aggregate'])<set(m['Aggregate_Four']))
         self.assertNotIn('Aggregate_Four',pipeline.model_columns('modern'))
+
+    def test_unidentified_origin_state_is_explicitly_masked(self):
+        dates=pd.date_range('2006-01-01',periods=36,freq='MS')
+        aggregate=pd.Series(np.sin(np.arange(36)),index=dates)
+        shares=pd.DataFrame({'valid':.4+.1*aggregate,'missing':np.nan},index=dates)
+        with self.assertRaisesRegex(ValueError,'unidentified'):
+            warn_factors.composition_residuals(shares,aggregate)
+        result=warn_factors.composition_residuals(shares,aggregate,exclude_unidentified=True)
+        self.assertTrue(result['missing'].isna().all())
+        self.assertEqual(result.attrs['diagnostics']['states']['missing']['excluded'],'unidentified_origin_regression')
+        self.assertTrue(result['valid'].notna().all())

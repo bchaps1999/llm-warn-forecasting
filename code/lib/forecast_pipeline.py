@@ -60,7 +60,7 @@ def fit_features(rates,cells,origin,panel,transform='rate'):
     else:raise ValueError('Unknown intensity transform')
     features['Aggregate']=fit['factor'];diagnostics['Aggregate']=fit['diagnostics']
     for name,key in [('Composition','tradable_share'),*[(f'Group_{i}',g) for i,g in enumerate(FOUR) if panel=='long']]:
-        residuals=warn_factors.composition_residuals(inputs[key],features.Aggregate)
+        residuals=warn_factors.composition_residuals(inputs[key],features.Aggregate,exclude_unidentified=True)
         fit=warn_factors.fit_factor(residuals,transform=False)
         features[name]=fit['factor'];diagnostics[name]={**fit['diagnostics'],'partialling':residuals.attrs['diagnostics']}
     return features,diagnostics

@@ -12,6 +12,9 @@ Stars mark a lower RMSPE than the benchmark with one-sided Clark-West p < 0.10
 (evaluate_forecasts.py), computed for each panel's own outcome. Clark-West can
 reject when the model's sample RMSPE is higher, so both conditions are required.
 
+Rebuilt panel runs instead write per-panel/period RMSPE plots and a compact
+comparison table to a NEW output/figures/forecasts/<run_label>/ directory.
+
 Inputs:  output/tables/forecasts/<run_label>/{forecast_errors,metrics,evaluation}.csv,
          data/derived/aggregate/warn_sa_series.csv
 Outputs: output/figures/paper/ (files listed above)
@@ -720,6 +723,13 @@ def main():
     parser.add_argument("--run_label", required=True, help="Folder under output/tables/forecasts/")
     args = parser.parse_args()
     run_dir = project.output("tables", "forecasts", args.run_label)
+
+    errors = pd.read_csv(run_dir / "forecast_errors.csv")
+    if "panel" in errors.columns:
+        from forecast_plots import plot_rebuilt
+        evaluation = pd.read_csv(run_dir / "evaluation.csv")
+        plot_rebuilt(evaluation, project.output("figures", "forecasts", args.run_label), args.run_label)
+        return
 
     # Load data
     df_metrics, df_errors, df_eval = load_data(run_dir)
