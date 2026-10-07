@@ -1,0 +1,63 @@
+{
+  "code_commit": "a9cdda50028438276fe30a8c0f622e8d453e70cf",
+  "requested_origins": 162,
+  "forecast_rows": 19344,
+  "var_fits": 1512,
+  "max_spectral_radius": 0.9985310368072723,
+  "unstable_fits": 0,
+  "factor_failures": 0,
+  "new_forecast_ranges": {
+    "pred_ur": {
+      "min": 2.643108540202625,
+      "max": 15.411500935867169
+    },
+    "pred_ur_var": {
+      "min": 2.881749073841308,
+      "max": 14.32747754907493
+    },
+    "pred_d_uspriv": {
+      "min": -822.7957876572596,
+      "max": 492.1886544817097
+    }
+  },
+  "historical_gain_concentration": [
+    {
+      "outcome": "ur_ssur",
+      "horizon": 6,
+      "gain_2009_2010_fraction": 0.7000566852276369,
+      "ratio_excluding2009_2010": 0.8822093967777823
+    },
+    {
+      "outcome": "ur_var",
+      "horizon": 6,
+      "gain_2009_2010_fraction": 0.8014618229847824,
+      "ratio_excluding2009_2010": 0.8920385368850287
+    },
+    {
+      "outcome": "d_uspriv",
+      "horizon": 6,
+      "gain_2009_2010_fraction": 0.9601049004017211,
+      "ratio_excluding2009_2010": 0.9933455161984553
+    },
+    {
+      "outcome": "ur_ssur",
+      "horizon": 12,
+      "gain_2009_2010_fraction": 0.7693952570252488,
+      "ratio_excluding2009_2010": 0.8025540693512295
+    },
+    {
+      "outcome": "ur_var",
+      "horizon": 12,
+      "gain_2009_2010_fraction": 0.8264471782260615,
+      "ratio_excluding2009_2010": 0.8249724692257642
+    },
+    {
+      "outcome": "d_uspriv",
+      "horizon": 12,
+      "gain_2009_2010_fraction": 0.7635565830102656,
+      "ratio_excluding2009_2010": 0.867912701984584
+    }
+  ],
+  "source_sha256": "3359e3221bff2e6c51148ebd2a7addf7a42f50cc4e6cb39ea25c5c355465a8a1",
+  "limitations": "Post-result descriptive diagnostics, no new fitted models; not a fresh confirmatory evaluation"
+}

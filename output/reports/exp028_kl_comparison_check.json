@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "rows": 156,
+  "checks": [
+    "Direct saved-error hat/KL RMSPE versus product of independently verified hat/aggregate and aggregate/KL ratios",
+    "Identical paired sample counts"
+  ],
+  "max_ratio_discrepancy": 1.1102230246251565e-15,
+  "sources": {
+    "output/tables/forecasts/exp028_full/evaluation.csv": "ad9dea01acc7e227116269749dd401f36039f49cfd6bcce700381c0431277ee7",
+    "output/tables/forecasts/exp028_full/hat_vs_kl.csv": "2ec9dcf210060e2e03f5578dea7168cab252a2d0210981eb7a257ca8188a4bb3"
+  }
+}

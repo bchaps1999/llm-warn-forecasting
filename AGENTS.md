@@ -129,3 +129,5 @@ Forecast rebuild (user,2026-10-07; EXP-025): compare rebuilt aggregate/sector in
 ## Historical extension guidance (user, 2026-10-07)
 
 Prioritize warn-live when extending our own historical series. Exact K&L reconstruction is not required: use K&L as a reference for historical span and comparison, without merging its notice counts or legacy sources automatically. A ragged state panel is acceptable with explicit coverage gaps and matched denominators. Keep descriptive full-sample extensions separate from origin-specific forecasting inputs.
+
+Count-scale hat trial (user,2026-10-07; EXP-028): test a K&L-like backtransformed common component from logged positive state worker counts on the same origin support. Compare factor and hat levels/changes, with fixed informative states within each origin. It is a common-component index, not expected layoffs; no Jensen correction or seasonality restoration. Retain the rate-factor default until an explicit adoption decision; aggregate-versus-count and alternative count predictor comparisons are nonnested.

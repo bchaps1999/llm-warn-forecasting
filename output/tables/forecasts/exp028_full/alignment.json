@@ -1,0 +1,17 @@
+[
+  {
+    "panel": "ragged",
+    "requested": 162,
+    "common": 159,
+    "core_models": [
+      "Baseline",
+      "Aggregate",
+      "Aggregate_TNT",
+      "Aggregate_Four",
+      "CountFactor_Level",
+      "CountFactor_Change",
+      "CountHat_Level",
+      "CountHat_Change"
+    ]
+  }
+]

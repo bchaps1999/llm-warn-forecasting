@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "matched_original_forecasts": 11076,
+  "max_absolute_discrepancy": {
+    "pred_ur": 0.0,
+    "pred_ur_var": 0.0,
+    "pred_d_uspriv": 0.0,
+    "act_ur": 0.0,
+    "act_d_uspriv": 0.0,
+    "error_ur": 0.0,
+    "error_ur_var": 0.0,
+    "error_d_uspriv": 0.0
+  },
+  "original_run": "exp027_full",
+  "new_run": "exp028_full"
+}

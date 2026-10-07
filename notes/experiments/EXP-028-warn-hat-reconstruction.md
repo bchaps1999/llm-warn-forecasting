@@ -1,6 +1,6 @@
 # EXP-028 — Backtransform our common layoff component into WARN-hat
 
-**Status:** planned. **Purpose:** exploratory. **Date:** 2026-10-07. **Owner/reviewer:** primary; independent numerical review requested.
+**Status:** completed. **Purpose:** exploratory. **Date:** 2026-10-07. **Owner/reviewer:** primary; independent numerical review requested.
 
 ## Question and plan
 
@@ -21,3 +21,11 @@ Architect delegation failed at the session agent thread limit. Primary implement
 ## Verification and interpretation
 
 Pending.
+
+Implementation `a9cdda50028438276fe30a8c0f622e8d453e70cf`. Full220tests pass (24.598seconds), including5new reconstruction tests;10hygiene checks pass. Pilot command `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLBACKEND=Agg MPLCONFIGDIR=/private/tmp/warn-mpl .venv/bin/python code/run/run_forecasts.py --run_label exp028_pilot --historical --signals output/tables/signals/exp026_historical_final --fred_snapshot 2026-10-07-exp027 --with-hat --test_mode > output/reports/logs/exp028_pilot.log 2>&1`. All24pilot factor fits converge and new VAR roots<1. Pilot evaluation/verifier commands: `.venv/bin/python code/run/evaluate_forecasts.py --run_label exp028_pilot`; `.venv/bin/python code/explore/verify_forecast_run.py --run_label exp028_pilot --output output/reports/exp028_pilot_verification.json`; passed arithmetic/backtransform/nesting checks.
+
+Full command `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLBACKEND=Agg MPLCONFIGDIR=/private/tmp/warn-mpl .venv/bin/python code/run/run_forecasts.py --run_label exp028_full --historical --signals output/tables/signals/exp026_historical_final --fred_snapshot 2026-10-07-exp027 --with-hat > output/reports/logs/exp028_full.log 2>&1`. Memory free42percent before run. Plan evaluation/plots: `.venv/bin/python code/run/evaluate_forecasts.py --run_label exp028_full`; `MPLBACKEND=Agg MPLCONFIGDIR=/private/tmp/warn-mpl .venv/bin/python code/run/make_paper_figures.py --run_label exp028_full`; independent `.venv/bin/python code/explore/verify_forecast_run.py --run_label exp028_full --output output/reports/exp028_verification.json`. No new retrieval or paid calls; frozen EXP027 sources/hash lineage reused.
+
+Full run complete:162requested/159matched origins,19344forecasts,972converged factors,2301independently recomputed evaluation rows; all1512VAR roots<1 (max0.998531), no factor failures. Original11076forecast/actual/error rows exactly identical to EXP-027. Outputs in `output/tables/forecasts/exp028_full/`, figures `output/figures/forecasts/exp028_full/`; `output/reports/exp028_results.md` gives all principal results and limitations. Independent reports `exp028_verification.json`, `exp028_original_model_check.json`; saved-row year/K&L diagnostics `exp028_diagnostics.json`, `hat_gain_by_year.csv`, `hat_vs_kl.csv`. Plots inspected visually.
+
+At6months historical hat change reduces flow/direct unemployment RMSPE17.0/21.6percent versus original aggregate;10.8/13.3percent versus matching count-factor change. Historical counts differencing and nonlinear hat both matter. Recent six-month hat-change forecasts slightly worsen all3outcomes; level payroll gains weak. Gains concentrate partly in2009–2010 but unemployment improvements persist descriptively outside those origins. Diagnostic year exclusions/K&L direct ratios are post-result descriptive arithmetic, not new fitted confirmatory tests. No specification automatically adopted or period-selected. Default rate pipeline unchanged.
