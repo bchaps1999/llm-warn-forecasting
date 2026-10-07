@@ -119,3 +119,5 @@ Realistic validation inputs (user, 2026-10-07; EXP-016): match original K&L labe
 ### Matched classification benchmark (user, 2026-10-07)
 
 Retain all valid K&L-labeled warn-live matches as a public-reference validation benchmark. Prior employer exposure is a reporting flag rather than a blanket exclusion; dev/test partitions need not restrict an unfitted benchmark trial. Use employer groups when sampling to avoid duplicate employers dominating. Preserve the earlier new-test policy for reproducing its initial diagnostic. Exposure flags and labels never enter classifier evidence.
+
+Budget reconciliation (user-approved, 2026-10-07): completed attempts with confirmed usage costs finalize at those costs; keep full conservative allowance for unknown billing and reserve caps before in-flight sends. Preserve historical allocation records; cumulative finalized costs plus unknown and active reservations must remain within the original $5 authorization.

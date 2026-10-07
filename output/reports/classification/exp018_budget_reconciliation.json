@@ -1,0 +1,80 @@
+{
+  "policy": "Finalize completed receipts at reported usage cost; retain full reservation for unknown billing. Keep historical reservation record immutable. New in-flight attempts reserve conservative caps before send.",
+  "attempts": 794,
+  "known_reported_cost_usd": "0.094079744",
+  "unknown_allowance_usd": "0.01",
+  "accounted_usd": "0.104079744",
+  "available_usd": "4.895920256",
+  "sources": [
+    {
+      "path": "output/tables/classification/exp010_chat_pilot/checkpoint.json",
+      "sha256": "68ebacf8c8461f6ebd7c3da214022197c4f84b5d3e43106506375d75ae781da6",
+      "attempts": 100
+    },
+    {
+      "path": "output/tables/classification/exp010_chat_preflight/checkpoint.json",
+      "sha256": "0bb2883023da6beb905f3d7cca8dd195d40f6dbc68cc2bacf89af3386a81da2e",
+      "attempts": 1
+    },
+    {
+      "path": "output/tables/classification/exp010_chat_preflight_fixed/checkpoint.json",
+      "sha256": "a753fbff99d55535f66e7ca7bce4d02c23218c2bded145f2c688ee5daf4cd068",
+      "attempts": 1
+    },
+    {
+      "path": "output/tables/classification/exp010_jev_pilot/checkpoint.json",
+      "sha256": "49cb31b9309fd38a5ad0b66c06ef8d59c3eb1c4811418d9619d747a16209882b",
+      "attempts": 100
+    },
+    {
+      "path": "output/tables/classification/exp010_jev_preflight/checkpoint.json",
+      "sha256": "87089e1a227614c83676aca8717e0e54ed8a9e234d078cd4528a1de178a01f6e",
+      "attempts": 1
+    },
+    {
+      "path": "output/tables/classification/exp011_chat_pilot/checkpoint.json",
+      "sha256": "c7151766003c20f890fca61ff28ed2e0bc7614afb00795d40fe9d5a6a5ecd601",
+      "attempts": 100
+    },
+    {
+      "path": "output/tables/classification/exp011_chat_preflight/checkpoint.json",
+      "sha256": "cb3a87048fe4e92ac751193ff50d7e5157b2b37e0824c70d7d6de8d2c8153bf8",
+      "attempts": 1
+    },
+    {
+      "path": "output/tables/classification/exp013_chat_preflight/checkpoint.json",
+      "sha256": "22abcc2bf437fabe2e2299a0e71d769744947729e54d8896721d4f2d61a44431",
+      "attempts": 1
+    },
+    {
+      "path": "output/tables/classification/exp013_jev_pilot/checkpoint.json",
+      "sha256": "52c2884ae7417587b0602a11b44198de09366ae398db3d43bc09042e99b1a434",
+      "attempts": 100
+    },
+    {
+      "path": "output/tables/classification/exp013_jev_preflight/checkpoint.json",
+      "sha256": "11ca94c499a9488d5d2b3860cd7fc80b17c125608721bf3a3b13d8fd11364e29",
+      "attempts": 1
+    },
+    {
+      "path": "output/tables/classification/exp015_jev_definitions/checkpoint.json",
+      "sha256": "aa25778dd96e9d3b92a07cb446a162d8ffccc12c686a03008a835d9736406ad5",
+      "attempts": 100
+    },
+    {
+      "path": "output/tables/classification/exp016_jev_rich/checkpoint.json",
+      "sha256": "30be9c92b05e83aa3de531ca816c3ffe1a4f6e596b386892bda6c23f85036e3d",
+      "attempts": 94
+    },
+    {
+      "path": "output/tables/classification/exp016_jev_sparse/checkpoint.json",
+      "sha256": "e652c242611e36a76a420763849d1b9d25749f6990dc07fbc1c9ebb88ae35b95",
+      "attempts": 94
+    },
+    {
+      "path": "output/tables/classification/exp017_jev_rich/checkpoint.json",
+      "sha256": "4f6db08649b2d0586d10a5b87f1ed7097987e55332641c4c57a02429b90c315d",
+      "attempts": 100
+    }
+  ]
+}

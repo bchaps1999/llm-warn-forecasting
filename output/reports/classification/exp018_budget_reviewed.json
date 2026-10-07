@@ -1,0 +1,273 @@
+{
+  "blocking_findings": [],
+  "checks": {
+    "794_deduplicated_attempts": true,
+    "all_primary_live_sources_found": true,
+    "allocation_1_728": true,
+    "allocation_within_remaining_budget": true,
+    "full_context_below_cap:TypeSafe | typesafe/jev-1.13-20260917": true,
+    "no_orphan_receipt_files": true,
+    "output/tables/classification/exp010_chat_pilot/checkpoint.json:checkpoint_receipts_equal": true,
+    "output/tables/classification/exp010_chat_pilot/checkpoint.json:not_replay": true,
+    "output/tables/classification/exp010_chat_pilot/checkpoint.json:primary_source_hash": true,
+    "output/tables/classification/exp010_chat_pilot/checkpoint.json:receipt_file_present": true,
+    "output/tables/classification/exp010_chat_pilot/checkpoint.json:source_count": true,
+    "output/tables/classification/exp010_chat_preflight/checkpoint.json:checkpoint_receipts_equal": true,
+    "output/tables/classification/exp010_chat_preflight/checkpoint.json:not_replay": true,
+    "output/tables/classification/exp010_chat_preflight/checkpoint.json:primary_source_hash": true,
+    "output/tables/classification/exp010_chat_preflight/checkpoint.json:receipt_file_present": true,
+    "output/tables/classification/exp010_chat_preflight/checkpoint.json:source_count": true,
+    "output/tables/classification/exp010_chat_preflight_fixed/checkpoint.json:checkpoint_receipts_equal": true,
+    "output/tables/classification/exp010_chat_preflight_fixed/checkpoint.json:not_replay": true,
+    "output/tables/classification/exp010_chat_preflight_fixed/checkpoint.json:primary_source_hash": true,
+    "output/tables/classification/exp010_chat_preflight_fixed/checkpoint.json:receipt_file_present": true,
+    "output/tables/classification/exp010_chat_preflight_fixed/checkpoint.json:source_count": true,
+    "output/tables/classification/exp010_jev_pilot/checkpoint.json:checkpoint_receipts_equal": true,
+    "output/tables/classification/exp010_jev_pilot/checkpoint.json:not_replay": true,
+    "output/tables/classification/exp010_jev_pilot/checkpoint.json:primary_source_hash": true,
+    "output/tables/classification/exp010_jev_pilot/checkpoint.json:receipt_file_present": true,
+    "output/tables/classification/exp010_jev_pilot/checkpoint.json:source_count": true,
+    "output/tables/classification/exp010_jev_preflight/checkpoint.json:checkpoint_receipts_equal": true,
+    "output/tables/classification/exp010_jev_preflight/checkpoint.json:not_replay": true,
+    "output/tables/classification/exp010_jev_preflight/checkpoint.json:primary_source_hash": true,
+    "output/tables/classification/exp010_jev_preflight/checkpoint.json:receipt_file_present": true,
+    "output/tables/classification/exp010_jev_preflight/checkpoint.json:source_count": true,
+    "output/tables/classification/exp011_chat_pilot/checkpoint.json:checkpoint_receipts_equal": true,
+    "output/tables/classification/exp011_chat_pilot/checkpoint.json:not_replay": true,
+    "output/tables/classification/exp011_chat_pilot/checkpoint.json:primary_source_hash": true,
+    "output/tables/classification/exp011_chat_pilot/checkpoint.json:receipt_file_present": true,
+    "output/tables/classification/exp011_chat_pilot/checkpoint.json:source_count": true,
+    "output/tables/classification/exp011_chat_preflight/checkpoint.json:checkpoint_receipts_equal": true,
+    "output/tables/classification/exp011_chat_preflight/checkpoint.json:not_replay": true,
+    "output/tables/classification/exp011_chat_preflight/checkpoint.json:primary_source_hash": true,
+    "output/tables/classification/exp011_chat_preflight/checkpoint.json:receipt_file_present": true,
+    "output/tables/classification/exp011_chat_preflight/checkpoint.json:source_count": true,
+    "output/tables/classification/exp013_chat_preflight/checkpoint.json:checkpoint_receipts_equal": true,
+    "output/tables/classification/exp013_chat_preflight/checkpoint.json:not_replay": true,
+    "output/tables/classification/exp013_chat_preflight/checkpoint.json:primary_source_hash": true,
+    "output/tables/classification/exp013_chat_preflight/checkpoint.json:receipt_file_present": true,
+    "output/tables/classification/exp013_chat_preflight/checkpoint.json:source_count": true,
+    "output/tables/classification/exp013_jev_pilot/checkpoint.json:checkpoint_receipts_equal": true,
+    "output/tables/classification/exp013_jev_pilot/checkpoint.json:not_replay": true,
+    "output/tables/classification/exp013_jev_pilot/checkpoint.json:primary_source_hash": true,
+    "output/tables/classification/exp013_jev_pilot/checkpoint.json:receipt_file_present": true,
+    "output/tables/classification/exp013_jev_pilot/checkpoint.json:source_count": true,
+    "output/tables/classification/exp013_jev_preflight/checkpoint.json:checkpoint_receipts_equal": true,
+    "output/tables/classification/exp013_jev_preflight/checkpoint.json:not_replay": true,
+    "output/tables/classification/exp013_jev_preflight/checkpoint.json:primary_source_hash": true,
+    "output/tables/classification/exp013_jev_preflight/checkpoint.json:receipt_file_present": true,
+    "output/tables/classification/exp013_jev_preflight/checkpoint.json:source_count": true,
+    "output/tables/classification/exp015_jev_definitions/checkpoint.json:checkpoint_receipts_equal": true,
+    "output/tables/classification/exp015_jev_definitions/checkpoint.json:not_replay": true,
+    "output/tables/classification/exp015_jev_definitions/checkpoint.json:primary_source_hash": true,
+    "output/tables/classification/exp015_jev_definitions/checkpoint.json:receipt_file_present": true,
+    "output/tables/classification/exp015_jev_definitions/checkpoint.json:source_count": true,
+    "output/tables/classification/exp016_jev_rich/checkpoint.json:checkpoint_receipts_equal": true,
+    "output/tables/classification/exp016_jev_rich/checkpoint.json:not_replay": true,
+    "output/tables/classification/exp016_jev_rich/checkpoint.json:primary_source_hash": true,
+    "output/tables/classification/exp016_jev_rich/checkpoint.json:receipt_file_present": true,
+    "output/tables/classification/exp016_jev_rich/checkpoint.json:source_count": true,
+    "output/tables/classification/exp016_jev_sparse/checkpoint.json:checkpoint_receipts_equal": true,
+    "output/tables/classification/exp016_jev_sparse/checkpoint.json:not_replay": true,
+    "output/tables/classification/exp016_jev_sparse/checkpoint.json:primary_source_hash": true,
+    "output/tables/classification/exp016_jev_sparse/checkpoint.json:receipt_file_present": true,
+    "output/tables/classification/exp016_jev_sparse/checkpoint.json:source_count": true,
+    "output/tables/classification/exp017_jev_rich/checkpoint.json:checkpoint_receipts_equal": true,
+    "output/tables/classification/exp017_jev_rich/checkpoint.json:not_replay": true,
+    "output/tables/classification/exp017_jev_rich/checkpoint.json:primary_source_hash": true,
+    "output/tables/classification/exp017_jev_rich/checkpoint.json:receipt_file_present": true,
+    "output/tables/classification/exp017_jev_rich/checkpoint.json:source_count": true,
+    "pricing_snapshot_hash": true,
+    "primary_total:accounted_usd": true,
+    "primary_total:available_usd": true,
+    "primary_total:known_reported_cost_usd": true,
+    "primary_total:unknown_allowance_usd": true,
+    "stable_sources": true,
+    "zero_completion:TypeSafe | typesafe/jev-1.13-20260917": true
+  },
+  "checks_summary": {
+    "failed": 0,
+    "passed": 4050
+  },
+  "excluded_checkpoints": [
+    {
+      "mode": "replay",
+      "path": "output/tables/classification/exp010_jev_replayed/checkpoint.json",
+      "receipts": 100
+    },
+    {
+      "mode": "replay",
+      "path": "output/tables/classification/exp013_synthetic_replay/checkpoint.json",
+      "receipts": 2
+    },
+    {
+      "mode": "replay",
+      "path": "output/tables/classification/exp014_jev_replay/checkpoint.json",
+      "receipts": 100
+    },
+    {
+      "mode": "replay",
+      "path": "output/tables/classification/exp014_jev_replay_numeric/checkpoint.json",
+      "receipts": 100
+    }
+  ],
+  "limits": [
+    "Known amounts are provider-reported usage, not an independently fetched billing invoice.",
+    "Public endpoint refresh is primary-reported; reviewer checked the saved snapshot and its exact hash without making network calls.",
+    "Allocation assumes maximum 1152 attempts at the stated cap, including failures; additional retries require room within that allocation.",
+    "No paid calls, code edits or Git mutations performed."
+  ],
+  "orphan_receipt_files": [],
+  "policy": "User-authorized finalization at reported usage for known receipts; unknown receipts retain full attempt reservation. Historical cap ledger is preserved, not counted as billed usage.",
+  "pricing_bounds": [
+    {
+      "completion_usd_per_token": "0",
+      "context_length": 32000,
+      "endpoint": "TypeSafe | typesafe/jev-1.13-20260917",
+      "full_context_input_cost_usd": "0.001344000",
+      "prompt_usd_per_token": "0.000000042"
+    }
+  ],
+  "reviewed_at_utc": "2026-10-07T05:24:14.603201+00:00",
+  "schema": "exp018-independent-budget-review-v1",
+  "source_sha256": {
+    "data/raw/openrouter/2026-10-07-jev-availability.json": "556fab0c5da201c07d4eeafd32b48250fb3fa297b69ed0f9e62a7225ca8511ba",
+    "output/reports/classification/exp018_budget_reconciliation.json": "52d771f7df9b56d1ba8217a07353e2867e070b24269743414f0082a75f83b200",
+    "output/tables/classification/exp010_chat_pilot/checkpoint.json": "68ebacf8c8461f6ebd7c3da214022197c4f84b5d3e43106506375d75ae781da6",
+    "output/tables/classification/exp010_chat_pilot/receipts.jsonl": "ced9baf8b2fa1fe00a836fa4f053cf596e762e1ddbfad6c4e5bd8c92c7825cfa",
+    "output/tables/classification/exp010_chat_preflight/checkpoint.json": "0bb2883023da6beb905f3d7cca8dd195d40f6dbc68cc2bacf89af3386a81da2e",
+    "output/tables/classification/exp010_chat_preflight/receipts.jsonl": "6623bbb4f27f2e2a31bfdbfde3bc99e1e892f62afa1cce10ec4b26c4fdb1e8a9",
+    "output/tables/classification/exp010_chat_preflight_fixed/checkpoint.json": "a753fbff99d55535f66e7ca7bce4d02c23218c2bded145f2c688ee5daf4cd068",
+    "output/tables/classification/exp010_chat_preflight_fixed/receipts.jsonl": "d79049b772b603cdd3b56a2beb6e6597865640878111013783fc35d5e9f56f11",
+    "output/tables/classification/exp010_jev_pilot/checkpoint.json": "49cb31b9309fd38a5ad0b66c06ef8d59c3eb1c4811418d9619d747a16209882b",
+    "output/tables/classification/exp010_jev_pilot/receipts.jsonl": "d26f64ae51379429e5c96913464670c39fef6249cbfce0a7cc5679d0ddabf260",
+    "output/tables/classification/exp010_jev_preflight/checkpoint.json": "87089e1a227614c83676aca8717e0e54ed8a9e234d078cd4528a1de178a01f6e",
+    "output/tables/classification/exp010_jev_preflight/receipts.jsonl": "66b0342484893da8cd89d54c0a0f061c67ea4d25e326cae697365d3c080847b6",
+    "output/tables/classification/exp010_jev_replayed/checkpoint.json": "037943cfed60e9ade1e2b60d61dc1dc29e41ff6d0c0d8e58a788f22c021e417e",
+    "output/tables/classification/exp011_chat_pilot/checkpoint.json": "c7151766003c20f890fca61ff28ed2e0bc7614afb00795d40fe9d5a6a5ecd601",
+    "output/tables/classification/exp011_chat_pilot/receipts.jsonl": "1fc7f0cc037e309dcffb5f143fd2a7cc2ba0baa6e3272a83e2745b382145f362",
+    "output/tables/classification/exp011_chat_preflight/checkpoint.json": "cb3a87048fe4e92ac751193ff50d7e5157b2b37e0824c70d7d6de8d2c8153bf8",
+    "output/tables/classification/exp011_chat_preflight/receipts.jsonl": "6f891aa4aae103a03a63636233470dcc27e679bf983e4bd144e1353300a7d03d",
+    "output/tables/classification/exp013_chat_preflight/checkpoint.json": "22abcc2bf437fabe2e2299a0e71d769744947729e54d8896721d4f2d61a44431",
+    "output/tables/classification/exp013_chat_preflight/receipts.jsonl": "e41b89fcfaac3aa05d6402d929424e49c5d3370c2492079f665d37324724b6e4",
+    "output/tables/classification/exp013_jev_pilot/checkpoint.json": "52c2884ae7417587b0602a11b44198de09366ae398db3d43bc09042e99b1a434",
+    "output/tables/classification/exp013_jev_pilot/receipts.jsonl": "a63b97024a4feede495e88bb7abb8b89d3d2da6d4c8139c855ac2f8cacbb7d77",
+    "output/tables/classification/exp013_jev_preflight/checkpoint.json": "11ca94c499a9488d5d2b3860cd7fc80b17c125608721bf3a3b13d8fd11364e29",
+    "output/tables/classification/exp013_jev_preflight/receipts.jsonl": "939578000f613ac5261b3b6cbf41b04d65328a27b7d28641a435e9ce8f504931",
+    "output/tables/classification/exp013_synthetic_replay/checkpoint.json": "401cf66a04439e6a516afcfb22bee9e6a2092d4773161c7c5fcf81cb46080f9b",
+    "output/tables/classification/exp014_jev_replay/checkpoint.json": "4adbb8fec91c72c3723aa17322ec571ea3edc70d0ec6db559756695e869203af",
+    "output/tables/classification/exp014_jev_replay_numeric/checkpoint.json": "e4c1e476860529f536dff28c578f1924102cd7dea1cb181cff2eaf86875df4c7",
+    "output/tables/classification/exp015_jev_definitions/checkpoint.json": "aa25778dd96e9d3b92a07cb446a162d8ffccc12c686a03008a835d9736406ad5",
+    "output/tables/classification/exp015_jev_definitions/receipts.jsonl": "0e7357fc158e1147e21d1d878976b97643e0eee9daa1064431acb09353ff74aa",
+    "output/tables/classification/exp016_jev_rich/checkpoint.json": "30be9c92b05e83aa3de531ca816c3ffe1a4f6e596b386892bda6c23f85036e3d",
+    "output/tables/classification/exp016_jev_rich/receipts.jsonl": "c545a34c4d8f962fd074b57d9648eaea8554042556768c56c7723ed99a0700ab",
+    "output/tables/classification/exp016_jev_sparse/checkpoint.json": "e652c242611e36a76a420763849d1b9d25749f6990dc07fbc1c9ebb88ae35b95",
+    "output/tables/classification/exp016_jev_sparse/receipts.jsonl": "0d2c06d493fd963fb39d54139592c90f8086e5b2053e10a36e83b8ee721ed06e",
+    "output/tables/classification/exp017_jev_rich/checkpoint.json": "4f6db08649b2d0586d10a5b87f1ed7097987e55332641c4c57a02429b90c315d",
+    "output/tables/classification/exp017_jev_rich/receipts.jsonl": "7baf33322a35e9aec57a4acc5552cd3cdfc1cb70ed789b9eb4b76de51ec7e06d"
+  },
+  "sources": [
+    {
+      "path": "output/tables/classification/exp010_chat_pilot/checkpoint.json",
+      "receipts": 100,
+      "sha256": "68ebacf8c8461f6ebd7c3da214022197c4f84b5d3e43106506375d75ae781da6"
+    },
+    {
+      "path": "output/tables/classification/exp010_chat_preflight/checkpoint.json",
+      "receipts": 1,
+      "sha256": "0bb2883023da6beb905f3d7cca8dd195d40f6dbc68cc2bacf89af3386a81da2e"
+    },
+    {
+      "path": "output/tables/classification/exp010_chat_preflight_fixed/checkpoint.json",
+      "receipts": 1,
+      "sha256": "a753fbff99d55535f66e7ca7bce4d02c23218c2bded145f2c688ee5daf4cd068"
+    },
+    {
+      "path": "output/tables/classification/exp010_jev_pilot/checkpoint.json",
+      "receipts": 100,
+      "sha256": "49cb31b9309fd38a5ad0b66c06ef8d59c3eb1c4811418d9619d747a16209882b"
+    },
+    {
+      "path": "output/tables/classification/exp010_jev_preflight/checkpoint.json",
+      "receipts": 1,
+      "sha256": "87089e1a227614c83676aca8717e0e54ed8a9e234d078cd4528a1de178a01f6e"
+    },
+    {
+      "path": "output/tables/classification/exp011_chat_pilot/checkpoint.json",
+      "receipts": 100,
+      "sha256": "c7151766003c20f890fca61ff28ed2e0bc7614afb00795d40fe9d5a6a5ecd601"
+    },
+    {
+      "path": "output/tables/classification/exp011_chat_preflight/checkpoint.json",
+      "receipts": 1,
+      "sha256": "cb3a87048fe4e92ac751193ff50d7e5157b2b37e0824c70d7d6de8d2c8153bf8"
+    },
+    {
+      "path": "output/tables/classification/exp013_chat_preflight/checkpoint.json",
+      "receipts": 1,
+      "sha256": "22abcc2bf437fabe2e2299a0e71d769744947729e54d8896721d4f2d61a44431"
+    },
+    {
+      "path": "output/tables/classification/exp013_jev_pilot/checkpoint.json",
+      "receipts": 100,
+      "sha256": "52c2884ae7417587b0602a11b44198de09366ae398db3d43bc09042e99b1a434"
+    },
+    {
+      "path": "output/tables/classification/exp013_jev_preflight/checkpoint.json",
+      "receipts": 1,
+      "sha256": "11ca94c499a9488d5d2b3860cd7fc80b17c125608721bf3a3b13d8fd11364e29"
+    },
+    {
+      "path": "output/tables/classification/exp015_jev_definitions/checkpoint.json",
+      "receipts": 100,
+      "sha256": "aa25778dd96e9d3b92a07cb446a162d8ffccc12c686a03008a835d9736406ad5"
+    },
+    {
+      "path": "output/tables/classification/exp016_jev_rich/checkpoint.json",
+      "receipts": 94,
+      "sha256": "30be9c92b05e83aa3de531ca816c3ffe1a4f6e596b386892bda6c23f85036e3d"
+    },
+    {
+      "path": "output/tables/classification/exp016_jev_sparse/checkpoint.json",
+      "receipts": 94,
+      "sha256": "e652c242611e36a76a420763849d1b9d25749f6990dc07fbc1c9ebb88ae35b95"
+    },
+    {
+      "path": "output/tables/classification/exp017_jev_rich/checkpoint.json",
+      "receipts": 100,
+      "sha256": "4f6db08649b2d0586d10a5b87f1ed7097987e55332641c4c57a02429b90c315d"
+    }
+  ],
+  "status": "pass",
+  "totals": {
+    "accounted_usd": "0.104079744",
+    "available_after_full_allocation_usd": "3.167920256",
+    "available_before_exp018_usd": "4.895920256",
+    "deduplicated_attempts": 794,
+    "duplicate_receipts_removed": 0,
+    "exp018_allocation_usd": "1.7280",
+    "exp018_cap_per_attempt_usd": "0.0015",
+    "exp018_max_attempts": 1152,
+    "historical_attempt_caps_usd": "4.985",
+    "known_reported_cost_usd": "0.094079744",
+    "live_runs": 14,
+    "project_cap_usd": "5",
+    "unknown_allowance_usd": "0.01",
+    "unknown_attempts": 1
+  },
+  "unknown_receipts": [
+    {
+      "allowance_usd": "0.01",
+      "attempt": 1,
+      "checkpoint": "output/tables/classification/exp010_chat_preflight/checkpoint.json",
+      "id": "saved:d448e283235e766038d683c9d05222c99b7a69d7218cdf9840a20662557a2898:1",
+      "run_fingerprint": "62f66f0c9109b341370a06c0cabb058b96948df88984139af7d066123df5c1bc",
+      "status": "failure"
+    }
+  ],
+  "verifier": {
+    "method": "Independent standard-library recursive checkpoint discovery under output/ and data/, execute-mode filtering, receipt-file/checkpoint reconciliation, dedupe by fingerprint/id/attempt, Decimal cost sums, orphan detection, pricing snapshot bound and immutable input hashes.",
+    "sha256": "3a3c7070752939bede605b9c5b199ed3781e55b355d8b8d66378b701c728d8b4",
+    "source": "import pathlib,json,hashlib,decimal,collections,datetime\nP=pathlib.Path;root=P.cwd();D=decimal.Decimal;hashes={};checks={};unique={};sources=[];excluded=[];unknown=[];duplicates=0\ndef sha(p):\n h=hashlib.sha256(p.read_bytes()).hexdigest();hashes[str(p.relative_to(root))]=h;return h\ndef js(p):sha(p);return json.loads(p.read_text())\ndef ck(k,v):checks[k]=bool(v)\nprimary=js(root/'output/reports/classification/exp018_budget_reconciliation.json')\nlisted={s['path']:s for s in primary['sources']}\npaths=sorted(set(p for base in [root/'output',root/'data'] for p in base.rglob('checkpoint.json')))\nfor p in paths:\n c=js(p);mode=c.get('config',{}).get('mode');rel=str(p.relative_to(root))\n if mode!='execute':\n  excluded.append(dict(path=rel,mode=mode,receipts=len(c.get('receipts',[]))));continue\n ck(rel+':not_replay',not c['config'].get('replay_sha256'))\n ck(rel+':primary_source_hash',rel in listed and listed[rel]['sha256']==hashes[rel])\n receipts=c.get('receipts',[]);rp=p.parent/'receipts.jsonl'\n ck(rel+':receipt_file_present',rp.is_file())\n if rp.is_file():\n  sha(rp);lines=[json.loads(l) for l in rp.read_text().splitlines()];ck(rel+':checkpoint_receipts_equal',lines==receipts)\n ck(rel+':source_count',rel in listed and listed[rel]['attempts']==len(receipts))\n for r in receipts:\n  key=(r.get('run_fingerprint',c['run_fingerprint']),r['id'],r['attempt'])\n  ck(rel+':fingerprint:'+r['id'],key[0]==c['run_fingerprint'])\n  if key in unique:\n   duplicates+=1;ck('duplicate_consistency:'+str(key),unique[key]['receipt']==r);continue\n  reserve=D(str(r['reserved_usd']));cost=r.get('reported_cost_usd')\n  ck('finite_reservation:'+str(key),reserve.is_finite() and reserve>=0)\n  if cost is not None:\n   value=D(str(cost));ck('finite_cost:'+str(key),value.is_finite() and value>=0)\n   usage=r.get('usage') or {}\n   ck('usage_cost:'+str(key),usage.get('cost') is not None and value==D(str(usage['cost'])))\n   response=(r.get('response') or {}).get('response')\n   if isinstance(response,str):\n    try:response=json.loads(response)\n    except ValueError:response=None\n   if isinstance(response,dict) and (response.get('usage') or {}).get('cost') is not None:ck('raw_response_cost:'+str(key),D(str(response['usage']['cost']))==value)\n  else:unknown.append(dict(checkpoint=rel,run_fingerprint=key[0],id=key[1],attempt=key[2],status=r['status'],allowance_usd=str(reserve)))\n  unique[key]=dict(receipt=r,source=rel)\n sources.append(dict(path=rel,sha256=hashes[rel],receipts=len(receipts)))\n# Detect receipts that lack a matching checkpoint (would be omitted by checkpoint-only scan).\norphans=[str(p.relative_to(root)) for base in [root/'output',root/'data'] for p in base.rglob('receipts.jsonl') if not (p.parent/'checkpoint.json').exists()]\nck('no_orphan_receipt_files',not orphans)\nck('all_primary_live_sources_found',{s['path'] for s in sources}==set(listed))\nknown=sum((D(str(x['receipt']['reported_cost_usd'])) for x in unique.values() if x['receipt'].get('reported_cost_usd') is not None),D(0))\nallowance=sum((D(str(x['receipt']['reserved_usd'])) for x in unique.values() if x['receipt'].get('reported_cost_usd') is None),D(0))\nhistorical_caps=sum((D(str(x['receipt']['reserved_usd'])) for x in unique.values()),D(0))\naccounted=known+allowance;available=D('5')-accounted\nfor k,v in [('known_reported_cost_usd',known),('unknown_allowance_usd',allowance),('accounted_usd',accounted),('available_usd',available)]:ck('primary_total:'+k,D(primary[k])==v)\nck('794_deduplicated_attempts',len(unique)==primary['attempts']==794)\npricepath=root/'data/raw/openrouter/2026-10-07-jev-availability.json';pricing=js(pricepath)\nck('pricing_snapshot_hash',hashes[str(pricepath.relative_to(root))]=='556fab0c5da201c07d4eeafd32b48250fb3fa297b69ed0f9e62a7225ca8511ba')\nbounds=[]\nfor endpoint in pricing['data']['endpoints']:\n price=endpoint['pricing'];bound=D(endpoint['context_length'])*D(price['prompt'])\n ck('zero_completion:'+endpoint['name'],D(price['completion'])==0)\n ck('full_context_below_cap:'+endpoint['name'],bound<D('.0015'))\n bounds.append(dict(endpoint=endpoint['name'],context_length=endpoint['context_length'],prompt_usd_per_token=price['prompt'],completion_usd_per_token=price['completion'],full_context_input_cost_usd=str(bound)))\nallocation=D(1152)*D('.0015');ck('allocation_1_728',allocation==D('1.728'));ck('allocation_within_remaining_budget',allocation<=available)\nck('stable_sources',all(hashlib.sha256((root/p).read_bytes()).hexdigest()==h for p,h in hashes.items()))\nfail=[k for k,v in checks.items() if not v]\nreport=dict(schema='exp018-independent-budget-review-v1',status='pass' if not fail else 'fail',blocking_findings=fail,reviewed_at_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),policy='User-authorized finalization at reported usage for known receipts; unknown receipts retain full attempt reservation. Historical cap ledger is preserved, not counted as billed usage.',totals=dict(live_runs=len(sources),deduplicated_attempts=len(unique),duplicate_receipts_removed=duplicates,known_reported_cost_usd=str(known),unknown_attempts=len(unknown),unknown_allowance_usd=str(allowance),accounted_usd=str(accounted),project_cap_usd='5',available_before_exp018_usd=str(available),historical_attempt_caps_usd=str(historical_caps),exp018_max_attempts=1152,exp018_cap_per_attempt_usd='0.0015',exp018_allocation_usd=str(allocation),available_after_full_allocation_usd=str(available-allocation)),unknown_receipts=unknown,excluded_checkpoints=excluded,orphan_receipt_files=orphans,pricing_bounds=bounds,sources=sources,source_sha256=hashes,checks_summary=dict(passed=sum(checks.values()),failed=len(fail)),checks={k:v for k,v in checks.items() if not any(t in k for t in ['fingerprint:','finite_reservation:','finite_cost:','usage_cost:','raw_response_cost:'])},verifier=dict(source=VERIFIER_SOURCE,sha256=hashlib.sha256(VERIFIER_SOURCE.encode()).hexdigest(),method='Independent standard-library recursive checkpoint discovery under output/ and data/, execute-mode filtering, receipt-file/checkpoint reconciliation, dedupe by fingerprint/id/attempt, Decimal cost sums, orphan detection, pricing snapshot bound and immutable input hashes.'),limits=['Known amounts are provider-reported usage, not an independently fetched billing invoice.','Public endpoint refresh is primary-reported; reviewer checked the saved snapshot and its exact hash without making network calls.','Allocation assumes maximum 1152 attempts at the stated cap, including failures; additional retries require room within that allocation.','No paid calls, code edits or Git mutations performed.'])\nout=root/'output/reports/classification/exp018_budget_reviewed.json'\nwith out.open('x') as f:json.dump(report,f,indent=2,sort_keys=True);f.write('\\n')\nprint(json.dumps({'status':report['status'],'findings':fail,'totals':report['totals'],'excluded_replay_attempts':sum(x['receipts'] for x in excluded),'unknown':unknown,'report':str(out)},indent=2))\n"
+  }
+}
