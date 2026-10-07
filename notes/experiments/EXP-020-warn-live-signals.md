@@ -89,3 +89,5 @@ Historical composition redraw completed at 23d244fc00c3c9500f389900c38132bf722ba
 ## Historical tradable/nontradable reminder redraw (2026-10-07)
 
 User requests historical T/NT intensity display. Add standalone figure to existing saved-factor plotting path, no transformation/refitting. Planned hash/duplicate check built into --saved-signals, visually inspect dates/colors/model-scale labels. Command: `MPLCONFIGDIR=/private/tmp/warn-mpl .venv/bin/python code/build/build_warn_signals.py --saved-signals output/tables/signals/exp020_worker_complete --figure-output output/figures/signals/exp020_historical_tradability`. Save new plotting code first; preserve all frozen factors.
+
+Reminder redraw completed at3e8fa53, exit0. Source factor hash unchanged; all new figure hashes match plot_provenance.json; no reestimation. Standalone historical_tradability inspected, January2006–August2026, own model scales labelled. Hygiene10tests passed. Saved PNG/PDF plus provenance.
