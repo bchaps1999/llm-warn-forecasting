@@ -28,16 +28,21 @@ def digest(path):
 
 
 def select_states(notices, limits, start_year, end_year):
-    """Select before classification outcomes, by annual reporting-date support."""
+    """Select by annual date support and usable source worker-field availability."""
     frame = notices.copy()
     frame['year'] = pd.to_datetime(frame.notification_reference_date, errors='coerce').dt.year
     records = []
     for state, group in frame.groupby('state'):
         observed = set(group.year.dropna().astype(int))
         missing = sorted(set(range(start_year,end_year+1)) - observed)
-        selected = not missing
+        workers=pd.to_numeric(group.employees_affected,errors='coerce')
+        usable=(group.year.between(start_year,end_year)&np.isfinite(workers)&workers.ge(0))
+        usable_count=int(usable.sum())
+        selected = not missing and usable_count > 0
+        reason='absent_reference_years' if missing else 'no_usable_dated_worker_counts' if not usable_count else ''
         records.append(dict(state=state, start_year=start_year, selected=selected,
             kl_original=state in KL_STATE_ABBREVS, absent_reference_years=json.dumps(missing),
+            usable_dated_worker_records=usable_count, selection_exclusion=reason,
             rows=len(group), reference_dates=int(group.year.notna().sum()),
             known_workers=int(pd.to_numeric(group.employees_affected,errors='coerce').notna().sum()),
             coverage_status='working archive availability; statewide completeness unknown',

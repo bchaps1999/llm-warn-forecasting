@@ -1,6 +1,6 @@
 # EXP-019 — Full warn-live rich-input classification
 
-**Status:** resumed after provider funding; classification in progress. **Purpose:** exploratory production build. **Date:** 2026-10-07.
+**Status:** complete; independently verified. **Purpose:** exploratory production build. **Date:** 2026-10-07.
 
 ## Question and design
 
@@ -73,3 +73,9 @@ Recovery review added fixed persistent .production_budget.credit_recovery.jsonre
 Fundedcontinuation encounteredoneadditionalHTTP502HTMLBadGateway response for ebaf7be9a46d26b0381a3f12b175706ceecd4e6c, withunknownusage/fullUSD0.0015capretained. Extend boundedmanualrecovery onlytoexplicitreviewedgatewayID via --gateway-failure-id; allothertransportfailuresrejected. Expectedfailures19, extrareservationUSD0.0285. Originalreceipt/rawerror/capremainimmutable; maybe-billedrequestcapisnotrefunded. Revised plannedcommand replaces --expected-failures18 with19 andadds --gateway-failure-id ebaf7be9a46d26b0381a3f12b175706ceecd4e6c. Singlecontrolledidenticalrequest, noautomaticretry; test unreviewed502rejected/explicitreviewed502allowed.
 
 Fundedproductionfinished exit0 at a0bf64ff7626591dac3a08f98efd08ede4634fb4 (unchanged frozen request/journalimplementation).87153newattempts:87134completed,19failed;1152exactreuses gives88286valid/88305. No pending/inflight jobs. LocalaccountedUSD4.988959014; cumulativeUSD5.161105260, including19unknowncapsUSD0.0285. PrimarySQLreconciliation matchedsavedsummary; addingmanual19caps givesworstcaseUSD5.189605260<USD10. Frozencheckpointreport output/reports/classification/exp019_funded_production_complete.json records summary/predictionhashes. Systemmemoryfree46%afterexit. Reviewerclearedexplicit502exception andfinalrecoverychecks; actualrecoveryfollowsnextmilestonecommit.
+
+## Complete manual recovery and full-source export
+
+At752d4b0d2e4e83a2e09a2a7a3e39a77e76ef0df8 executed revisedexactcommand (--expected-failures19; --gateway-failure-id ebaf7be9a46d26b0381a3f12b175706ceecd4e6c), logoutput/reports/logs/exp019_manual_recovery.log. Exit0:19/19single recoveryattempts completed; identicalrequests, pinnedservedmodel, rawreparse/usage/cost/fingerprint/IDchecks passbeforeeachnextsend. Original19failures/rawreceipts/capsleftunchanged. NewcostUSD0.001062306;88305uniquecompleted predictions atdata/derived/classification/exp019_credit_recovery/predictions.csv, SHA0084700aefe364522b5e21b14e6af2cd20a715ef749e9a5187ba50de723aee00. LineageSHA3f34223fceb68648564208f25b31332182ea4b779fd7e40bfaa6a784979c845b. Separatefixedrecoveryregistrationpreventsduplicateexecution. CumulativeUSD5.162167566 (known5.123667566+unknownallowances0.0385), remainingUSD4.837832434. Newpaidattempts87072including19manualrecoveries; cumulative89018including1946priorattempts.1152exactbenchmarkreuseszerocharge. Finalreportoutput/reports/classification/exp019_complete_classification.json; independentfinalreceipt/mergeverificationfollows.
+
+Independent final review passed: 88,305 unique source IDs, all completed; 88,286 original predictions preserved field-for-field; 19 recovered results verified against identical requests, pinned model, reparsed probabilities and receipt lineage. Costs recomputed independently: known USD5.123667566 + retained unknown caps USD0.0385 = USD5.162167566, leaving USD4.837832434. Prediction hash matches above. Saved review: output/reports/classification/exp019_independent_review.json.

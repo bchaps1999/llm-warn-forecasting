@@ -120,3 +120,9 @@ Finalcredit-guard suite173tests passed(log exp019_020_credit_guard_final_tests.l
 ## EXP-019 funded resume and manual recovery infrastructure
 
 Freecreditpreflight verified positiveUSD9.98859241 at2026-10-07T14:39:10UTC; auditedhaltclearance atcd5fbb47b644ab32ed992f1cecb9d21bef70948c preservedalljobs/caps. Originalcampaign resumed; fullsourceclassification notyetcomplete. Manualrecovery tests12pass/hygiene10pass (exp019_retry_tests.log,exp019_retry_hygiene.log); fullsuite184pass beforetheexplicitgatewayextension, then targetedgatewaytestadded. Recomputedrequest/fingerprint/rawpredictioncostchecks, persistentonce-onlyrecoveryregistration, andimmutableparent tested. Reviewer clearedcredit-onlyversion and the explicitreviewed502exception afterindependentlychecking actualsavederror/cap. No actualmanualrecoverycallsyet.
+
+## EXP-019 completion and EXP-020 source support correction
+
+Production+manualrecovery yielded88305completeduniqueIDs; primaryjournalcostreconciliation matchesUSD5.162167566inclusiveknown+oldunknowncaps; finalindependentreviewpending. Firstempiricalextract752d4b0 yielded28convergedintensityfits,2compositionfailures, savedimmutableexp020_warn_live. Source/architecturediagnosis:202/202OKworkersblank; requireatleastonedatedfinite nonnegativeworkerrecordinthe selectionwindow. Sevenwarn_signalstests pass (includingtwo newavailabilitytests), hygiene10pass; code-derivedstatecomparisonchecksOKonlynewexclusion(28/12states). No compositionfallback; correctedempiricalrerunawaitscodecommit.
+
+Independent final classification review passed full 88,305-ID coverage, all completed statuses, 88,286 unchanged original predictions, 19 identical-request/pinned-model/raw-reparsed recovery lineages, and cumulative USD5.162167566 accounting. Source-worker state-eligibility correction was also reviewed and cleared before the 28/12-state rerun. Original failed factor outputs remain intact; corrected numerical results are not yet verified.

@@ -86,3 +86,9 @@ Cumulative ceiling USD10; prior accounted USD0.172146246. One project-wide regis
 ## Funding restored and bounded manual recovery
 
 User added USD10provideraccountcredits; this is funding, not additional projectauthorization. Free balance check USD9.98859241 followed audited clearance; original campaign resumes pending rows. After completion, reserve additional18×USD0.0015=USD0.027for confirmed creditdeclines, keeping originalunknown USD0.027. Sequential manual recovery holds globalprojectlock, checks cumulativeaccounting+reservation≤USD10, stops onfirstfailed/modelmismatched reply, and produces new immutable lineage. Final costs follow receipt review.
+
+## EXP-019 complete campaign including manual recovery
+
+Mainproduction87153attempts:87134known-costvalid/19unknownfailures;1152priorresultsreusedatnonewcharge. MainknownUSD4.960459014 +retained19capsUSD0.0285=localUSD4.988959014. Manual19recoveryattempts allvalid/knowncostUSD0.001062306; oldcapsretained. AddpriorknownUSD0.162146246 andunknownUSD0.01: cumulativeknownUSD5.123667566 +unknownUSD0.0385=accountedUSD5.162167566;USD4.837832434remainingofUSD10.89018cumulativepaidattempts (1946prior+87153production+19manual). ProviderUSD10topupisaccountfundingonly. No furtherpaidcallsplannedforfactorplots. Immutablefinalreportoutput/reports/classification/exp019_complete_classification.json; independentreceiptverificationpending.
+
+Independent final receipt review passed all campaign/recovery counts, costs, retained caps and remaining allowance. Evidence: output/reports/classification/exp019_independent_review.json. No further model calls are needed for these plots.

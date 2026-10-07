@@ -1,0 +1,21 @@
+{
+  "summary": {
+    "lineage_sha256": "3f34223fceb68648564208f25b31332182ea4b779fd7e40bfaa6a784979c845b",
+    "new_accounted_usd": "0.001062306",
+    "predictions_sha256": "0084700aefe364522b5e21b14e6af2cd20a715ef749e9a5187ba50de723aee00",
+    "project_accounted_nanos": 5162167566,
+    "project_cap_nanos": 10000000000,
+    "recovered": 19,
+    "rows": 88305
+  },
+  "recovery_code_commit": "752d4b0d2e4e83a2e09a2a7a3e39a77e76ef0df8",
+  "original_failure_caps_retained_usd": "0.0285",
+  "prior_unknown_retained_usd": "0.01",
+  "cumulative_known_usd": "5.123667566",
+  "cumulative_unknown_usd": "0.0385",
+  "cumulative_accounted_usd": "5.162167566",
+  "remaining_usd": "4.837832434",
+  "new_paid_attempts": 87072,
+  "cumulative_paid_attempts": 89018,
+  "verified_reused": 1152
+}

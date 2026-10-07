@@ -1,0 +1,24 @@
+{
+  "reviewer": "independent read-only agent",
+  "rows": 88305,
+  "unique_ids": 88305,
+  "completed": 88305,
+  "original_predictions_preserved": 88286,
+  "recovered": 19,
+  "main_known_usd": "4.960459014",
+  "original_failure_caps_retained_usd": "0.0285",
+  "recovery_known_usd": "0.001062306",
+  "cumulative_known_usd": "5.123667566",
+  "cumulative_unknown_caps_usd": "0.0385",
+  "cumulative_accounted_usd": "5.162167566",
+  "remaining_usd": "4.837832434",
+  "predictions_sha256": "0084700aefe364522b5e21b14e6af2cd20a715ef749e9a5187ba50de723aee00",
+  "checks": [
+    "unique source IDs and all statuses completed",
+    "88286 original predictions preserved field-for-field",
+    "19 identical requests and pinned served model",
+    "raw results independently reparsed with receipt lineage",
+    "known costs and retained caps independently recomputed"
+  ],
+  "outcome": "pass"
+}

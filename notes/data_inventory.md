@@ -60,3 +60,7 @@ EXP019/020 frozen warn-live coverage context in data/raw/warn_live/2026-10-07-co
 EXP020existingCES freeze data/raw/ces/2026-10-07-existing-history.csv,SHAd82f68eb44c9048246502aa1e3d4edc543de41c4eb0000dbef9ce6fd6b4365ad,168144rows,2000-Jan..2025-Aug; original retrievaldate unresolved. Newrecent BLSsnapshot planned; oldcleanfile untouched.
 
 EXP020 BLSrefresh: data/raw/ces/2026-10-07-refresh.csv,7540monthlyrows/29states/13series perstate,2025Jan–2026Aug; SHA d32cdd3a4330e492f501d9fbea7f8c7b1a50b1053191532b502bfb8bdd852c06. All377requestedseriesreturned;19publicAPIrequests. Rawresponses/manifest in data/raw/ces/2026-10-07-responses. HistoricalCES before2025 plusrefreshed2025+ is an explicit vintage splice; no chain adjustment.580refreshedstate-months have ten-component sum matching TotalPrivate to3.64e-12thousand; overlapping historical revisions reach83.4thousand in a series-month. Do notdescribe fullsampleinputs as original-vintage pseudo-real-time.
+
+## Worker-field support correction (2026-10-07; EXP-020)
+
+The frozenwarn-liveexport has202Oklahoma notices, allwithmissingemployees_affected. Annualreference-datepresence alone thereforedoesnotestablishworker-basedsignalavailability. Worker-basedpanels now requireatleastoneselection-window reference-dated finite nonnegativeworkerrecord; zerocountsqualify. OKexcludedfrom28modern/12long panels. Sourceunchanged; allnotices/classifications retainedandexclusionaccountingpreserved. SeeDEC021 andthefirstpreservedcompositionfailureinEXP020.

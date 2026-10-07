@@ -77,4 +77,22 @@ class SignalTests(unittest.TestCase):
         decisions=w.select_states(pd.concat([d,other]),dict(assertions=[]),2024,2025)
         self.assertFalse(decisions.selected.any())
 
+    def test_state_requires_dated_worker_fields_but_zero_is_valid(self):
+        d,_=self.data();d['employees_affected']=np.nan
+        zero=d.copy();zero['state']='AK';zero['employees_affected']=0
+        outside=d.copy();outside['state']='OK';outside['employees_affected']=1
+        outside['notification_reference_date']='2023-01-01'
+        decisions=w.select_states(pd.concat([d,zero,outside]),dict(assertions=[]),2024,2024).set_index('state')
+        self.assertTrue(decisions.loc['AK','selected'])
+        self.assertFalse(decisions.loc['AL','selected'])
+        self.assertEqual(decisions.loc['AL','selection_exclusion'],'no_usable_dated_worker_counts')
+        self.assertEqual(decisions.loc['AK','usable_dated_worker_records'],1)
+        self.assertEqual(decisions.loc['OK','usable_dated_worker_records'],0)
+
+    def test_invalid_worker_values_do_not_establish_source_support(self):
+        d,_=self.data()
+        for value in (-1,float('inf'),'invalid'):
+            d['employees_affected']=value
+            self.assertFalse(w.select_states(d,dict(assertions=[]),2024,2024).selected.any())
+
 if __name__=='__main__': unittest.main()
