@@ -1,7 +1,8 @@
 """Plot sector WARN rates for selected states against national JOLTS vacancies.
 
 Python extends the existing WARN/CES pipeline. Inputs: verified EXP-020 monthly
-rates and dated FRED JOLTS metadata/observations. Outputs: monthly plot rows,
+rates and dated FRED JOLTS metadata/observations; --four-groups also reads frozen
+notice probabilities and retail/national CES employment for exact grouping. Outputs: monthly plot rows,
 support/standardization audit, PNG/PDF comparisons and source hashes. Optional
 --fetch accesses FRED over the network using FRED_API_KEY from .env; no paid
 calls. Current-vintage descriptive comparison, not a same-state vacancy measure.
@@ -18,8 +19,7 @@ import os
 import subprocess
 import numpy as np
 import pandas as pd
-import requests
-from dotenv import load_dotenv
+import vacancies
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -44,32 +44,67 @@ def digest(path):
 
 
 def fetch(snapshot):
-    if snapshot.exists():raise FileExistsError('Use a new immutable snapshot directory')
-    load_dotenv(project.path('.env'))
-    key=os.environ.get('FRED_API_KEY')
-    if not key:raise ValueError('FRED_API_KEY is required for fetch')
-    snapshot.mkdir(parents=True)
-    for sector,series in SERIES.items():
-        for endpoint in ('series','series/observations'):
-            response=requests.get('https://api.stlouisfed.org/fred/'+endpoint,
-                params=dict(series_id=series,api_key=key,file_type='json'),timeout=60)
-            if response.status_code!=200:raise RuntimeError(f'FRED failed: {series}, {endpoint}, HTTP {response.status_code}')
-            payload=response.json()
-            name=series+('_metadata.json' if endpoint=='series' else '_observations.json')
-            (snapshot/name).write_text(json.dumps(payload,indent=2)+'\n')
-    (snapshot/'retrieved_at.txt').write_text(datetime.datetime.now(datetime.timezone.utc).isoformat()+'\n')
+    vacancies.fetch_series(snapshot,list(SERIES.values()))
+
+
+def plot_four_groups(folder,snapshot,output,figures,summary):
+    data,cells,standard,mapping,audit,extra=vacancies.four_group_data(folder,snapshot,summary)
+    output.mkdir(parents=True);figures.mkdir(parents=True)
+    data.to_csv(output/'monthly_comparisons.csv',index=False);cells.to_csv(output/'state_group_cells.csv',index=False)
+    standard.to_csv(output/'standardization.csv',index=False);mapping.to_csv(output/'national_components.csv',index=False)
+    plt.rcParams.update({'axes.spines.top':False,'axes.spines.right':False,'font.size':11})
+    fig,axs=plt.subplots(2,2,figsize=(14,8),sharex=True,sharey=True,layout='constrained')
+    for ax,group in zip(axs.flat,vacancies.GROUPS):
+        x=data[data.group==group]
+        ax.plot(x.date,x.warn_12m_z,color='#0072B2',label='WARN: 12-state panel')
+        ax.plot(x.date,x.vacancy_12m_z,color='#D55E00',ls='--',label='Vacancies: national JOLTS')
+        ax.set_title(group,loc='left');ax.axhline(0,color='gray',lw=.6);ax.grid(alpha=.15)
+        ax.axvspan(pd.Timestamp('2020-03-01'),pd.Timestamp('2021-01-01'),color='gray',alpha=.08)
+    axs[0,0].legend(frameon=False,fontsize=10)
+    fig.suptitle('Four industry groups: historical WARN and NATIONAL vacancies',fontsize=16)
+    fig.supylabel('Standard deviations over common overlap')
+    fig.supxlabel('12-month trailing averages; no log transformation. Geographic mismatch: state WARN vs national vacancies.')
+    for ext in ('png','pdf'):fig.savefig(figures/f'four_group_overlays.{ext}',dpi=160)
+    plt.close(fig)
+    fig,axs=plt.subplots(4,2,figsize=(14,12),sharex=True,layout='constrained')
+    for i,group in enumerate(vacancies.GROUPS):
+        x=data[data.group==group]
+        for ax,raw,smooth,color in [(axs[i,0],'warn_rate_per_10000','warn_12m','#0072B2'),(axs[i,1],'national_vacancy_rate_percent','vacancy_12m','#D55E00')]:
+            ax.plot(x.date,x[raw],color=color,alpha=.2)
+            ax.plot(x.date,x[smooth],color=color,ls='-' if color=='#0072B2' else '--')
+            ax.set_title(group,loc='left',fontsize=11);ax.grid(alpha=.15)
+        axs[i,0].set_ylabel('WARN workers / 10,000 employees')
+        axs[i,1].set_ylabel('National openings / (employment + openings), %')
+    fig.suptitle('Four groups in original units: 12-state WARN (left), NATIONAL vacancies (right)',fontsize=14)
+    fig.supxlabel('Faint: monthly NSA. Bold: trailing 12-month mean. Current vintage; geographic mismatch.')
+    for ext in ('png','pdf'):fig.savefig(figures/f'four_group_rates.{ext}',dpi=160)
+    plt.close(fig)
+    inputs=[folder/'monthly_rates.csv',folder/'summary.json',*extra,*snapshot.iterdir()]
+    report=dict(code_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=project.root(),text=True).strip(),
+        groups=vacancies.GROUPS,states=summary['panels']['long']['states'],audit=audit,rows=len(data),
+        sources={str(p.relative_to(project.root())):digest(p) for p in inputs},
+        outputs={str(p.relative_to(project.root())):digest(p) for p in [*output.glob('*.csv'),*figures.iterdir()]},
+        interpretation='Descriptive current-vintage pooled rates, not fitted factors or reemployment effects; national/state geography differs')
+    (output/'summary.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(audit,indent=2))
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ('signals','snapshot','output','figures'):parser.add_argument('--'+name,required=True)
-    parser.add_argument('--fetch',action='store_true');args=parser.parse_args()
+    parser.add_argument('--fetch',action='store_true')
+    parser.add_argument('--four-groups',action='store_true',help='Exact proposed four groups, long panel only')
+    args=parser.parse_args()
     folder=project.path(args.signals);snapshot=project.path(args.snapshot)
     output=project.path(args.output);figures=project.path(args.figures)
     if output.exists() or figures.exists():raise FileExistsError('Use new result directories')
-    if args.fetch:fetch(snapshot)
+    if args.fetch:
+        if args.four_groups:vacancies.fetch_series(snapshot,vacancies.group_series_ids())
+        else:fetch(snapshot)
     summary=json.loads((folder/'summary.json').read_text());source=folder/'monthly_rates.csv'
     if digest(source)!=summary['files']['monthly_rates.csv']:raise ValueError('Saved WARN hash mismatch')
+    if args.four_groups:
+        plot_four_groups(folder,snapshot,output,figures,summary)
+        return
     rates=pd.read_csv(source,parse_dates=['date']);rows=[];audit=[];metadata={}
     for sector,series in SERIES.items():
         info=json.loads((snapshot/(series+'_metadata.json')).read_text())['seriess'][0]

@@ -41,3 +41,5 @@ EXP-001 and EXP-002 were **backfilled from saved artifacts on 2026-10-02**. Back
 | [EXP-022](experiments/EXP-022-sector-vacancies.md) | Compare sector WARN layoffs and vacancy signals with explicit geography | Completed | User-selected national fallback;20comparisons independently recomputed; explicit geography mismatch |
 
 | [EXP-023](experiments/EXP-023-historical-state-options.md) | Reassess historical state support versus starting year | Source screen completed |12states2006;15states2008;18states2009;22states2010; ragged inclusion needs coverage audit |
+
+| [EXP-024](experiments/EXP-024-four-industry-groups.md) | Four fixed industry groups vs national JOLTS vacancies | Planned | Preserve long-panel masks; aggregate counts and employment, retail split explicit |

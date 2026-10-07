@@ -10,7 +10,9 @@ documented in `project.py`; modules in this folder import each other directly.
 | `project.py` | library | Repository root (folder holding AGENTS.md) and `path`, `data_raw`, `data_derived`, `output` helpers | every script |
 | `geography.py` | library | `US_STATE_ABBREV`, `KL_STATE_NAMES`, `KL_STATE_ABBREVS` (K&L 28 states) | build, explore and run scripts |
 | `sectors.py` | library | `get_ces_sector_from_label`, `get_supersector`, goods/services and tradable/non-tradable CES sector lists | `build/aggregate_sector_data.py`, `explore/check_correlation.py`, `run/run_forecasts.py`, `run/make_paper_figures.py` |
-| `dfm_em.py` | library | K&L one-factor DFM: autocovariances, initial guess, Kalman smoother, EM | `run/run_forecasts.py`, `run/estimate_warn_factor.py`, `explore/plot_state_factor.py`, `explore/estimate_sector_factor.py` |
+| | `vacancies.py` | library | Frozen FRED retrieval, exact four-group accounting and vacancy level aggregation | explore/plot_sector_vacancies.py |
+
+`dfm_em.py` | library | K&L one-factor DFM: autocovariances, initial guess, Kalman smoother, EM | `run/run_forecasts.py`, `run/estimate_warn_factor.py`, `explore/plot_state_factor.py`, `explore/estimate_sector_factor.py` |
 | `seasonal.py` | library | K&L state-space seasonal adjustment (`sa_func`); uses numba when available | `build/seasonal_adjust_series.py`, `run/run_forecasts.py`, `run/estimate_warn_factor.py`, `explore/plot_state_factor.py` |
 | `fcast_eval.py` | library | K&L VAR/flows forecast and t-statistic helpers (reference port) | not imported |
 | `var_model.py` | library | VAR(p) with constant by OLS on an explicit row mask, so excluded months (2020–21) never enter estimation | `run/run_forecasts.py` |
