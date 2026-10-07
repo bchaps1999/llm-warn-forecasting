@@ -50,7 +50,7 @@ Run from the repository root.
 - Data build (no network, no paid calls; about 10 minutes, mostly seasonal adjustment):
   `.venv/bin/python code/build/run_build.py`
   (classification is run separately with explicit packets, model and budget)
-- CES employment download (BLS API): `.venv/bin/python code/build/get_ces_data.py`
+- CES employment download (BLS API): `.venv/bin/python code/build/get_ces_data.py --start-year 2025 --end-year 2026 --states AL NY --include-totals --output data/raw/ces/NEW.csv --raw-dir data/raw/ces/NEW-responses`
 - National aggregate series and plot: `.venv/bin/python code/build/build_national_aggregate.py`
 - Forecasting exercise (FRED, or `--fred_snapshot DATE`; hours in full mode; writes `output/tables/forecasts/<run_label>/`):
   `.venv/bin/python code/run/run_forecasts.py [--test_mode | --subsample] [--n_jobs N] [--run_label NAME]`

@@ -1,40 +1,28 @@
-# -*- coding: utf-8 -*-
-"""
-Download monthly CES employment by state and supersector from the BLS API.
+"""Download immutable state CES snapshots from the public BLS API.
 
-Inputs:  .env at the repository root (BLS_API_KEY; runs keyless with a warning).
-Outputs: data/derived/clean/ces_data.csv
-Network: BLS public data API (api.bls.gov), 2000-2025, current vintage.
-
-Usage: .venv/bin/python code/build/get_ces_data.py
+Python extends the existing CES builder. Inputs: state/supersector metadata,
+explicit year range and optional BLS_API_KEY from .env. Outputs: NEW employment
+CSV, raw public response JSONs and source manifest; M13 annual averages excluded.
+Network: api.bls.gov; keyless batches use at most20series and a bounded request
+count. No paid model calls. Never overwrites existing employment or raw snapshots.
+Usage: .venv/bin/python code/build/get_ces_data.py --start-year 2025 --end-year 2026 --states AL NY --include-totals --output CSV --raw-dir DIR
 """
 
 import sys, pathlib  # bootstrap: put code/lib on sys.path (see code/lib/project.py)
 sys.path.insert(0, str(next(p / "code" / "lib" for p in pathlib.Path(__file__).resolve().parents
                             if (p / "code" / "lib" / "project.py").is_file())))
 
-import os
+import argparse
+import hashlib
 import json
+import os
+import math
 import time
-import requests
+from datetime import datetime, timezone
 import pandas as pd
-import numpy as np
-from datetime import datetime
-
-# Configuration
+import requests
 from dotenv import load_dotenv
-
 import project
-
-load_dotenv(project.path(".env"))
-BLS_KEY = os.getenv("BLS_API_KEY")
-if not BLS_KEY:
-    print("Warning: BLS_API_KEY not found in environment variables.")
-START_YEAR = 2000
-END_YEAR = 2025
-CLEAN_DATA_DIR = project.data_derived("clean")
-
-os.makedirs(CLEAN_DATA_DIR, exist_ok=True)
 
 # State FIPS
 STATE_FIPS = pd.DataFrame({
@@ -69,127 +57,93 @@ SECTORS = pd.DataFrame({
     ]
 })
 
-def generate_series_ids():
-    print("Generating series IDs...")
-    series_list = []
-    
-    for _, state_row in STATE_FIPS.iterrows():
-        for _, sector_row in SECTORS.iterrows():
-            # SMU + State(2) + Area(00000) + Industry(8) + DataType(01)
-            series_id = f"SMU{state_row['fips']}00000{sector_row['industry_code']}01"
-            
-            series_list.append({
-                'series_id': series_id,
-                'state': state_row['abbr'],
-                'sector': sector_row['sector_name'],
-                'industry_code': sector_row['industry_code'],
-                'naics_codes': sector_row['naics_codes']
-            })
-            
-    return pd.DataFrame(series_list)
+def generate_series_ids(states=None, include_totals=False):
+    selected = STATE_FIPS if states is None else STATE_FIPS[STATE_FIPS.abbr.isin(states)]
+    if states is not None and set(states) - set(STATE_FIPS.abbr):
+        raise ValueError('Unknown state abbreviation')
+    sectors = SECTORS.copy()
+    if include_totals:
+        sectors = pd.concat([sectors, pd.DataFrame([
+            dict(industry_code='05000000', sector_name='Total Private', naics_codes='private nonfarm'),
+            dict(industry_code='00000000', sector_name='Total Nonfarm', naics_codes='total nonfarm')])], ignore_index=True)
+    rows = []
+    for state in selected.itertuples():
+        for sector in sectors.itertuples():
+            rows.append(dict(series_id=f'SMU{state.fips}00000{sector.industry_code}01',
+                state=state.abbr, sector=sector.sector_name, industry_code=sector.industry_code, naics_codes=sector.naics_codes))
+    return pd.DataFrame(rows)
 
-def fetch_bls_data(series_ids, start_year, end_year):
-    url = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
-    headers = {'Content-type': 'application/json'}
-    
-    # Batch size 50
-    batch_size = 50
-    batches = [series_ids[i:i + batch_size] for i in range(0, len(series_ids), batch_size)]
-    
-    all_data = []
-    
-    for i, batch in enumerate(batches):
-        print(f"  Batch {i+1}/{len(batches)}...")
-        
-        payload = json.dumps({
-            "seriesid": batch,
-            "startyear": str(start_year),
-            "endyear": str(end_year),
-            "registrationkey": BLS_KEY
-        })
-        
-        try:
-            response = requests.post(url, data=payload, headers=headers)
-            response.raise_for_status()
-            json_data = response.json()
-            
-            if json_data['status'] == 'REQUEST_SUCCEEDED':
-                for series in json_data['Results']['series']:
-                    sid = series['seriesID']
-                    for item in series['data']:
-                        all_data.append({
-                            'series_id': sid,
-                            'year': int(item['year']),
-                            'period': item['period'],
-                            'value': float(item['value'])
-                        })
-            else:
-                print(f"    API Error: {json_data['message']}")
-                
-        except Exception as e:
-            print(f"    Request failed: {e}")
-            
-        time.sleep(0.2) # Polite pause
-        
-    return pd.DataFrame(all_data)
 
 def main():
-    # 1. Generate IDs
-    df_series = generate_series_ids()
-    print(f"Generated {len(df_series)} series IDs.")
-    
-    # 2. Fetch Data (Chunk by years)
-    # BLS limit is 20 years, but safer to do 10
-    year_chunks = []
-    start = START_YEAR
-    while start <= END_YEAR:
-        end = min(start + 9, END_YEAR)
-        year_chunks.append((start, end))
-        start = end + 1
-        
-    print(f"Fetching data in {len(year_chunks)} year chunks...")
-    
-    all_data_frames = []
-    series_ids_list = df_series['series_id'].tolist()
-    
-    for idx, (chunk_start, chunk_end) in enumerate(year_chunks):
-        print(f"\nYear chunk {idx+1}/{len(year_chunks)}: {chunk_start}-{chunk_end}")
-        df_chunk = fetch_bls_data(series_ids_list, chunk_start, chunk_end)
-        if not df_chunk.empty:
-            all_data_frames.append(df_chunk)
-            
-    if not all_data_frames:
-        print("Error: No data retrieved.")
-        return
-        
-    df_all = pd.concat(all_data_frames, ignore_index=True)
-    
-    # 3. Process
-    print("\nProcessing data...")
-    
-    # Join metadata
-    df_final = df_all.merge(df_series, on='series_id', how='left')
-    
-    # Date
-    # period is M01..M12
-    df_final['month_num'] = df_final['period'].str.replace("M", "").astype(int)
-    df_final['date'] = pd.to_datetime(
-        df_final['year'].astype(str) + "-" + df_final['month_num'].astype(str) + "-01"
-    )
-    
-    # Select/Rename
-    df_final = df_final[['date', 'state', 'sector', 'industry_code', 'naics_codes', 'value']]
-    df_final = df_final.rename(columns={'value': 'employment_thousands'})
-    df_final = df_final.sort_values(['state', 'sector', 'date'])
-    
-    # Save
-    output_file = os.path.join(CLEAN_DATA_DIR, "ces_data.csv")
-    df_final.to_csv(output_file, index=False)
-    
-    print(f"\nSuccess! Saved {len(df_final)} records to {output_file}")
-    print(f"States: {df_final['state'].nunique()}")
-    print(f"Sectors: {df_final['sector'].nunique()}")
-    print(f"Date range: {df_final['date'].min().date()} to {df_final['date'].max().date()}")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--start-year', type=int, default=2000)
+    parser.add_argument('--end-year', type=int, default=2025)
+    parser.add_argument('--states', nargs='+')
+    parser.add_argument('--include-totals', action='store_true')
+    parser.add_argument('--output', required=True)
+    parser.add_argument('--raw-dir', required=True)
+    parser.add_argument('--max-api-requests', type=int, default=25)
+    args = parser.parse_args()
+    if args.end_year < args.start_year or args.start_year < 1900:
+        parser.error('Invalid year range')
+    output, raw_dir = project.path(args.output), project.path(args.raw_dir)
+    if output.exists() or raw_dir.exists():
+        raise FileExistsError('CES outputs must be new')
+    load_dotenv(project.path('.env'))
+    key = os.environ.get('BLS_API_KEY')
+    series = generate_series_ids(args.states, args.include_totals)
+    batch_size = 50 if key else 20
+    chunks = [(y, min(y + 9, args.end_year)) for y in range(args.start_year, args.end_year + 1, 10)]
+    ids = series.series_id.tolist()
+    batches = [ids[i:i+batch_size] for i in range(0, len(ids), batch_size)]
+    if len(chunks) * len(batches) > args.max_api_requests:
+        raise ValueError('Requested source pull exceeds --max-api-requests; narrow states/years')
+    raw_dir.mkdir(parents=True)
+    observations, receipts = [], []
+    for first, last in chunks:
+        for number, batch in enumerate(batches):
+            query = dict(seriesid=batch, startyear=str(first), endyear=str(last))
+            payload = dict(query, registrationkey=key) if key else query
+            response = requests.post('https://api.bls.gov/publicAPI/v2/timeseries/data/', json=payload, timeout=60)
+            raw = response.content
+            path = raw_dir / f'ces_{first}_{last}_{number:02d}.json'
+            path.write_bytes(raw)
+            receipts.append(dict(path=str(path), sha256=hashlib.sha256(raw).hexdigest(), query=query, http_status=response.status_code))
+            (raw_dir / 'partial_manifest.json').write_text(json.dumps(dict(requests=receipts, complete=False), indent=2)+'\n')
+            response.raise_for_status()
+            answer = response.json()
+            if answer.get('status') != 'REQUEST_SUCCEEDED':
+                raise ValueError('BLS request failed; retained public response for diagnosis')
+            receipts[-1]['messages'] = answer.get('message', [])
+            returned = answer.get('Results', {}).get('series', [])
+            if set(s['seriesID'] for s in returned) - set(batch):
+                raise ValueError('BLS returned an unexpected series')
+            for item in returned:
+                for row in item.get('data', []):
+                    if row['period'] not in {f'M{x:02d}' for x in range(1,13)}:
+                        continue
+                    if not first <= int(row['year']) <= last:
+                        raise ValueError('BLS returned an out-of-request year')
+                    observations.append(dict(series_id=item['seriesID'], date=f"{int(row['year']):04d}-{int(row['period'][1:]):02d}-01", employment_thousands=float(row['value'].replace(',', ''))))
+            print(f'Fetched {first}-{last} batch {number+1}/{len(batches)}', flush=True)
+            time.sleep(.2)
+    if not observations:
+        raise ValueError('No monthly employment returned')
+    data = pd.DataFrame(observations).merge(series, on='series_id', validate='many_to_one')
+    if data.duplicated(['date','state','sector']).any() or not data.employment_thousands.map(math.isfinite).all() or (data.employment_thousands < 0).any():
+        raise ValueError('Invalid or duplicate employment rows')
+    data = data[['date','state','sector','industry_code','naics_codes','employment_thousands']].sort_values(['state','sector','date'])
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open('x') as stream:
+        data.to_csv(stream, index=False)
+    manifest = dict(retrieved_at=datetime.now(timezone.utc).isoformat(), vintage='current BLS NSA; immutable retrieval',
+        output=str(output), output_sha256=hashlib.sha256(output.read_bytes()).hexdigest(), rows=len(data), requests=receipts,
+        requested_series=len(ids), returned_series=data[['state','sector']].drop_duplicates().shape[0],
+        absent_series=sorted(set(ids) - {o['series_id'] for o in observations}), first=data.date.min(), last=data.date.max(),
+        implementation_sha256=hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest())
+    (raw_dir / 'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
+    print(json.dumps({k:v for k,v in manifest.items() if k!='requests'}, indent=2))
+
 
 if __name__ == '__main__':
     main()

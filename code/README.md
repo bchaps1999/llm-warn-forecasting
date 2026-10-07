@@ -72,3 +72,6 @@ repository root; commands below are root-relative.
 | `lib/classification_validation.py` | library | Shared rich evidence and immutable matched benchmark/complete unlabelled production preparation | build/classify/prepare_classification.py |
 | `build/classify/snapshot_notice_evidence.py` | entry point | Freeze versioned raw source evidence from read-only SQLite | manual |
 | `tests/classify/test_notice_evidence.py` | test | Rich production/benchmark identity, provenance, unlabelled export and immutable preparation | unittest |
+
+| `tests/build/test_get_ces_data.py` | test | BLS batching, M13 exclusion and immutable source checks | unittest |
+| `tests/build/__init__.py` | test | Build-test package marker | unittest |

@@ -5,6 +5,7 @@ Automated checks. Run all of them with
 
 | File | Kind | Purpose | Called by |
 |---|---|---|---|
+| `build/` | folder | CES source retrieval checks | unittest discovery |
 | `classify/` | folder | Offline classification and leakage checks | unittest discovery |
 | `lib/` | folder | Unit tests for `code/lib/` | unittest discovery |
 | `repo/` | folder | Repository layout and documentation hygiene tests | unittest discovery |
