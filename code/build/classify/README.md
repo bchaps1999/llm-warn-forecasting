@@ -8,7 +8,7 @@ makes paid OpenRouter calls. No empirical industry priors or tuning search.
 |---|---|---|---|
 | `prepare_classification.py` | entry point | Freeze masked source packets or full/labelled/paired matched validation with explicit sampling and exposure policy | manual |
 | `apply_model.py` | entry point | Budgeted serial Jev/chat execution, dry run, replay, receipts and compatibility export | manual |
-| `evaluate_classification.py` | entry point | Score by reference pool and split, proper scores, coverage and full-row accuracy | manual |
+| `evaluate_classification.py` | entry point | Score by reference pool/split with optional benchmark strata, confusion and employer-group sampling-stability intervals | manual |
 | `build_match_candidates.py` | entry point | Audit K&L/LayoffData candidates or corroborate K&L/warn-live pairs | manual |
 | `aggregate_classification.py` | entry point | Allocate hard and expected workers by explicit date role with accounting | manual |
 | `snapshot_notice_evidence.py` | entry point | Freeze versioned original source fields from read-only warn-live SQLite | manual |
@@ -98,6 +98,10 @@ EXP-015 adds an optional fixed `--prompt-profile definitions` to `apply_model.py
 `code/explore/audit_probability_adjustments.py` separately scores the fixed uniform-mixture grid from frozen evaluation reports. Mixing is explicit and label independent; it is not calibration or a 2019-share prior. NAICS argmax is unchanged, while grouped argmax can change. It does not overwrite predictions or feed production aggregation.
 
 ## Realistic matched validation
+
+Optional evaluation `--diagnostics --bootstrap-replicates 2000 --bootstrap-seed EXP-018` adds public-benchmark diagnostics to the new report; default reports are unchanged. It samples G employer groups G times with replacement, preserving all notices and multiplicity per group draw. Notice/worker accuracy includes failed and missing predictions; Brier, clipped log loss and exact log loss condition on valid probabilities with explicit row/worker coverage. The 95% nearest-rank percentile intervals describe benchmark sampling stability, not population generalization. Infinite exact-loss replicates remain in percentile order with endpoint infinity flags and an infinity fraction; only undefined denominators are omitted, with their fraction recorded.
+
+Diagnostics include notice/worker confusion counts, actual/predicted class balance and strata for packet state, admitted source fields whose normalized names start with `industry`, nonempty site/address fields, and checked prior employer-group exposure. Business-description fields do not count as Industry fields. Address presence does not verify an establishment role. `exposure.csv` is separately hash-checked and never added to model evidence; absent/unchecked prior information is reported as unchecked. All diagnostics use the same saved per-row scores and accuracy conventions as the evaluator.
 
 `build_match_candidates.py --warn-live SNAPSHOT --full-history --output NEW_DIR` adds a conservative corroborated route: exact state/notice-day/positive workers, globally unique partners, and independently reported effective-day agreement. Known month-only, inferred, contradictory, amended and explicit aggregate-scope rows remain excluded. Every candidate and source row remains auditable; K&L labels never select links. This is a documented working correspondence rule, not a shared source-ID proof.
 

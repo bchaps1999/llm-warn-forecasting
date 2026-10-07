@@ -6,6 +6,8 @@ NAICS/CES/TNT accuracy, proper probability scores, reliability and expected
 worker shares; missing,
 failed and unknown rows remain in denominators. Development is never scored.
 No network, API keys or paid calls. Default splits: benchmark and test.
+Optional diagnostics report strata, confusion/class balance and employer-group
+bootstrap sampling stability for a public benchmark, not generalization intervals.
 Usage: .venv/bin/python code/build/classify/evaluate_classification.py --bundle BUNDLE --predictions CSV --output REPORT [--split benchmark --split test]
 """
 
@@ -23,12 +25,22 @@ def main():
     parser.add_argument('--predictions', required=True)
     parser.add_argument('--output', required=True)
     parser.add_argument('--split', action='append', choices=['benchmark', 'test', 'calibration'])
+    parser.add_argument('--diagnostics', action='store_true')
+    parser.add_argument('--bootstrap-replicates', type=int, default=2000)
+    parser.add_argument('--bootstrap-seed', default='EXP-018')
     args = parser.parse_args()
+    if args.diagnostics and args.bootstrap_replicates <= 0:
+        parser.error('--bootstrap-replicates must be positive')
     output = data.resolve(args.output)
     if output.exists():
         raise FileExistsError(output)
     report = data.evaluate(data.resolve(args.bundle), data.resolve(args.predictions),
                            args.split or ('benchmark', 'test'))
+    if args.diagnostics:
+        from classification_diagnostics import benchmark_diagnostics
+        report['benchmark_diagnostics'] = benchmark_diagnostics(
+            report, data.resolve(args.bundle), args.bootstrap_replicates, args.bootstrap_seed)
+        report['employer_cluster_uncertainty'] = 'Descriptive group-bootstrap sampling stability; see benchmark_diagnostics; no generalization claim'
     data.atomic_text(output, data.canonical(report) + '\n')
     print(data.canonical({'metrics': report['metrics'], 'excluded': report['excluded']}))
 

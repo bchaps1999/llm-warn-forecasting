@@ -84,3 +84,5 @@ Realistic K&L/warn-live validation uses the corroborated `--warn-live --full-his
 EXP-016 provides realistic source-evidence validation matched to K&L labels. The full labeled benchmark retains all valid matches and flags prior employer exposure; `--sampling-policy all-labelled` draws an employer-grouped pilot across partitions. See `notes/experiments/EXP-016-realistic-notice-validation.md`.
 
 EXP-017 runs the broader 100-employer rich-input benchmark; results and exposure-stratified checks are recorded in `notes/experiments/EXP-017-broader-rich-benchmark.md`.
+
+Full matched benchmark: `data/derived/classification/exp016_benchmark/labelled` contains 1,152 labeled notices and 831 employer groups. EXP-018 freezes the classifier and evaluates all rows as a public K&L benchmark, with employer-group bootstrap stability intervals and state/evidence/prior-exposure breakdowns. These are benchmark results, not untouched holdout accuracy. See `notes/experiments/EXP-018-full-rich-benchmark.md`.

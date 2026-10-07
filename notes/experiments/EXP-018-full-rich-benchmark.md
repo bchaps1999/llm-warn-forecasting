@@ -21,3 +21,7 @@ Input data/derived/classification/exp016_benchmark/labelled, originalsource/mani
 ```
 
 Dry command identicalwithout--execute/budget/callcap, outputexp018_full_dry; no networkcalls. Full source evidence is retrospective; corroborateddates/workers are workingidentitymatches withoutK&L employername/sharedagencyID proof. Results andactualchecksfollow.
+
+Live execution began at `e9c55a6e54e4c117c55454318cb2789e50de8769`; frozen input/config hashes recorded before completion in `output/reports/classification/exp018_frozen_run.json`. Independent budget review passed before sends. Classification executor, source schema, taxonomy and probability transform remain unchanged; optional evaluation diagnostics are being added separately and will be committed/tested before scoring.
+
+Evaluation milestone:124tests passed (including four new diagnostics tests); independent code review and synthetic recomputation found no blockers. Bootstrap retains infinity and reports undefined/infinite fractions; default evaluator reports unchanged. Evaluation code committed before full scoring.

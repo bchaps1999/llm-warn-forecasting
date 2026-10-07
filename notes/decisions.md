@@ -149,3 +149,9 @@ Use original K&L labels as truth after label-independent exact notice matching t
 Build a rich source-evidence schema and a paired employer/worker ablation. Only observed notice information enters rich requests; derived company/industry enrichments and reference codes remain outside. Extract explicitly identified raw agency text, never dump source_details wholesale. Freeze employer groups, exclude prior sparse-benchmark employers, and sample one notice per new test group deterministically without sector balancing. Retain full matched data and all exclusions. Primary owns source/ledger/Git, paid trial allocation follows feasible-pair and dry-run review.
 
 DEC-016 sampling correction (user2026-10-07): prior exposure and dev/test partition are unnecessary blanket restrictions for this unfitted public-reference benchmark. Retain all1152labeled matches, flagprior exposure; allow explicitall-labelled one-per-employer-group sampling acrosspartitions. Previousnew-test rule remains reproducible for original94-notice diagnostic. No extra paidrerun.
+
+## DEC-018 — Full frozen classification benchmark
+
+**Date:** 2026-10-07. **Status:** adopted for this evaluation. **Related:** EXP-018.
+
+Run the unchanged classifier on all 1,152 matched K&L labels. Prior prompts/results were inspected, so this is a public reference benchmark rather than an untouched test set. Keep every notice in evaluation and resample employer groups for descriptive sampling stability. Report state, source industry/address availability and prior exposure separately; no fitted probability calibration, error-specific prompting or cross-sample claim of richer-evidence benefit. Any model changes informed by this benchmark require separate evaluation evidence.

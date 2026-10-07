@@ -29,9 +29,11 @@ repository root; commands below are root-relative.
 | `lib/llm_classify.py` | library | Typed Jev/chat backends, guarded execution and offline replay | `build/classify/apply_model.py` |
 | `lib/notice_matching.py` | library | Exact-key candidate audit; snapshot row IDs and unaudited date roles | `build/classify/build_match_candidates.py` |
 | `lib/classification_scores.py` | library | Strict vectors, proper scores, reliability and expected worker shares | classification evaluator and model parser |
+| `lib/classification_diagnostics.py` | library | Public benchmark strata, confusion/class balance and employer-group bootstrap sampling stability | build/classify/evaluate_classification.py |
 | `lib/classification_aggregation.py` | library | Hard and expected monthly worker totals with unallocated mass | build/classify/aggregate_classification.py |
 | `build/classify/aggregate_classification.py` | entry point | Allocate hard and expected workers by explicit date role with accounting | manual |
 | `tests/classify/test_classification_scores.py` | test | Analytical log loss, Brier, weighting and probability coverage checks | unittest |
+| `tests/classify/test_classification_diagnostics.py` | test | Group multiplicity, infinite-loss intervals, strata, exposure and optional evaluation CLI checks | unittest |
 | `tests/classify/test_probability_contract.py` | test | Forced contracts, rounded Jev projection and monthly mass conservation | unittest |
 | `build/classify/build_match_candidates.py` | entry point | Build an immutable offline K&L/LayoffData candidate bundle | manual |
 | `tests/classify/test_notice_matching.py` | test | Candidate matching, ambiguity, leakage and provenance regressions | unittest |

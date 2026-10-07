@@ -18,6 +18,7 @@ documented in `project.py`; modules in this folder import each other directly.
 | `llm_classify.py` | library | Typed Jev/chat requests, strict responses, guarded serial execution and offline replay | `build/classify/apply_model.py` |
 | `notice_matching.py` | library | Immutable exact-key candidate audit and corroborated warn-live adoption with separate references | `build/classify/build_match_candidates.py`, `classification_aggregation.py` (no-replace publisher) |
 | `classification_scores.py` | library | Strict vectors, proper scores, rounding bounds, reliability and expected worker shares | classification evaluator and model parser |
+| `classification_diagnostics.py` | library | Public benchmark strata, confusion/class balance and employer-group bootstrap sampling stability with explicit infinity handling | build/classify/evaluate_classification.py |
 | `classification_aggregation.py` | library | Hard and expected monthly worker totals with unallocated mass | build/classify/aggregate_classification.py |
 | `probability_sensitivity.py` | library | Fixed uniform-mixture score sensitivity without fitting or adoption | explore/audit_probability_adjustments.py |
 | `notice_evidence.py` | library | Source-only rich notice facts with field provenance and code masking | classification_data.py, classification_validation.py |
