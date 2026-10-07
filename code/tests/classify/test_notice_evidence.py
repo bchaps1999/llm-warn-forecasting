@@ -1,4 +1,4 @@
-"""Check realistic source packets, label masking and frozen paired validation.
+"""Check realistic source packets, masking, exposure flags and sampling policies.
 
 Python tests extend classification preparation. Inputs: synthetic notices,
 matching bundles, raw extras and a read-only SQLite fixture. Outputs: temporary
@@ -137,6 +137,82 @@ class NoticeEvidenceTest(unittest.TestCase):
         typed=[{'type':'text','value':v} for v in cells]
         self.assertEqual(evidence.typed_source_fields(typed,'IA',details)['Company'],'A')
         self.assertEqual(evidence.typed_source_fields(cells,'IA',details),{})
+
+    def test_all_labelled_retains_prior_groups_and_full_partitions(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp); match = root / 'match'; rows = self.matching_bundle(match)
+            prior = self.prior_bundle(root, 'Employer 0')
+            rows[0]['employer_key'] = rows[1]['employer_key'] = 'shared'
+            rows[1]['employer_name'] = 'Alias of prior employer'
+            path = match / 'adopted_notices.csv'
+            path.write_text(data.csv_text(rows, list(rows[0])))
+            refs = data.read_csv(match / 'references.csv')
+            refs[2].update(code='', code_status='missing')
+            path = match / 'references.csv'; path.write_text(data.csv_text(refs, list(refs[0])))
+            manifest = json.loads((match / 'manifest.json').read_text())
+            for name in ('adopted_notices.csv', 'references.csv'):
+                manifest['output_sha256'][name] = data.file_hash(match / name)
+            (match / 'manifest.json').write_text(data.canonical(manifest))
+            report = validation.prepare_matched(match, root / 'all', exclude_bundles=[prior],
+                sample_size=100, seed='fixed', sampling_policy='all-labelled')
+            self.assertEqual(report['labelled_rows'], 79)
+            self.assertEqual(report['selected_n'], 78)
+            self.assertEqual(report['excluded_prior_groups'], 0)
+            self.assertEqual(report['prior_exposed_rows'], 2)
+            self.assertEqual(report['selected_prior_exposed_rows'], 1)
+            rich, rich_refs, trial_splits, metadata = data.load_bundle(root / 'all' / 'trial_rich')
+            sparse, sparse_refs, sparse_splits, _ = data.load_bundle(root / 'all' / 'trial_sparse')
+            self.assertEqual(rich_refs, sparse_refs); self.assertEqual(trial_splits, sparse_splits)
+            self.assertEqual({s['split'] for s in trial_splits}, {'benchmark'})
+            self.assertEqual(len({s['group'] for s in trial_splits}), len(rich))
+            self.assertEqual(len({'n0', 'n1'} & {p['id'] for p in rich}), 1)
+            labelled, _, labelled_splits, labelled_metadata = data.load_bundle(root / 'all' / 'labelled')
+            self.assertEqual(len(labelled), 79)
+            self.assertEqual({s['split'] for s in labelled_splits}, {'benchmark'})
+            self.assertIn('no holdout claim', labelled_metadata['interpretation'])
+            exposure = data.unique(data.read_csv(root / 'all' / 'full' / 'exposure.csv'))
+            self.assertEqual(exposure['n0']['prior_exposed_employer'], 'True')
+            self.assertEqual(exposure['n1']['prior_exposed_employer'], 'False')
+            self.assertEqual(exposure['n1']['prior_exposed_group'], 'True')
+            for bundle in ('full', 'labelled', 'trial_rich', 'trial_sparse'):
+                serialized = (root / 'all' / bundle / 'packets.jsonl').read_text()
+                self.assertNotIn('prior_exposed', serialized)
+                self.assertNotIn('31-33', serialized)
+            self.assertEqual(metadata['files']['exposure.csv'],
+                             data.file_hash(root / 'all' / 'trial_rich' / 'exposure.csv'))
+            validation.prepare_matched(match, root / 'old', exclude_bundles=[prior], seed='fixed')
+            self.assertEqual((root / 'all' / 'full' / 'splits.csv').read_bytes(),
+                             (root / 'old' / 'full' / 'splits.csv').read_bytes())
+            self.assertEqual((root / 'all' / 'full' / 'packets.jsonl').read_bytes(),
+                             (root / 'old' / 'full' / 'packets.jsonl').read_bytes())
+
+    def test_all_labelled_optional_prior_determinism_and_cli(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp); match = root / 'match'; self.matching_bundle(match)
+            report = validation.prepare_matched(match, root / 'first', sampling_policy='all-labelled',
+                                                sample_size=5, seed='fixed')
+            self.assertEqual(report['selected_n'], 5)
+            self.assertFalse(report['prior_exposure_checked'])
+            flags = data.read_csv(root / 'first' / 'labelled' / 'exposure.csv')
+            self.assertTrue(all(r['prior_exposure_checked'] == 'False' for r in flags))
+            path = match / 'references.csv'; path.write_text(path.read_text().replace('31-33', '44-45'))
+            manifest = json.loads((match / 'manifest.json').read_text())
+            manifest['output_sha256']['references.csv'] = data.file_hash(path)
+            (match / 'manifest.json').write_text(data.canonical(manifest))
+            script = project.path('code', 'build', 'classify', 'prepare_classification.py')
+            command = [sys.executable, str(script), '--matched-bundle', str(match),
+                       '--output', str(root / 'second'), '--sampling-policy', 'all-labelled',
+                       '--sample-size', '5', '--seed', 'fixed']
+            result = subprocess.run(command, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual((root / 'first' / 'trial_rich' / 'packets.jsonl').read_bytes(),
+                             (root / 'second' / 'trial_rich' / 'packets.jsonl').read_bytes())
+            with self.assertRaisesRegex(ValueError, 'Sampling policy'):
+                validation.prepare_matched(match, root / 'bad', sampling_policy='invalid')
+            default = subprocess.run([sys.executable, str(script), '--matched-bundle', str(match),
+                '--output', str(root / 'default')], capture_output=True, text=True)
+            self.assertEqual(default.returncode, 2)
+            self.assertIn('requires --exclude-bundle', default.stderr)
 
     def test_raw_extra_alignment_rejects_updated_versions(self):
         row=dict(dedupe_key='n',state='OH',employer_name='A',employees_affected='50',notice_date='2019-01-01',effective_date='2019-02-01',current_version='1')

@@ -4,8 +4,11 @@ Python extends the existing classifier. Inputs: CSV/CSV.gz warn-live, cleaned,
 restored K&L or exposed sparse saved test predictions. Outputs: a NEW prepared
 bundle with hashes, packets.jsonl, references.csv, splits.csv and metadata.json.
 Sparse historical predictions stay explicitly exposed, with no reliable notice
-link. --matched-bundle freezes full rich and paired test bundles using audited
-K&L/warn-live matches and optional version-aligned raw evidence. No network, keys or paid calls.
+link. --matched-bundle freezes full rich, all labelled benchmark rows and paired
+samples using audited K&L/warn-live matches and optional aligned raw evidence.
+--sampling-policy new-test (default) excludes prior employers; all-labelled
+samples across partitions and flags prior exposure outside model evidence.
+No network, keys or paid calls.
 Usage: .venv/bin/python code/build/classify/prepare_classification.py --source ADAPTER CSV ID_COLUMN --output BUNDLE
 Use '-' as ID_COLUMN for adapter default; repeat --source for multiple inputs.
 """
@@ -31,17 +34,18 @@ def main():
     parser.add_argument('--raw-evidence')
     parser.add_argument('--exclude-bundle', action='append', default=[])
     parser.add_argument('--sample-size', type=int, default=100)
+    parser.add_argument('--sampling-policy', choices=('new-test', 'all-labelled'), default='new-test')
     args = parser.parse_args()
     if args.matched_bundle:
-        if not args.exclude_bundle:
+        if args.sampling_policy == 'new-test' and not args.exclude_bundle:
             parser.error('--matched-bundle requires --exclude-bundle for prior exposure')
         result = validation.prepare_matched(data.resolve(args.matched_bundle), data.resolve(args.output),
             raw_evidence=data.resolve(args.raw_evidence) if args.raw_evidence else None,
             exclude_bundles=[data.resolve(p) for p in args.exclude_bundle],
-            sample_size=args.sample_size, seed=args.seed)
+            sample_size=args.sample_size, seed=args.seed, sampling_policy=args.sampling_policy)
         print(json.dumps(result, indent=2))
         return
-    if args.raw_evidence or args.exclude_bundle:
+    if args.raw_evidence or args.exclude_bundle or args.sampling_policy != 'new-test':
         parser.error('Raw evidence/exclusions require --matched-bundle')
     sources = [(adapter, data.resolve(path), '' if column == '-' else column)
                for adapter, path, column in args.source]

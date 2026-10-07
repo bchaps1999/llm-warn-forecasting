@@ -80,3 +80,5 @@ Jev operational labels derive from valid probability vectors; provider choices r
 Optional Jev `--prompt-profile definitions` and offline fixed-mixture sensitivity are exploratory tools recorded in EXP-015. K&L labels are benchmark ground truth; default requests and production probabilities remain unchanged pending adoption.
 
 Realistic K&L/warn-live validation uses the corroborated `--warn-live --full-history` matching route and paired rich/sparse preparation. Original source evidence is version aligned and derived labels are masked; see `code/build/classify/README.md`.
+
+EXP-016 provides realistic source-evidence validation matched to K&L labels. The full labeled benchmark retains all valid matches and flags prior employer exposure; `--sampling-policy all-labelled` draws an employer-grouped pilot across partitions. See `notes/experiments/EXP-016-realistic-notice-validation.md`.

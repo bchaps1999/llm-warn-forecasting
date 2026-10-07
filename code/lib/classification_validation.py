@@ -2,8 +2,11 @@
 
 Python extends the existing LLM preparation and grouped splits. Inputs: immutable
 matching bundle, optional version-aligned raw evidence snapshot, prior exposure
-bundles and a fixed label-blind seed/sample size. Outputs: NEW full rich bundle,
-paired test bundles, selection and evidence provenance. K&L labels are separate.
+bundles and a fixed label-blind seed/sample size/policy. Outputs: NEW full rich
+bundle with historical partitions, all valid-reference rows as a public labelled
+benchmark, paired sampled bundles, exposure CSVs and evidence provenance. The
+default new-test policy excludes prior groups; all-labelled flags exposure and
+samples across partitions. Labels and exposure never enter model packets.
 No network, API keys or paid calls. No score/sector-based sampling or label repair.
 """
 
@@ -19,6 +22,7 @@ import notice_evidence as evidence
 import notice_matching as matching
 
 CORE_FIELDS = ('state', 'employer_name', 'employees_affected', 'notice_date', 'effective_date', 'current_version')
+EXPOSURE_FIELDS = ['id', 'group', 'prior_exposure_checked', 'prior_exposed_employer', 'prior_exposed_group']
 
 
 def checked_files(directory):
@@ -53,16 +57,18 @@ def aligned_extra(row, extras):
     return candidate.get('raw_extra'), 'aligned'
 
 
-def write_prepared(destination, records, splits, sources, seed, schema, extra_metadata=None):
+def write_prepared(destination, records, splits, sources, seed, schema, extra_metadata=None, exposures=None):
     files = {
         'packets.jsonl': ''.join(data.canonical(r['packet']) + '\n' for r in records),
         'references.csv': data.csv_text([r['reference'] for r in records], data.REFERENCE_FIELDS),
         'splits.csv': data.csv_text(splits, ['id', 'group', 'split']),
     }
+    if exposures is not None:
+        files['exposure.csv'] = data.csv_text(exposures, EXPOSURE_FIELDS)
     metadata = dict(schema=schema, seed=seed, sources=sources, rows=len(records),
                     split_rule='employer name/key union; label-independent hash 60/20/20; public K&L references',
-                    files={name: hashlib.sha256(text.encode()).hexdigest() for name, text in files.items()},
-                    **(extra_metadata or {}))
+                    files={name: hashlib.sha256(text.encode()).hexdigest() for name, text in files.items()})
+    metadata.update(extra_metadata or {})
     destination.mkdir()
     for name, text in files.items():
         (destination / name).write_text(text)
@@ -70,13 +76,16 @@ def write_prepared(destination, records, splits, sources, seed, schema, extra_me
     return metadata
 
 
-def prepare_matched(matches, destination, *, raw_evidence=None, exclude_bundles=(), sample_size=100, seed='EXP-016'):
-    """Match decisions precede references; select one notice per new test group."""
+def prepare_matched(matches, destination, *, raw_evidence=None, exclude_bundles=(), sample_size=100,
+                    seed='EXP-016', sampling_policy='new-test'):
+    """Select one valid-reference notice/group under an explicit exposure policy."""
     if destination.exists():
         raise FileExistsError(destination)
     if type(sample_size) is not int or sample_size <= 0:
         raise ValueError('Positive sample size required')
-    if not exclude_bundles:
+    if sampling_policy not in {'new-test', 'all-labelled'}:
+        raise ValueError('Sampling policy must be new-test or all-labelled')
+    if sampling_policy == 'new-test' and not exclude_bundles:
         raise ValueError('Prior exposure bundle required for new test-group validation')
     manifest = checked_files(matches)
     pairs = data.unique(data.read_csv(matches / 'adopted_pairs.csv'), 'pair_id')
@@ -120,10 +129,21 @@ def prepare_matched(matches, destination, *, raw_evidence=None, exclude_bundles=
     splits = data.grouped_splits(records, seed)
     split_map = data.unique(splits)
     prior_groups = {split_map[r['packet']['id']]['group'] for r in records if r['employer_group'] in prior_names}
+    exposures = [dict(id=r['packet']['id'], group=split_map[r['packet']['id']]['group'],
+                      prior_exposure_checked=bool(exclude_bundles),
+                      prior_exposed_employer=r['employer_group'] in prior_names,
+                      prior_exposed_group=split_map[r['packet']['id']]['group'] in prior_groups) for r in records]
+    exposure_map = data.unique(exposures)
+    labelled = [r for r in records if r['reference']['pool'] == 'kl_matched']
+    labelled_ids = {r['packet']['id'] for r in labelled}
+    benchmark_splits = [dict(s, split='benchmark') for s in splits
+                        if s['id'] in labelled_ids]
     candidates = {}
     for record in records:
         ident = record['packet']['id']; split = split_map[ident]
-        if split['split'] != 'test' or split['group'] in prior_groups or record['reference']['pool'] != 'kl_matched':
+        if record['reference']['pool'] != 'kl_matched':
+            continue
+        if sampling_policy == 'new-test' and (split['split'] != 'test' or split['group'] in prior_groups):
             continue
         rank = data.fingerprint([seed, ident])
         if split['group'] not in candidates or rank < candidates[split['group']][0]:
@@ -136,7 +156,14 @@ def prepare_matched(matches, destination, *, raw_evidence=None, exclude_bundles=
         sources.append(dict(adapter='aligned-raw-evidence', **extra_metadata))
     summary = dict(full_rows=len(records), labelled_rows=sum(r['reference']['pool'] == 'kl_matched' for r in records),
                    partition_counts=dict(Counter(s['split'] for s in splits)),
-                   eligible_new_test_groups=len(candidates), excluded_prior_groups=len(prior_groups),
+                   eligible_new_test_groups=len({s['group'] for s in splits if s['split'] == 'test'
+                       and s['group'] not in prior_groups and s['id'] in labelled_ids}),
+                   eligible_groups=len(candidates),
+                   excluded_prior_groups=len(prior_groups) if sampling_policy == 'new-test' else 0,
+                   sampling_policy=sampling_policy, prior_exposure_checked=bool(exclude_bundles),
+                   prior_exposed_groups=len(prior_groups),
+                   prior_exposed_rows=sum(e['prior_exposed_group'] for e in exposures),
+                   selected_prior_exposed_rows=sum(exposure_map[i]['prior_exposed_group'] for i in selected_ids),
                    prior_exposure_sources=prior_sources, requested_sample_size=sample_size, selected_n=len(selected),
                    raw_evidence_alignment=dict(statuses),
                    field_coverage=dict(Counter(k for r in records for k in r['packet']['evidence']['notice'])),
@@ -147,17 +174,36 @@ def prepare_matched(matches, destination, *, raw_evidence=None, exclude_bundles=
                    selected_source_industry_n=sum(any(evidence.key_name(k.split(':',1)[1]).startswith('industry')
                        for k in r['packet']['evidence']['notice'].get('source_fields', {})) for r in selected),
                    seed=seed, labels_used_for_sampling='validity only; never sector value or prediction',
-                   selection_rule='test partition, exclude prior employer groups, one label-valid notice/group; fixed hash rank',
-                   generalization='new pilot employers under public K&L benchmark; matched/source-information selection; retrospective evidence')
+                   selection_rule=('test partition, exclude prior employer groups, one label-valid notice/group; fixed hash rank'
+                       if sampling_policy == 'new-test' else
+                       'all partitions, retain prior groups with exposure flags, one label-valid notice/group; fixed hash rank'),
+                   generalization=('new pilot employers under public K&L benchmark; matched/source-information selection; retrospective evidence'
+                       if sampling_policy == 'new-test' else
+                       'public K&L benchmark with prior exposure flags; no holdout claim; matched/source-information selection; retrospective evidence'))
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=destination.parent) as temp:
         staging = Path(temp) / 'validation'; staging.mkdir()
-        write_prepared(staging / 'full', records, splits, sources, seed, evidence.RICH_SCHEMA)
+        exposure_metadata = dict(prior_exposure_checked=bool(exclude_bundles), prior_exposure_sources=prior_sources,
+                                 exposure_rule='Prior employer names; propagate to current employer/key union groups. Flags are outside model evidence.')
+        write_prepared(staging / 'full', records, splits, sources, seed, evidence.RICH_SCHEMA,
+                       exposure_metadata, exposures)
+        write_prepared(staging / 'labelled', labelled, benchmark_splits, sources, seed, evidence.RICH_SCHEMA,
+                       dict(exposure_metadata, split_rule='All valid K&L references; benchmark split; no holdout claim',
+                            interpretation='Public K&L benchmark; prior exposure flagged, not excluded; no holdout claim'),
+                       [exposure_map[r['packet']['id']] for r in labelled])
         trial_splits = [s for s in splits if s['id'] in selected_ids]
-        write_prepared(staging / 'trial_rich', selected, trial_splits, sources, seed, evidence.RICH_SCHEMA, {'selection': summary})
+        if sampling_policy == 'all-labelled':
+            trial_splits = [dict(s, split='benchmark') for s in trial_splits]
+        trial_metadata = dict(exposure_metadata, selection=summary)
+        if sampling_policy == 'all-labelled':
+            trial_metadata['split_rule'] = 'Sampled employer groups across all partitions; public benchmark; no holdout claim'
+        trial_exposures = [exposure_map[r['packet']['id']] for r in selected]
+        write_prepared(staging / 'trial_rich', selected, trial_splits, sources, seed, evidence.RICH_SCHEMA,
+                       trial_metadata, trial_exposures)
         sparse = [dict(r, packet=data.masked_packet({'employer': r['packet']['evidence']['notice']['employer'],
                          'workers': r['packet']['evidence']['notice'].get('workers', '')}, r['packet']['id'])) for r in selected]
-        write_prepared(staging / 'trial_sparse', sparse, trial_splits, sources, seed, data.SCHEMA, {'selection': summary})
+        write_prepared(staging / 'trial_sparse', sparse, trial_splits, sources, seed, data.SCHEMA,
+                       trial_metadata, trial_exposures)
         (staging / 'evidence_provenance.jsonl').write_text(''.join(data.canonical(r) + '\n' for r in provenance))
         (staging / 'selection.json').write_text(data.canonical(summary) + '\n')
         matching.publish_new_directory(staging, destination)

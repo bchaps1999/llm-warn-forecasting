@@ -21,7 +21,7 @@ documented in `project.py`; modules in this folder import each other directly.
 | `classification_aggregation.py` | library | Hard and expected monthly worker totals with unallocated mass | build/classify/aggregate_classification.py |
 | `probability_sensitivity.py` | library | Fixed uniform-mixture score sensitivity without fitting or adoption | explore/audit_probability_adjustments.py |
 | `notice_evidence.py` | library | Source-only rich notice facts with field provenance and code masking | classification_data.py, classification_validation.py |
-| `classification_validation.py` | library | Full and paired employer-group validation from corroborated K&L/warn-live links | build/classify/prepare_classification.py |
+| `classification_validation.py` | library | Full historical partitions, all labelled public benchmark rows and paired employer-group samples with explicit exposure policy | build/classify/prepare_classification.py |
 
 `dfm_em.py`, `seasonal.py` and `fcast_eval.py` are ports of the K&L replication
 package (`data/raw/kl_replication/`).
