@@ -1,6 +1,6 @@
 # Establishment-industry classification rebuild
 
-Implementation plan EXP-009, 2026-10-06 at the user's request. Incorporate in the WARN series rebuild; no paid calls made. Both this project and warn-compliance have an OPENROUTER_API_KEY configured; use this project's key without copying or logging credentials. Pilot spend requires a specified budget under AGENTS.md.
+Implementation plan EXP-009, 2026-10-06 at the user's request. Incorporate in the WARN series rebuild; EXP-010 records the initial paid pilot. Both this project and warn-compliance have an OPENROUTER_API_KEY configured; use this project's key without copying or logging credentials. The user approved a cumulative $5 budget, tracked in notes/budget.md.
 
 ## Target and evidence
 
@@ -39,7 +39,7 @@ Use one dossier per notice or unambiguously identical site/activity packet. Cach
 
 ## Implemented scope and next checkpoint
 
-EXP-009 implements strict masked packets, deterministic employer-group hash splits, typed backends, offline replay, conservative request reservations, resumable receipts and core scoring. The initial splits are not stratified. Blinded source-label audits, state/year stress tests, enrichment, calibrated probabilities, per-class precision/recall and clustered uncertainty remain further work. The frozen warn-live source has 88,305 rows, including 10,534 source/establishment candidates; these are eligible diagnostics, not audited ground truth. The next paid checkpoint is a bounded pilot on explicit selected packets with an approved dollar budget. No full classification run is authorized by this design note alone.
+EXP-009 implements strict masked packets, deterministic employer-group hash splits, typed backends, offline replay, conservative request reservations, resumable receipts and core scoring. The initial splits are not stratified. Blinded source-label audits, state/year stress tests, enrichment, calibrated probabilities, per-class precision/recall and clustered uncertainty remain further work. The frozen warn-live source has 88,305 rows, including 10,534 source/establishment candidates; these are eligible diagnostics, not audited ground truth. EXP-010 completed a bounded sparse-input pilot; EXP-011 simplifies chat output and audits recovery of establishment evidence. No full classification run is authorized by this design note alone.
 
 ## Simplified model selection (user, 2026-10-06)
 
@@ -47,4 +47,4 @@ Remove all empirical industry priors and manufacturing defaults. Do not tune pro
 
 The saved K&L predictions contain 924 rows and 717 distinct employer IDs, with no state/date. Assign source-hash/row-index record IDs for this sparse benchmark only, grouping employers together. These are not recovered notice IDs. Restoring full matched inputs needs the original match file. Do not join by worker counts alone.
 
-OpenRouter official contract checked 2026-10-06: https://openrouter.ai/blog/tutorials/how-to-use-jev/ (typed Decisions endpoint, optional probabilities/confidence; confidence is concentration, not accuracy). No paid request has verified live behavior.
+OpenRouter official contract checked 2026-10-06: https://openrouter.ai/blog/tutorials/how-to-use-jev/ (typed Decisions endpoint, optional probabilities/confidence; confidence is concentration, not accuracy). EXP-010 verified live transport, fixed provider schema/response-precision issues, and preserved all receipts. The pilot does not establish establishment-level accuracy.

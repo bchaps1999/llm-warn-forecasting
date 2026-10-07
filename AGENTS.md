@@ -98,7 +98,7 @@ The project runs on the user's laptop (16 GB RAM). `run_forecasts.py` is heavy (
 - When the user gives standing guidance, record it here with its date and tell the user it was recorded.
 - At each milestone commit, reread the README entry points and this file against the staged diff and fix any drift.
 
-## Classification rebuild (user, 2026-10-06; DEC-008)
+## Classification rebuild (user, 2026-10-06; DEC-009)
 
 Classify affected establishment activity, not the parent enterprise by default. No empirical industry-share priors or manufacturing defaults. Model selection is a bounded comparison on identical evidence packets, not sequential prompt/batch/temperature/top-p tuning. K&L is an exposed continuity benchmark; source-supported warn-live establishment labels are a separate diagnostic. Keep reference labels outside model inputs; initially omit all industry fields and free text. Group evaluation splits by employer/family. Preserve unknown mass and raw model probabilities without calling them calibrated. Classification execution is a separate explicit-budget workflow; the build runner makes no model calls. Never overwrite historical enhanced data during the rebuild.
 

@@ -20,3 +20,7 @@ Prices retrieved 2026-10-06: Jev input $0.042/million, output $0; GPT-4.1-mini i
 203 paid attempts; reported model costs $0.052009824. One HTTP400 preflight has no cost field: its full $0.01 allowance stays reserved; reported-cost sum does not imply that request was free. All other receipt costs were below $0.01. Permanent conservative reservations total $2.03, leaving $2.97 unreserved from the $5 project authorization. This is conservative admission accounting, not a claim that $2.03 was billed. No unallocated funds were used.
 
 The offline Jev replay creates synthetic runner reservations but incurred no new model charge and is excluded from this ledger. Final per-run counts, receipt hashes, reported costs and unknown-cost flags: `output/reports/classification/exp010_summary_reviewed.json`. Live provider failover may produce error responses; do not infer zero billing from missing usage.
+
+## EXP-011 allocation (before execution)
+
+User 2026-10-06: continue. Reserve $0.505 for label/evidence-only chat follow-up: one preflight 0.005 plus 100 pilot attempts0.005each. Existing permanent reservations2.03; maximum after this experiment2.535 of5.00; unallocated2.465. Same GPT-4.1-mini rates checked in EXP-010; request <=4096bytes, output <=600tokens, conservative bound about0.0026/request. No new Jev requests or paid enrichment. Do not reuse old run budget as new funds.

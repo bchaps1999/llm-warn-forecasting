@@ -84,7 +84,7 @@ Statuses describe the current research state: `proposed`, `working` (a usable co
 - **Aggregation:** paired-month chain-linking remains a candidate to study, not adopted; sparse cells, drift and changes in sector composition require checks.
 - **Pending:** audit date-role usability and archive completeness, research policy changes, settle source matching and denominators, then choose a panel in a separate experiment.
 
-## DEC-008 — Evidence-based establishment classification without empirical priors
+## DEC-009 — Evidence-based establishment classification without empirical priors
 
 **Date:** 2026-10-06. **Status:** working (EXP-009). **Related:** DEC-006, EXP-001.
 
@@ -95,3 +95,15 @@ Statuses describe the current research state: `proposed`, `working` (a usable co
 - **Expected effect:** New classification outputs are versioned and separate from historical enhanced data. Probability calibration, source-text enrichment and genuinely fresh deployment-sample labeling remain subsequent experiments.
 - **Checks:** packet leakage, split overlap, notice-specific caching, typed replies, unknown/failure denominators, guarded spend and resume, compatibility export totals, independent metric recomputation.
 - **Supersession:** DEC-006 remains the historical configuration for EXP-001, not the new pipeline's selection rule.
+
+2026-10-06 record correction: the classification decision originally reused DEC-008, already assigned to the state-sample proposal. It is now DEC-009; the state-sample decision remains DEC-008. Historical commit references preserve the original numbering.
+
+## DEC-010 — Minimal chat output contract
+
+**Date:** 2026-10-06. **Status:** working. **Related:** DEC-009, EXP-010, EXP-011.
+
+- **Decision:** New chat requests ask only for a valid sector choice and supporting evidence IDs. Confidence and probability vectors are absent for new chat runs; historical replay can still parse supplied optional scores. Jev typed outputs are unchanged.
+- **Motivation:** EXP-010 produced 15 invalid generated probability distributions out of 100 chat replies; those vectors are unnecessary for a label/evidence decision and are not calibrated probabilities.
+- **Alternative:** Normalize generated vectors or tune prompts until they sum correctly. Rejected because this changes unsupported numeric claims and adds tuning work unrelated to establishment evidence.
+- **Checks:** Same frozen evidence/task/model; new schema tests, legacy replay, live preflight and identical-packet comparison. Validation failures stay in denominators.
+- **Limit:** Sparse company/worker evidence and exposed references still cannot establish establishment-level deployment accuracy. No source-evidence enrichment is adopted by this change.

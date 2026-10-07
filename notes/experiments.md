@@ -16,3 +16,5 @@ EXP-001 and EXP-002 were **backfilled from saved artifacts on 2026-10-02**. Back
 | [EXP-009](experiments/EXP-009-classification-rebuild.md) | Replace prior-based tuning with evidence-based establishment classification; Jev/chat, masked references and grouped splits | Replaced prior tuning; 924 K&L and 88,305 warn-live rows prepared offline | 44 tests pass; independent review complete; no paid calls or new-model accuracy |
 
 | [EXP-010](experiments/EXP-010-classification-live-pilot.md) | Live Jev/chat comparison on identical masked K&L employer sample | 100-row pilot: Jev42%/49%coverage; chat61%/84%coverage; 15 chat invalid outputs | Exploratory/exposed sparse inputs; reported$0.052 plus unknown preflight; conservative$2.03 reservations |
+
+| [EXP-011](experiments/EXP-011-classification-evidence-followup.md) | Label/evidence-only chat protocol; recover independent matched-notice context | Planned | Same frozen100exposed packets; $0.505 allocation; no prompt tuning |

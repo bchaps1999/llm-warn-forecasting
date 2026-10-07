@@ -55,3 +55,7 @@ local evidence duplicates are rejected. Jev hundredth-valued probability outputs
 are accepted within n*0.005 rounding error (21 choices: 0.895–1.105); other
 precision and chat retain 1e-6 tolerance. Raw values are never normalized or used
 as calibrated weights. Paid receipts remain local; offline replay is not spending.
+
+EXP-011 simplifies new chat outputs to sector choice and supporting evidence IDs.
+No confidence or probability vector is generated; legacy optional scores remain
+readable for historical replay. Jev continues to preserve its raw typed scores.

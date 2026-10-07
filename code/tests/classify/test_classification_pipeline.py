@@ -1,4 +1,4 @@
-"""Check EXP-009 masking, grouped splits, guarded execution and evaluation.
+"""Check classification masking, splits, guarded execution and response contracts.
 
 Inputs: synthetic CSVs and offline Jev fixture; outputs: temporary bundles,
 receipts, reports and compatibility exports, deleted by tests. No network,
@@ -198,6 +198,44 @@ class ClassificationPipelineTest(unittest.TestCase):
         probs = {key: 1 if key == '31-33' else 0 for key in data.CHOICES}
         result = llm.parse_response(self.response(probabilities=probs)['response'], packet, 'jev')
         self.assertEqual(result['probabilities'], probs)
+
+    def test_chat_request_only_choice_and_evidence(self):
+        packet = data.masked_packet(dict(company='Alpha', workers=4), 'x')
+        body = llm.request(packet, 'chat', 'm')['body']
+        schema = body['response_format']['json_schema']['schema']
+        self.assertEqual(set(schema['properties']), {'choice', 'evidence_ids'})
+        self.assertEqual(set(schema['required']), {'choice', 'evidence_ids'})
+        self.assertFalse(schema['additionalProperties'])
+        self.assertEqual(schema['properties']['choice']['enum'], list(data.CHOICES))
+        self.assertEqual(schema['properties']['evidence_ids']['items']['enum'], ['notice'])
+        self.assertEqual(body['temperature'], 0)
+        self.assertEqual(body['messages'][0]['content'], llm.TASK + '\nTaxonomy: ' +
+                         data.canonical(data.CHOICES) + '\nReturn only choice and evidence_ids.')
+        self.assertEqual(json.loads(body['messages'][1]['content']),
+                         {'schema': packet['schema'], 'evidence': packet['evidence']})
+        serialized = data.canonical(body)
+        self.assertNotIn('confidence', serialized)
+        self.assertNotIn('probabilities', serialized)
+
+    def test_chat_minimal_and_legacy_replay_parsing(self):
+        packet = data.masked_packet(dict(company='Alpha'), 'x')
+        probabilities = {key: .8 if key == '23' else .2 if key == 'unknown' else 0
+                         for key in data.CHOICES}
+        minimal = {'choice': '23', 'evidence_ids': ['notice']}
+        legacy = {**minimal, 'confidence': .7, 'probabilities': probabilities}
+        for payload, confidence, probs in ((minimal, None, None), (legacy, .7, probabilities)):
+            with self.subTest(legacy='confidence' in payload):
+                fixture = {'choices': [{'message': {'content': json.dumps(payload)}}]}
+                self.assertEqual(llm.parse_response(fixture, packet, 'chat'),
+                                 {**minimal, 'confidence': confidence, 'probabilities': probs})
+
+    def test_chat_bad_code_and_duplicate_evidence_rejected(self):
+        packet = data.masked_packet(dict(company='Alpha'), 'x')
+        for payload in ({'choice': '999', 'evidence_ids': ['notice']},
+                        {'choice': '23', 'evidence_ids': ['notice', 'notice']}):
+            with self.subTest(payload=payload), self.assertRaises(ValueError):
+                llm.parse_response({'choices': [{'message': {'content': json.dumps(payload)}}]},
+                                   packet, 'chat')
 
     def test_malformed_choices_evidence_and_probabilities_fail(self):
         packet = data.masked_packet(dict(company='Alpha'), 'x')

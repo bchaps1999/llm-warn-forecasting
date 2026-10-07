@@ -5,8 +5,9 @@ backend/model settings and optional offline response fixtures. Outputs: keyed
 predictions, atomic checkpoint and attempt receipts with raw responses/usage.
 Imports and dry runs make no network calls. Explicit execute without replay
 makes PAID OpenRouter requests using OPENROUTER_API_KEY from environment/.env.
-No reference labels or source metadata enter requests. Confidence is a model
-output, not measured accuracy; absent probabilities remain absent.
+No reference labels or source metadata enter requests. New chat requests ask
+only for choice and evidence IDs. Legacy chat/Jev confidence is a model output,
+not measured accuracy; absent probabilities remain absent.
 """
 
 import fcntl
@@ -47,18 +48,11 @@ def request(packet, backend, model, max_tokens=1200):
         properties = {
             'choice': {'type': 'string', 'enum': list(data.CHOICES)},
             'evidence_ids': {'type': 'array', 'items': {'type': 'string', 'enum': list(evidence)}},
-            'confidence': {'type': ['number', 'null'], 'minimum': 0, 'maximum': 1},
-            'probabilities': {'anyOf': [{'type': 'null'}, {'type': 'object',
-                'properties': {key: {'type': 'number', 'minimum': 0, 'maximum': 1}
-                               for key in data.CHOICES},
-                'required': list(data.CHOICES), 'additionalProperties': False}]},
         }
         body = {'model': model, 'temperature': 0, 'max_tokens': max_tokens,
                 'usage': {'include': True},
                 'messages': [{'role': 'system', 'content': TASK + '\nTaxonomy: ' +
-                              data.canonical(data.CHOICES) + '\nReturn choice, evidence_ids, '
-                              'confidence and probabilities. Use null when unavailable; '
-                              'do not invent a distribution from confidence.'},
+                              data.canonical(data.CHOICES) + '\nReturn only choice and evidence_ids.'},
                              {'role': 'user', 'content': data.canonical(state)}],
                 'response_format': {'type': 'json_schema', 'json_schema': {
                     'name': 'establishment_sector', 'strict': True,
