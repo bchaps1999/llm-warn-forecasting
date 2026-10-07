@@ -1,6 +1,6 @@
 # EXP-020 — State selection and comparable aggregate/sector WARN signals
 
-**Status:** implementation verified; empirical extraction blocked on EXP-019 funding. **Purpose:** exploratory descriptive rebuild. **Date:** 2026-10-07.
+**Status:** implementation verified; waiting for resumed EXP-019 completion. **Purpose:** exploratory descriptive rebuild. **Date:** 2026-10-07.
 
 User requests reassessment of states using K&L's original choices and new warn-live data, appropriate factor-model changes, aggregate and sector signals and plots. Use frozen EXP019 classification probabilities and source snapshot; no forecast test/paper gain claim. Audit original K&L state/date exclusions and missing-data handling against source archives, field availability, coverage gaps and matched CES employment. Select geography/date windows before examining sector factor outcomes. No absent-history zeros, no label availability driving state choice, no industry-share prior.
 
@@ -45,3 +45,11 @@ A-priori aggregate clarification, independently reviewed before actual factor ou
 Estimator correction beforeempiricalfit: withstationaryunitfactorvariance/fixedpriorN(0,1), optimizeARtransitionobjective underQ=1-a² directly; do notiterativelyrescaleloadings. AllTtransitions includingF0 andmissing-observationmonths enter. BoundAR[-0.999,0.999], compareallrealderivativecubic roots/boundaries/previousfeasiblevalue toguaranteeobjective nonincrease; retainobservedlikelihooddecrease guard. InitializationunitPCA/boundedOLS only. Independentmathematicalreviewpassed;11numericaltests andcomplete158tests passed(log exp020_constrained_pipeline_tests.log), includingsynthetic30fits andplots.
 
 Empiricalfull-source factors/plots deliberatelynotbuilt frompartial source-orderedclassification. Awaitproviderfunding andcompletefrozenclassification beforemainextraction. Working29-state2015+ and13-state2006+ designs unchanged;explicitCLIsettingsanddata/CESsupportchecked.
+
+## Funded execution plan
+
+Providerfunding restored; Productionresume uses frozenoriginalrunner; sequentialmanualrecovery implementation committedat2d574fc237f54b1fd825bd2b5a04da4d81217d4e. Actualrecovery/extractioncommitsrecordedafterexecution. Use newcomplete data/derived/classification/exp019_credit_recovery/predictions.csv with immutableparentfailurehistory andlineage. Plannedexactsignalcommand:
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLCONFIGDIR=/private/tmp/warn-mpl .venv/bin/python code/build/build_warn_signals.py --notices data/raw/warn_live/2026-10-06-bc03ef628e50.csv.gz --predictions data/derived/classification/exp019_credit_recovery/predictions.csv --ces-history data/raw/ces/2026-10-07-existing-history.csv --ces-refresh data/raw/ces/2026-10-07-refresh.csv --coverage-limits data/raw/warn_live/2026-10-07-coverage/coverage_limits.json --kl-factor data/raw/kl_factor/WARNFactors_20251114.csv --modern-start-year 2015 --long-start-year 2006 --selection-end-year 2025 --last-month 2026-09 --output output/tables/signals/exp020_warn_live --figure-output output/figures/signals/exp020_warn_live > output/reports/logs/exp020_extract.log 2>&1
+```
+Oneheavyextractiononly; resourcecheck31%systemmemoryfree/13GiBdisk beforeclassificationfinished, repeatbeforeextraction. Independentlyrecompute savedmassidentity, statecounts/support, sourcehashes, factorconvergence/orientation andoneplottednumber; inspectactualPNGs. Recordfailedfitswithoutfallback andwritefixreruntoNEWpaths ifneeded.

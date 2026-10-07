@@ -1,4 +1,4 @@
-"""Prepare or execute one manual recovery per confirmed production credit decline.
+"""Recover confirmed credit declines or explicitly reviewed gateway failures once.
 
 Python extends the existing classification pipeline. Inputs: finished production
 run and original source bundle. Outputs: NEW local reservation, exact subset
