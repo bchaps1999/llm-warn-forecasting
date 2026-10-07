@@ -17,7 +17,7 @@ documented in `project.py`; modules in this folder import each other directly.
 | `classification_data.py` | library | Masked packets, source adapters, grouped splits, frozen bundles, compatibility exports and evaluation | `build/classify/*.py` |
 | `llm_classify.py` | library | Typed Jev/chat requests, strict responses, guarded serial execution and offline replay | `build/classify/apply_model.py` |
 | `notice_matching.py` | library | Immutable offline exact-key candidate audit with date-role exclusions and separate references | `build/classify/build_match_candidates.py`, `classification_aggregation.py` (no-replace publisher) |
-| `classification_scores.py` | library | Strict vectors, proper scores, reliability and expected worker shares | classification evaluator and model parser |
+| `classification_scores.py` | library | Strict vectors, proper scores, rounding bounds, reliability and expected worker shares | classification evaluator and model parser |
 | `classification_aggregation.py` | library | Hard and expected monthly worker totals with unallocated mass | build/classify/aggregate_classification.py |
 
 `dfm_em.py`, `seasonal.py` and `fcast_eval.py` are ports of the K&L replication

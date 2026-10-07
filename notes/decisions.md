@@ -125,3 +125,9 @@ User instruction: score with log loss alongside accuracy, use probabilities, and
 **Date:** 2026-10-07. **Status:** working. **Related:** DEC-012, EXP-013.
 
 User chose “Keep Jev only for now” after asking about DeepSeek V4.1 Flash. Use `typesafe/jev-1.13` for current probability work. GPT-4.1-mini probability preflight failed simplex validation and its pilot stopped; no replacement model sweep. DeepSeek `deepseek/deepseek-v4.1-flash` is listed in the fresh OpenRouter catalog, but has not been tested here and receives no paid requests. Generic chat support remains available for a separately specified future comparison. This is a scope choice, not proof of superior calibrated probabilities.
+
+## DEC-014 — Derive Jev hard labels from probabilities; diagnose provider choice
+
+**Date:** 2026-10-07. **Status:** working. **Related:** DEC-012, EXP-014.
+
+For Jev's mandatory probability contract, response acceptance depends on valid typed sector values and a valid probability vector, not agreement between its separate provider choice and argmax. Hard labels derive from the operational vector with deterministic taxonomy-order ties; retain provider choice and agreement/rounding diagnostics. Chat and legacy replay keep consistency checks. Quantization-aware loss intervals describe a closed ±0.005 rounding assumption without altering probabilities, exact/clipped scores or worker allocations. No label-informed acceptance, smoothing or fitted calibration.

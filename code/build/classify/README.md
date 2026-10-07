@@ -89,3 +89,5 @@ Probability-weighted aggregation is separate from the historical forecast build:
 ```
 
 Outputs contain hard/expected monthly sector totals and accounting for unallocated worker mass and absent dates/states/workers. Choose one explicit date role; no inference of reporting coverage, public availability or true zeros. No automatic switch to forecasting inputs.
+
+EXP-014 Jev probability interpretation derives hard labels from the validated operational vector and preserves provider choice as diagnostics. Its disagreement does not reject an otherwise valid Jev distribution; chat and legacy retain their consistency checks. Quantization-aware loss bounds assume closed hundredth-rounding intervals and the full simplex; they are separate diagnostics, not smoothing or calibrated latent probabilities. Exact exported-vector log loss remains unchanged.

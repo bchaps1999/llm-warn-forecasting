@@ -52,7 +52,9 @@ REFERENCE_FIELDS = ['id', 'source', 'source_row', 'source_id', 'group', 'pool',
 PREDICTION_FIELDS = ['id', 'status', 'choice', 'evidence_ids', 'confidence',
                      'probabilities', 'packet_hash', 'run_fingerprint',
                      'raw_probabilities', 'probability_transform', 'prediction_contract',
-                     'provider_choice', 'raw_probability_sum']
+                     'provider_choice', 'raw_probability_sum', 'rounding_policy',
+                     'provider_choice_is_raw_argmax', 'provider_choice_is_operational_argmax',
+                     'provider_choice_rounding_compatible']
 
 
 def resolve(value):

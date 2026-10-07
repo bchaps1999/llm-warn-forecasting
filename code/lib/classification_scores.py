@@ -8,8 +8,131 @@ no files, network, API keys, fitted calibration or empirical class priors.
 
 import json
 import math
+from decimal import Decimal
 
 LOG_LOSS_EPSILON = 1e-15
+ROUNDING_POLICY = 'assumed_closed_hundredth_v1'
+
+
+def _rounding_box(raw, codes):
+    """Parse hundredths into closed half-cent tick intervals on a simplex.
+
+    The rounding assumption is descriptive, not calibration or smoothing.
+    Raw vectors need not sum to one; their interval boxes must contain a simplex.
+    """
+    codes = tuple(codes)
+
+    def unique_object(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError('Duplicate probability key')
+            result[key] = value
+        return result
+
+    if isinstance(raw, str):
+        try:
+            raw = json.loads(raw, object_pairs_hook=unique_object)
+        except (ValueError, TypeError) as exc:
+            raise ValueError('Invalid raw probability JSON') from exc
+    if (len(codes) != 20 or len(set(codes)) != 20 or
+            not isinstance(raw, dict) or set(raw) != set(codes)):
+        raise ValueError('Raw probabilities require exactly 20 canonical keys')
+    lower, upper = {}, {}
+    for code in codes:
+        value = raw[code]
+        if (isinstance(value, bool) or not isinstance(value, (int, float)) or
+                not 0 <= value <= 1 or not math.isfinite(value)):
+            raise ValueError('Raw probabilities must be finite numbers in [0, 1]')
+        cents = Decimal(str(value)) * 100
+        if cents != cents.to_integral_value():
+            raise ValueError('Raw probabilities must be quantized hundredths')
+        tick = 2 * int(cents)
+        lower[code], upper[code] = max(0, tick - 1), min(200, tick + 1)
+    if not sum(lower.values()) <= 200 <= sum(upper.values()):
+        raise ValueError('Rounding box does not intersect the simplex')
+    return lower, upper
+
+
+def provider_choice_rounding_compatible(raw, codes, choice):
+    """Whether a simplex in the raw rounding box can have choice as a maximum.
+
+    This tests numerical compatibility only, never label acceptance or provenance.
+    Invalid vectors or choices return False; ties are compatible.
+    """
+    try:
+        lower, upper = _rounding_box(raw, codes)
+    except ValueError:
+        return False
+    if not isinstance(choice, str) or choice not in lower:
+        return False
+    others = [code for code in lower if code != choice]
+    t = min(upper[choice], 200 - sum(lower[code] for code in others))
+    return (t >= lower[choice] and t >= max(lower[code] for code in others) and
+            t + sum(min(upper[code], t) for code in others) >= 200)
+
+
+def rounding_log_loss_bounds(raw, codes, actual, category_map, rounding_policy=None):
+    """Bound true-group loss jointly on the simplex under explicit provenance.
+
+    Endpoints are null with separate infinity flags for zero mass. Absent or
+    different policy metadata leaves bounds unavailable, including historical rows.
+    """
+    result = dict(status='unavailable', available=False, error=None,
+                  rounding_policy=rounding_policy,
+                  actual_probability_lower=None, actual_probability_upper=None,
+                  log_loss_lower=None, log_loss_upper=None,
+                  log_loss_lower_infinite=False, log_loss_upper_infinite=False)
+    if rounding_policy != ROUNDING_POLICY:
+        result['error'] = 'missing_or_unsupported_rounding_policy'
+        return result
+    try:
+        lower, upper = _rounding_box(raw, codes)
+        if set(category_map) != set(lower) or actual not in category_map.values():
+            raise ValueError('Actual group requires an exhaustive canonical category map')
+    except ValueError as exc:
+        result['error'] = str(exc)
+        return result
+    inside = [code for code in lower if category_map[code] == actual]
+    outside = [code for code in lower if category_map[code] != actual]
+    low = max(sum(lower[c] for c in inside), 200 - sum(upper[c] for c in outside)) / 200
+    high = min(sum(upper[c] for c in inside), 200 - sum(lower[c] for c in outside)) / 200
+    result.update(status='available', available=True,
+                  actual_probability_lower=low, actual_probability_upper=high,
+                  log_loss_lower=-math.log(high) if high else None,
+                  log_loss_upper=-math.log(low) if low else None,
+                  log_loss_lower_infinite=high == 0, log_loss_upper_infinite=low == 0)
+    return result
+
+
+def _rounding_summary(rows, weights):
+    """Mean bound endpoints over available rows with explicit coverage."""
+    available = [(row['rounding_log_loss_bounds'], weight)
+                 for row, weight in zip(rows, weights)
+                 if row['rounding_log_loss_bounds']['available']]
+    total_workers = math.fsum(weights)
+    mass = math.fsum(weight for _, weight in available)
+
+    def mean(weighted):
+        denominator = mass if weighted else len(available)
+        result = {}
+        for endpoint in ('lower', 'upper'):
+            key = 'log_loss_' + endpoint
+            members = [(bounds, weight if weighted else 1)
+                       for bounds, weight in available if not weighted or weight > 0]
+            infinite = any(bounds[key + '_infinite'] for bounds, _ in members)
+            result[key] = (math.fsum(bounds[key] * weight for bounds, weight in members)
+                           / denominator if denominator and not infinite else None)
+            result[key + '_infinite'] = infinite
+        return result
+
+    return dict(rounding_policy=ROUNDING_POLICY, n=len(rows), available_n=len(available),
+                coverage=len(available) / len(rows) if rows else None,
+                total_workers=total_workers, available_workers=mass,
+                unavailable_n=len(rows) - len(available),
+                unavailable_workers=total_workers - mass,
+                worker_coverage=mass / total_workers if total_workers else None,
+                unweighted=mean(False), worker_weighted=mean(True))
 
 
 def validate_distribution(value, allowed, choice=None):
@@ -87,13 +210,31 @@ def probability_report(actual, predictions, weights, codes, category_map=None):
                       brier=None, probability_argmax=None, probability_argmax_correct=None,
                       probabilities=None, probability_error=None)
         for field in ('raw_probabilities', 'probability_transform', 'prediction_contract',
-                      'provider_choice', 'raw_probability_sum', 'run_fingerprint', 'packet_hash'):
+                      'provider_choice', 'raw_probability_sum', 'run_fingerprint', 'packet_hash',
+                      'rounding_policy', 'provider_choice_is_raw_argmax',
+                      'provider_choice_is_operational_argmax',
+                      'provider_choice_rounding_compatible'):
             detail[field] = prediction.get(field, '')
+        bounds = rounding_log_loss_bounds(prediction.get('raw_probabilities'), codes,
+                                         label, category_map, prediction.get('rounding_policy'))
+        if (prediction.get('status') != 'completed' or
+                prediction.get('prediction_contract') not in (None, '', 'probability')):
+            bounds.update(status='unavailable', available=False,
+                          error='missing_or_unsuccessful_probability_prediction',
+                          actual_probability_lower=None, actual_probability_upper=None,
+                          log_loss_lower=None, log_loss_upper=None,
+                          log_loss_lower_infinite=False, log_loss_upper_infinite=False)
+        detail['rounding_log_loss_bounds'] = bounds
         per_row.append(detail)
         raw = prediction.get('probabilities')
         if prediction.get('status') != 'completed' or raw is None or raw == '':
             missing += 1
             detail['probability_error'] = 'missing_or_unsuccessful'
+            bounds.update(status='unavailable', available=False,
+                          error='missing_or_unsuccessful_probability_prediction',
+                          actual_probability_lower=None, actual_probability_upper=None,
+                          log_loss_lower=None, log_loss_upper=None,
+                          log_loss_lower_infinite=False, log_loss_upper_infinite=False)
             continue
         try:
             if prediction.get('prediction_contract') not in (None, '', 'probability'):
@@ -102,6 +243,11 @@ def probability_report(actual, predictions, weights, codes, category_map=None):
         except ValueError as exc:
             invalid += 1
             detail['probability_error'] = str(exc)
+            bounds.update(status='unavailable', available=False,
+                          error='invalid_operational_probabilities',
+                          actual_probability_lower=None, actual_probability_upper=None,
+                          log_loss_lower=None, log_loss_upper=None,
+                          log_loss_lower_infinite=False, log_loss_upper_infinite=False)
             continue
         grouped = aggregate_probabilities(probabilities, category_map)
         top = max(grouped, key=grouped.get)
@@ -185,4 +331,5 @@ def probability_report(actual, predictions, weights, codes, category_map=None):
                               for b in bins if b['count']) / scored_n if scored_n else None,
                 worker_ece=math.fsum(b['workers'] * abs(b['worker_confidence'] - b['worker_accuracy'])
                                      for b in bins if b['workers']) / scored_workers if scored_workers else None,
-                expected_worker_shares=expected, per_row_scores=per_row)
+                expected_worker_shares=expected, per_row_scores=per_row,
+                rounding_log_loss_bounds=_rounding_summary(per_row, weights))

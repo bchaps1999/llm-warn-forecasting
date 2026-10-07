@@ -99,6 +99,21 @@ class ProbabilityContractTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'Resume inputs'):
                     llm.run(bundle, root / 'run', **args)
 
+    def test_provider_choice_disagreement_is_diagnostic_for_jev_only(self):
+        raw = dict.fromkeys(data.NAICS_CODES, 0.)
+        raw['11'], raw['81'], raw['23'] = .29, .30, .41
+        result = llm.parse_response(self.jev(raw, '11'), self.packet(), 'jev')
+        self.assertEqual(result['provider_choice'], '11')
+        self.assertEqual(result['choice'], '23')
+        self.assertFalse(result['provider_choice_is_raw_argmax'])
+        self.assertFalse(result['provider_choice_rounding_compatible'])
+        legacy = self.jev({**raw, 'unknown': 0}, '11')
+        legacy['answers']['key_evidence']['choice'] = 'notice'
+        with self.assertRaisesRegex(ValueError, 'Choice conflicts'):
+            llm.parse_response(legacy, self.packet(), 'jev', contract='legacy')
+        with self.assertRaises(ValueError):
+            llm.parse_response(self.chat(raw, '11'), self.packet(), 'chat')
+
     def test_monthly_hard_expected_and_unallocated_workers(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

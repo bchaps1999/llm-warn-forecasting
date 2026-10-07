@@ -86,7 +86,7 @@ def probability(value):
     return value
 
 
-def distribution(value, allowed, choice, *, rounded_hundredths=False):
+def distribution(value, allowed, choice, *, rounded_hundredths=False, check_choice=True):
     if value is None:
         return None
     if not isinstance(value, dict) or set(value) != set(allowed):
@@ -101,12 +101,12 @@ def distribution(value, allowed, choice, *, rounded_hundredths=False):
         tolerance = max(tolerance, len(values) * .005 + 1e-10)
     if abs(sum(values.values()) - 1) > tolerance:
         raise ValueError('Probabilities must sum to one within response precision without normalization')
-    if values[choice] + 1e-10 < max(values.values()):
+    if check_choice and values[choice] + 1e-10 < max(values.values()):
         raise ValueError('Choice conflicts with probability distribution')
     return values
 
 
-def typed_answer(answer, allowed):
+def typed_answer(answer, allowed, *, check_choice=True):
     if (not isinstance(answer, dict) or set(answer) - {'type', 'choice', 'confidence', 'probabilities'}
             or answer.get('type') != 'choice' or not isinstance(answer.get('choice'), str)
             or answer['choice'] not in allowed):
@@ -115,7 +115,7 @@ def typed_answer(answer, allowed):
     if confidence is not None:
         probability(confidence)
     probs = distribution(answer.get('probabilities'), allowed, answer['choice'],
-                         rounded_hundredths=True)
+                         rounded_hundredths=True, check_choice=check_choice)
     return answer['choice'], confidence, probs
 
 
@@ -201,7 +201,7 @@ def parse_probability_response(response, packet, backend):
         answers = response.get('answers')
         if not isinstance(answers, dict) or set(answers) != {'sector', 'key_evidence'}:
             raise ValueError('Jev answer keys differ from questions')
-        choice, confidence, raw = typed_answer(answers['sector'], NAICS_CODES)
+        choice, confidence, raw = typed_answer(answers['sector'], NAICS_CODES, check_choice=False)
         evidence, _, _ = typed_answer(answers['key_evidence'], {*packet['evidence'], 'none'})
         evidence_ids = [] if evidence == 'none' else [evidence]
         if raw is None:
@@ -231,7 +231,7 @@ def parse_probability_response(response, packet, backend):
         transform = 'floating_point_sum_normalization' if mass != 1 else 'none'
     else:
         raise ValueError('Unknown backend')
-    probs = validate_distribution(probs, NAICS_CODES, choice)
+    probs = validate_distribution(probs, NAICS_CODES, choice if backend == 'chat' else None)
     provider_choice = choice
     choice = max(NAICS_CODES, key=lambda key: probs[key])
     if (not isinstance(evidence_ids, list) or any(not isinstance(e, str) for e in evidence_ids)
@@ -241,7 +241,11 @@ def parse_probability_response(response, packet, backend):
     return {'choice': choice, 'evidence_ids': evidence_ids, 'confidence': confidence,
             'probabilities': probs, 'raw_probabilities': raw, 'probability_transform': transform,
             'prediction_contract': 'probability', 'provider_choice': provider_choice,
-            'raw_probability_sum': sum(raw.values())}
+            'raw_probability_sum': sum(raw.values()),
+            'rounding_policy': 'assumed_closed_hundredth_v1' if backend == 'jev' else 'none',
+            'provider_choice_is_raw_argmax': raw[provider_choice] == max(raw.values()),
+            'provider_choice_is_operational_argmax': probs[provider_choice] == max(probs.values()),
+            'provider_choice_rounding_compatible': scores.provider_choice_rounding_compatible(raw, NAICS_CODES, provider_choice) if backend == 'jev' else None}
 
 
 def live_transport(req):
@@ -312,7 +316,7 @@ def run(bundle, destination, *, backend='jev', model='typesafe/jev-1.13', execut
     mode = 'dry-run' if not execute else 'replay' if replay else 'execute'
     if contract not in CONTRACTS:
         raise ValueError('Unknown prediction contract')
-    config = {'contract': contract, 'mode': mode, 'splits': list(selected), 'backend': backend, 'model': model, 'max_requests': max_requests,
+    config = {'contract': contract, 'probability_interpretation': 'operational_argmax_with_provider_choice_diagnostic_v2', 'mode': mode, 'splits': list(selected), 'backend': backend, 'model': model, 'max_requests': max_requests,
               'max_request_bytes': max_request_bytes, 'max_tokens': max_tokens,
               'max_attempts': max_attempts, 'budget_usd': str(budget), 'max_call_usd': str(cap),
               'replay_sha256': data.file_hash(replay) if replay else None,
@@ -385,6 +389,10 @@ def run(bundle, destination, *, backend='jev', model='typesafe/jev-1.13', execut
                     'probability_transform': result.get('probability_transform', ''),
                     'prediction_contract': contract, 'provider_choice': result.get('provider_choice', ''),
                     'raw_probability_sum': result.get('raw_probability_sum', ''),
+                    'rounding_policy': result.get('rounding_policy', ''),
+                    'provider_choice_is_raw_argmax': result.get('provider_choice_is_raw_argmax', ''),
+                    'provider_choice_is_operational_argmax': result.get('provider_choice_is_operational_argmax', ''),
+                    'provider_choice_rounding_compatible': result.get('provider_choice_rounding_compatible', ''),
                     'packet_hash': data.fingerprint(packet), 'run_fingerprint': identity}
 
         packet_map = data.unique(packets)
