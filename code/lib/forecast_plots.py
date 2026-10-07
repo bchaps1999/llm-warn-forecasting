@@ -31,7 +31,8 @@ def plot_rebuilt(evaluation, folder, run_label, configuration=None):
             axes[0].set_ylabel('RMSPE / macro baseline (below 1 is better)')
             handles,labels=axes[0].get_legend_handles_labels()
             fig.legend(handles,labels,loc='lower center',ncol=3,frameon=False)
-            fig.suptitle(f'{panel.capitalize()} state panel · {period} origins')
+            display_period='2009–2017' if period=='2008-2017' and (configuration or {}).get('historical') else period
+            fig.suptitle(f'{panel.capitalize()} state panel · {display_period} origins')
             if period=='2008-2017' and not (configuration or {}).get('historical'):
                 fig.text(.5,.89,'Historical ratios affected by explosive early VAR forecasts; not evidence of predictive gains',ha='center',color='#B22222',fontsize=9)
             fig.text(.02,.01,'Conditional pseudo-real-time; current vintages; origin-rebuilt support' if (configuration or {}).get('historical') else 'Conditional pseudo-real-time; current vintages; fixed states',fontsize=8)
@@ -49,7 +50,8 @@ def plot_rebuilt(evaluation, folder, run_label, configuration=None):
             ax.axhline(1,color='gray',linestyle='--');ax.set_title(title);ax.set_xlabel('Horizon (months)');ax.grid(alpha=.2)
         axes[0].set_ylabel('RMSPE / aggregate WARN (below1 is better)')
         handles,labels=axes[0].get_legend_handles_labels();fig.legend(handles,labels,loc='lower center',ncol=2,frameon=False)
-        fig.suptitle('Incremental composition information · '+period+' origins')
+        display_period='2009–2017' if period=='2008-2017' and (configuration or {}).get('historical') else period
+        fig.suptitle('Incremental composition information · '+display_period+' origins')
         fig.tight_layout(rect=(0,.12,1,.94))
         for extension in ['png','pdf']:fig.savefig(folder/f'composition_{period}.{extension}',dpi=180)
         plt.close(fig)

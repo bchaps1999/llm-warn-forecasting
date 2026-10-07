@@ -10,5 +10,5 @@ Unit tests for the shared libraries in `code/lib/`.
 | `test_forecast_tests.py` | test | DM/HLN and Clark–West against hand calculations; sign convention | `.venv/bin/python -m unittest discover -s code/tests -v` |
 | `test_warn_composition.py` | test | Growth invariance, exact decomposition, genuine zeros, masks and fixed-geography guards | unittest |
 | `test_vacancies.py` | test | Conserved retail transfer, missing denominators and exact group code partition | unittest |
-| `test_forecast_pipeline.py` | test | Future poisoning, exact K&L archive timing, calendar HAC and independent composition coordinates | unittest |
+| `test_forecast_pipeline.py` | test | Future source support poisoning, exact flows, rolling window, roots, K&L timing and calendar HAC | unittest |
 | `test_warn_history.py` | test | Count/date masks, quiet-month support and benchmark-mass arithmetic | unittest |

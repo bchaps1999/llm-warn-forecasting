@@ -1,9 +1,11 @@
 """Origin-truncated rebuilt WARN factors and matched macro VAR forecasts.
 
 Python extends masked AR1/VAR helpers. Inputs: frozen state rates/group cells,
-macro levels and exact K&L vintage columns. Outputs: features, fit diagnostics,
+macro levels and exact K&L vintage columns. Exact flows and optional rolling
+VAR window extend the existing implementation. Outputs: features, fit diagnostics,
 point forecasts and actuals. No network, paid calls or API keys. Current source
-vintages and fixed retrospective state panels imply conditional pseudo-real-time.
+vintages and archive assumptions imply conditional pseudo-real-time. Source
+admission/support are rebuilt by forecast_sources for historical inputs.
 """
 import numpy as np
 import pandas as pd

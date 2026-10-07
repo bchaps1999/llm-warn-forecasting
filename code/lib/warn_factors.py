@@ -6,7 +6,8 @@ NaN observation masks, and an aligned pooled-rate or mean-residual sign anchor.
 Outputs: factor Series, conditional posterior standard errors, loadings, transformed inputs and JSON-safe
 numerical diagnostics; composition residuals preserve missing months. No files,
 network, API keys or paid calls. Full-sample descriptive estimation is not a
-pseudo-real-time forecast. No failed-fit fallback or unobserved-history zeros.
+pseudo-real-time forecast; forecast_pipeline passes strictly origin-truncated
+panels and recomputes calendar effects and composition regressions. No failed-fit fallback or unobserved-history zeros.
 """
 
 import numpy as np
