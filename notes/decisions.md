@@ -83,3 +83,15 @@ Statuses describe the current research state: `proposed`, `working` (a usable co
 - **Comparability:** aggregate and sector inputs use identical eligible notice universes, geography and classification/private-sector exclusions. No sample migration in EXP-005.
 - **Aggregation:** paired-month chain-linking remains a candidate to study, not adopted; sparse cells, drift and changes in sector composition require checks.
 - **Pending:** audit date-role usability and archive completeness, research policy changes, settle source matching and denominators, then choose a panel in a separate experiment.
+
+## DEC-008 — Evidence-based establishment classification without empirical priors
+
+**Date:** 2026-10-06. **Status:** working (EXP-009). **Related:** DEC-006, EXP-001.
+
+- **Decision:** Replace sequential prompt/model/hyperparameter tuning with one neutral establishment-industry task. Compare Jev and a chat JSON baseline on identical masked packets. No empirical industry shares, manufacturing default, employer-wide answer reuse or prior-prediction feedback. Unknown is an explicit output.
+- **Motivation:** The old prior-based prompts could impose the 2019 sector mix on other periods, suppressing the composition changes being measured. Development should fix recurring failure classes, not optimize a historical sample's industry shares.
+- **Validation:** K&L remains the primary exposed continuity benchmark; its saved 924 rows lack reliable notice IDs, state and dates. Use a sparse benchmark adapter and record its limits rather than fabricate a match. Source-supported warn-live establishment labels are a separate secondary diagnostic because coded states may offer richer information. Both pools use the same strict allowlist; industry fields/free text are omitted initially. Split by employer/family, preserve reference labels separately, and do not claim exposed records are fresh holdouts.
+- **Alternative:** Pool all coded notices for one reported accuracy. Rejected because information availability, label provenance and state selection differ.
+- **Expected effect:** New classification outputs are versioned and separate from historical enhanced data. Probability calibration, source-text enrichment and genuinely fresh deployment-sample labeling remain subsequent experiments.
+- **Checks:** packet leakage, split overlap, notice-specific caching, typed replies, unknown/failure denominators, guarded spend and resume, compatibility export totals, independent metric recomputation.
+- **Supersession:** DEC-006 remains the historical configuration for EXP-001, not the new pipeline's selection rule.

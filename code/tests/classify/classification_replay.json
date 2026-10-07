@@ -1,0 +1,4 @@
+{
+  "n1": [{"http_status": 200, "response": {"model": "typesafe/jev-1.13", "answers": {"sector": {"type": "choice", "choice": "31-33"}, "key_evidence": {"type": "choice", "choice": "notice"}}, "usage": {"cost": 0.001}}}],
+  "n2": [{"http_status": 200, "response": {"answers": {"sector": {"type": "choice", "choice": "unknown"}, "key_evidence": {"type": "choice", "choice": "none"}}}}]
+}

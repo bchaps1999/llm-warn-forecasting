@@ -1,16 +1,50 @@
 # code/build/classify/
 
-LLM classification of WARN notices into 2-digit NAICS sectors through
-OpenRouter, using `code/lib/llm_classify.py`. **Every script here makes paid API
-calls** and needs `OPENROUTER_API_KEY` in `.env`; run them only with approval.
-Tuning and test outputs live in `output/tables/classification/`. The
-validation and test inputs (`data/derived/clean/warn_ind_validate.csv`,
-`warn_ind_test.csv`) are not currently present.
+Prepare, classify and evaluate notice-specific establishment industry. Preparation,
+evaluation, dry runs and fixture replay are offline; only explicit model execution
+makes paid OpenRouter calls. No empirical industry priors or tuning search.
 
 | File | Kind | Purpose | Called by |
 |---|---|---|---|
-| `tune_model.py` | entry point | Staged search over prompt, model, batch size, temperature, top_p; appends `tuning_results.csv` | manual |
-| `test_model.py` | entry point | Best tuned configuration on the test set; writes `test_predictions.csv`, `test_metrics.csv` | manual |
-| `try_model.py` | entry point | Quick trial of one configuration; writes `try_predictions.csv` | manual |
-| `apply_model.py` | entry point | Classify all notices; writes `data/derived/clean/warn_clean_ind_enhanced.csv` | `code/build/run_build.py --with-llm` |
-| `prompts/` | fixture | Prompt templates (`*.txt`); paths in `tuning_results.csv` are relative to this folder's parent | the scripts above |
+| `prepare_classification.py` | entry point | Freeze masked packets, separate references, employer-group splits and source hashes | manual |
+| `apply_model.py` | entry point | Budgeted serial Jev/chat execution, dry run, replay, receipts and compatibility export | manual |
+| `evaluate_classification.py` | entry point | Score by reference pool and split, retaining failures and abstentions in denominators | manual |
+
+Inputs use explicit adapters: `saved-test` for the sparse exposed K&L predictions,
+`kl` for restored matched inputs with true notice IDs, `warn-live` for notice-keyed
+exports, and `cleaned` for clean legacy rows carrying `notice_id`. K&L saved employer
+IDs are not notice IDs; the sparse adapter assigns source-hash/row-index record IDs.
+Its absent geography/dates remain absent. Source establishment labels in warn-live
+are a separate diagnostic, not a representative final validation population.
+
+Example offline preparation and scoring (output paths must be new):
+
+```sh
+.venv/bin/python code/build/classify/prepare_classification.py --source saved-test output/tables/classification/test_predictions.csv - --output data/derived/classification/kl_sparse
+.venv/bin/python code/build/classify/apply_model.py --bundle data/derived/classification/kl_sparse --output output/tables/classification/kl_dry --split benchmark
+.venv/bin/python code/build/classify/evaluate_classification.py --bundle data/derived/classification/kl_sparse --predictions data/derived/classification/kl_sparse/historical_predictions.csv --output output/reports/kl_historical.json
+```
+
+The historical evaluation is a continuity check, not a new model accuracy result.
+Use the same masked packet builder for every backend. A fresh benchmark on genuinely
+uncoded notices requires independently established labels; richer text and calibrated
+probabilities remain subsequent experiments.
+
+Execution and dry runs select development packets by default. Use explicit
+`--split benchmark` for exposed K&L, `--split calibration` or `--split test` for
+frozen evaluation, and `--split all` for a deliberate production pass. Split
+selection is part of the resumable run fingerprint. Dry runs save inspectable
+requests; execute into a different output directory.
+
+Live execution requires `--execute`, `--budget-usd`, and `--max-call-usd`, with
+`OPENROUTER_API_KEY` in the environment or project `.env`. Every attempt permanently
+reserves the conservative per-call allowance, including retries and timeouts.
+This is application admission control, not a provider-enforced billing cap. Never
+choose an allowance smaller than the provider's possible request cost. Jev defaults
+to `typesafe/jev-1.13`; chat requires an explicit model. No live model accuracy or
+live API compatibility has been verified in EXP-009.
+
+Compatibility export writes a new source-preserving table by `notice_id`/`dedupe_key`
+after checking the frozen source and prediction packet hashes, and retains the run
+fingerprint with `predicted_naics_code` and `predicted_naics_label`. It does not overwrite historical
+`warn_clean_ind_enhanced.csv` or automatically switch the forecasting sample.

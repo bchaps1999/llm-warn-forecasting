@@ -1,0 +1,13 @@
+Offline tests for masked packets, grouped reference splits, typed decisions, admission controls, resume, exports and scoring.
+
+| File | Kind | Purpose | Called by |
+| --- | --- | --- | --- |
+| `__init__.py` | library | Enable unittest discovery | unittest |
+| `test_classification_pipeline.py` | test | Synthetic adapter, leakage, Jev/chat parsing, replay, cost, resume, export and denominator checks | unittest |
+| `classification_replay.json` | fixture | Two Jev events: classified and abstained, optional usage/model fields | CLI integration test |
+
+Run `.venv/bin/python -m unittest discover -s code/tests/classify -v`.
+
+Tests make no network or paid calls. They cannot establish current provider availability, live API compatibility, empirical label accuracy or calibration. Admission reservations count the full positive per-attempt allowance, even without reported usage or on timeout; the allowance is not a provider billing ceiling. Overruns stop subsequent calls. Development is excluded from evaluation; the sparse K&L fixture path is exposed and has no reliable notice join.
+
+The runner defaults to development packets; exposed K&L requires `--split benchmark`. Repeated `--split` selects multiple pools; production must explicitly choose `--split all`. Selection and dry/execute/replay mode enter the fingerprint. Interrupted reservations consume an attempt; eligible failures resume with the next durable attempt number. Exports require the frozen bundle/source hash and packet hashes and retain the run fingerprint. Per-class precision/recall, probability scoring, state/year diagnostics and cluster uncertainty are deferred.

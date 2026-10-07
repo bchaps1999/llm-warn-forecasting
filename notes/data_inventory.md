@@ -36,3 +36,7 @@ Raw files are not in Git. Keep a copy outside the laptop (e.g. cloud drive) and 
 The replay candidate and released export are distinct stages (the release adds a daily scrape). Candidate exception rows include repeated observations and version accounting, so they are not a lost-notice denominator. The older v10 coverage summaries were inspected but excluded: they belong to a superseded build containing third-party inputs. A current release hash match is checked by the inventory. Sources are profiled independently; no LayoffData/warn-live concatenation or entity matching is authorized by this inventory.
 
 Notice, effective, agency-received and collection dates have different roles. `first_seen` after historical reconstruction does not establish earlier public availability. Source-level complete-year labels are retained as annual evidence, not inferred monthly zeros. No historical policy database has yet been assembled.
+
+## EXP-009 frozen warn-live input (2026-10-06)
+
+Local export copied byte-for-byte to `data/raw/warn_live/2026-10-06-bc03ef628e50.csv.gz`: 88,305 rows; SHA-256 `bc03ef628e502b638b7bac60396dde449cc2a66c4ad8e39053f6674393241e73`. Source path `/Users/brendanchapuis/Projects/warn-live/data/exports/warn_notices.csv.gz` is mutable, so all subsequent preparation uses the frozen copy. 10,534 rows carry `naics_basis=source` and `naics_level=establishment` (eligibility for secondary diagnostic only, not audited truth). No implication of historical posting availability.

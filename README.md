@@ -11,8 +11,9 @@ K&L's DFM + VAR forecasting exercise.
 
 ## Status
 
-Audit fixes are in progress on branch `audit-fixes`. Everything in `output/`
-predates those fixes; treat reported numbers as provisional. Project rules and
+Audit fixes are in progress on branch `audit-fixes`. EXP-005 has test and
+subsample outputs and a completed full forecast run; paper claims remain
+provisional. Project rules and
 open methodological risks are in `AGENTS.md`; the research record is in `notes/`.
 
 ## Layout
@@ -48,7 +49,7 @@ Run from the repository root.
 
 - Data build (no network, no paid calls; about 10 minutes, mostly seasonal adjustment):
   `.venv/bin/python code/build/run_build.py`
-  (add `--with-llm` to re-run `code/build/classify/apply_model.py`, which makes paid OpenRouter calls)
+  (classification is run separately with explicit packets, model and budget)
 - CES employment download (BLS API): `.venv/bin/python code/build/get_ces_data.py`
 - National aggregate series and plot: `.venv/bin/python code/build/build_national_aggregate.py`
 - Forecasting exercise (FRED, or `--fred_snapshot DATE`; hours in full mode; writes `output/tables/forecasts/<run_label>/`):
@@ -60,5 +61,8 @@ Run from the repository root.
   `.venv/bin/python code/run/estimate_warn_factor.py --input data/derived/aggregate/warn_state_month.csv --output-dir output/tables/dfm`
 - Tests: `.venv/bin/python -m unittest discover -s code/tests -v`
 
-LLM classification scripts (`code/build/classify/`) all make paid OpenRouter
-calls; see `code/build/classify/README.md` before running any of them.
+Classification preparation and evaluation are offline. Only explicit execution of
+`apply_model.py` makes paid OpenRouter calls; dry runs and fixture replays do not.
+See `code/build/classify/README.md` for the prepare/classify/evaluate workflow.
+The original K&L predictions remain an exposed historical benchmark; the new
+pipeline has not yet been evaluated with live model calls.

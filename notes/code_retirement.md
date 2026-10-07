@@ -42,3 +42,7 @@ Every old path below is present in commit `c68dfdb` (main). Restore with `git sh
 | `paper/*` LaTeX build products | untracked (still on disk) |
 
 Never-tracked data moved with plain `mv`: `data/clean` → `data/derived/clean`, `data/processed` → `data/derived/explore`, `data/factor` → `data/raw/kl_factor`, `attic/KL_JAE_rep_files` → `data/raw/kl_replication`.
+
+## 2026-10-06 — EXP-009 classification replacement
+
+Last committed old code: `8148c46`. Retire `code/build/classify/{tune_model,try_model,test_model}.py` and the entire `prompts/` directory; rewrite `apply_model.py` and `code/lib/llm_classify.py` with the common packet/runner/backends pipeline. Old code used by EXP-001 (retrospective), preserved historical prediction/tuning outputs unchanged. Restore an old path using `git show 8148c46:<path>`. No copy is kept active. Cleaner no longer feeds historical predictions into clean inputs; build runner no longer invokes paid classification implicitly.

@@ -2,11 +2,11 @@
 """
 Clean raw WARN notices: standardize names, parse dates, filter, deduplicate.
 
-Also merges the existing LLM NAICS predictions (predicted_naics_label/code) from
-warn_clean_ind_enhanced.csv back onto the cleaned notices by a composite key.
+Does not merge prior predictions. Classification consumes the cleaned table
+separately; historical enhanced data are left unchanged. Assigns a deterministic
+notice_id from the cleaned row content (not an agency filing identity).
 
-Inputs:  data/raw/warn_raw.csv, data/raw/warn_raw_2025.csv,
-         data/derived/clean/warn_clean_ind_enhanced.csv (optional, merged if present)
+Inputs:  data/raw/warn_raw.csv, data/raw/warn_raw_2025.csv
 Outputs: data/derived/clean/warn_clean.csv, data/derived/clean/warn_companies.csv
 Network: none.
 
@@ -18,6 +18,8 @@ sys.path.insert(0, str(next(p / "code" / "lib" for p in pathlib.Path(__file__).r
                             if (p / "code" / "lib" / "project.py").is_file())))
 
 import os
+import hashlib
+import json
 import re
 import pandas as pd
 import numpy as np
@@ -261,35 +263,17 @@ def main():
     # Distinct
     df_clean = df_clean.drop_duplicates(subset=['state', 'county', 'city', 'number_of_workers', 'warn_received_date', 'start_effective_date'])
     
-    # Merge Enhanced Data (Preserve Predictions)
-    enhanced_path = os.path.join(CLEAN_DATA_DIR, "warn_clean_ind_enhanced.csv")
-    if os.path.exists(enhanced_path):
-        print("Merging enhanced NAICS predictions...")
-        df_enhanced = pd.read_csv(enhanced_path)
-        
-        # Create merge keys
-        # We use a composite key to match records
-        merge_cols = ['company_name_clean', 'state', 'city', 'warn_received_date', 'start_effective_date']
-        
-        # Ensure types match
-        for c in merge_cols:
-            if c in df_clean.columns and c in df_enhanced.columns:
-                df_clean[c] = df_clean[c].astype(str)
-                df_enhanced[c] = df_enhanced[c].astype(str)
-        
-        # Select columns to merge
-        cols_to_merge = merge_cols + ['predicted_naics_label', 'predicted_naics_code']
-        # Only keep if they exist
-        cols_to_merge = [c for c in cols_to_merge if c in df_enhanced.columns]
-        
-        if 'predicted_naics_label' in cols_to_merge:
-            # Drop duplicates in enhanced to avoid explosion
-            df_enhanced_dedup = df_enhanced[cols_to_merge].drop_duplicates(subset=merge_cols)
-            
-            df_clean = pd.merge(df_clean, df_enhanced_dedup, on=merge_cols, how='left')
-            print(f"Merged {df_clean['predicted_naics_label'].notna().sum()} predictions.")
-    else:
-        print("No enhanced data found to merge.")
+    # Content-derived identity for legacy records lacking an agency key. Changes
+    # to a notice's contents deliberately produce a new identity.
+    df_clean['notice_id'] = df_clean.apply(
+        lambda row: 'legacy-' + hashlib.sha256(json.dumps(
+            {k: None if pd.isna(v) else str(v) for k, v in row.items()},
+            sort_keys=True).encode()).hexdigest(), axis=1)
+    if df_clean['notice_id'].duplicated().any():
+        raise ValueError('Duplicate cleaned notice identities')
+
+    # Classification consumes this clean, label-free table separately. Historical
+    # predictions are not fed back into newly prepared model packets.
 
     # Companies summary
     print("Generating companies summary...")

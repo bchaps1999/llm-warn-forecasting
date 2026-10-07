@@ -25,19 +25,18 @@ repository root; commands below are root-relative.
 | `lib/fcast_eval.py` | library | K&L forecast/evaluation helpers (reference port) | not imported |
 | `lib/var_model.py` | library | Masked OLS VAR fit and forecasts | `run/run_forecasts.py` |
 | `lib/forecast_tests.py` | library | Clark–West and DM/HLN forecast-comparison tests | `run/evaluate_forecasts.py` |
-| `lib/llm_classify.py` | library | OpenRouter prompt building, calls (paid), parsing and metrics for NAICS classification | `build/classify/*.py` |
-| `build/run_build.py` | entry point | Run the build and exploratory plots in order (LLM step only with `--with-llm`) | manual |
-| `build/clean_warn_data.py` | entry point | Clean raw WARN notices; merge existing NAICS predictions | `build/run_build.py` |
+| `lib/classification_data.py` | library | Masked notice packets, separated references, grouped splits, exports and metrics | `build/classify/*.py` |
+| `lib/llm_classify.py` | library | Typed Jev/chat backends, guarded execution and offline replay | `build/classify/apply_model.py` |
+| `build/run_build.py` | entry point | Run the build and exploratory plots without model calls | manual |
+| `build/clean_warn_data.py` | entry point | Clean raw WARN notices with deterministic legacy IDs; no prediction feedback | `build/run_build.py` |
 | `build/get_ces_data.py` | entry point | Download CES employment by state and supersector (BLS API) | manual |
 | `build/aggregate_state_data.py` | entry point | State-month and state-sector-month layoff counts for K&L states | `build/run_build.py` |
 | `build/aggregate_sector_data.py` | entry point | CES-weighted national sector and supersector series | `build/run_build.py` |
 | `build/seasonal_adjust_series.py` | entry point | Seasonally adjust state, sector and supersector series | `build/run_build.py` |
 | `build/build_national_aggregate.py` | entry point | National WARN series from sector SA series, with plot | manual |
-| `build/classify/tune_model.py` | entry point | Staged LLM configuration search on the validation set (paid) | manual |
-| `build/classify/test_model.py` | entry point | Evaluate the tuned classifier on the test set (paid) | manual |
-| `build/classify/try_model.py` | entry point | Quick trial of one LLM configuration (paid) | manual |
-| `build/classify/apply_model.py` | entry point | Classify every WARN notice with the tuned configuration (paid) | `build/run_build.py --with-llm` |
-| `build/classify/prompts/` | fixture | Prompt templates (`*.txt`) for the classifier | `build/classify/*.py` |
+| `build/classify/prepare_classification.py` | entry point | Prepare frozen masked packets and separate reference sets | manual |
+| `build/classify/apply_model.py` | entry point | Guarded notice-specific classification, dry run/replay and explicit export | manual |
+| `build/classify/evaluate_classification.py` | entry point | Evaluate by split and reference provenance | manual |
 | `explore/plot_industry_trends.py` | entry point | Top-3 sector and supersector SA layoff plots | `build/run_build.py` |
 | `explore/plot_data_quality.py` | entry point | Distribution of notices across predicted industries | `build/run_build.py` |
 | `explore/plot_classification_metrics.py` | entry point | Classification validation plots from test predictions | `build/run_build.py` |
@@ -48,6 +47,9 @@ repository root; commands below are root-relative.
 | `run/evaluate_forecasts.py` | entry point | RMSPE ratios and Clark–West/DM tests by outcome, period and horizon for one run | manual |
 | `run/make_paper_figures.py` | entry point | Paper figures and summary tables for one run | manual |
 | `run/estimate_warn_factor.py` | entry point | K&L DFM program on a state-month CSV (paths from arguments) | manual |
+| `tests/classify/__init__.py` | library | Enable unittest discovery | unittest |
+| `tests/classify/classification_replay.json` | fixture | Offline classified and abstained Jev replies | classification integration test |
+| `tests/classify/test_classification_pipeline.py` | test | Packets, leakage, splits, transport, resume, export and scoring | unittest |
 | `tests/lib/__init__.py` | test | Package marker for unittest discovery | unittest |
 | `tests/lib/test_var_model.py` | test | Masked VAR vs statsmodels; exclusion mask | `.venv/bin/python -m unittest discover -s code/tests -v` |
 | `tests/lib/test_forecast_tests.py` | test | CW and DM vs hand calculations | `.venv/bin/python -m unittest discover -s code/tests -v` |

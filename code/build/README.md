@@ -2,8 +2,8 @@
 
 Data cleaning, LLM classification, aggregation and seasonal adjustment. Outputs
 go to `data/derived/` (git-ignored). Run the standard sequence with
-`.venv/bin/python code/build/run_build.py` (add `--with-llm` to re-run the paid
-classification step).
+`.venv/bin/python code/build/run_build.py`. Classification is a separate explicit
+workflow documented in `classify/README.md`.
 
 | File | Kind | Purpose | Called by |
 |---|---|---|---|
@@ -14,4 +14,4 @@ classification step).
 | `aggregate_sector_data.py` | entry point | CES-weighted sector, supersector and state-supersector series | `run_build.py` |
 | `seasonal_adjust_series.py` | entry point | `data/derived/aggregate/warn_sa_series.csv` (about 10 minutes) | `run_build.py` |
 | `build_national_aggregate.py` | entry point | `data/derived/aggregate/warn_national_aggregate.csv` and plot | manual |
-| `classify/` | folder | LLM NAICS classification scripts and prompts (paid API calls) | see `classify/README.md` |
+| `classify/` | folder | Frozen packets, explicit classification and provenance-aware evaluation | see `classify/README.md` |
