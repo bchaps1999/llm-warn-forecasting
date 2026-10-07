@@ -74,7 +74,7 @@ def plot_four_groups(folder,snapshot,output,figures,summary):
             ax.plot(x.date,x[smooth],color=color,ls='-' if color=='#0072B2' else '--')
             ax.set_title(group,loc='left',fontsize=11);ax.grid(alpha=.15)
         axs[i,0].set_ylabel('WARN workers / 10,000 employees')
-        axs[i,1].set_ylabel('National openings / (employment + openings), %')
+        axs[i,1].set_ylabel('National vacancy rate (%)')
     fig.suptitle('Four groups in original units: 12-state WARN (left), NATIONAL vacancies (right)',fontsize=14)
     fig.supxlabel('Faint: monthly NSA. Bold: trailing 12-month mean. Current vintage; geographic mismatch.')
     for ext in ('png','pdf'):fig.savefig(figures/f'four_group_rates.{ext}',dpi=160)
