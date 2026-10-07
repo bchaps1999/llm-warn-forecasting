@@ -48,6 +48,9 @@ def main():
         j=b.join(m,rsuffix='_m',how='inner').dropna().sort_index();n=len(j)
         assert n==row.n
         eb=(j[actual]-j[pred]).to_numpy();em=(j[actual]-j[pred+'_m']).to_numpy()
+        if config.get('with_hat'):
+            expected_nested=row.benchmark=='Baseline' or (row.benchmark=='Aggregate' and row.model in ('Aggregate_TNT','Aggregate_Four'))
+            assert bool(row.nested)==expected_nested
         calculated={'ratio':float(np.sqrt(np.dot(em,em)/np.dot(eb,eb)))}
         months=j.index.year.to_numpy()*12+j.index.month.to_numpy()
         def covariance(values,lag):
@@ -85,6 +88,14 @@ def main():
             assert d['source_support']['groups_conserved']
         f=pd.read_csv(path.with_name(path.stem+'_features.csv'),parse_dates=['date'])
         assert f.date.max()<origin
+        if config.get('with_hat'):
+            parameters=d['factor_fits']['CountFactor']['reconstruction']['states']
+            common=np.zeros(len(f))
+            for params in parameters.values():
+                common+=np.exp(params['observed_mean']+params['observed_std']*params['loading']*f.CountFactor.to_numpy())
+            np.testing.assert_allclose(common,f.CountHat,rtol=1e-10,atol=1e-8,equal_nan=True)
+            np.testing.assert_allclose(f.CountHat.diff(),f.CountHatChange,rtol=1e-10,atol=1e-8,equal_nan=True)
+            np.testing.assert_allclose(f.CountFactor.diff(),f.CountFactorChange,rtol=1e-10,atol=1e-10,equal_nan=True)
         for name,fit in d['factor_fits'].items():
             fits+=1;assert fit['converged'];assert fit['stationary_factor_variance']==1
             bounds+=fit['ar_boundary_estimate'];iterations.append(fit['iterations'])
@@ -95,7 +106,8 @@ def main():
                 comparisons_recomputed=len(evaluation),max_absolute_discrepancy=maximum,converged_factor_fits=fits,
                 boundary_fits=bounds,max_iterations=max(iterations),unidentified_composition_state_fit_counts=excluded,
                 checks=['source SHA256','unique forecast keys','actuals directly from source macro','saved error identities',
-                        'every paired RMSPE/CW/DM via independent calendar pair products','all checkpoint cutoffs/convergence/likelihood monotonicity'],
+                        'every paired RMSPE/CW/DM via independent calendar pair products','all checkpoint cutoffs/convergence/likelihood monotonicity',
+                        *(['independent count-hat backtransform from saved state parameters','hat/factor calendar differences','nested versus nonnested contrast labels'] if config.get('with_hat') else [])],
                 review_limit='Direct independent arithmetic/provenance checks; separate agent unavailable at session thread limit')
     destination.parent.mkdir(parents=True,exist_ok=True);destination.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
 

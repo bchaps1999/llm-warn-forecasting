@@ -10,6 +10,7 @@ admission/support are rebuilt by forecast_sources for historical inputs.
 import numpy as np
 import pandas as pd
 import warn_factors
+import warn_reconstruction
 from var_model import fit_var,forecast_var,excluded_row_mask
 
 BASE=['ln_find','ln_sep','d_ln_ur','ln_uic','d_uspriv']
@@ -64,7 +65,7 @@ def origin_inputs(rates,cells,origin,panel):
     return inputs
 
 
-def fit_features(rates,cells,origin,panel,transform='rate'):
+def fit_features(rates,cells,origin,panel,transform='rate',with_hat=False):
     inputs=origin_inputs(rates,cells,origin,panel);diagnostics={};features=pd.DataFrame(index=inputs['aggregate_rate'].index)
     if transform=='log1p':fit=warn_factors.fit_factor(inputs['aggregate_rate'],inputs['anchor'],transform=True)
     elif transform=='rate':
@@ -76,6 +77,12 @@ def fit_features(rates,cells,origin,panel,transform='rate'):
         residuals=warn_factors.composition_residuals(inputs[key],features.Aggregate,exclude_unidentified=True)
         fit=warn_factors.fit_factor(residuals,transform=False)
         features[name]=fit['factor'];diagnostics[name]={**fit['diagnostics'],'partialling':residuals.attrs['diagnostics']}
+    if with_hat:
+        factor,hat,details=warn_reconstruction.fit_count_index(inputs['Aggregate_workers'],inputs['anchor'])
+        excluded=(features.index>=COVID_START)&(features.index<=COVID_END)
+        features['CountFactor']=factor.mask(excluded);features['CountHat']=hat.mask(excluded)
+        features['CountFactorChange']=features.CountFactor.diff();features['CountHatChange']=features.CountHat.diff()
+        diagnostics['CountFactor']=details
     return features,diagnostics
 
 
@@ -89,16 +96,19 @@ def kl_series(archive,origin,index):
     return values.reindex(index)
 
 
-def model_columns(panel):
+def model_columns(panel,with_hat=False):
     models={'Baseline':BASE,'Aggregate':BASE+['Aggregate'],'Aggregate_TNT':BASE+['Aggregate','Composition']}
     if panel in ('long','ragged'):models['Aggregate_Four']=BASE+['Aggregate','Group_0','Group_1','Group_2']
     models.update(KL_ArchivedWARN=BASE+['KL_ArchivedWARN'],KL_ArchivedFactor=BASE+['KL_ArchivedFactor'])
+    if with_hat:
+        models.update(CountFactor_Level=BASE+['CountFactor'],CountFactor_Change=BASE+['CountFactorChange'],
+            CountHat_Level=BASE+['CountHat'],CountHat_Change=BASE+['CountHatChange'])
     return models
 
 
-def run_origin(rates,cells,macro,archives,origin,panel,horizons,transform='rate',window_months=None):
+def run_origin(rates,cells,macro,archives,origin,panel,horizons,transform='rate',window_months=None,with_hat=False):
     origin=pd.Timestamp(origin);end=origin-pd.offsets.MonthBegin(1)
-    features,diagnostics=fit_features(rates,cells,origin,panel,transform)
+    features,diagnostics=fit_features(rates,cells,origin,panel,transform,with_hat)
     current=macro.loc[:end];base=macro_features(current).reindex(features.index);data=base.join(features)
     for name,archive in archives.items():
         series=kl_series(archive,origin,data.index)
@@ -107,7 +117,7 @@ def run_origin(rates,cells,macro,archives,origin,panel,horizons,transform='rate'
         if window_months<24:raise ValueError('At least24 training months required')
         data=data.loc[end-pd.DateOffset(months=window_months-1):end]
         if len(data)!=window_months:raise ValueError('Insufficient calendar history for rolling window')
-    models=model_columns(panel);rows=[];failures={};fit_rows={};fit_condition={};roots={}
+    models=model_columns(panel,with_hat);rows=[];failures={};fit_rows={};fit_condition={};roots={}
     ok=excluded_row_mask(data.index,COVID_START,COVID_END,3)
     for model,cols in models.items():
         if not set(cols)<=set(data):failures[model]='No archived K&L vintage';continue

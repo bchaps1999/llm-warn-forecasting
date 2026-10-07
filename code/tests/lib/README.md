@@ -4,6 +4,7 @@ Unit tests for the shared libraries in `code/lib/`.
 
 | File | Kind | Purpose | Called by |
 |---|---|---|---|
+| `test_warn_reconstruction.py` | test | Backtransform/sign/affine invariance, overflow, zeros and future/COVID cutoffs | unittest |
 | `test_warn_factors.py` | test | Recovery, constrained transition moments/objective/boundaries, bounded initialization, missing-month masks and likelihood/convergence guards | unittest |
 | `__init__.py` | test | Package marker so unittest discovery finds this folder | unittest |
 | `test_var_model.py` | test | Masked OLS VAR equals statsmodels on contiguous data; exclusion mask and masked rows | `.venv/bin/python -m unittest discover -s code/tests -v` |

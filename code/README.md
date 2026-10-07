@@ -17,6 +17,8 @@ repository root; commands below are root-relative.
 
 | File | Kind | Purpose | Called by |
 |---|---|---|---|
+| `tests/lib/test_warn_reconstruction.py` | test | Hat arithmetic, fixed membership, affine invariance and calendar boundaries | unittest |
+| `lib/warn_reconstruction.py` | library | Count-scale common component from fitted log state workers | lib/forecast_pipeline.py |
 | `build/get_macro_history.py` | entry point | Immutable pre2000 macro extension preserving later parent | manual |
 | `lib/forecast_sources.py` | library | Origin-specific source admission and four worker shares | run/run_forecasts.py |
 | `lib/project.py` | library | Locate the repo root (folder holding AGENTS.md) and build data/output paths | every script |

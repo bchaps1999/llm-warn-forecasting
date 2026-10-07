@@ -49,3 +49,5 @@ EXP-001 and EXP-002 were **backfilled from saved artifacts on 2026-10-02**. Back
 | [EXP-026](experiments/EXP-026-historical-warn-reconstruction.md) | Extend own warn-live signals to1996 with a ragged archive panel | Completed; descriptive |40archives/362months/15converged fits; independent raw-rate checks; sparse early coverage |
 
 | [EXP-027](experiments/EXP-027-historical-forecast-rerun.md) | Origin-rebuilt historical WARN and rolling-window forecast comparisons | Completed; exploratory |810converged fits/897verified comparisons; stable VARs; recent four-group payroll gain, limited historical/unemployment gains |
+
+| [EXP-028](experiments/EXP-028-warn-hat-reconstruction.md) | Reconstruct a count-scale common component and test level/change predictors | Planned; exploratory | Fixed origin membership and same source support; isolate hat transform from differencing |

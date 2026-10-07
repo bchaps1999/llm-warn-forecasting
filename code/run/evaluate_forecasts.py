@@ -54,6 +54,10 @@ def model_pairs(models):
     if 'Aggregate' in models:
         pairs += [('Aggregate',m) for m in ('Aggregate_TNT','Aggregate_Four') if m in models]
         pairs += [(k,'Aggregate') for k in ('KL_ArchivedWARN','KL_ArchivedFactor') if k in models]
+        counts=[m for m in ('CountFactor_Level','CountFactor_Change','CountHat_Level','CountHat_Change') if m in models]
+        pairs += [('Aggregate',m) for m in counts]
+        pairs += [(b,m) for b,m in [('CountFactor_Level','CountHat_Level'),('CountFactor_Change','CountHat_Change'),
+            ('CountFactor_Level','CountFactor_Change'),('CountHat_Level','CountHat_Change')] if b in models and m in models]
         return pairs
     kl_models = [m for m in models if (m.startswith('KL_') or m.startswith('All_Three'))
                  and m not in ('KL_WARN_hat', 'KL_Factor')]
@@ -73,7 +77,7 @@ def compare(df_h, bench, model, pred_col, act_col, h):
     e_b = (j[act_col] - j[pred_col]).to_numpy()
     e_m = (j[act_col] - j[pred_col + '_m']).to_numpy()
     rmspe_b, rmspe_m = np.sqrt(np.mean(e_b ** 2)), np.sqrt(np.mean(e_m ** 2))
-    nested=not (bench.startswith('KL_Archived') and model=='Aggregate')
+    nested=(bench=='Baseline' or (bench=='Aggregate' and model in ('Aggregate_TNT','Aggregate_Four'))) if bench in ('Baseline','Aggregate') or bench.startswith(('KL_Archived','Count')) else True
     cw_s,cw_p=(clark_west(e_b,e_m,j[pred_col].to_numpy(),j[pred_col+'_m'].to_numpy(),h,dates=j.index) if nested else (np.nan,np.nan))
     dm_s, dm_p = dm_hln(e_b, e_m, h, dates=j.index)
     return dict(n=len(j),nested=nested, rmspe_bench=rmspe_b, rmspe_model=rmspe_m, ratio=rmspe_m / rmspe_b,

@@ -55,4 +55,24 @@ def plot_rebuilt(evaluation, folder, run_label, configuration=None):
         fig.tight_layout(rect=(0,.12,1,.94))
         for extension in ['png','pdf']:fig.savefig(folder/f'composition_{period}.{extension}',dpi=180)
         plt.close(fig)
+    if (configuration or {}).get('with_hat'):
+        for period in ['2008-2017','2022+']:
+            part=evaluation[(evaluation.period==period)&(evaluation.benchmark=='Aggregate')]
+            fig,axes=plt.subplots(1,3,figsize=(14,4.5))
+            for ax,(outcome,title) in zip(axes,[('ur_ssur','Unemployment: flow method'),('ur_var','Unemployment: direct VAR'),('d_uspriv','Private payroll change')]):
+                for model,label,color,style in [('CountHat_Change','Our count hat: change','#0072B2','-'),('CountHat_Level','Our count hat: level','#009E73','-'),
+                    ('CountFactor_Change','Log-count factor: change','#E69F00','--'),('CountFactor_Level','Log-count factor: level','#CC79A7','--')]:
+                    x=part[(part.outcome==outcome)&(part.model==model)].sort_values('horizon')
+                    ax.plot(x.horizon,x.ratio,label=label,color=color,linestyle=style,marker='o',markersize=3)
+                archived=evaluation[(evaluation.period==period)&(evaluation.outcome==outcome)&(evaluation.benchmark=='KL_ArchivedWARN')&(evaluation.model=='Aggregate')].sort_values('horizon')
+                if not archived.empty:ax.plot(archived.horizon,1/archived.ratio,label='Archived K&L WARN-hat: change',color='#D55E00',linestyle=':')
+                ax.axhline(1,color='gray',linestyle='--');ax.set_title(title);ax.set_xlabel('Horizon (months)');ax.grid(alpha=.2)
+            axes[0].set_ylabel('RMSPE / original rate factor (below1 is better)')
+            handles,labels=axes[0].get_legend_handles_labels();fig.legend(handles,labels,loc='lower center',ncol=3,frameon=False)
+            label='2009–2017' if period=='2008-2017' else period
+            fig.suptitle('Count-scale reconstruction and differencing · '+label+' origins')
+            fig.text(.02,.01,'Common-component index, not expected layoffs. Current vintages; fixed states within each origin; paired samples vary by horizon.',fontsize=8)
+            fig.tight_layout(rect=(0,.18,1,.94))
+            for extension in ['png','pdf']:fig.savefig(folder/f'count_hat_{period}.{extension}',dpi=180)
+            plt.close(fig)
     (folder/'SOURCE_RUN.txt').write_text(run_label+'\n')

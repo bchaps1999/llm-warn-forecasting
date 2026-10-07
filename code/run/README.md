@@ -19,3 +19,5 @@ Commands:
 Current runs use frozen EXP-020 inputs, EXP-024 long-group cells and FRED2026-10-02 macro data; no network. `--resume` requires identical config, source hashes and code commit. `--transform rate` is the default unlogged rate, `log1p` an explicit sensitivity. No parallel heavy jobs.
 
 Historical reruns use `--historical --signals output/tables/signals/exp026_historical_final --fred_snapshot 2026-10-07-exp027`. Admission, spans and annual activity are reconstructed through each origin's previous month. The default VAR input window is137 calendar months (`--window-months`); four-group worker shares use aggregate support. Create the macro extension once with `.venv/bin/python code/build/get_macro_history.py --snapshot 2026-10-07-exp027`. This is a current-vintage conditional reconstruction, not a historical-release replication.
+
+Add `--with-hat` to a historical run to compare an origin-fitted log-count factor and its backtransformed fixed-state worker common component in levels and differences. This is a common-component index, not expected total layoffs; no paid calls.

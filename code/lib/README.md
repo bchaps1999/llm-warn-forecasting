@@ -6,6 +6,7 @@ documented in `project.py`; modules in this folder import each other directly.
 
 | File | Kind | Purpose | Called by |
 |---|---|---|---|
+| `warn_reconstruction.py` | library | Positive-log count factors and fixed-universe count-scale common components | forecast_pipeline.py |
 | `forecast_sources.py` | library | Origin-specific source admission, matched rates and conserved four worker shares | run/run_forecasts.py |
 | `warn_factors.py` | library | Unit-variance AR(1) factors and conditional posterior errors with globally constrained transition M-step, bounded PCA initialization, likelihood guard, state exclusions and composition residuals | build/build_warn_signals.py |
 | `project.py` | library | Repository root (folder holding AGENTS.md) and `path`, `data_raw`, `data_derived`, `output` helpers | every script |
