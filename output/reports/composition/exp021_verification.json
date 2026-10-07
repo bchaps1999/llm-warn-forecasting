@@ -1,0 +1,19 @@
+{
+  "method": "Separate direct pivot and arithmetic; no diagnostic library imported",
+  "recomputed": {
+    "long": {
+      "first_share": 0.5353858741790049,
+      "last_share": 0.359805714069618,
+      "employment_mix_pp": -4.293680747997389,
+      "within_sector_intensity_pp": -13.264335262941298
+    },
+    "modern": {
+      "first_share": 0.40134360175873957,
+      "last_share": 0.386608131731705,
+      "employment_mix_pp": -1.2020134507019136,
+      "within_sector_intensity_pp": -0.2715335520015433
+    }
+  },
+  "all_input_table_figure_hashes_pass": true,
+  "agent_review": "Unavailable: agent thread limit reached"
+}

@@ -37,3 +37,15 @@ At 8fceaf0bcb28baa5feab38c0ddddccc655232af2, the planned command exited0 (log ex
 Follow-up checks planned after these findings: compare economically defined alternative early windows2006–07 (before financial crisis),2011–14 (after it),2015–19 (before pandemic) against2022–25, without selecting a preferred endpoint by its result. Inspect source activity-text/address availability and worker-weighted classifier probability concentration/entropy over time from frozen packets; conditional activity-text subgroups are diagnostics, not representative estimates. Summarize large-notice removal over endpoint windows. Correct clipped sector-plot labels and fractional year ticks. Rerun current code into NEW `exp021_checked` table/figure folders and preserve the first attempt. No new classifiers or factor fits.
 
 Pre-run schema inspection found packet location is a string, not an address dictionary. Address availability is measured from explicit address source fields instead; corrected before running.
+
+## Completed follow-up and checks
+
+Run at a32d96c; exact full commit and source/output SHA-256 values are saved in `output/tables/composition/exp021_checked/summary.json`. Command exited0:
+
+```sh
+MPLCONFIGDIR=/private/tmp/warn-mpl .venv/bin/python code/explore/analyze_warn_composition.py --signals output/tables/signals/exp020_worker_complete --notices data/raw/warn_live/2026-10-06-bc03ef628e50.csv.gz --predictions data/derived/classification/exp019_credit_recovery/predictions.csv --bundle data/derived/classification/exp019_warn_live --output output/tables/composition/exp021_checked --figure-output output/figures/composition/exp021_checked
+```
+
+Log: `output/reports/logs/exp021_checked.log`. No FRED pull, forecast origins/horizons, paid calls or refits. Results and caveats: `output/reports/composition/exp021_results.md`. Source counts and full support are in saved summaries and annual tables. Separate direct arithmetic (without diagnostic imports) reproduces endpoint shares and Shapley components; all source/table/figure hashes pass (`exp021_verification.json`). Full unittest discovery passed (see exp021_tests.log). Both figures inspected; corrected axis labels readable. Agent review unavailable due thread limit, so do not represent this as agent-reviewed.
+
+Alternative windows show long decline −19.86pp (2006–07),−8.36pp (2011–14),−2.13pp (2015–19), while modern late share is2.71pp above2017–19. Removing top5 notices/year leaves19.12pp historical decline. Activity-text subgroups both decline. Hence historical composition shifts and cycles both matter; a continuous modern trend is not established. Coverage and time-varying label accuracy remain unresolved. Next: dated establishment-level label/coverage audit before economic attribution or changes to factor detrending.

@@ -1,0 +1,204 @@
+{
+  "code_commit": "a32d96cae58f7f96d70b6e7c1aecd30e41f39830",
+  "windows": {
+    "long": [
+      [
+        2006,
+        2010
+      ],
+      [
+        2022,
+        2025
+      ]
+    ],
+    "modern": [
+      [
+        2015,
+        2019
+      ],
+      [
+        2022,
+        2025
+      ]
+    ]
+  },
+  "sources": {
+    "signals_summary": {
+      "path": "/Users/brendanchapuis/Projects/research/Current Research/warn/output/tables/signals/exp020_worker_complete/summary.json",
+      "sha256": "514b4decc77f56c93f0cae42532ff9a45dab317cdbb630ba98ab09d6aba688c1"
+    },
+    "notices": {
+      "path": "/Users/brendanchapuis/Projects/research/Current Research/warn/data/raw/warn_live/2026-10-06-bc03ef628e50.csv.gz",
+      "sha256": "bc03ef628e502b638b7bac60396dde449cc2a66c4ad8e39053f6674393241e73"
+    },
+    "predictions": {
+      "path": "/Users/brendanchapuis/Projects/research/Current Research/warn/data/derived/classification/exp019_credit_recovery/predictions.csv",
+      "sha256": "0084700aefe364522b5e21b14e6af2cd20a715ef749e9a5187ba50de723aee00"
+    },
+    "monthly_rates": {
+      "path": "/Users/brendanchapuis/Projects/research/Current Research/warn/output/tables/signals/exp020_worker_complete/monthly_rates.csv",
+      "sha256": "e039e67d8280d76469a0456a78cb5fc8904024e17249e4dd95fe853d66056e26"
+    },
+    "factors": {
+      "path": "/Users/brendanchapuis/Projects/research/Current Research/warn/output/tables/signals/exp020_worker_complete/factors.csv",
+      "sha256": "c7d1eed29203e1e2ec6964ecf0ca1798b2e412815d8efa84b5357744e33cce1c"
+    },
+    "packet_metadata": {
+      "path": "/Users/brendanchapuis/Projects/research/Current Research/warn/data/derived/classification/exp019_warn_live/metadata.json",
+      "sha256": "f23584ad2e4e96e304cedabb8855363f7e1348aa59cd0ffb8ee84d27223d8cf7"
+    },
+    "packets": {
+      "path": "/Users/brendanchapuis/Projects/research/Current Research/warn/data/derived/classification/exp019_warn_live/packets.jsonl",
+      "sha256": "d900e0d2c005515fbf20a7f6875611a67b99703fa151b77e2714aab7d98bc9b7"
+    },
+    "long_hard_argmax": {
+      "path": "/Users/brendanchapuis/Projects/research/Current Research/warn/output/tables/signals/exp020_worker_complete/long_hard_allocation_rates.csv",
+      "sha256": "ced3170033d779a625f9fd9a5073e0f14e71a36592b3160cc5a60418223d928e"
+    },
+    "long_notice_date_only": {
+      "path": "/Users/brendanchapuis/Projects/research/Current Research/warn/output/tables/signals/exp020_worker_complete/long_notice_date_rates.csv",
+      "sha256": "c6db58617f3fc1cf572849137a59c7e6c91bf21df818d046de120088cf2c3edb"
+    },
+    "long_source_state_all_scopes": {
+      "path": "/Users/brendanchapuis/Projects/research/Current Research/warn/output/tables/signals/exp020_worker_complete/long_source_state_scope_rates.csv",
+      "sha256": "3fb3971a360aeda1b4dcb29447f8716f9e0e9eb010f06f19d1948e1ad3b76339"
+    },
+    "modern_hard_argmax": {
+      "path": "/Users/brendanchapuis/Projects/research/Current Research/warn/output/tables/signals/exp020_worker_complete/modern_hard_allocation_rates.csv",
+      "sha256": "183ff146081093865a8c3e81129f3cb02f901614c365aa7acb67528d04a67995"
+    },
+    "modern_notice_date_only": {
+      "path": "/Users/brendanchapuis/Projects/research/Current Research/warn/output/tables/signals/exp020_worker_complete/modern_notice_date_rates.csv",
+      "sha256": "3e6d35c04e2b2853d678bb4947264547ed1ce7e4120dd96083a8663bd4ca11af"
+    },
+    "modern_source_state_all_scopes": {
+      "path": "/Users/brendanchapuis/Projects/research/Current Research/warn/output/tables/signals/exp020_worker_complete/modern_source_state_scope_rates.csv",
+      "sha256": "0b6556d66112a00fd3350f1b9daffcaf0af9f31135d68c464017bfa8ff5054b9"
+    }
+  },
+  "panels": {
+    "long": {
+      "first_share": 0.5353858741790045,
+      "last_share": 0.35980571406961803,
+      "change_pp": -17.558016010938648,
+      "employment_mix_pp": -4.293680747997358,
+      "within_sector_intensity_pp": -13.264335262941291,
+      "first_rates_last_weights_share": 0.49318828474166726,
+      "last_rates_first_weights_share": 0.40348173959222794,
+      "state_months": 2351,
+      "states": [
+        "AL",
+        "FL",
+        "IA",
+        "IL",
+        "KS",
+        "KY",
+        "NY",
+        "OH",
+        "OR",
+        "TX",
+        "WA",
+        "WI"
+      ],
+      "fixed_geography_endpoints": [
+        {
+          "period": "early",
+          "fixed_geography_share": 0.5519931939139211,
+          "fixed_joint_mix_share": 0.551993193913921
+        },
+        {
+          "period": "late",
+          "fixed_geography_share": 0.3691901788432653,
+          "fixed_joint_mix_share": 0.4120914332645556
+        }
+      ],
+      "leave_one_state_change_pp_range": [
+        -20.06272349991855,
+        -15.35305787938433
+      ]
+    },
+    "modern": {
+      "first_share": 0.4013436017587395,
+      "last_share": 0.3866081317317052,
+      "change_pp": -1.4735470027034292,
+      "employment_mix_pp": -1.2020134507019165,
+      "within_sector_intensity_pp": -0.27153355200151275,
+      "first_rates_last_weights_share": 0.3888266257722429,
+      "last_rates_first_weights_share": 0.39813142475924695,
+      "state_months": 3502,
+      "states": [
+        "AK",
+        "AL",
+        "AZ",
+        "CA",
+        "CO",
+        "CT",
+        "FL",
+        "IA",
+        "ID",
+        "IL",
+        "IN",
+        "KS",
+        "KY",
+        "LA",
+        "MD",
+        "ME",
+        "NC",
+        "NE",
+        "NY",
+        "OH",
+        "OR",
+        "RI",
+        "SD",
+        "TX",
+        "UT",
+        "VA",
+        "WA",
+        "WI"
+      ],
+      "fixed_geography_endpoints": [
+        {
+          "period": "early",
+          "fixed_geography_share": 0.40021678990519005,
+          "fixed_joint_mix_share": 0.40021678990519
+        },
+        {
+          "period": "late",
+          "fixed_geography_share": 0.388144994250863,
+          "fixed_joint_mix_share": 0.40111634821462894
+        }
+      ],
+      "leave_one_state_change_pp_range": [
+        -2.642361048809666,
+        -0.944427996358721
+      ]
+    }
+  },
+  "interpretation": "Exploratory accounting, not causal attribution; source reporting and classifier errors remain possible",
+  "files": {
+    "alternative_windows.csv": "aca62a74a07a396570c8a54801bf1abc1d3314652a663cd355742e9a443c3aa9",
+    "annual_composition.csv": "ed3faffb5d42e990aa008bf3e45a5842b5b2aa3ccabc589a04fda43c95ef9bd1",
+    "large_notice_sensitivity.csv": "6773ecb4e30e9b1b6528c424fae64fb0fcc89e338e7b25ff04a6f5e08c9f5115",
+    "largest_notices.csv": "461267453ed99ba612e2af4b0a69059362bc5ecd361fa6013fad521ec7581bc6",
+    "long_annual_sectors.csv": "feb56bf01031f4a3cfe247275f8db9e2deb9b0d06d08735a3e39360888fef9f9",
+    "long_fixed_geography_endpoints.csv": "138a0f880a4752d9b5047ff52a99efcf89b339f6baa6f4a66bbdece06ef71b47",
+    "long_leave_one_state_out.csv": "c99521771e5d1afdb0c2b9695150d7eced8b2cf5104ef3a09793a8206345ff47",
+    "long_period_sectors.csv": "28a1923f0f1a58304ae367710e27cb17337f22c40338c559eb13ff450855dfb5",
+    "long_state_year_shares.csv": "7f11a8c2fcfb4a5bf2dcf8b05ec62455df088cb033bc210be7954e4369afd1e2",
+    "modern_annual_sectors.csv": "9fc6a7d359d4865c55a153a6b6322e6b55e280e76bd404e598f46211a6f74d62",
+    "modern_fixed_geography_endpoints.csv": "4e3ab5e2fb46a7f7e7c7cced736f0eba859c2fa3c51d06631d3d8cf60e4b09e7",
+    "modern_leave_one_state_out.csv": "f6a1ef9b7f4caca9d11dc20b0467b43f82fa073022da0923e648493803ba3333",
+    "modern_period_sectors.csv": "f915e52904adbc61fabb751f04f826d534f8037acd93341b6cafbd1a09767ace",
+    "modern_state_year_shares.csv": "12f7b9e5cd364c22ca176851b600b65b9f40ce26315be768c5ca9fb445a48e85",
+    "notice_subgroup_endpoints.csv": "6919a36ae9a886753d38776db79a970983e594b63b2d7755059271c86a5dfb97",
+    "sector_changes.csv": "3872b0f2f061dabf431fbf334f7e53409e0ee3e9ead5504b67d3f089e0be59d4",
+    "sensitivity_endpoints.csv": "51725b5576d99ec020348817ac2e49ff2acb9825bfe8f166e895c8775e9cae06",
+    "source_context_by_year.csv": "74bf355ca76ac03da416f517b010e6557bc8469ecd25e6d7cf85c62e66946d20"
+  },
+  "figures": {
+    "composition_diagnostics.pdf": "f3781998734668ab8bed12f9093aeb2d80e693b2653d6cb84da177236c1e37b6",
+    "composition_diagnostics.png": "c75463c4060a8bf541562252b43bb0f786c9e92850144669868f15d545ceb11c",
+    "sector_contributions.pdf": "8643ec1163badfdae04761d05b3753e15b81913c10445caafe012aee2da9f175",
+    "sector_contributions.png": "9181605f43acbcfb5e4357be5fbadb366cecffbae58058ab17c77d1c5ce3063b"
+  }
+}

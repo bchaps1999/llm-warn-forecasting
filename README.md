@@ -104,3 +104,5 @@ The new directory contains source hashes, state decisions, an exclusion waterfal
 To redraw the saved aggregate/sector plots with both modern and historical composition factors, use `build_warn_signals.py --saved-signals output/tables/signals/exp020_worker_complete --figure-output output/figures/signals/NEW_PLOTS`. This verifies the saved factor hash and makes no new estimates or model calls.
 
 `code/explore/analyze_warn_composition.py` diagnoses actual tradable WARN shares against sector employment structure, fixed geographic weights and notice/classifier/date sensitivities from verified saved inputs. It writes new descriptive diagnostics and makes no model calls. EXP-021 records the exploratory design and results.
+
+Tradable-share diagnostics and interpretation: [EXP-021 report](output/reports/composition/exp021_results.md); checked annual plots and accounting tables are under `output/figures/composition/exp021_checked/` and `output/tables/composition/exp021_checked/`.

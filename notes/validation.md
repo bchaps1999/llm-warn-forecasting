@@ -132,3 +132,7 @@ Independent final classification review passed full 88,305-ID coverage, all comp
 Corrected extraction at ed5b3ee2118570bb7d0c85a4817ce5cdd3a0ada7 exited0; all30fits converged. Independent review reproduced worker mass, denominators, masks/waterfalls, composition residual orthogonality and all common/subperiod K&L correlations; checked6source/76table/8figure hashes, AR/Q/R/orientation, and5432unchanged intensity values from the preserved failed attempt. Main28states/long12states; coverage remains an explicit assumption. Primary visually inspected all4PNGs. Full187tests passed after final source-support correction (exp020_final_tests.log). Evidence: output/reports/signals/exp020_independent_review.json and exp020_results.md. These are verified descriptive estimates, not verified forecast improvements.
 
 Historical composition visualization: saved-factor redraw at23d244f exited0; source hash unchanged, historical248months/modern140months withcorrect endpoints, sixnewfigurehashes verified. StandalonePNG visually inspected; separate full-sample estimates explicitly labeled. Hygiene10checks passed. No refitting orpaidcalls.
+
+## EXP-021 composition diagnostics
+
+Full unittest discovery passed; source notice totals reconcile to matched saved rates. Separate direct arithmetic reproduced endpoint shares and decomposition; all saved hashes verified. See `output/reports/composition/exp021_verification.json` and `output/reports/logs/exp021_tests.log`. Agent review unavailable at thread limit; descriptive findings retain reporting/classification limitations.
