@@ -20,3 +20,5 @@ Entry point for the project's empirical record. [AGENTS.md](../AGENTS.md) says h
 - EXP-009 (2026-10-06): neutral establishment classification pipeline replaces prior tuning; 44 tests and independent review pass. Real preparation and historical scoring completed offline; live pilot and downstream adoption pending.
 
 - [budget.md](budget.md): cumulative $5 paid-call budget and experiment allocations.
+
+- EXP-010: live Jev/chat pilot completed on100 identical sparse K&L packets; reference matching and abstention reported separately. $5budget recorded; no model selected or downstream migration.

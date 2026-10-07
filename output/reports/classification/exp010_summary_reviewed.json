@@ -1,0 +1,159 @@
+{
+  "paid_runs": [
+    {
+      "run": "exp010_jev_preflight",
+      "mode": "execute",
+      "attempts": 1,
+      "reserved_usd": "0.01",
+      "reported_usd": "0.000039228",
+      "unknown_cost_attempts": 0,
+      "statuses": {
+        "completed": 1
+      },
+      "served_models": [
+        "typesafe/jev-1.13-20260917"
+      ],
+      "checkpoint_sha256": "87089e1a227614c83676aca8717e0e54ed8a9e234d078cd4528a1de178a01f6e",
+      "predictions_sha256": "0e2bd733e28a531b023c4e5765d47dc2899c8852e7973f1fef25d379cbb1036a",
+      "run_fingerprint": "d3bfcb056f20f3179c7e1a167f4a5976b96235b90c924baebb97b63f81a7784c"
+    },
+    {
+      "run": "exp010_jev_pilot",
+      "mode": "execute",
+      "attempts": 100,
+      "reserved_usd": "1.00",
+      "reported_usd": "0.003726996",
+      "unknown_cost_attempts": 0,
+      "statuses": {
+        "invalid_response": 7,
+        "completed": 93
+      },
+      "served_models": [
+        "typesafe/jev-1.13-20260917"
+      ],
+      "checkpoint_sha256": "49cb31b9309fd38a5ad0b66c06ef8d59c3eb1c4811418d9619d747a16209882b",
+      "predictions_sha256": "8006548c7899ef461666a8c9e5bde971d18cbc1d94882e4c4114584a04352b12",
+      "run_fingerprint": "34f0865bb96e4256e555ddc5f7d646a11c3f7a3924572eaf3c4850e3bf11131e"
+    },
+    {
+      "run": "exp010_chat_preflight",
+      "mode": "execute",
+      "attempts": 1,
+      "reserved_usd": "0.01",
+      "reported_usd": "0",
+      "unknown_cost_attempts": 1,
+      "statuses": {
+        "failure": 1
+      },
+      "served_models": [],
+      "checkpoint_sha256": "0bb2883023da6beb905f3d7cca8dd195d40f6dbc68cc2bacf89af3386a81da2e",
+      "predictions_sha256": "a987b176aa5b01c90c752acc1a1a91485ce8a70f5d37f2eeae08c5f61536f0cd",
+      "run_fingerprint": "62f66f0c9109b341370a06c0cabb058b96948df88984139af7d066123df5c1bc"
+    },
+    {
+      "run": "exp010_chat_preflight_fixed",
+      "mode": "execute",
+      "attempts": 1,
+      "reserved_usd": "0.01",
+      "reported_usd": "0.0004916",
+      "unknown_cost_attempts": 0,
+      "statuses": {
+        "completed": 1
+      },
+      "served_models": [
+        "openai/gpt-4.1-mini"
+      ],
+      "checkpoint_sha256": "a753fbff99d55535f66e7ca7bce4d02c23218c2bded145f2c688ee5daf4cd068",
+      "predictions_sha256": "38928f5b4329f85695a3031bc7fe53fcaa1cd6c862e5020543b0ba2bf25ad819",
+      "run_fingerprint": "2348d5c21d6764b05301a8e0d29f8c2a4efe0db120619fc1f36a3abaad9e5e9a"
+    },
+    {
+      "run": "exp010_chat_pilot",
+      "mode": "execute",
+      "attempts": 100,
+      "reserved_usd": "1.00",
+      "reported_usd": "0.0477520",
+      "unknown_cost_attempts": 0,
+      "statuses": {
+        "invalid_response": 15,
+        "completed": 85
+      },
+      "served_models": [
+        "openai/gpt-4.1-mini"
+      ],
+      "checkpoint_sha256": "68ebacf8c8461f6ebd7c3da214022197c4f84b5d3e43106506375d75ae781da6",
+      "predictions_sha256": "02b233e309b4a5120d319fcfa9e4677031d904a00995392dfbb3c55f4048df7d",
+      "run_fingerprint": "556eab51d64b5bbd7e3bd746970b62783634d3257873460fc3d0a5f7448a090c"
+    }
+  ],
+  "reported_total_usd": "0.052009824",
+  "permanent_reservations_usd": "2.03",
+  "unknown_cost_attempts": 1,
+  "remaining_unreserved_project_budget_usd": "2.97",
+  "naics_comparison": [
+    {
+      "model": "historical",
+      "accuracy": 0.75,
+      "coverage": 1.0,
+      "failures": 0,
+      "level": "NAICS",
+      "macro_f1": 0.549901496529786,
+      "missing": 0,
+      "missing_workers": 0,
+      "n": 100,
+      "pool": "kl_exposed_sparse",
+      "split": "benchmark",
+      "unknown": 0,
+      "worker_accuracy": 0.7333225257355921,
+      "workers": 12337.0,
+      "correct": 75,
+      "covered": 100,
+      "conditional_accuracy": 0.75
+    },
+    {
+      "model": "jev",
+      "accuracy": 0.42,
+      "coverage": 0.49,
+      "failures": 0,
+      "level": "NAICS",
+      "macro_f1": 0.38295454545454544,
+      "missing": 0,
+      "missing_workers": 0,
+      "n": 100,
+      "pool": "kl_exposed_sparse",
+      "split": "benchmark",
+      "unknown": 51,
+      "worker_accuracy": 0.5302747831725703,
+      "workers": 12337.0,
+      "correct": 42,
+      "covered": 49,
+      "conditional_accuracy": 0.8571428571428571
+    },
+    {
+      "model": "chat",
+      "accuracy": 0.61,
+      "coverage": 0.84,
+      "failures": 15,
+      "level": "NAICS",
+      "macro_f1": 0.5350955922384494,
+      "missing": 0,
+      "missing_workers": 0,
+      "n": 100,
+      "pool": "kl_exposed_sparse",
+      "split": "benchmark",
+      "unknown": 1,
+      "worker_accuracy": 0.5628596903623247,
+      "workers": 12337.0,
+      "correct": 61,
+      "covered": 84,
+      "conditional_accuracy": 0.7261904761904762
+    }
+  ],
+  "replay_incurred_new_cost": false,
+  "live_original_commit": "83cb390",
+  "corrected_chat_replay_commit": "1926491",
+  "interpretation": "Exposed sparse-input diagnostic. The historical row is a same-row continuity comparison, not a controlled comparison of the new task/evidence; full original historical validation inputs are unavailable. No model is selected.",
+  "reported_plus_unknown_allowance_usd": "0.062009824",
+  "independent_review": "Counts, identical100IDsets, sampling groups, replay integrity, cost and provenance verified; chat probability failures sums1.03-1.90 retained.",
+  "supersedes_summary_sha256": "db0b3c6aafd78db336008b9a32f4b553b4bd5f934f933337fb5f73d607411590"
+}

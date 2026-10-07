@@ -46,3 +46,17 @@ Execution evidence for checks. A check listed here ran; anything else is unverif
 | Jev/chat dry runs | 924 requests each; zero network calls | Schema/serialization only; live behavior unverified |
 
 Commands, hashes, limitations and output paths are in EXP-009. Richer evaluation diagnostics, live pilot, fresh label audits and downstream aggregation/forecast migration remain further work.
+
+## 2026-10-06 (EXP-010 live pilot, design83cb390; protocol1926491)
+
+| Check | Outcome | Scope |
+|---|---|---|
+| Live schema preflights | Jev200; chat400 then200 after keyword correction | Unsupported uniqueItems removed; local duplication check retained |
+| Replay precision | All100 Jev responses preserved;7rounded0.99 outputs accepted offline | No new paid calls, no normalization |
+| Offline suite |45 passed; extension23 classification+10 hygiene passed | Provider-schema and precision regressions |
+| Paid attempts/cost |203 attempts; reported0.052009824USD;1unknown-cost preflight | Conservative reservations2.03 of5.00; replay excluded |
+| Live resume |Zero new sends;100 attempts and checkpoint unchanged | Patched network function proves no recall |
+| Primary metrics |Jev42/100with51unknown; chat61/100with1unknown+15 invalid | Same100 masked packets; failures in denominator |
+| Independent checks |Jev count, workers,715 source groups/100selected, replay and paid receipts recomputed | Final chat review recorded in EXP-010 |
+
+These sparse exposed records do not establish establishment-level accuracy or deployment performance. Richer independent evidence and fresh reference auditing remain further work.

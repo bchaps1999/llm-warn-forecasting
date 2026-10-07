@@ -1,7 +1,7 @@
 # output/
 
-Generated figures, tables and reports (tracked in Git). Everything here predates
-the audit fixes on branch `audit-fixes`.
+Generated figures, tables and reports (tracked in Git). Forecast folders are
+immutable run artifacts; older paper outputs remain provisional.
 
 | Path | Contents | Written by |
 |---|---|---|
@@ -15,4 +15,6 @@ the audit fixes on branch `audit-fixes`.
 | `tables/dfm/` | `warn_dfm_results.csv` from the K&L factor program | `code/run/estimate_warn_factor.py` |
 | `reports/` | Classification audits and historical scoring | `code/build/classify/evaluate_classification.py`; recorded offline checks |
 
-EXP-009 audit and historical scoring reports are in `reports/classification/`; new-model live accuracy remains unverified.
+EXP-009 offline audit and historical scoring reports are in `reports/classification/`; EXP-010 adds the exploratory live pilot.
+
+EXP-010 live pilot metrics and the reviewed $5 budget ledger summary are in `reports/classification/exp010_*.json`; keyed predictions are retained in `tables/classification/exp010_*/`. Receipts and checkpoints stay local/untracked.

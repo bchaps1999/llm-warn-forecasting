@@ -42,7 +42,8 @@ reserves the conservative per-call allowance, including retries and timeouts.
 This is application admission control, not a provider-enforced billing cap. Never
 choose an allowance smaller than the provider's possible request cost. Jev defaults
 to `typesafe/jev-1.13`; chat requires an explicit model. No live model accuracy or
-live API compatibility has been verified in EXP-009.
+live API compatibility was verified in EXP-009. EXP-010 records the subsequent
+live pilot and required schema/precision fixes.
 
 Compatibility export writes a new source-preserving table by `notice_id`/`dedupe_key`
 after checking the frozen source and prediction packet hashes, and retains the run
