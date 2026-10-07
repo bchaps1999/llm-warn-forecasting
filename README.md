@@ -108,3 +108,5 @@ To redraw the saved aggregate/sector plots with both modern and historical compo
 Tradable-share diagnostics and interpretation: [EXP-021 report](output/reports/composition/exp021_results.md); checked annual plots and accounting tables are under `output/figures/composition/exp021_checked/` and `output/tables/composition/exp021_checked/`.
 
 Industry vacancy comparisons: [EXP-022 report](output/reports/vacancies/exp022_results.md). `code/explore/plot_sector_vacancies.py` compares selected-state WARN rates with explicitly national JOLTS; checked plots under `output/figures/vacancies/exp022_checked/`.
+
+Four-group historical comparisons: run `code/explore/plot_sector_vacancies.py` with `--four-groups`, the frozen signals and FRED snapshot. Checked [plots and method](output/reports/vacancies/exp024_results.md) are under `output/figures/vacancies/exp024_checked/`; vacancies remain national.

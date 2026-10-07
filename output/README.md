@@ -40,3 +40,5 @@ After classification completes, `build_warn_signals.py` writes analysis tables t
 Composition diagnostics: `tables/composition/exp021_checked/` and `figures/composition/exp021_checked/` are the completed EXP-021 checks; `exp021_decline` preserves the first run. `reports/composition/exp021_results.md` interprets the accounting and timing; `exp021_verification.json` records separate arithmetic and hash checks.
 
 Vacancy comparisons: `figures/vacancies/exp022_checked/`, `tables/vacancies/exp022_checked/` and `reports/vacancies/exp022_results.md`. National JOLTS geography explicitly differs from WARN state panels. `exp022_national` preserves the superseded narrower financial mapping.
+
+Four-group historical plots: `figures/vacancies/exp024_checked/` and `tables/vacancies/exp024_checked/`; methods/verification under `reports/vacancies/exp024_*`. Initial exp024_four_groups retained; checked redraw has identical CSVs and readable rate labels.

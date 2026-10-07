@@ -140,3 +140,7 @@ Full unittest discovery passed; source notice totals reconcile to matched saved 
 ## EXP-022 vacancy plots
 
 Repository hygiene10tests passed. Exact FRED industry titles, monthly/NSA/rate metadata checked. Separate source arithmetic verified all20sector-panel comparisons, pool rates, direct rolling averages, normalization and hashes (`output/reports/vacancies/exp022_verification.json`). National geography mismatch explicitly labelled. First financial mapping superseded; checked results only.
+
+## EXP-024 four groups
+
+197tests passed. Independent raw notice probabilities and national FRED levels reproduce4group rows and vacancy rates; workers and employment conserved; all2351cells retained; direct smoothing/standardization and input/output hashes pass. Figure labels corrected. Verification: output/reports/vacancies/exp024_verification.json. Agent review unavailable at thread limit.

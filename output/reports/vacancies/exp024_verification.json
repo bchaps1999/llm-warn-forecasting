@@ -1,0 +1,11 @@
+{
+  "raw_notice_probability_recomputation": true,
+  "national_source_levels_and_group_rates": true,
+  "worker_and_employment_conservation": true,
+  "smoothing_and_standardization": true,
+  "source_output_hashes": true,
+  "groups": 4,
+  "monthly_rows": 992,
+  "state_group_rows": 9404,
+  "agent_review": "Unavailable at thread limit"
+}

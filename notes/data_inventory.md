@@ -68,3 +68,7 @@ The frozenwarn-liveexport has202Oklahoma notices, allwithmissingemployees_affect
 ## EXP-022 JOLTS vacancy snapshots
 
 `data/raw/fred/2026-10-07-jolts-checked/` stores10national industry job-opening rate series (monthly NSA), FRED metadata and observations, retrieved2026-10-07. Exact titles and hashes checked; manifest records all files. `2026-10-07-jolts/` preserves the superseded first Finance/Insurance mapping. Current-vintage only; no joint state-industry vacancies. See EXP-022.
+
+## EXP-024 four-group sources
+
+`data/raw/fred/2026-10-07-four-groups/`:34monthly NSA FRED series with metadata and observations (11JOLTS openings counts,11national CES employment,12state retail CES employment), retrieved2026-10-07. Current vintage; manifest records hashes. Retail current vintage nested within frozen TTU denominator, caveat recorded.
