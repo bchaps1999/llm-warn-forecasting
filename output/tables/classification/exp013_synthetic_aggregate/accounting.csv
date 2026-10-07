@@ -1,0 +1,2 @@
+state,month,date_field,rows,known_workers,allocated_workers,unallocated_workers,missing_worker_rows
+OH,2020-01,received_date,2,40.0,40.0,0.0,0

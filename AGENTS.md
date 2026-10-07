@@ -109,3 +109,5 @@ The user approved $5 total for future paid calls in this project, not $5 per run
 ## Probability classification (user, 2026-10-07)
 
 New classifications require a 20-sector probability vector and hard argmax without abstention. Weak evidence remains probabilistic uncertainty; supporting evidence may be absent. Preserve model responses, raw probabilities and any explicit numerical transform. No empirical industry priors or 2019-share calibration. Transport/schema failures stay failures, with unallocated worker mass visible. Proper scores use valid predictions with explicit denominators; exact zero log loss is infinite, with a separately named clipped companion. Fitted calibration needs a separate employer-group calibration set and design; fixed-bin diagnostics alone do not establish calibration. Historical replay stays explicit.
+
+Current probability backend (user, 2026-10-07): keep Jev only for now. No automatic chat/model sweep; generic chat code is retained for explicitly specified future comparisons.

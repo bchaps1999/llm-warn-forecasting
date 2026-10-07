@@ -21,4 +21,4 @@ EXP-001 and EXP-002 were **backfilled from saved artifacts on 2026-10-02**. Back
 
 | [EXP-012](experiments/EXP-012-notice-match-candidates.md) | Offline new K&L/LayoffData candidate matching audit | Built: 1,237 diagnostic candidates across 23 states | Exact typed keys; 54 ambiguous groups; identity and reference units unverified |
 
-| [EXP-013](experiments/EXP-013-probability-classification.md) | Mandatory probability outputs, proper scores and expected-worker aggregation | Planned | No abstention; legacy replay explicit; independent arithmetic and coverage checks |
+| [EXP-013](experiments/EXP-013-probability-classification.md) | Mandatory probability outputs, proper scores and expected-worker aggregation | Implemented: Jev99/100valid,66correct; chat stopped at invalid preflight | Proper scores, no abstention, separate expected totals; exposed sparse sample |

@@ -1,0 +1,123 @@
+{
+  "status": "passed",
+  "experiment": "EXP-013",
+  "scope": "Independent live receipt and NAICS scoring audit",
+  "code_commit": "291a51fd0b9b48184a062dd35091c22a8cf1d05f",
+  "code_commit_basis": "Summary declaration; no Git query",
+  "recomputed_naics": {
+    "n": 100,
+    "correct": 66,
+    "accuracy": 0.66,
+    "worker_accuracy": 0.684850449866256,
+    "scored_n": 99,
+    "total_workers": 12337.0,
+    "scored_workers": 12168.0,
+    "zero_actual_probability_count": 7,
+    "zero_actual_probability_workers": 554.0,
+    "exact_log_loss": null,
+    "exact_log_loss_infinite": true,
+    "brier": 0.46505702020202017,
+    "worker_brier": 0.3831332051282051,
+    "clipped_log_loss_eps_1e_15": 3.2648400486704894,
+    "worker_clipped_log_loss_eps_1e_15": 2.206889070188743
+  },
+  "runs": [
+    {
+      "run": "exp013_jev_preflight",
+      "attempts": 1,
+      "statuses": {
+        "completed": 1
+      },
+      "reported_usd": "0.000039228",
+      "reserved_usd": "0.005",
+      "unknown_cost_attempts": 0
+    },
+    {
+      "run": "exp013_chat_preflight",
+      "attempts": 1,
+      "statuses": {
+        "invalid_response": 1
+      },
+      "reported_usd": "0.000468",
+      "reserved_usd": "0.005",
+      "unknown_cost_attempts": 0
+    },
+    {
+      "run": "exp013_jev_pilot",
+      "attempts": 100,
+      "statuses": {
+        "completed": 99,
+        "invalid_response": 1
+      },
+      "reported_usd": "0.003726996",
+      "reserved_usd": "0.500",
+      "unknown_cost_attempts": 0
+    }
+  ],
+  "pilot_transform_counts": {
+    "none": 88,
+    "jev_hundredth_interval_projection": 11
+  },
+  "rejected_responses": [
+    {
+      "run": "exp013_chat_preflight",
+      "id": "saved:d448e283235e766038d683c9d05222c99b7a69d7218cdf9840a20662557a2898:1",
+      "reason": "chat_nonunit_mass",
+      "raw_mass": 1.11
+    },
+    {
+      "run": "exp013_jev_pilot",
+      "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:35",
+      "reason": "provider_choice_not_argmax",
+      "provider_choice": "11",
+      "choice_probability": 0.29,
+      "maximum": 0.3
+    }
+  ],
+  "new_reported_usd": "0.004234224",
+  "new_reserved_usd": "0.510",
+  "synthetic_review_sha256": "a8f0f75e606e1df5a9c9c41afed8cd2faf0ff59091d99f88e8dea9fbc6f2fc6f",
+  "checks": [
+    "Raw receipt costs reconcile with checkpoint and summary",
+    "Packet/source/bundle hashes and reconstructed run fingerprints verified",
+    "Saved probabilities match raw responses and projection bounds/KKT conditions",
+    "NAICS scores independently recomputed from predictions and frozen references",
+    "99 valid predictions; rejected rows retained in 100-row hard accuracy denominator",
+    "Chat preflight rejected for mass 1.11; no chat pilot directory",
+    "Synthetic review and all input files unchanged"
+  ],
+  "input_sha256": {
+    "data/derived/classification/exp010_pilot/historical_predictions.csv": "16229618b39c72deb5b8658f75d86bf6e50777fb5b21aa865b84497c4a0e2fee",
+    "data/derived/classification/exp010_pilot/metadata.json": "fa482cdfa57d9259f38cdc4c842649a84c3e0dfc840b5c9d5e6bf017bd47a8b1",
+    "data/derived/classification/exp010_pilot/packets.jsonl": "8c61b0227e20d6a8755f3b91092ca873664a36bad5ca58e771795eb66dedeacd",
+    "data/derived/classification/exp010_pilot/references.csv": "e6c6d2ee6c5b8d54db1aec305babce10739dfae7767746f819a6409b96c0ae28",
+    "data/derived/classification/exp010_pilot/splits.csv": "de979c55de5b4114e7e2bb4f173d7cec74836a10d7da9a5eebfd190de385086a",
+    "data/derived/classification/exp010_preflight/historical_predictions.csv": "f9b5f433d5bdcf17d8b82e9a16f6c9b7d60e845d52ec492a787adf66eb494156",
+    "data/derived/classification/exp010_preflight/metadata.json": "40490cbe18f987a7b55f37da2898caf9c4bc98bc1552430894527e62ae51daeb",
+    "data/derived/classification/exp010_preflight/packets.jsonl": "d16f6098964c2631c05b1e2c563aada2d581397dd41ef039076d9f28e3f100d1",
+    "data/derived/classification/exp010_preflight/references.csv": "3dafed980d27fdbb1f15490434cf2495c1a0d870fd9bca6742fac72da06a66fc",
+    "data/derived/classification/exp010_preflight/splits.csv": "b2f257743c46db549cefe5a32e5da2a56fb8e92b32056dfda6eda5cfb2222ea9",
+    "data/derived/classification/exp010_sources_grouped/pilot.csv": "5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816",
+    "data/derived/classification/exp010_sources_grouped/preflight.csv": "d448e283235e766038d683c9d05222c99b7a69d7218cdf9840a20662557a2898",
+    "output/reports/classification/exp013_jev_scores.json": "004898418ecc72dad725ae40d2335f11c421129f7d873af4acb7f1f1e626d7ad",
+    "output/reports/classification/exp013_reviewed.json": "a8f0f75e606e1df5a9c9c41afed8cd2faf0ff59091d99f88e8dea9fbc6f2fc6f",
+    "output/reports/classification/exp013_summary.json": "3c24b290a03390cbc7298fb824f5dd45ac90a5c75b7570be6915aa9739edd836",
+    "output/tables/classification/exp013_chat_preflight/checkpoint.json": "22abcc2bf437fabe2e2299a0e71d769744947729e54d8896721d4f2d61a44431",
+    "output/tables/classification/exp013_chat_preflight/predictions.csv": "17be31cfea6fbec9e7d622e182ca3ed8006241167f356d783adc0eb1921b0b0b",
+    "output/tables/classification/exp013_chat_preflight/receipts.jsonl": "e41b89fcfaac3aa05d6402d929424e49c5d3370c2492079f665d37324724b6e4",
+    "output/tables/classification/exp013_jev_pilot/checkpoint.json": "52c2884ae7417587b0602a11b44198de09366ae398db3d43bc09042e99b1a434",
+    "output/tables/classification/exp013_jev_pilot/predictions.csv": "c3b428d639c9310b7e9b86a886b3fc079e46fcdb1e680537084e2173a0c8ad30",
+    "output/tables/classification/exp013_jev_pilot/receipts.jsonl": "a63b97024a4feede495e88bb7abb8b89d3d2da6d4c8139c855ac2f8cacbb7d77",
+    "output/tables/classification/exp013_jev_preflight/checkpoint.json": "11ca94c499a9488d5d2b3860cd7fc80b17c125608721bf3a3b13d8fd11364e29",
+    "output/tables/classification/exp013_jev_preflight/predictions.csv": "fc12863cfe94f1987ab37dc5097afd3febd3f67060b2486d3ad74564992de6e3",
+    "output/tables/classification/exp013_jev_preflight/receipts.jsonl": "939578000f613ac5261b3b6cbf41b04d65328a27b7d28641a435e9ce8f504931"
+  },
+  "limits": [
+    "Exposed sparse benchmark; no independent establishment accuracy or calibration claim",
+    "Prior cumulative totals used as supplied baselines, not a re-audit of historical receipts",
+    "No paid requests, replay, code imports or existing artifact writes",
+    "Provider billing reconciled to raw reported usage, not an external account statement"
+  ],
+  "verification_snippet": "import csv, hashlib, io, json, math\nfrom collections import Counter\nfrom decimal import Decimal\nfrom pathlib import Path\nroot=Path.cwd(); snapshots={}\ndef read(p):\n    p=Path(p)\n    if p not in snapshots: snapshots[p]=p.read_bytes()\n    return snapshots[p]\ndef digest(p): return hashlib.sha256(read(p)).hexdigest()\ndef canonical(v): return json.dumps(v,sort_keys=True,separators=(\",\",\":\"),allow_nan=False).encode()\ndef js(p): return json.loads(read(p))\ndef rows(p): return list(csv.DictReader(io.StringIO(read(p).decode(\"utf-8-sig\"),newline=\"\")))\ndef lines(p): return [json.loads(s) for s in read(p).decode().splitlines()]\ndef close(a,b): assert math.isclose(a,b,rel_tol=1e-11,abs_tol=1e-12),(a,b)\nsummary_path=root/\"output/reports/classification/exp013_summary.json\"\nscore_path=root/\"output/reports/classification/exp013_jev_scores.json\"\nsynthetic_path=root/\"output/reports/classification/exp013_reviewed.json\"\nsynthetic_hash=digest(synthetic_path)\nsummary=js(summary_path); report=js(score_path)\nassert digest(score_path)==summary[\"evaluation_sha256\"]\ncodes=\"11 21 22 23 31-33 42 44-45 48-49 51 52 53 54 55 56 61 62 71 72 81 92\".split()\nrun_results=[]; transforms=Counter(); invalid=[]; pilot_preds=None\nfor item in summary[\"runs\"]:\n    name=item[\"run\"]; directory=root/\"output/tables/classification\"/name\n    checkpoint=js(directory/\"checkpoint.json\")\n    receipts=lines(directory/\"receipts.jsonl\")\n    predictions=rows(directory/\"predictions.csv\")\n    assert receipts==checkpoint[\"receipts\"]\n    assert digest(directory/\"checkpoint.json\")==item[\"checkpoint_sha256\"]\n    assert digest(directory/\"predictions.csv\")==item[\"predictions_sha256\"]\n    assert len(predictions)==len({p[\"id\"] for p in predictions})==len(receipts)\n    preds={p[\"id\"]:p for p in predictions}\n    for ident,p in preds.items():\n        assert p=={k:str(v) for k,v in checkpoint[\"predictions\"][ident].items()}\n    is_pilot=name.endswith(\"_pilot\")\n    bundle=root/\"data/derived/classification\"/(\"exp010_pilot\" if is_pilot else \"exp010_preflight\")\n    metadata=js(bundle/\"metadata.json\")\n    for filename,h in metadata[\"files\"].items(): assert digest(bundle/filename)==h\n    for source in metadata[\"sources\"]: assert digest(source[\"path\"])==source[\"sha256\"]\n    packets=lines(bundle/\"packets.jsonl\"); packet_map={p[\"id\"]:p for p in packets}\n    refs={r[\"id\"]:r for r in rows(bundle/\"references.csv\")}\n    splits=rows(bundle/\"splits.csv\")\n    assert set(preds)==set(packet_map)==set(refs)\n    assert all(r[\"split\"]==\"benchmark\" for r in splits)\n    identity=hashlib.sha256(canonical(dict(bundle=metadata,packets=packets,config=checkpoint[\"config\"]))).hexdigest()\n    assert identity==checkpoint[\"run_fingerprint\"]==item[\"run_fingerprint\"]\n    spent=Decimal(0); reserved=Decimal(0); unknown=0\n    for receipt in receipts:\n        ident=receipt[\"id\"]; p=preds[ident]\n        assert receipt[\"attempt\"]==1 and receipt[\"status\"]==p[\"status\"]\n        assert receipt[\"run_fingerprint\"]==p[\"run_fingerprint\"]==identity\n        assert receipt[\"packet_hash\"]==p[\"packet_hash\"]==hashlib.sha256(canonical(packet_map[ident])).hexdigest()\n        assert receipt[\"response\"][\"http_status\"]==200\n        raw_text=receipt[\"response\"][\"response\"]\n        response=json.loads(raw_text)\n        cost=json.loads(raw_text,parse_float=Decimal)[\"usage\"].get(\"cost\")\n        if cost is None:\n            unknown+=1; assert receipt[\"reported_cost_usd\"] is None\n        else:\n            cost=Decimal(cost); spent+=cost\n            assert cost==Decimal(receipt[\"reported_cost_usd\"])\n            assert cost<=Decimal(receipt[\"reserved_usd\"])\n        reserved+=Decimal(receipt[\"reserved_usd\"])\n        assert Decimal(receipt[\"reserved_usd\"])==Decimal(\".005\")\n        if checkpoint[\"config\"][\"backend\"]==\"chat\":\n            generated=json.loads(response[\"choices\"][0][\"message\"][\"content\"])\n            mass=math.fsum(generated[\"probabilities\"].values())\n            close(mass,1.11)\n            assert p[\"status\"]==\"invalid_response\" and not p[\"probabilities\"]\n            invalid.append(dict(run=name,id=ident,reason=\"chat_nonunit_mass\",raw_mass=mass))\n            continue\n        answer=response[\"answers\"][\"sector\"]; raw=answer[\"probabilities\"]\n        assert set(raw)==set(codes) and all(math.isfinite(v) and 0<=v<=1 for v in raw.values())\n        if p[\"status\"]!=\"completed\":\n            assert answer[\"choice\"]==\"11\" and raw[\"11\"]==.29 and raw[\"81\"]==.30\n            assert raw[answer[\"choice\"]]<max(raw.values()) and not p[\"probabilities\"]\n            invalid.append(dict(run=name,id=ident,reason=\"provider_choice_not_argmax\",\n                                provider_choice=answer[\"choice\"],choice_probability=raw[\"11\"],maximum=raw[\"81\"]))\n            continue\n        probs=json.loads(p[\"probabilities\"])\n        assert json.loads(p[\"raw_probabilities\"])==raw\n        assert set(probs)==set(codes) and all(0<=v<=1 for v in probs.values())\n        close(math.fsum(probs.values()),1); close(float(p[\"raw_probability_sum\"]),math.fsum(raw.values()))\n        assert p[\"provider_choice\"]==answer[\"choice\"] and raw[answer[\"choice\"]]==max(raw.values())\n        assert p[\"choice\"]==max(codes,key=probs.get) and p[\"choice\"]!=\"unknown\"\n        transform=p[\"probability_transform\"]\n        if is_pilot: transforms[transform]+=1\n        if transform==\"jev_hundredth_interval_projection\":\n            assert abs(math.fsum(raw.values())-1)>1e-6\n            assert all(abs(v*100-round(v*100))<1e-8 for v in raw.values())\n            lower={k:max(0,raw[k]-.005) for k in codes}\n            upper={k:min(1,raw[k]+.005) for k in codes}\n            assert all(lower[k]-1e-12<=probs[k]<=upper[k]+1e-12 for k in codes)\n            # KKT test: a common additive shift, clipped at interval endpoints,\n            # together with unit mass proves the unique Euclidean projection.\n            interior=[probs[k]-raw[k] for k in codes if lower[k]+1e-10<probs[k]<upper[k]-1e-10]\n            if interior:\n                shift=math.fsum(interior)/len(interior)\n                for k in codes: close(probs[k],min(upper[k],max(lower[k],raw[k]+shift)))\n        else:\n            assert transform in (\"none\",\"floating_point_sum_normalization\")\n            for k in codes: close(probs[k],raw[k]/math.fsum(raw.values()))\n    counts=Counter(p[\"status\"] for p in predictions)\n    assert len(receipts)==item[\"attempts\"] and counts[\"completed\"]==item[\"valid\"]\n    assert counts[\"invalid_response\"]==item[\"invalid\"]\n    assert reserved==Decimal(checkpoint[\"reserved_usd\"])==Decimal(item[\"reserved_usd\"])\n    assert spent==Decimal(item[\"reported_usd\"]) and unknown==item[\"unknown_cost_attempts\"]\n    run_results.append(dict(run=name,attempts=len(receipts),statuses=dict(counts),reported_usd=str(spent),\n                            reserved_usd=str(reserved),unknown_cost_attempts=unknown))\n    if is_pilot:\n        pilot_preds=preds; pilot_refs=refs\n        assert report[\"bundle_hash\"]==hashlib.sha256(canonical(metadata)).hexdigest()\n        assert report[\"predictions_sha256\"]==digest(directory/\"predictions.csv\")\n        assert report[\"run_fingerprint\"]==identity\nassert len(run_results)==3 and not (root/\"output/tables/classification/exp013_chat_pilot\").exists()\nall_workers=math.fsum(float(r[\"workers\"]) for r in pilot_refs.values())\ncorrect=0; correct_workers=0.; losses=[]; briers=[]; weights=[]; zeros=0; zero_workers=0.\ndetails={r[\"id\"]:r for r in report[\"per_row_scores\"] if r[\"level\"]==\"NAICS\"}\nfor ident,p in pilot_preds.items():\n    r=pilot_refs[ident]; w=float(r[\"workers\"]); label=r[\"naics\"]\n    if p[\"status\"]!=\"completed\":\n        assert not details[ident][\"probability_scored\"]\n        continue\n    probs=json.loads(p[\"probabilities\"]); good=p[\"choice\"]==label\n    correct+=good; correct_workers+=w*good\n    true_p=probs[label]; loss=-math.log(max(true_p,1e-15))\n    brier=math.fsum((probs[k]-(k==label))**2 for k in codes)\n    weights.append(w); losses.append(loss); briers.append(brier)\n    zeros+=true_p==0; zero_workers+=w*(true_p==0)\n    assert details[ident][\"actual\"]==label and details[ident][\"probabilities\"]==probs\n    close(details[ident][\"workers\"],w); close(details[ident][\"brier\"],brier)\n    close(details[ident][\"clipped_log_loss_eps_1e_15\"],loss)\n    assert details[ident][\"log_loss_infinite\"]==(true_p==0)\nn=len(pilot_preds); scored=len(weights); workers=math.fsum(weights)\nmetrics=dict(n=n,correct=correct,accuracy=correct/n,worker_accuracy=correct_workers/all_workers,\n             scored_n=scored,total_workers=all_workers,scored_workers=workers,\n             zero_actual_probability_count=zeros,zero_actual_probability_workers=zero_workers,\n             exact_log_loss=None,exact_log_loss_infinite=zeros>0,\n             brier=math.fsum(briers)/scored,\n             worker_brier=math.fsum(w*b for w,b in zip(weights,briers))/workers,\n             clipped_log_loss_eps_1e_15=math.fsum(losses)/scored,\n             worker_clipped_log_loss_eps_1e_15=math.fsum(w*l for w,l in zip(weights,losses))/workers)\nhard=next(r for r in report[\"metrics\"] if r[\"level\"]==\"NAICS\")\nprob=next(r for r in report[\"probability_metrics\"] if r[\"level\"]==\"NAICS\")\nassert hard==summary[\"naics_hard\"] and prob==summary[\"naics_probability\"]\nfor key in (\"accuracy\",\"worker_accuracy\"): close(metrics[key],hard[key])\nfor key in (\"brier\",\"clipped_log_loss_eps_1e_15\"):\n    close(metrics[key],prob[\"unweighted\"][key]); close(metrics[\"worker_\"+key],prob[\"worker_weighted\"][key])\nfor key in (\"n\",\"scored_n\",\"total_workers\",\"scored_workers\",\"zero_actual_probability_count\",\"zero_actual_probability_workers\"):\n    close(metrics[key],prob[key])\nassert n==100 and scored==99 and correct==66 and zeros==7\nassert prob[\"unweighted\"][\"log_loss\"] is None and prob[\"unweighted\"][\"log_loss_infinite\"]\nassert prob[\"worker_weighted\"][\"log_loss\"] is None and prob[\"worker_weighted\"][\"log_loss_infinite\"]\nnew_cost=sum((Decimal(r[\"reported_usd\"]) for r in run_results),Decimal(0))\nnew_reserved=sum((Decimal(r[\"reserved_usd\"]) for r in run_results),Decimal(0))\nassert new_cost==Decimal(summary[\"new_reported_usd\"]) and new_reserved==Decimal(summary[\"new_reserved_usd\"])\nassert Decimal(\".070152224\")+new_cost==Decimal(summary[\"cumulative_reported_usd\"])\nassert Decimal(\"2.535\")+new_reserved==Decimal(summary[\"cumulative_reserved_usd\"])\nassert Decimal(5)-Decimal(summary[\"cumulative_reserved_usd\"])==Decimal(summary[\"remaining_unreserved_usd\"])\nassert 304+sum(r[\"attempts\"] for r in run_results)==summary[\"cumulative_paid_attempts\"]\nassert all(p.read_bytes()==b for p,b in snapshots.items()),\"Input changed during audit\"\nresult=dict(status=\"passed\",experiment=\"EXP-013\",scope=\"Independent live receipt and NAICS scoring audit\",\n            code_commit=summary[\"code_commit\"],code_commit_basis=\"Summary declaration; no Git query\",\n            recomputed_naics=metrics,runs=run_results,pilot_transform_counts=dict(transforms),\n            rejected_responses=invalid,new_reported_usd=str(new_cost),new_reserved_usd=str(new_reserved),\n            synthetic_review_sha256=synthetic_hash,\n            checks=[\"Raw receipt costs reconcile with checkpoint and summary\",\n                    \"Packet/source/bundle hashes and reconstructed run fingerprints verified\",\n                    \"Saved probabilities match raw responses and projection bounds/KKT conditions\",\n                    \"NAICS scores independently recomputed from predictions and frozen references\",\n                    \"99 valid predictions; rejected rows retained in 100-row hard accuracy denominator\",\n                    \"Chat preflight rejected for mass 1.11; no chat pilot directory\",\n                    \"Synthetic review and all input files unchanged\"],\n            input_sha256={str(p.relative_to(root)):hashlib.sha256(b).hexdigest() for p,b in sorted(snapshots.items())},\n            limits=[\"Exposed sparse benchmark; no independent establishment accuracy or calibration claim\",\n                    \"Prior cumulative totals used as supplied baselines, not a re-audit of historical receipts\",\n                    \"No paid requests, replay, code imports or existing artifact writes\",\n                    \"Provider billing reconciled to raw reported usage, not an external account statement\"])\n",
+  "reproduce_command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B -c 'import json; from pathlib import Path; r=json.loads(Path(\"output/reports/classification/exp013_live_reviewed.json\").read_text()); exec(r[\"verification_snippet\"]); print(json.dumps(result, indent=2))'"
+}

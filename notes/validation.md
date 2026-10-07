@@ -68,3 +68,11 @@ These sparse exposed records do not establish establishment-level accuracy or de
 ## 2026-10-06 (EXP-012)
 
 71 tests passed, including 22 matching tests and repository hygiene. Independent review checked 29 input hashes, parsed/physical counts, snapshot row identities, eligible Cartesian multiplicities, effective-date guards, state/month reconciliation and worker totals. Corrected reference parser recognizes all 20 source sector names; source rows and candidates remain byte-identical to the first build. Reviewed 1,237 filtered candidates / 126,871 workers per side / 23 states; 1,236 references, one missing; 1,165 effective agreements, 72 unchecked, 56 chronology flags. Saved independent verifier and checks in `output/reports/classification/exp012_match_named_reviewed.json`. No verified notice identities, label units or classifier accuracy; these required research checks remain pending before adoption.
+
+## 2026-10-07 (EXP-013)
+
+85 offline tests pass, including model probability contracts, numerical scoring, snapshot provenance, worker allocation and repository hygiene. Independent code review blockers (null choice, shared-validator resume hash, aggregation input/hash race) fixed and tested before code commit291a51f. Synthetic end-to-end review independently recomputes ln2/1.5ln2 losses, .5625/.84375 Brier and 40-worker conservation from saved rows; full verifier saved in exp013_reviewed.json.
+
+Live preflights: Jev valid; chat sum1.11 invalid and backend stopped. Jev pilot99valid/100, zero abstentions, one chosen-sector/probability contradiction;66/100correct including failure. Proper scores condition on99valid rows /12,168 of12,337 known workers (98.63%mass);169workers unscored. Seven true-class zeros /554workers make exact logloss infinite; separately clipped at1e-15. No fitted calibration, valid establishment identity, fresh holdout accuracy or empirical monthly aggregation claim. User chose Jev only; no DeepSeek comparison.
+
+Independent live review passed and preserved separately in exp013_live_reviewed.json:66/100correct,99validvectors,11interval-bounded projections,7true-class zeros, allcosts and denominator accounting recomputed from retained rows/receipts. No unresolved code/result review finding within the experimental scope.

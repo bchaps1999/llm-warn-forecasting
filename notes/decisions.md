@@ -119,3 +119,9 @@ Build a new offline exact state/date/workers candidate pool rather than infer mi
 **Date:** 2026-10-07. **Status:** working. **Related:** DEC-009, DEC-010, EXP-013.
 
 User instruction: score with log loss alongside accuracy, use probabilities, and prohibit model abstention. Default new successful outputs contain probabilities over all 20 sectors and an argmax sector. Uncertainty remains in probabilities; evidence IDs may be empty when support is absent. Failures remain failures. Evaluate proper scores and worker weighting with explicit coverage; probability-weighted worker aggregation accompanies hard assignments. No calibrated-probability claim, class-prior adjustment or calibration fitting on exposed references. DEC-010 minimal chat contract is superseded for new execution, retained only for historical replay.
+
+## DEC-013 — Keep Jev as current probability backend
+
+**Date:** 2026-10-07. **Status:** working. **Related:** DEC-012, EXP-013.
+
+User chose “Keep Jev only for now” after asking about DeepSeek V4.1 Flash. Use `typesafe/jev-1.13` for current probability work. GPT-4.1-mini probability preflight failed simplex validation and its pilot stopped; no replacement model sweep. DeepSeek `deepseek/deepseek-v4.1-flash` is listed in the fresh OpenRouter catalog, but has not been tested here and receives no paid requests. Generic chat support remains available for a separately specified future comparison. This is a scope choice, not proof of superior calibrated probabilities.
