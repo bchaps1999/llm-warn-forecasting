@@ -17,3 +17,13 @@ Export hash/rowcount/ID uniqueness; raw-extra alignment/missing/conflicts; bench
 Authorized cumulative $10, prior accounted $.172146246, remaining $9.827853754. Approximate full-source cost at observed benchmark rates $5.2, not guaranteed. Exact per-call cap and production allocation must be recorded after current public pricing check and request inspection. No new sources or paid model calls yet. Code commits, exact commands, source/output hashes, attempt/reuse counts, failures/costs and verification follow.
 
 Production adapter milestone: common rich_packet helper now constructs identical evidence for matched and unmatched source rows; allexportrows retained and allreferencesunlabelled. Full126tests pass beforecommit; no modelcalls. Historicalserialrunner unchanged. Scalingplan:8HTTPthreads/singleSQLitecoordinator WAL/FULL/lock, nano-dollarrollingaccountingknownplusunknown/inflightcaps, rawresponseandoutput durability, no blind ambiguousretry, exactrequestvalidatedreuse, periodicexports. Independentinfrastructurereview precedes paidlaunch.
+
+## Production infrastructure milestone
+
+Prepared88305 unique rich source-only packets at code0fa71885d813d4be82afa28e84c57d637c904c7b. Checks:1152/1152 benchmark packets identical; maximum canonical request8120bytes,0 above24000byte guard. Worker count missing1813; raw alignment86337 aligned/1965 conflicts/3absent, conflicting raw extras excluded.
+
+Single locked SQLite WAL/FULL coordinator,8 HTTP workers, durable reservation before dispatch, raw response/prediction/usage atomic settlement. No automatic ambiguous resends; exact prior request+parser+receipt+reparsed output reuse only. Served version pinned to typesafe/jev-1.13-20260917. Unchanged labels prompt/1600tokens/probability contract. Known reported nonnegative usage settles reservations, unknown holds cap. Ten consecutive failures or auth/model/cost violations halt;429cooldown.
+
+Allocation: cumulative USD10 approved; prior accounted USD0.172146246, local rolling allowance9.5 and per-request cap0.0015. Canary100 new attempts, then same frozen run resume pending up to88305totalattempts. Existing1152 benchmark predictions may reuse atzero new cost only after exact verification. No employer cache or label leakage. Implementer reports138 offline tests pass; primary and independent review before paid launch.
+
+Independent infrastructure review cleared100-request canary after fixed project-wide persistent registration prevents duplicate production allocation, and successful/reused responses require allowed served-model identity. Primary reruns journal tests and repository hygiene before commit. Full initial suite138passed; project-lock/model guard tests added afterwards. No paid calls yet.

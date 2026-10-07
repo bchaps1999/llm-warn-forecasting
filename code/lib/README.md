@@ -26,3 +26,7 @@ documented in `project.py`; modules in this folder import each other directly.
 
 `dfm_em.py`, `seasonal.py` and `fcast_eval.py` are ports of the K&L replication
 package (`data/raw/kl_replication/`).
+
+| File | Kind | Purpose | Called by |
+|---|---|---|---|
+| `classification_journal.py` | library | Single-coordinator SQLite WAL reservations/settlement, bounded HTTP concurrency and exact verified prior-run reuse | build/classify/apply_production.py |

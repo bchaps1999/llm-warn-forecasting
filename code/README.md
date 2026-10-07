@@ -73,5 +73,13 @@ repository root; commands below are root-relative.
 | `build/classify/snapshot_notice_evidence.py` | entry point | Freeze versioned raw source evidence from read-only SQLite | manual |
 | `tests/classify/test_notice_evidence.py` | test | Rich production/benchmark identity, provenance, unlabelled export and immutable preparation | unittest |
 
+| File | Kind | Purpose | Called by |
+|---|---|---|---|
 | `tests/build/test_get_ces_data.py` | test | BLS batching, M13 exclusion and immutable source checks | unittest |
 | `tests/build/__init__.py` | test | Build-test package marker | unittest |
+
+| File | Kind | Purpose | Called by |
+|---|---|---|---|
+| `lib/classification_journal.py` | library | Locked SQLite production ledger, durable reservations/settlement and exact prior-run reuse | build/classify/apply_production.py |
+| `build/classify/apply_production.py` | entry point | Eight HTTP workers under local/global budgets with canary resume and periodic exports | manual |
+| `tests/classify/test_classification_journal.py` | test | Concurrent 100-row replay, cap/crash/usage/halt guards and verified reuse | unittest |

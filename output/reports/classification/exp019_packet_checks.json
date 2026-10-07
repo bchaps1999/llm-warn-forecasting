@@ -1,0 +1,15 @@
+{
+  "rows": 88305,
+  "benchmark_packet_equal": 1152,
+  "benchmark_n": 1152,
+  "max_request_bytes": 8120,
+  "over_cap": 0,
+  "raw_evidence_alignment": {
+    "absent": 3,
+    "aligned": 86337,
+    "core_or_version_conflict": 1965
+  },
+  "missing_workers": 1813,
+  "packet_sha256": "d900e0d2c005515fbf20a7f6875611a67b99703fa151b77e2714aab7d98bc9b7",
+  "preparation_commit": "0fa71885d813d4be82afa28e84c57d637c904c7b"
+}
