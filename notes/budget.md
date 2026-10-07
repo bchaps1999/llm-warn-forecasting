@@ -54,3 +54,7 @@ Independent matching review passed with no blockers. Reserve $0.940 for94rich an
 ## EXP-016 final ledger
 
 188additionalpaidattempts; all reportedusage. Additionalreported$0.009034788; cumulativeknown$0.088156232 across694paidattempts, plus earlierunknowncost. Permanentreservations$4.485, unreserved$.515. No retries/preflight/replacementrun. Receipt reconciliation follows in exp016_live_reviewed.json.
+
+## EXP-017 allocation before execution
+
+User2026-10-07: continue. Reserve$.500 for100rich Jev attempts at$.005 each, one attempt/no retries, no additional preflight. Existing permanent reservations$4.485; maximum$4.985, leaving$.015 unreserved. Public pricing unchanged;100dry-run packets max4356bytes below24000cap. Original$5budget remains binding; no reuse of prior allowances.
