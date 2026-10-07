@@ -1,0 +1,25 @@
+[
+  {
+    "panel": "ragged",
+    "requested": 1,
+    "common": 1,
+    "core_models": [
+      "Baseline",
+      "Aggregate",
+      "Aggregate_TNT",
+      "Aggregate_Four",
+      "CountFactor_Level",
+      "CountFactor_Change",
+      "CountHat_Level",
+      "CountHat_Change",
+      "CountHat_Level_TNT",
+      "CountHat_Level_Four",
+      "CountHat_Change_TNT",
+      "CountHat_Change_Four",
+      "CountHat_Change_KL",
+      "CountHat_Change_KL_Four",
+      "CountHat_Level_KL",
+      "CountHat_Level_KL_Four"
+    ]
+  }
+]

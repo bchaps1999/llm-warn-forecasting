@@ -178,3 +178,7 @@ Code c33edcb93409d5cd4055071877c63c42a2d26dd1;221unittests and10hygiene checks p
 ## 2026-10-07 (EXP-031 historical gain audit)
 
 All27saved-error diagnostic ratios/counts match frozen EXP-029 evaluation. Persistence uses prior-calendar-month UNRATE and matching targets; no model fits. Absolute RMSPE and recession-concentration results: output/tables/forecasts/exp029_full/historical_gain_audit.csv. These are post-result descriptive checks, not confirmatory validation.
+
+## 2026-10-07 (EXP-032 aggregate complementarity)
+
+222unittests/10hygiene checks passed.108origins/25272forecasts/648convergedfits;3354RMSPE/CW/DM comparisons independently verified (source hashes/cutoffs, actuals/errors and reconstruction).19656prior forecasts/108features unchanged exactly;216nested training samples identical.1944stableVARfits,maxroot0.990218. Pilot234forecasts/6fits checked. Separate reviewer unavailable at thread limit. Evidence output/reports/exp032_{verification,controls_check,results}.*. Two combined-aggregate plots visually inspected; historical-release validity remains conditional.

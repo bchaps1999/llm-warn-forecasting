@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "old_historical_forecasts_exactly_unchanged": 19656,
+  "feature_checkpoints_exactly_unchanged": 108,
+  "nested_training_samples_equal": 216,
+  "var_fits": 1944,
+  "unstable_fits": 0,
+  "max_root": 0.9902175613748068,
+  "max_combined_root": 0.9875139062358338
+}
