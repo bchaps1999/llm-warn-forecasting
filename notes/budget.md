@@ -46,3 +46,7 @@ User 2026-10-07: continue accuracy/log-loss iteration. One fixed Jev definitions
 ## EXP-015 final execution ledger
 
 100 additional paid attempts, all with reported usage: $0.004734996 reported; $0.500 permanently reserved. Cumulative 506 paid attempts, known reported cost $0.079121444 plus the earlier unknown-cost preflight retaining its $0.01 allowance. Cumulative reservations $3.545; $1.455 unreserved from the $5 authorization. No extra preflight, retry or model sweep. Offline sensitivity is excluded. Detailed receipt hashes and costs: `output/reports/classification/exp015_summary.json`.
+
+## EXP-016 allocation before execution
+
+Independent matching review passed with no blockers. Reserve $0.940 for94rich and94paired sparse Jev attempts, $.470perarm, $.005perattempt, oneattempt/no retries, no extra preflight. Existing reservations3.545; maximum4.485, leaving$.515 unreserved. Publicpricing refreshed2026-10-07 unchanged endpointSHA556fab0c5da201c07d4eeafd32b48250fb3fa297b69ed0f9e62a7225ca8511ba; fullcontext$.001344 belowallowance. Dryruns94each max4204/2005bytes below24000cap; labelprofile unchanged, max1600tokens. Input/output/fingerprint details in EXP-016 note.

@@ -37,3 +37,19 @@ Pre-build code review found optional prior exposure exclusion, missing historica
 Final review additionally caught numeric codes under industry aliases; numeric-industry masking now covers all supported aliases, with parameterized regressions. Review fixes do not alter reference labels or use sector values to select links. Full test run before code milestone follows.
 
 Final code milestone verification:118tests pass, including hygiene and all matching/source-evidence regressions. Schema accepts historical minimal bundles and versioned rich packets; source helper hash enters classifier resume identity. No paid calls yet. Full source build and raw snapshot extraction follow the committed revision.
+
+## Offline execution checkpoint
+
+Code commit `4c632c11122f35942f158bde9765405eceab0e05`; 118 tests passed. Commands (logs under output/reports/logs/exp016_*):
+
+```sh
+.venv/bin/python code/build/classify/build_match_candidates.py --warn-live data/raw/warn_live/2026-10-06-bc03ef628e50.csv.gz --full-history --output data/derived/classification/exp016_matches
+.venv/bin/python code/build/classify/snapshot_notice_evidence.py --database /Users/brendanchapuis/Projects/warn-live/data/warn.sqlite --notice-export data/raw/warn_live/2026-10-06-bc03ef628e50.csv.gz --output data/raw/warn_live/2026-10-07-notice-source-evidence.json.gz
+.venv/bin/python code/build/classify/prepare_classification.py --matched-bundle data/derived/classification/exp016_matches --raw-evidence data/raw/warn_live/2026-10-07-notice-source-evidence.json.gz --exclude-bundle data/derived/classification/exp009_kl_sparse_aa0e4e5 --sample-size 100 --seed EXP-016 --output data/derived/classification/exp016_validation
+```
+
+75,594 K&L rows and 88,305 frozen export rows yielded 56,554 candidate edges and 18,825 accepted corroborated pairs. Build ID `42392107d56e66ce40e95894c39aae34dcc4e3e157457a435015c428d69029f0`. Current read-only source sidecar has 88,302 records (three export keys absent), SHA256 `a8a417556fba8e78445cab2a57d95cae41e79b61fd918c96ebfc4f77db868988`; all accepted pairs align. This is retrospective source evidence, not an October6database image or historical real-time availability.
+
+1,152 matched notices have valid references. After fixed employer partition and prior exposure exclusion, 94 new test groups remain; use all94 without relaxing rules. All trial notices are2019; CA62 of94,11states total. Rich inputs have location92, source fields85, streetaddress7 and independent agency industrytext5. Full selection/provenance/hash manifests reside in immutable matched/prepared bundles. Unsupported source containers are counted rather than guessed. No employer name exists in K&L to independently verify identity; corroborated dates/counts remain working linkage, not shared-ID proof. Worker scope is unknown on these accepted rows.
+
+Both dry runs completed with zero network calls: trial_rich to exp016_rich_dry and trial_sparse to exp016_sparse_dry, split test, Jev1.13, maxrequests94, maxbytes24000, maxtokens1600. Largest requests4204rich/2005sparse bytes. Fingerprints f3f0dcb2d51a74939f9bc217c3c5ce52d3a1cd0560450538bf2fcb95dcbecb21 and5eb906ab84aae4053d107e698a20c7d50638c73cbba4fef0f7229d72d383906e. Pricing refreshed to the identical public endpoint hash `556fab0c5da201c07d4eeafd32b48250fb3fa297b69ed0f9e62a7225ca8511ba`: prompt$0.042/million, output0. Full32000token context charge$0.001344 below$0.005 bound. Independent matching review precedes paid execution.

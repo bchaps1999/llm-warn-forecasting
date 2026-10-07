@@ -52,3 +52,5 @@ The existing 28 `2021m12update2/state_WARN/*/WARN_*_clean_NAICS.csv` source file
 Corrected reference parsing is frozen separately in `data/derived/classification/exp012_match_candidates_named/`. Source rows and candidate CSV bytes match the first build; references/audit/manifest differ explicitly. Complete parsed-count and source-hash evidence is in the bundle manifest; tracked summary is `output/reports/classification/exp012_match_summary.json`.
 
 EXP-013 freezes refreshed 2026-10-07 public OpenRouter model pricing and Jev availability JSON under `data/raw/openrouter/`; source hashes are in the manifest. No agency notices or labels changed.
+
+EXP-016: frozen current-version warn-live raw-extra sidecar `data/raw/warn_live/2026-10-07-notice-source-evidence.json.gz`, 88,302 records, SHA256 a8a417556fba8e78445cab2a57d95cae41e79b61fd918c96ebfc4f77db868988. Read-only extraction aligned against immutable October6export; three missing export keys. Retrospective snapshot; not historical notice-date availability. See EXP-016 note and bundle manifests.
