@@ -21,3 +21,7 @@ Implementation in progress. Architect spawn failed because session agent thread 
 ## Verification and interpretation
 
 Pending.
+
+Implementation checkpoint `8ef7f16`; full suite214tests passed, new targeted8tests and10hygiene checks passed. Macro command `.venv/bin/python code/build/get_macro_history.py --snapshot 2026-10-07-exp027` succeeded; response/parent hashes in snapshot manifest. Actual January2009 full-source versus future-row-deleted reconstruction gives identical29250rate rows and7800group cells,13states; check `output/reports/exp027_source_cutoff_check.json`.
+
+Initial pilot `--run_label exp027_pilot --historical --signals output/tables/signals/exp026_historical_final --fred_snapshot 2026-10-07-exp027 --test_mode` was interrupted before its first checkpoint because default BLAS threading was slow; partial configuration/log retained. Restarted with `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python code/run/run_forecasts.py --run_label exp027_pilot_serial --historical --signals output/tables/signals/exp026_historical_final --fred_snapshot 2026-10-07-exp027 --test_mode > output/reports/logs/exp027_pilot_serial.log 2>&1`.

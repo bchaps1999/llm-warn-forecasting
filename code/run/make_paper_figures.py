@@ -28,6 +28,7 @@ sys.path.insert(0, str(next(p / "code" / "lib" for p in pathlib.Path(__file__).r
                             if (p / "code" / "lib" / "project.py").is_file())))
 
 import os
+import json
 import pandas as pd
 import numpy as np
 import matplotlib
@@ -731,7 +732,7 @@ def main():
     if "panel" in errors.columns:
         from forecast_plots import plot_rebuilt
         evaluation = pd.read_csv(run_dir / "evaluation.csv")
-        plot_rebuilt(evaluation, project.path(args.output_dir) if args.output_dir else project.output("figures", "forecasts", args.run_label), args.run_label)
+        plot_rebuilt(evaluation, project.path(args.output_dir) if args.output_dir else project.output("figures", "forecasts", args.run_label), args.run_label, json.loads((run_dir / "configuration.json").read_text()))
         return
 
     # Load data

@@ -12,7 +12,7 @@ LABELS={'Aggregate':'Rebuilt aggregate','Aggregate_TNT':'Aggregate + T/NT',
 COLORS=['#0072B2','#009E73','#D55E00','#CC79A7','#E69F00']
 
 
-def plot_rebuilt(evaluation, folder, run_label):
+def plot_rebuilt(evaluation, folder, run_label, configuration=None):
     """Plot ratios on matched origins; do not mix archived and modern coverage."""
     folder.mkdir(parents=True,exist_ok=False)
     selection=evaluation[evaluation.horizon.isin([0,3,6,12,24])]
@@ -32,10 +32,25 @@ def plot_rebuilt(evaluation, folder, run_label):
             handles,labels=axes[0].get_legend_handles_labels()
             fig.legend(handles,labels,loc='lower center',ncol=3,frameon=False)
             fig.suptitle(f'{panel.capitalize()} state panel · {period} origins')
-            if period=='2008-2017':
+            if period=='2008-2017' and not (configuration or {}).get('historical'):
                 fig.text(.5,.89,'Historical ratios affected by explosive early VAR forecasts; not evidence of predictive gains',ha='center',color='#B22222',fontsize=9)
-            fig.text(.02,.01,'Conditional pseudo-real-time; current source vintages, fixed states. Sample size varies with horizon. K&L archive unavailable for 2022+.',fontsize=8)
+            fig.text(.02,.01,'Conditional pseudo-real-time; current vintages; origin-rebuilt support' if (configuration or {}).get('historical') else 'Conditional pseudo-real-time; current vintages; fixed states',fontsize=8)
             fig.tight_layout(rect=(0,.17,1,.94))
             for extension in ['png','pdf']:fig.savefig(folder/f'{panel}_{period}.{extension}',dpi=180)
             plt.close(fig)
+    for period in ['2008-2017','2022+']:
+        part=evaluation[(evaluation.period==period)&(evaluation.benchmark=='Aggregate')&evaluation.model.isin(['Aggregate_TNT','Aggregate_Four'])]
+        if part.empty:continue
+        fig,axes=plt.subplots(1,3,figsize=(14,4.5))
+        for ax,(outcome,title) in zip(axes,[('ur_ssur','Unemployment: flow method'),('ur_var','Unemployment: direct VAR'),('d_uspriv','Private payroll change')]):
+            for model,color in [('Aggregate_TNT','#009E73'),('Aggregate_Four','#D55E00')]:
+                x=part[(part.outcome==outcome)&(part.model==model)].sort_values('horizon')
+                ax.plot(x.horizon,x.ratio,label=LABELS[model],color=color,marker='o',markersize=3)
+            ax.axhline(1,color='gray',linestyle='--');ax.set_title(title);ax.set_xlabel('Horizon (months)');ax.grid(alpha=.2)
+        axes[0].set_ylabel('RMSPE / aggregate WARN (below1 is better)')
+        handles,labels=axes[0].get_legend_handles_labels();fig.legend(handles,labels,loc='lower center',ncol=2,frameon=False)
+        fig.suptitle('Incremental composition information · '+period+' origins')
+        fig.tight_layout(rect=(0,.12,1,.94))
+        for extension in ['png','pdf']:fig.savefig(folder/f'composition_{period}.{extension}',dpi=180)
+        plt.close(fig)
     (folder/'SOURCE_RUN.txt').write_text(run_label+'\n')
