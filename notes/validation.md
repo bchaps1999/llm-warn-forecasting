@@ -32,3 +32,17 @@ Execution evidence for checks. A check listed here ran; anything else is unverif
 | 2008–17 forecasts vs EXP-002 | median abs. diff 0.0007 pp, max 0.215 pp; Baseline also moves | Attributed to FRED revisions (realized UR identical) |
 | Independent recomputation | KL_Agg / K&L SSUR RMSPE h=5: 0.9458 vs table 0.946 | From raw errors |
 | Post-2022, identical origins and targets, EXP-002 vs EXP-005 | K&L / Baseline 0.98–1.00 → 1.05–1.16 | Isolates the COVID-gap fix |
+
+## 2026-10-06 (EXP-009 classification rebuild, code `aa0e4e5`)
+
+| Check | Outcome | Scope |
+|---|---|---|
+| Full unittest discovery | 44 passed, including 22 classification checks | Offline fixtures, core and repository hygiene |
+| Independent core/final review | Three issues corrected; no blocking findings remain | Employer-key grouping, stale exports, durable retries; CLI/tests |
+| Real prepared bundles | 924 sparse K&L; 88,305 warn-live notices | Source and packet hashes saved; labels excluded from requests |
+| Employer-key overlap | Zero across full warn-live source; independently recomputed | Group split leakage check |
+| Source establishment candidates | 10,534; dev/calibration/test 6,490/1,968/2,076 | Selective candidate references, not audited ground truth |
+| Historical scoring | 706/924 = 76.41% NAICS; worker-weighted 76.70% | Old exposed predictions, independently recomputed; no new-model claim |
+| Jev/chat dry runs | 924 requests each; zero network calls | Schema/serialization only; live behavior unverified |
+
+Commands, hashes, limitations and output paths are in EXP-009. Richer evaluation diagnostics, live pilot, fresh label audits and downstream aggregation/forecast migration remain further work.

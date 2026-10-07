@@ -13,4 +13,4 @@ EXP-001 and EXP-002 were **backfilled from saved artifacts on 2026-10-02**. Back
 | [EXP-007](experiments/EXP-007-closure-event-study.md) | County event study of WARN closures: pass-through and tradable → non-tradable spillovers (warn-live + QCEW) | Moved to separate project `warn_event_study/` (proposal written 2026-10-02) | — |
 
 | [EXP-008](experiments/EXP-008-state-coverage-inventory.md) | State-period coverage inventory using LayoffData and warn-live; defensible sample options | Planned | Source audit and independent count check planned |
-| [EXP-009](experiments/EXP-009-classification-rebuild.md) | Replace prior-based tuning with evidence-based establishment classification; Jev/chat, masked references and grouped splits | Planned | Offline tests and independent review planned; no paid calls |
+| [EXP-009](experiments/EXP-009-classification-rebuild.md) | Replace prior-based tuning with evidence-based establishment classification; Jev/chat, masked references and grouped splits | Replaced prior tuning; 924 K&L and 88,305 warn-live rows prepared offline | 44 tests pass; independent review complete; no paid calls or new-model accuracy |

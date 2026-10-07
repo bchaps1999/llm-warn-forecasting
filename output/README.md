@@ -10,7 +10,9 @@ the audit fixes on branch `audit-fixes`.
 | `figures/dfm/` | K&L-style state and goods factor figures | `code/explore/plot_state_factor.py` (some from retired scripts) |
 | `figures/archive/` | Frozen figures and tables from superseded analyses | retired scripts (see notes) |
 | `tables/forecasts/<run_label>/` | One folder per forecast run: forecast errors, RMSPE metrics, Table 4 replication, run diagnostics, `evaluation.csv`. `2025-12-12_full/` is EXP-002 (its `*_dfm_sectors.csv` came from a retired script) | `code/run/run_forecasts.py`, `code/run/evaluate_forecasts.py` |
-| `tables/classification/` | LLM tuning results, test predictions and metrics | `code/build/classify/*.py` |
+| `tables/classification/` | Historical predictions/metrics and new dry-run summaries (request packets stay local) | `code/build/classify/*.py` |
 | `tables/explore/` | CSV outputs of exploratory scripts | `code/explore/*.py` (some from retired scripts) |
 | `tables/dfm/` | `warn_dfm_results.csv` from the K&L factor program | `code/run/estimate_warn_factor.py` |
-| `reports/` | Shareable reports (none yet) | |
+| `reports/` | Classification audits and historical scoring | `code/build/classify/evaluate_classification.py`; recorded offline checks |
+
+EXP-009 audit and historical scoring reports are in `reports/classification/`; new-model live accuracy remains unverified.

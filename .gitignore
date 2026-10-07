@@ -34,3 +34,6 @@ attic/
 *.snm
 *.toc
 missfont.log
+
+# Model requests contain source fields; retain locally rather than commit raw packets
+output/tables/classification/**/requests.jsonl

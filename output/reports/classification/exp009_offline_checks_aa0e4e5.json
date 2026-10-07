@@ -1,0 +1,42 @@
+{
+  "code_commit": "aa0e4e5a2ad248e6f10b75349fe18fa9aee16a42",
+  "source_rows": 88305,
+  "reference_candidates": 10534,
+  "candidate_splits": {
+    "calibration": 1968,
+    "test": 2076,
+    "dev": 6490
+  },
+  "all_splits": {
+    "dev": 52229,
+    "calibration": 18360,
+    "test": 17716
+  },
+  "candidate_states": {
+    "CO": 600,
+    "GA": 90,
+    "IL": 4856,
+    "IN": 1009,
+    "KY": 33,
+    "MD": 1419,
+    "MS": 138,
+    "SC": 396,
+    "WI": 1993
+  },
+  "employer_keys_crossing_splits": 0,
+  "packet_fields": [
+    "city",
+    "effective_date",
+    "employer",
+    "notice_date",
+    "site_address",
+    "state",
+    "workers"
+  ],
+  "files": {
+    "metadata.json": "83f6391e4d7b5ebe930934eb71a6fe196448c801f5875145b622ef1b38a074b9",
+    "packets.jsonl": "f34430881c4716b31a3528984635fb2407275050283750de901e15f00f8e4a25",
+    "references.csv": "7d844613cf730305f9b2c3a683da87b2115782e9ad554f44c8a1e4b216f55362",
+    "splits.csv": "7a19dc168d8ca92374240f8a74c6c5262b63f023c9dd78d3465379703d1972ff"
+  }
+}
