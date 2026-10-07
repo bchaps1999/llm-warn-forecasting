@@ -1,0 +1,23 @@
+[
+  {
+    "panel": "long",
+    "requested": 4,
+    "common": 4,
+    "core_models": [
+      "Baseline",
+      "Aggregate",
+      "Aggregate_TNT",
+      "Aggregate_Four"
+    ]
+  },
+  {
+    "panel": "modern",
+    "requested": 2,
+    "common": 2,
+    "core_models": [
+      "Baseline",
+      "Aggregate",
+      "Aggregate_TNT"
+    ]
+  }
+]

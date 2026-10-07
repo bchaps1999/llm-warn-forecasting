@@ -1,0 +1,74 @@
+{
+  "origin": "2009-01-01",
+  "last_input": "2008-12-01",
+  "check": "All future worker/employment values in rates/group cells replaced with999999999; all5 factor paths unchanged vs saved pilot at1e-12",
+  "max_abs_difference": 2.220446049250313e-16,
+  "passed": true,
+  "excluded_composition_states": {
+    "Aggregate": {},
+    "Composition": {
+      "KS": {
+        "excluded": "unidentified_origin_regression",
+        "observed_share_months": 2,
+        "fitted_months": 2,
+        "rank": 2,
+        "required_columns": 3
+      },
+      "WI": {
+        "excluded": "unidentified_origin_regression",
+        "observed_share_months": 1,
+        "fitted_months": 1,
+        "rank": 1,
+        "required_columns": 2
+      }
+    },
+    "Group_0": {
+      "KS": {
+        "excluded": "unidentified_origin_regression",
+        "observed_share_months": 2,
+        "fitted_months": 2,
+        "rank": 2,
+        "required_columns": 3
+      },
+      "WI": {
+        "excluded": "unidentified_origin_regression",
+        "observed_share_months": 1,
+        "fitted_months": 1,
+        "rank": 1,
+        "required_columns": 2
+      }
+    },
+    "Group_1": {
+      "KS": {
+        "excluded": "unidentified_origin_regression",
+        "observed_share_months": 2,
+        "fitted_months": 2,
+        "rank": 2,
+        "required_columns": 3
+      },
+      "WI": {
+        "excluded": "unidentified_origin_regression",
+        "observed_share_months": 1,
+        "fitted_months": 1,
+        "rank": 1,
+        "required_columns": 2
+      }
+    },
+    "Group_2": {
+      "KS": {
+        "excluded": "unidentified_origin_regression",
+        "observed_share_months": 2,
+        "fitted_months": 2,
+        "rank": 2,
+        "required_columns": 3
+      },
+      "WI": {
+        "excluded": "unidentified_origin_regression",
+        "observed_share_months": 1,
+        "fitted_months": 1,
+        "rank": 1,
+        "required_columns": 2
+      }
+    }
+  }
+}

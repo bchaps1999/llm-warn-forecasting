@@ -148,3 +148,5 @@ Repository hygiene10tests passed. Exact FRED industry titles, monthly/NSA/rate m
 ### EXP-025 implementation checks (2026-10-07)
 
 Full suite201/201 passed before pilot; new origin truncation, exact K&L vintage/future rejection, calendar HAC and three-coordinate checks pass. Hygiene10/10. Full log: `output/reports/logs/exp025_tests.log`. Numerical real-data pilot and independent arithmetic review pending.
+
+EXP-025 corrected checks:202/202 full tests passed, hygiene10/10; six actual-data pilot origins passed. Five entire factor paths unchanged by poisoning all future rate/group rows at1e-12 (real2009Jan origin). See `output/reports/exp025_future_poison.json` and checked pilot run folder. Full run arithmetic review pending.

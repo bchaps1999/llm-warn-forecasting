@@ -1,0 +1,62 @@
+{
+  "code_commit": "81bd252922b2fa0738bff2d589106c3320c392c8",
+  "sources": {
+    "rates": {
+      "path": "output/tables/signals/exp020_worker_complete/monthly_rates.csv",
+      "sha256": "e039e67d8280d76469a0456a78cb5fc8904024e17249e4dd95fe853d66056e26"
+    },
+    "signal_summary": {
+      "path": "output/tables/signals/exp020_worker_complete/summary.json",
+      "sha256": "514b4decc77f56c93f0cae42532ff9a45dab317cdbb630ba98ab09d6aba688c1"
+    },
+    "groups": {
+      "path": "output/tables/vacancies/exp024_checked/state_group_cells.csv",
+      "sha256": "0a6c7dbbad837dda44c886256569924ad6a246707b58f00972c33f2b70edafb7"
+    },
+    "macro": {
+      "path": "data/raw/fred/2026-10-02/fred_monthly.csv",
+      "sha256": "46cd89ae6c3b95949de00ae06c154cd966d5c34d93dfa69f05f1ad6877956920"
+    },
+    "kl": {
+      "path": "data/raw/kl_replication/Sections4_5_62_Appdx/section_6_2/warn_factors_rt.xlsx",
+      "sha256": "6c26c939d9f393ed278c89e6a5e7fb6def0891f52d98cbac21f072583c632c2b"
+    }
+  },
+  "origins": {
+    "long": [
+      "2009-01-01",
+      "2017-12-01",
+      "2022-04-01",
+      "2026-09-01"
+    ],
+    "modern": [
+      "2022-04-01",
+      "2026-09-01"
+    ]
+  },
+  "horizons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    12,
+    18,
+    24
+  ],
+  "transform": "rate",
+  "factor_inputs": "Stationary level aggregate + residual share factors; archived KL first differences",
+  "covid_mask": "2020-01..2021-12 input NaNs, VAR current/3 prior calendar months excluded",
+  "limitations": [
+    "Fixed retrospective state selection",
+    "Current-vintage WARN/CES/macroeconomic reconstruction",
+    "No historical release lag replay",
+    "K&L archive ends2021Dec; no later vintage substitution",
+    "Four groups available long panel only"
+  ]
+}
