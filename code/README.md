@@ -100,4 +100,4 @@ repository root; commands below are root-relative.
 
 | File | Kind | Purpose | Called by |
 |---|---|---|---|
-| `build/build_warn_signals.py` | entry point | Comparable descriptive WARN intensity/composition factors and plots | manual |
+| `build/build_warn_signals.py` | entry point | Comparable descriptive WARN factors and verified saved-factor redraws | manual |

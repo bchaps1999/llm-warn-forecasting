@@ -15,4 +15,4 @@ workflow documented in `classify/README.md`.
 | `seasonal_adjust_series.py` | entry point | `data/derived/aggregate/warn_sa_series.csv` (about 10 minutes) | `run_build.py` |
 | `build_national_aggregate.py` | entry point | `data/derived/aggregate/warn_national_aggregate.csv` and plot | manual |
 | `classify/` | folder | Frozen packets, explicit classification and provenance-aware evaluation | see `classify/README.md` |
-| `build_warn_signals.py` | entry point | Source-supported state panels and descriptive aggregate/sector/composition factors and plots | manual |
+| `build_warn_signals.py` | entry point | Source-supported descriptive WARN factors and verified saved-factor redraws | manual |

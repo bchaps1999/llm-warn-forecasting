@@ -1,0 +1,15 @@
+{
+  "source_factors": "/Users/brendanchapuis/Projects/research/Current Research/warn/output/tables/signals/exp020_worker_complete/factors.csv",
+  "source_sha256": "c7d1eed29203e1e2ec6964ecf0ca1798b2e412815d8efa84b5357744e33cce1c",
+  "estimation_commit": "ed5b3ee2118570bb7d0c85a4817ce5cdd3a0ada7",
+  "plotting_commit": "23d244fc00c3c9500f389900c38132bf722ba1cd",
+  "reestimated": false,
+  "figures": {
+    "composition_signals.pdf": "b9210ae3f4d2d29f675ade7d9944e1657dd16c5ba16abab6d9d5514859cc7900",
+    "composition_signals.png": "35975d278e485e680a939d2046f9c27ef5f2b099ee0374f5c16fe9aa443e12bf",
+    "sector_signals.pdf": "28d9d96b6e1c01779c2643de70abf6d88b80e83b91bf45a8a8e834ddd1619628",
+    "sector_signals.png": "53f763a14dbb9a0df3bd6b0e9c1689ea1193dae2506b16bdac900ef681dcaa38",
+    "warn_signals.pdf": "dc2093de952ec58170dee1b56e47c49e56b0dbd4c1bfa726e3bd24f55a000ab7",
+    "warn_signals.png": "1fad2a0f72dd92e582ceb5f293b3435aaef707473e1e09dad3d1b0f29c0b4959"
+  }
+}
