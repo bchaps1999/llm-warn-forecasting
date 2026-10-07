@@ -104,3 +104,4 @@ repository root; commands below are root-relative.
 | File | Kind | Purpose | Called by |
 |---|---|---|---|
 | `build/build_warn_signals.py` | entry point | Comparable descriptive WARN factors and verified saved-factor redraws | manual |
+| `explore/plot_sector_vacancies.py` | entry point | Selected-state WARN and national sector vacancies; dated FRED snapshots | manual |

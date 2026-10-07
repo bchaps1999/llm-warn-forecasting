@@ -12,3 +12,4 @@ Diagnostics and descriptive plots. Not part of the adopted forecasting results.
 | `estimate_sector_factor.py` | entry point | DFM factor from the state x tradable-sector panel (`output/figures/explore/`, `output/tables/explore/`) | manual |
 | `audit_probability_adjustments.py` | entry point | Compare predeclared probability mixtures on frozen score reports | manual |
 | `analyze_warn_composition.py` | entry point | Diagnose tradable-share changes, employment mix, source support and large-event sensitivities | manual |
+| `plot_sector_vacancies.py` | entry point | Compare selected-state sector WARN rates with explicitly national JOLTS vacancies | manual |
