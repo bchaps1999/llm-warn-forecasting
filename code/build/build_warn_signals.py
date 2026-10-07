@@ -5,6 +5,8 @@ notices/probabilities, CES history/refresh and coverage-limit JSON. Outputs: NEW
 state decisions, matched monthly rates, factors/loadings/diagnostics and PNG/PDF
 plots. No network, keys or paid calls. These smoothed estimates use full-sample
 information; they are descriptive and not pseudo-real-time forecasts.
+Optional --saved-signals redraws verified saved factors into a NEW figure folder
+without re-estimation.
 Usage: .venv/bin/python code/build/build_warn_signals.py --notices CSV --predictions CSV --ces-history CSV --ces-refresh CSV --coverage-limits JSON --last-month YYYY-MM --output NEW_DIR --figure-output NEW_FIGURE_DIR
 """
 import sys, pathlib  # bootstrap: put code/lib on sys.path (see code/lib/project.py)
@@ -32,6 +34,18 @@ def pooled(panel,sector,metric='rate_per_10000'):
     return data.groupby('date')[metric].mean()
 
 
+def draw_composition(ax, factors):
+    """Show each separately estimated panel's residual composition factor."""
+    for panel,label,color in [('modern','Modern panel','#8c3a74'),
+                              ('long','Long-history panel','#d17a22')]:
+        x=factors[(factors.panel==panel)&(factors.signal=='Composition')].sort_values('date')
+        if not x.empty:
+            ax.plot(x.date,x.factor,label=label,color=color,lw=1.5)
+    ax.set_ylabel('Composition factor (model SD)')
+    ax.set_title('Tradable share after removing calendar effects and aggregate intensity',loc='left')
+    ax.legend(frameon=False)
+
+
 def plots(factors,output,main_states,last):
     plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False})
     main=factors[factors.panel=='modern'].pivot(index='date',columns='signal',values='factor')
@@ -40,8 +54,7 @@ def plots(factors,output,main_states,last):
         if name in main: axs[0].plot(main.index,main[name],label={'TotalWARN':'All WARN (matched support)','Aggregate':'Included-sector aggregate'}.get(name,name),lw=1.7)
     axs[0].set_title(f'WARN signals · {len(main_states)}-state working archive panel · {main.index.min():%B %Y}–{last:%B %Y}',loc='left',weight='bold')
     axs[0].legend(ncol=2,frameon=False);axs[0].set_ylabel('Intensity factor (model SD)')
-    if 'Composition' in main: axs[1].plot(main.index,main.Composition,color='#8c3a74',lw=1.5)
-    axs[1].set_ylabel('Composition factor (model SD)');axs[1].set_title('Tradable share after removing calendar effects and aggregate intensity',loc='left')
+    draw_composition(axs[1],factors)
     for panel,label in [('modern','Modern panel'),('long','Long-history panel')]:
         x=factors[(factors.panel==panel)&(factors.signal=='TotalWARN')]
         axs[2].plot(x.date,x.factor,label=label,lw=1.5)
@@ -50,6 +63,12 @@ def plots(factors,output,main_states,last):
         ax.axhline(0,color='gray',lw=.6);ax.grid(alpha=.15)
     fig.supxlabel('All-WARN totals and probability-weighted sectors; full-sample smoothing. Input gaps are masked; factors are model estimates.')
     fig.savefig(output/'warn_signals.png',dpi=180);fig.savefig(output/'warn_signals.pdf');plt.close(fig)
+    fig,ax=plt.subplots(figsize=(12,5),layout='constrained')
+    draw_composition(ax,factors)
+    ax.axhline(0,color='gray',lw=.6);ax.grid(alpha=.15)
+    ax.set_xlabel('Full-sample smoothed factors; each panel estimated separately. Units are not percentages.')
+    fig.savefig(output/'composition_signals.png',dpi=180)
+    fig.savefig(output/'composition_signals.pdf');plt.close(fig)
     fig,axs=plt.subplots(5,2,figsize=(13,13),sharex=True,layout='constrained')
     for ax,sector in zip(axs.flat,signals.CES_CODES):
         if sector in main: ax.plot(main.index,main[sector],lw=1.4)
@@ -106,14 +125,35 @@ def compare_published(factors,published,output,summary,figures):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    for name in ['notices','predictions','ces-history','ces-refresh','coverage-limits','output','figure-output']:
-        parser.add_argument('--'+name,required=True)
+    for name in ['notices','predictions','ces-history','ces-refresh','coverage-limits','output']:
+        parser.add_argument('--'+name)
+    parser.add_argument('--figure-output',required=True)
+    parser.add_argument('--saved-signals',help='Redraw verified factors/summary from an existing signal folder; no fits')
     parser.add_argument('--kl-factor',help='Optional published aggregate factor for a descriptive comparison')
     parser.add_argument('--modern-start-year',type=int,default=2015)
     parser.add_argument('--long-start-year',type=int,default=2006)
     parser.add_argument('--selection-end-year',type=int,default=2025)
-    parser.add_argument('--last-month',required=True,help='Last admitted complete notice calendar month, YYYY-MM')
-    args=parser.parse_args();out=project.path(args.output);figures=project.path(args.figure_output)
+    parser.add_argument('--last-month',help='Last admitted complete notice calendar month, YYYY-MM')
+    args=parser.parse_args();figures=project.path(args.figure_output)
+    if args.saved_signals:
+        saved=project.path(args.saved_signals)
+        summary=json.loads((saved/'summary.json').read_text())
+        source=saved/'factors.csv'
+        if signals.digest(source)!=summary['files']['factors.csv']:
+            raise ValueError('Saved factors hash mismatch')
+        factors=pd.read_csv(source,parse_dates=['date'])
+        if factors.duplicated(['panel','signal','date']).any(): raise ValueError('Duplicate saved factor rows')
+        figures.mkdir(parents=True,exist_ok=False)
+        plots(factors,figures,summary['panels']['modern']['states'],pd.Timestamp(summary['panels']['modern']['end']))
+        metadata=dict(source_factors=str(source),source_sha256=signals.digest(source),
+            estimation_commit=summary['code_commit'],plotting_commit=subprocess.check_output(
+                ['git','rev-parse','HEAD'],cwd=project.root(),text=True).strip(),reestimated=False,
+            figures={p.name:signals.digest(p) for p in sorted(figures.iterdir()) if p.is_file()})
+        (figures/'plot_provenance.json').write_text(json.dumps(metadata,indent=2)+'\n')
+        print(json.dumps(metadata,indent=2));return
+    required=['notices','predictions','ces_history','ces_refresh','coverage_limits','output','last_month']
+    if any(getattr(args,k) is None for k in required): parser.error('Build mode requires all source/output arguments and --last-month')
+    out=project.path(args.output)
     if out.exists() or figures.exists(): raise FileExistsError('Signal/figure outputs must be new')
     paths={k:project.path(getattr(args,k)) for k in ('notices','predictions','ces_history','ces_refresh','coverage_limits','kl_factor') if getattr(args,k) is not None}
     if not args.long_start_year <= args.modern_start_year <= args.selection_end_year: parser.error('Invalid panel selection years')
