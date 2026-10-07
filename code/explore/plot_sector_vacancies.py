@@ -31,7 +31,7 @@ SERIES = {
     'Manufacturing':'JTU3000JOR',
     'Trade, Transportation, and Utilities':'JTU4000JOR',
     'Information':'JTU5100JOR',
-    'Financial Activities':'JTU5200JOR',
+    'Financial Activities':'JTU510099JOR',
     'Professional and Business Services':'JTU540099JOR',
     'Private Education and Health Services':'JTU6000JOR',
     'Leisure and Hospitality':'JTU7000JOR',
@@ -75,7 +75,7 @@ def main():
         info=json.loads((snapshot/(series+'_metadata.json')).read_text())['seriess'][0]
         if info['frequency']!='Monthly' or info['seasonal_adjustment_short']!='NSA' or info['units']!='Rate':
             raise ValueError('Unexpected FRED series units/frequency/adjustment')
-        if not info['title'].startswith('Job Openings:'):raise ValueError('Not an openings series')
+        if info['title']!='Job Openings: '+sector:raise ValueError('FRED industry title does not match WARN sector')
         metadata[sector]=dict(series=series,title=info['title'],units=info['units'],url='https://fred.stlouisfed.org/series/'+series)
         obs=json.loads((snapshot/(series+'_observations.json')).read_text())['observations']
         vacancy=pd.DataFrame(obs)[['date','value']];vacancy['date']=pd.to_datetime(vacancy.date)
