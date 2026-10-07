@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "baseline_ratios_recomputed": 936,
+  "max_ratio_difference": 9.992007221626409e-16,
+  "source_evaluation_sha256": "867a38ce9f9a4fbd81425b20098324f5801cfa4bc0a8e6ce25c12d2e0d39a76b",
+  "forecast_errors_sha256": "fb75040ffc7e8adad98028815bedde6f8472443a9b7029b9f5ee3ef0a7670fbd"
+}

@@ -170,3 +170,7 @@ Codea9cdda5;220tests pass;5new reconstruction tests and repository hygiene pass.
 ## 2026-10-07 (EXP-029 hat-sector augmentation)
 
 Code c33edcb93409d5cd4055071877c63c42a2d26dd1;221unittests and10hygiene checks passed. Pilot4origins/24fits/676forecasts independently verified. Full3237RMSPE/CW/DM comparisons verified,27612rows,972convergedfits; maxratio discrepancy6.7e-16. 19344original forecasts/162feature frames unchanged exactly;324nested training samples identical. All2160savedVARroots<1,max0.998531. Figures visually inspected. Reports: output/reports/exp029_verification.json, exp029_controls_check.json and exp029_results.md. Agent-thread limit blocked separate reviewer; arithmetic/provenance review ran independently. Source completeness and historical-release validity remain conditional.
+
+## 2026-10-07 (EXP-030 full comparison redraw)
+
+936baseline-relative RMSPE ratios independently recomputed from EXP-029 errors; max discrepancy9.99e-16; source hashes recorded. Both historical/recent plots visually inspected;10hygiene checks passed. No data or forecast changes. Evidence: output/reports/exp030_verification.json.
