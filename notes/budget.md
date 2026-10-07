@@ -66,3 +66,7 @@ User2026-10-07: continue. Reserve$.500 for100rich Jev attempts at$.005 each, one
 ## EXP-018 reconciliation and allocation (user, 2026-10-07)
 
 User approves fullbenchmark after explanation that completed confirmed charges needreconciliation. Preservehistorical reservation ledger; finalize completedknownusage at reportedcost, retainfullcap forunknownbilling. Verified794paidattempts:known$.094079744 plus$.01unknownallowance, accounted$.104079744; available$4.895920256. Sourcehashes in exp018_budget_reconciliation.json. Allocate$1.728=1152one-shotJevattempts at$.0015/context-bound each. Maximumaccountedplusnewallocation$1.832079744, remaining$3.167920256 under original$5. No replaycounts, retries, extra preflight or freshbudget. Endpointpricing refreshedsamehash; fullcontext$.001344 belowcap. Finalreceiptcostsreplaceknowninflightcaps afterreview; unknownchargesremainfullyreserved.
+
+## EXP-018 completed receipt ledger
+
+1152 additional one-shot attempts, all completed with reported costs; reported $0.068066502, unknown allowance $0. New in-flight caps totaled $1.728 and are finalized at reported costs after review. Cumulative known reported $0.162146246; earlier unknown remains $0.01; cumulative accounted $0.172146246, remaining $4.827853754. Cumulative live attempts 1,946. No retries or extra calls. Source hashes in exp018_execution_summary.json.

@@ -31,4 +31,4 @@ EXP-001 and EXP-002 were **backfilled from saved artifacts on 2026-10-02**. Back
 
 | [EXP-017](experiments/EXP-017-broader-rich-benchmark.md) | Broader100-employer rich-input public K&L benchmark, exposure flagged | 76% NAICS /81% CES /94% TNT; NAICS exactloss infinite | Independent saved-row metrics, strata, hashes and costs passed |
 
-| [EXP-018](experiments/EXP-018-full-rich-benchmark.md) | Frozen rich-input evaluation of all1152matched K&L labels, employer-group uncertainty | Planned | Budget reconciliation and independent results review planned |
+| [EXP-018](experiments/EXP-018-full-rich-benchmark.md) | Frozen rich-input evaluation of all1152matched K&L labels, employer-group uncertainty | 69.4% NAICS /72.1% CES /83.9% TNT; 47NAICSzeros | Budget/code checks and independent metrics/bootstrap/provenance/cost review passed |

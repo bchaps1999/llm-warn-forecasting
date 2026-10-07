@@ -1,0 +1,16 @@
+{
+  "execution_code_commit": "e9c55a6e54e4c117c55454318cb2789e50de8769",
+  "evaluation_code_commit": "f98fedcdc15e729273deddf80956a58e5e7c79d8",
+  "attempts": 1152,
+  "reported_cost_usd": "0.068066502",
+  "unknown_allowance_usd": "0",
+  "reserved_usd": "1.7280",
+  "cumulative_accounted_usd": "0.172146246",
+  "remaining_total_usd": "4.827853754",
+  "hashes": {
+    "output/tables/classification/exp018_jev_full/predictions.csv": "fc099e4e242036c6afe5a487259e564476192192f7b1a98e77890782c07f1339",
+    "output/tables/classification/exp018_jev_full/checkpoint.json": "1b9870f1f10f2b3b8ea63aabbf3192443d3288b6841d3c713f2f50734e4ecaaa",
+    "output/tables/classification/exp018_jev_full/receipts.jsonl": "96d3393db6ca055449d06eeeb82dfe24c0980801827b9a13dbfdf1a8e404a685",
+    "output/reports/classification/exp018_full_scores.json": "641b0fcf2b7a2130f2f3da2cd6025c69fdf8553421634526ceac320c6d595f8e"
+  }
+}

@@ -96,3 +96,9 @@ Final broader-benchmark independent review passed with no blockers: all1152refer
 Unchanged tested classifier; repo hygiene passes before plan commit. Frozen100group sample and exposureflags previously reviewed in EXP-016. All100requests fit4356byte maximum;100liveoutputs valid, nofailures/retries/abstentions. Saved scoring:76/81/94correct atNAICS/CES/TNT,8710workers. NAICS5zero-true-class probabilities preventfinite exactlogloss. Independent stratified metrics and receipt review pending. No cross-sample evidence-effect claim.
 
 EXP-017 independent review passed with no blockers; all weighted/coarse-level metrics, prior-exposure and source-industry strata, saved hashes and receipts reconcile. NAICS34/44prior-exposed versus42/56outside suppliedpriorbundle; no holdout/generalization or causal effect claim. Final repo hygiene passes.
+
+## 2026-10-07 (EXP-018)
+
+124tests pass including group multiplicity/workerweights/failed denominators/infinite-loss intervals/exposure hashes/optional CLI. Independent budget and code reviews passed. Frozen fullrun1152validoutputs/831groups/107637workers, no failures/retries/abstention. NAICS69.36%,CES72.14%,TNT83.85%; exactlossinfinite atalllevels from47/29/2trueclasszeros. Descriptive employerbootstrap2000seedEXP018 preservedinreport. Independent saved-row/bootstrap/cost review pending; fullmatchedpublicbenchmark, no untouchedholdout or causalrich-input claim.
+
+EXP-018 independent final review passed:2,577checks, exactheadline/worker/coarsemetrics, allstrata/sourcehashes, receiptcost and independently reproducedNAICSbootstrapinterval. All2,000exact-lossreplicatesinfinite, retained. Exposure refers to original924-row suppliedbenchmark only, not a cleanunseen set. Finalrepo hygiene passes. Full publicbenchmark committed without unrelatedcoverage edits.
