@@ -19,4 +19,4 @@ EXP-001 and EXP-002 were **backfilled from saved artifacts on 2026-10-02**. Back
 
 | [EXP-011](experiments/EXP-011-classification-evidence-followup.md) | Label/evidence-only chat protocol; recover independent matched-notice context | Complete: 100 valid responses; 71 correct; 3 unknown | Sparse exposed inputs; append-only provenance correction; $0.0181424 reported |
 
-| [EXP-012](experiments/EXP-012-notice-match-candidates.md) | Offline new K&L/LayoffData candidate matching audit | Planned | Exact typed keys; date exclusions and ambiguity retained; no identity or accuracy claim |
+| [EXP-012](experiments/EXP-012-notice-match-candidates.md) | Offline new K&L/LayoffData candidate matching audit | Built: 1,237 diagnostic candidates across 23 states | Exact typed keys; 54 ambiguous groups; identity and reference units unverified |

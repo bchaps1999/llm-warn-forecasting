@@ -20,3 +20,5 @@ EXP-009 offline audit and historical scoring reports are in `reports/classificat
 EXP-010 live pilot metrics and the reviewed $5 budget ledger summary are in `reports/classification/exp010_*.json`; keyed predictions are retained in `tables/classification/exp010_*/`. Receipts and checkpoints stay local/untracked.
 
 EXP-011 minimal chat protocol results are in `reports/classification/exp011_*.json`. Use `exp011_chat_reviewed.json` and `exp011_summary_reviewed.json` for current file hashes; `exp011_provenance.json` documents the ordering-only CSV correction without replacing the initial reports.
+
+EXP-012 candidate matching summaries are in `reports/classification/exp012_*.json`; full source rows, edges and separate references remain in ignored immutable `data/derived/classification/exp012_match_candidates*/` bundles. These are correspondence diagnostics, not verified classifier validation labels.

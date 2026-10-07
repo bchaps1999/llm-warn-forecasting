@@ -1,0 +1,198 @@
+{
+  "experiment": "EXP-012",
+  "status": "matching_and_provenance_verified_reference_format_limitation",
+  "reviewed_at_utc": "2026-10-07T03:52:25.426568+00:00",
+  "bundle": "data/derived/classification/exp012_match_candidates",
+  "build_code_commit": "fde3ea6f731837430a565c69c89926f893282864",
+  "manifest_sha256": "ba80849071d14eaf0081bc8758e5c6bd495aeae4515fa8d06bb37c20c1464f32",
+  "input_files_verified": 29,
+  "kl_file_states": [
+    "AL",
+    "AZ",
+    "CA",
+    "CO",
+    "CT",
+    "FL",
+    "IA",
+    "IL",
+    "IN",
+    "KS",
+    "LA",
+    "MD",
+    "MI",
+    "MN",
+    "MO",
+    "MS",
+    "NC",
+    "NJ",
+    "NY",
+    "OH",
+    "OR",
+    "PA",
+    "SC",
+    "TN",
+    "TX",
+    "VA",
+    "WA",
+    "WI"
+  ],
+  "output_sha256": {
+    "audit.json": "6fce3640ebe79642dad8f74290a30d2b1849fd1e86427c8a3335fde33726ccb3",
+    "candidates.csv": "155ca07fc0c17c490b8470e5f3666e33c74204ef17f746f23dbc85b9047cf369",
+    "references.csv": "4cd143a6243cbac886b3b820f3e355c659c521236072b4beedb566f6c5f1c94d",
+    "source_rows.csv": "1aa3823202ea23965964fe0650bb16469b34fd3337d342f6108a09680200fc7f"
+  },
+  "source_counts": {
+    "kl": {
+      "rows": 75594,
+      "cohort_selected": 2955,
+      "complete_keys": 74715,
+      "incomplete_keys": 879,
+      "match_eligible": 2683,
+      "match_excluded": 72911,
+      "matched_rows": 1438,
+      "unmatched_rows": 1245,
+      "diagnostic_selected_rows": 1237,
+      "zero_workers": 515,
+      "workers_valid_total": "8471140",
+      "workers_cohort_selected": "291849",
+      "workers_match_eligible": "257056",
+      "workers_match_excluded": "8214084",
+      "workers_diagnostic_selected": "126871",
+      "workers_diagnostic_excluded": "8344269",
+      "exclusions": {
+        "cohort_outside": 72634,
+        "incomplete_or_invalid_key": 879,
+        "known_month_only_or_unsupported_notice_role": 6381,
+        "cohort_unknown": 5
+      },
+      "requested_year_without_exact_notice_day": 0,
+      "requested_year_without_exact_notice_day_by_year": {},
+      "requested_year_without_exact_notice_day_statuses": {},
+      "notice_date_statuses": {
+        "valid": 75589,
+        "missing": 5
+      },
+      "effective_date_statuses": {
+        "valid": 72180,
+        "missing": 3414
+      },
+      "workers_statuses": {
+        "valid": 74720,
+        "missing": 874
+      },
+      "state_file_mismatches": 0,
+      "year_notice_contradictions": 0,
+      "notice_month_contradictions": 0,
+      "chronology_anomalies": 12650,
+      "known_precision_role_excluded": 6381
+    },
+    "layoffdata": {
+      "rows": 76393,
+      "cohort_selected": 3383,
+      "complete_keys": 72168,
+      "incomplete_keys": 4225,
+      "match_eligible": 3295,
+      "match_excluded": 73098,
+      "matched_rows": 1450,
+      "unmatched_rows": 1845,
+      "diagnostic_selected_rows": 1237,
+      "zero_workers": 446,
+      "workers_valid_total": "8293367",
+      "workers_cohort_selected": "311062",
+      "workers_match_eligible": "309800",
+      "workers_match_excluded": "7983567",
+      "workers_diagnostic_selected": "126871",
+      "workers_diagnostic_excluded": "8166496",
+      "exclusions": {
+        "cohort_outside": 70095,
+        "incomplete_or_invalid_key": 4225,
+        "cohort_unknown": 2915
+      },
+      "requested_year_without_exact_notice_day": 0,
+      "requested_year_without_exact_notice_day_by_year": {},
+      "requested_year_without_exact_notice_day_statuses": {},
+      "notice_date_statuses": {
+        "valid": 73478,
+        "missing": 2915
+      },
+      "effective_date_statuses": {
+        "valid": 59813,
+        "missing": 13657,
+        "invalid": 2923
+      },
+      "workers_statuses": {
+        "valid": 75370,
+        "missing": 1023
+      },
+      "state_file_mismatches": 0,
+      "year_notice_contradictions": 0,
+      "notice_month_contradictions": 0,
+      "chronology_anomalies": 13649,
+      "known_precision_role_excluded": 0
+    }
+  },
+  "candidate_counts": {
+    "edges": 1534,
+    "groups": 1398,
+    "singleton_groups": 1344,
+    "ambiguous_groups": 54,
+    "ambiguous_edges": 190,
+    "candidate_for_diagnostic": 1237,
+    "diagnostic_exclusions": {
+      "effective_conflict": 66,
+      "ambiguous_key": 190,
+      "effective_invalid": 72
+    },
+    "year_notice_contradiction_edges": 0,
+    "notice_month_contradiction_edges": 0,
+    "effective_all_edges": {
+      "agree": 1321,
+      "missing_unchecked": 75,
+      "conflict": 66,
+      "invalid": 72
+    },
+    "effective_singletons": {
+      "agree": 1165,
+      "missing_unchecked": 72,
+      "conflict": 39,
+      "invalid": 68
+    }
+  },
+  "state_month_buckets_verified": 9202,
+  "reference_format": {
+    "nonempty_text_label_rows": 2954,
+    "distinct_text_labels": 20,
+    "diagnostic_nonempty_text_label_rows": 1236,
+    "diagnostic_missing_label_rows": 1,
+    "finding": "First bundle treats human-readable NAICS sector names as invalid numeric codes. These are parsing-format failures, not evidence of genuinely invalid source codes. Bundle remains frozen; explicit reference-only mapping and a new committed-code build are required."
+  },
+  "checks": [
+    "All 29 input hashes, parsed-row counts, physical-line counts and headers match manifest; 28 expected K&L file states present.",
+    "All four output hashes, schemas and row counts match manifest; executed code hashes match recorded commit.",
+    "Every saved source row raw matching field and snapshot ID reconciles to input path/hash/ordinal; references reconcile separately to raw labels.",
+    "Saved date/worker typing, cohorts, source/file consistency, known role masks, contradiction and missing-day flags independently checked.",
+    "Exact-key Cartesian pairs and original eligible multiplicities reconstructed without reference labels; all candidate edges, diagnostic guards and signed effective-date differences agree.",
+    "Global and every state/month source, worker and candidate aggregate independently recomputed; no summarize or project matching module imported.",
+    "All notice-link/reference-unit verification flags are false; labels absent from source matching fields and candidate schema."
+  ],
+  "limits": [
+    "Candidate equality does not establish notice identity, date-role equivalence or establishment-level reference validity.",
+    "No recovery of the historical 924 IDs, no model selection, paid calls or classification scoring.",
+    "First-bundle reference-status summaries describe parser rejection of text names and must not be reported as genuinely invalid codes.",
+    "Diagnostic candidates with missing effective dates remain unchecked; all surviving date roles remain unaudited.",
+    "Hash checks establish saved artifact integrity at review time; this review did not rerun the data build or assess latent source accuracy."
+  ],
+  "blockers_for_reporting_matching_counts": [],
+  "ready_for_classification_validation": false,
+  "commands": [
+    {
+      "command": ".venv/bin/python -B - <<'PY' ... PY",
+      "description": "Executed inline independent standard-library verifier: csv/json/hashlib/Decimal/datetime/Counter; checked raw files, rebuilt eligible Cartesian pairs and all global/state-month aggregates. No project matching module or summarize imported."
+    },
+    {
+      "command": "git show <manifest.code_commit>:code/lib/notice_matching.py; git show <manifest.code_commit>:code/build/classify/build_match_candidates.py",
+      "description": "Read committed source bytes and compared SHA-256 with manifest code hashes; commands executed separately through subprocess."
+    }
+  ]
+}

@@ -64,3 +64,7 @@ These sparse exposed records do not establish establishment-level accuracy or de
 ## 2026-10-06 (EXP-011)
 
 49 tests passed after the completed-resume fix. Live follow-up: 100/100 valid; 71 correct NAICS, 3 unknown, 97 covered; 12,337 workers. Reviewed evaluation independently recomputes identical metrics. CSV ordering discrepancy changes hashes only: reconstructed initial hashes match historical summaries and all keyed rows match checkpoints. Reverse-order resume regression checks bytes and mtimes for predictions, receipts and checkpoint with no added sends. Historical reports preserved; see EXP-011 correction artifacts. No establishment identity or fresh held-out accuracy claim.
+
+## 2026-10-06 (EXP-012)
+
+71 tests passed, including 22 matching tests and repository hygiene. Independent review checked 29 input hashes, parsed/physical counts, snapshot row identities, eligible Cartesian multiplicities, effective-date guards, state/month reconciliation and worker totals. Corrected reference parser recognizes all 20 source sector names; source rows and candidates remain byte-identical to the first build. Reviewed 1,237 filtered candidates / 126,871 workers per side / 23 states; 1,236 references, one missing; 1,165 effective agreements, 72 unchecked, 56 chronology flags. Saved independent verifier and checks in `output/reports/classification/exp012_match_named_reviewed.json`. No verified notice identities, label units or classifier accuracy; these required research checks remain pending before adoption.

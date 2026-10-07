@@ -65,7 +65,7 @@ Classification preparation and evaluation are offline. Only explicit execution o
 `apply_model.py` makes paid OpenRouter calls; dry runs and fixture replays do not.
 See `code/build/classify/README.md` for the prepare/classify/evaluate workflow.
 The original K&L predictions remain an exposed historical benchmark; the new
-pipeline has an exploratory live pilot recorded in EXP-010; fresh establishment-level validation remains pending.
+pipeline has exploratory protocol pilots recorded in EXP-010/011. EXP-012 builds a separate offline candidate matching audit; fresh establishment-level validation remains pending.
 
 ## Offline notice matching audit
 

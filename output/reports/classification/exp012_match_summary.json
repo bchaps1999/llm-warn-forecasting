@@ -1,0 +1,177 @@
+{
+  "code_commit": "a305a3da10c910ff81a60a6329828a6e46aca858",
+  "bundle": "data/derived/classification/exp012_match_candidates_named",
+  "manifest_sha256": "621467c28c30422771be79ebf48cd13641d0ed82a3eff3e446a824eca317a0e2",
+  "audit_sha256": "056a2fc09d561211272306ebba3b97b137b7fb2dd72a37f7d88c13c8c07f483a",
+  "input_files": 29,
+  "source_counts": {
+    "kl": {
+      "rows": 75594,
+      "cohort_selected": 2955,
+      "complete_keys": 74715,
+      "incomplete_keys": 879,
+      "match_eligible": 2683,
+      "match_excluded": 72911,
+      "matched_rows": 1438,
+      "unmatched_rows": 1245,
+      "diagnostic_selected_rows": 1237,
+      "zero_workers": 515,
+      "workers_valid_total": "8471140",
+      "workers_cohort_selected": "291849",
+      "workers_match_eligible": "257056",
+      "workers_match_excluded": "8214084",
+      "workers_diagnostic_selected": "126871",
+      "workers_diagnostic_excluded": "8344269",
+      "exclusions": {
+        "cohort_outside": 72634,
+        "incomplete_or_invalid_key": 879,
+        "known_month_only_or_unsupported_notice_role": 6381,
+        "cohort_unknown": 5
+      },
+      "requested_year_without_exact_notice_day": 0,
+      "requested_year_without_exact_notice_day_by_year": {},
+      "requested_year_without_exact_notice_day_statuses": {},
+      "notice_date_statuses": {
+        "valid": 75589,
+        "missing": 5
+      },
+      "effective_date_statuses": {
+        "valid": 72180,
+        "missing": 3414
+      },
+      "workers_statuses": {
+        "valid": 74720,
+        "missing": 874
+      },
+      "state_file_mismatches": 0,
+      "year_notice_contradictions": 0,
+      "notice_month_contradictions": 0,
+      "chronology_anomalies": 12650,
+      "known_precision_role_excluded": 6381
+    },
+    "layoffdata": {
+      "rows": 76393,
+      "cohort_selected": 3383,
+      "complete_keys": 72168,
+      "incomplete_keys": 4225,
+      "match_eligible": 3295,
+      "match_excluded": 73098,
+      "matched_rows": 1450,
+      "unmatched_rows": 1845,
+      "diagnostic_selected_rows": 1237,
+      "zero_workers": 446,
+      "workers_valid_total": "8293367",
+      "workers_cohort_selected": "311062",
+      "workers_match_eligible": "309800",
+      "workers_match_excluded": "7983567",
+      "workers_diagnostic_selected": "126871",
+      "workers_diagnostic_excluded": "8166496",
+      "exclusions": {
+        "cohort_outside": 70095,
+        "incomplete_or_invalid_key": 4225,
+        "cohort_unknown": 2915
+      },
+      "requested_year_without_exact_notice_day": 0,
+      "requested_year_without_exact_notice_day_by_year": {},
+      "requested_year_without_exact_notice_day_statuses": {},
+      "notice_date_statuses": {
+        "valid": 73478,
+        "missing": 2915
+      },
+      "effective_date_statuses": {
+        "valid": 59813,
+        "missing": 13657,
+        "invalid": 2923
+      },
+      "workers_statuses": {
+        "valid": 75370,
+        "missing": 1023
+      },
+      "state_file_mismatches": 0,
+      "year_notice_contradictions": 0,
+      "notice_month_contradictions": 0,
+      "chronology_anomalies": 13649,
+      "known_precision_role_excluded": 0
+    }
+  },
+  "candidate_counts": {
+    "edges": 1534,
+    "groups": 1398,
+    "singleton_groups": 1344,
+    "ambiguous_groups": 54,
+    "ambiguous_edges": 190,
+    "candidate_for_diagnostic": 1237,
+    "diagnostic_exclusions": {
+      "effective_conflict": 66,
+      "ambiguous_key": 190,
+      "effective_invalid": 72
+    },
+    "year_notice_contradiction_edges": 0,
+    "notice_month_contradiction_edges": 0,
+    "effective_all_edges": {
+      "agree": 1321,
+      "missing_unchecked": 75,
+      "conflict": 66,
+      "invalid": 72
+    },
+    "effective_singletons": {
+      "agree": 1165,
+      "missing_unchecked": 72,
+      "conflict": 39,
+      "invalid": 68
+    }
+  },
+  "diagnostic_reference_statuses": {
+    "valid": 1236,
+    "missing": 1
+  },
+  "diagnostic_states": {
+    "AL": 16,
+    "AZ": 30,
+    "CA": 87,
+    "CO": 16,
+    "CT": 11,
+    "FL": 134,
+    "IA": 46,
+    "IN": 28,
+    "KS": 19,
+    "LA": 24,
+    "MD": 50,
+    "MI": 18,
+    "MO": 24,
+    "MS": 17,
+    "NC": 66,
+    "NY": 220,
+    "OH": 47,
+    "OR": 26,
+    "TN": 23,
+    "TX": 141,
+    "VA": 61,
+    "WA": 66,
+    "WI": 67
+  },
+  "diagnostic_months": {
+    "2019-01": 95,
+    "2019-02": 102,
+    "2019-03": 140,
+    "2019-04": 136,
+    "2019-05": 91,
+    "2019-06": 91,
+    "2019-07": 94,
+    "2019-08": 94,
+    "2019-09": 101,
+    "2019-10": 130,
+    "2019-11": 91,
+    "2019-12": 72
+  },
+  "diagnostic_chronology_anomalies": 56,
+  "reference_only_correction": {
+    "source_rows.csv": "1aa3823202ea23965964fe0650bb16469b34fd3337d342f6108a09680200fc7f",
+    "candidates.csv": "155ca07fc0c17c490b8470e5f3666e33c74204ef17f746f23dbc85b9047cf369"
+  },
+  "previous_bundle": "data/derived/classification/exp012_match_candidates",
+  "matching_files_byte_identical": true,
+  "interpretation": "Exploratory cross-role candidate pool only, not recovered historical 924, verified notice matches, establishment truth or classifier accuracy. 72 diagnostic candidates have unchecked missing effective dates. Chronology anomalies retained and flagged. State/information selection remains a concern. No automatic classification integration.",
+  "paid_calls": 0,
+  "additional_reported_cost_usd": "0"
+}
