@@ -89,7 +89,7 @@ Full matched benchmark: `data/derived/classification/exp016_benchmark/labelled` 
 
 ## Full warn-live classification and descriptive signals
 
-Current full-source run is halted by exhausted OpenRouter account credits:64,481valid classifications,23,806pending and18credit-declined attempts. USD3.80is accounted against the approved USD10cap. The checkpoint is resumable; empirical signal extraction waits for complete classification.
+The full-source run has resumed after the user replenished provider credits. The cumulative project cap remains USD10. Empirical signal extraction waits for complete classification. Confirmed credit declines receive separately audited, identical-request recovery via `recover_credit_declines.py`; original receipts and reserved costs remain intact.
 
 The complete frozen warn-live source is prepared with the same rich evidence construction used for the K&L benchmark. `apply_production.py` classifies every unique notice with unchanged Jev probabilities, an exclusive project-wide budget registration and a durable SQLite journal. Start with100newrequests and increase the pacing limit on the same run after review. Paid execution is authorized up to a cumulative USD10; accounting includes prior attempts and unknown-usage reservations. See `code/build/classify/README.md` for the frozen settings and exact prior-response reuse rules.
 

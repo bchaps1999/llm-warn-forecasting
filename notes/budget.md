@@ -82,3 +82,7 @@ Cumulative ceiling USD10; prior accounted USD0.172146246. One project-wide regis
 ## EXP-019 provider funding block (independently reconciled)
 
 63347newattempts:63329completed/18HTTP402creditdeclines;1152benchmarkreuses incurzero newcharge. KnownnewcostUSD3.600783900;18unknowncapsUSD0.027remainreserved. CumulativeknownUSD3.762930146 + unknownallowancesUSD0.037 =accountedUSD3.799930146;remainingUSD6.200069854 ofUSD10ceiling. No retriedrequests. Provideraccountbalanceapproximately -USD0.01140759 causedhalt; it isseparatefromtheproject'sspendingauthority. Report output/reports/classification/exp019_credit_halt_reviewed.json. Awaituserfundingconfirmation;verifyproviderbalancebeforeauditedreset/resume.
+
+## Funding restored and bounded manual recovery
+
+User added USD10provideraccountcredits; this is funding, not additional projectauthorization. Free balance check USD9.98859241 followed audited clearance; original campaign resumes pending rows. After completion, reserve additional18×USD0.0015=USD0.027for confirmed creditdeclines, keeping originalunknown USD0.027. Sequential manual recovery holds globalprojectlock, checks cumulativeaccounting+reservation≤USD10, stops onfirstfailed/modelmismatched reply, and produces new immutable lineage. Final costs follow receipt review.

@@ -1,6 +1,6 @@
 # EXP-019 — Full warn-live rich-input classification
 
-**Status:** blocked on provider funding. **Purpose:** exploratory production build. **Date:** 2026-10-07.
+**Status:** resumed after provider funding; classification in progress. **Purpose:** exploratory production build. **Date:** 2026-10-07.
 
 ## Question and design
 
@@ -55,3 +55,19 @@ Safe resume procedure prepared/tested, not executed:
 Requires explicitfundingassertion plusfreeverifiedpositiveGETcreditbalance; exclusivelylocksproject/run, validatesfrozenidentity/schema/402-onlyerrors/accounting, andclears halt/counter inoneFULLtransaction withdurableauditevent. Jobstates/rawresponses/receipts/charges/unknowncaps stayunchanged; no refund/retry/modelcall. Frozenproductionrunnerbytes/hash areunchanged. Thenrepeat original fullcommandonlytoresume pendingrows. Header/docsidentifyfreeaccountnetworkrequestandkeyhandling.13syntheticrecoverytests passed beforefinalreview/fullsuite. Actualcredit-halt clearances:0.
 
 Finalrecovery verification:15mockedrecoverytests pass; fullsuite173passes afterstrictlimit_sourceopenrouter_credits guard inparsed/raw-string envelopes, withactualsaved18/18errorsrecognizedreadonly. Independentcode reviewclear; helper notexecuted. Originaljournalbytehash equalsstoredSHA6002247cfe9559bf3ba101a0934fdade5a5f29c6470fa83be8dd2e3a31f0d167; resumeidentitypreserved.
+
+## Funded continuation — 2026-10-07
+
+User confirmed USD10 account credits added. This restores provider funding; cumulative project authorization remains USD10. At code cd5fbb47b644ab32ed992f1cecb9d21bef70948c, executed audited clear_credit_halt with --funding-restored and reason “User replenished OpenRouter credits on 2026-10-07; continue original USD10 campaign”. Free GET verified USD9.98859241 available; log output/reports/logs/exp019_credit_recovery.log. Transaction preserved all jobs, receipts, caps and accounted costs, cleared only halt/counter, and made zero model calls. Then repeated exact original full command above with --max-requests88305, logging to output/reports/logs/exp019_funded_resume.log. Original18 confirmed credit declines remain failed/reserved pending separately reviewed manual recovery; no automatic retry.
+
+## Planned manual credit-decline recovery
+
+Independent reviewer recommends a sequential one-packet recovery, held under existing project/run locks after all pending work ends. New recover_credit_declines entry point retains original18unknown caps, creates a durable additional USD0.027reservation, verifies exact original packet/request hashes against serial dry runs, then sends one identical request per confirmed HTTP402/openrouter_credits decline. Reparse each raw reply, check exact servedmodel/usage/transform/argmax before next send; abort on failure. No auto-resume or new production registration. NEW merged88305prediction export requires all statusescompleted, preserves other predictions field-for-field and saves original/recovery receipt lineage. Inputs and old failure journals are never rewritten. Planned command after reviewed code commit:
+```sh
+.venv/bin/python code/build/classify/recover_credit_declines.py --run output/tables/classification/exp019_jev_full --bundle data/derived/classification/exp019_warn_live --output data/derived/classification/exp019_credit_recovery --expected-failures 18 --execute > output/reports/logs/exp019_manual_recovery.log 2>&1
+```
+Fullsignal input willbe data/derived/classification/exp019_credit_recovery/predictions.csv after verified complete recovery. Six synthetic tests cover immutable parent/cost reconciliation, dry-run no sends, model mismatch, pending parent, exact requests and reparsed-vector mismatch. Additional independent code review and hygiene precede execution.
+
+Recovery review added fixed persistent .production_budget.credit_recovery.jsonregistration underglobalprojectlock beforeanysend, preventing repeatedallocation inotherdestinations aftersuccess/interruption. Recomputedserialfingerprint fromsubsetmetadata/packet/checkpointconfig andexactpredictionIDs/currentimplementationhashes; nullusagekeepscap. Elevenoffline tests pass, includingduplicatecampaign, nullableusage,fingerprint/idcorruption, insufficientbudget andnoncreditrejection. Originalpaidrunnerfilesunchanged.
+
+Fundedcontinuation encounteredoneadditionalHTTP502HTMLBadGateway response for ebaf7be9a46d26b0381a3f12b175706ceecd4e6c, withunknownusage/fullUSD0.0015capretained. Extend boundedmanualrecovery onlytoexplicitreviewedgatewayID via --gateway-failure-id; allothertransportfailuresrejected. Expectedfailures19, extrareservationUSD0.0285. Originalreceipt/rawerror/capremainimmutable; maybe-billedrequestcapisnotrefunded. Revised plannedcommand replaces --expected-failures18 with19 andadds --gateway-failure-id ebaf7be9a46d26b0381a3f12b175706ceecd4e6c. Singlecontrolledidenticalrequest, noautomaticretry; test unreviewed502rejected/explicitreviewed502allowed.

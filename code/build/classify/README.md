@@ -14,6 +14,7 @@ makes paid OpenRouter calls. No empirical industry priors or tuning search.
 | `build_match_candidates.py` | entry point | Audit K&L/LayoffData candidates or corroborate K&L/warn-live pairs | manual |
 | `aggregate_classification.py` | entry point | Allocate hard and expected workers by explicit date role with accounting | manual |
 | `snapshot_notice_evidence.py` | entry point | Freeze versioned original source fields from read-only warn-live SQLite | manual |
+| `recover_credit_declines.py` | entry point | Exact-request sequential manual credit recovery and new complete prediction merge | manual |
 
 Inputs use explicit adapters: `saved-test` for the sparse exposed K&L predictions,
 `kl` for restored matched inputs with true notice IDs, `warn-live` for notice-keyed
@@ -144,3 +145,5 @@ Diagnostics include notice/worker confusion counts, actual/predicted class balan
 Both policies preserve historical partitions in `full/` and save every valid-reference row in `labelled/` with a `benchmark` split, including multiple notices per employer. This is a public K&L benchmark with no holdout claim. The sampled trials remain one notice per group. Hashed `exposure.csv` files and metadata record prior-employer and propagated employer-group exposure outside model packets. K&L reference values do not rank the sample; validity determines benchmark eligibility. Rich schema preserves observed dates/precision, location/site roles, workers/scope and filing context. Only allowlisted original source fields enter, with field provenance; exported industry/NAICS/SIC and parent enrichments are excluded. Historical minimal packets still load. Existing paid paired diagnostics remain separate frozen artifacts.
 
 `snapshot_notice_evidence.py --database DB --notice-export CSV.gz --output NEW.json.gz` reads the local warn-live database without writing it. Raw source fields are admitted during preparation only after exact core-field/current-version agreement with the frozen export. This is retrospective notice evidence, not proof of historical posting availability.
+
+`recover_credit_declines.py` provides explicit one-shot manual recovery after production finishes. It holds the fixed project/run locks, requires confirmed provider-credit rejections and retained original caps, and registers execution in a separate fixed recovery file before any send. Each identical request is dry-checked and its reply independently reparsed before the next notice. Additional caps must fit the cumulative project budget; original failures/caps remain. Existing destinations or registrations refuse execution rather than silently retrying. The merged predictions and original/recovery lineage are new local artifacts.

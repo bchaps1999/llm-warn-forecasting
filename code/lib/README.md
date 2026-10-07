@@ -27,6 +27,7 @@ documented in `project.py`; modules in this folder import each other directly.
 | `notice_evidence.py` | library | Source-only rich notice facts with field provenance and code masking | classification_data.py, classification_validation.py |
 | `classification_validation.py` | library | Shared rich evidence, complete unlabelled warn-live production and matched full/labelled/paired benchmark preparation | build/classify/prepare_classification.py |
 | `warn_signals.py` | library | State archive support, conserved probability workers and matched CES intensity panels | build/build_warn_signals.py |
+| `classification_retry.py` | library | Locked one-attempt credit-decline recovery with retained old caps, raw-response verification and new merged lineage | build/classify/recover_credit_declines.py |
 
 `dfm_em.py`, `seasonal.py` and `fcast_eval.py` are ports of the K&L replication
 package (`data/raw/kl_replication/`).
