@@ -8,6 +8,7 @@ FRED_API_KEY from .env and network access; no paid calls. Other helpers offline.
 import datetime
 import json
 import os
+import time
 import numpy as np
 import pandas as pd
 import requests
@@ -40,14 +41,16 @@ LONG_RETAIL = {'AL':('01','Alabama'),'FL':('12','Florida'),'IA':('19','Iowa'),
     'TX':('48','Texas'),'WA':('53','Washington'),'WI':('55','Wisconsin')}
 
 
-def fetch_series(snapshot,series_ids):
+def fetch_series(snapshot,series_ids, *, minimum_interval=0):
     """Retrieve immutable FRED metadata/observations without logging credentials."""
+    if minimum_interval < 0: raise ValueError('Nonnegative request interval required')
     if snapshot.exists():raise FileExistsError('Use a new snapshot directory')
     load_dotenv(project.path('.env'));key=os.environ.get('FRED_API_KEY')
     if not key:raise ValueError('FRED_API_KEY required')
     snapshot.mkdir(parents=True)
     for series in series_ids:
         for endpoint in ('series','series/observations'):
+            if minimum_interval: time.sleep(minimum_interval)
             response=requests.get('https://api.stlouisfed.org/fred/'+endpoint,
                 params=dict(series_id=series,api_key=key,file_type='json'),timeout=60)
             if response.status_code!=200:raise RuntimeError(f'FRED failed: {series}, {endpoint}, HTTP {response.status_code}')

@@ -1,9 +1,10 @@
-"""Download immutable state CES snapshots from the public BLS API.
+"""Download immutable state CES snapshots from BLS or its FRED mirrors.
 
 Python extends the existing CES builder. Inputs: state/supersector metadata,
 explicit year range and optional BLS_API_KEY from .env. Outputs: NEW employment
 CSV, raw public response JSONs and source manifest; M13 annual averages excluded.
-Network: api.bls.gov; keyless batches use at most20series and a bounded request
+Optional --provider fred uses FRED_API_KEY and preserves metadata/observations.
+Network: api.bls.gov or api.stlouisfed.org; keyless batches use at most20series and a bounded request
 count. No paid model calls. Never overwrites existing employment or raw snapshots.
 Usage: .venv/bin/python code/build/get_ces_data.py --start-year 2025 --end-year 2026 --states AL NY --include-totals --output CSV --raw-dir DIR
 """
@@ -74,8 +75,54 @@ def generate_series_ids(states=None, include_totals=False):
     return pd.DataFrame(rows)
 
 
+
+def fred_data(raw_dir, series, first, last):
+    """Validate exact FRED CES identifiers, NSA monthly units and state titles."""
+    from geography import US_STATE_ABBREV
+    state_names={abbr:name for name,abbr in US_STATE_ABBREV.items()}
+    records=[]
+    for item in series.itertuples():
+        metadata=json.loads((raw_dir/(item.series_id+'_metadata.json')).read_text())['seriess'][0]
+        if (metadata['id']!=item.series_id or metadata['frequency']!='Monthly'
+                or metadata['units']!='Thousands of Persons' or metadata['seasonal_adjustment_short']!='NSA'
+                or not metadata['title'].endswith(' in '+state_names[item.state])):
+            raise ValueError('Unexpected FRED CES metadata: '+item.series_id)
+        values=json.loads((raw_dir/(item.series_id+'_observations.json')).read_text())['observations']
+        for row in values:
+            date=pd.Timestamp(row['date'])
+            if first <= date.year <= last and row['value']!='.':
+                records.append(dict(date=str(date.date()),state=item.state,sector=item.sector,
+                    industry_code=item.industry_code,naics_codes=item.naics_codes,employment_thousands=float(row['value'])))
+    data=pd.DataFrame(records)
+    if data.empty or data.duplicated(['state','sector','date']).any() or not data.employment_thousands.map(math.isfinite).all() or data.employment_thousands.lt(0).any():
+        raise ValueError('Invalid or empty FRED CES observations')
+    return data.sort_values(['state','sector','date'])
+
+
+def download_fred(series, first, last, output, raw_dir, maximum_requests):
+    """Fetch public frozen mirror sources with a bounded request count."""
+    from vacancies import fetch_series
+    if 2*len(series)>maximum_requests:
+        raise ValueError('FRED metadata+observations exceed --max-api-requests')
+    print(f'Fetching {len(series)} FRED CES series, two public requests each',flush=True)
+    fetch_series(raw_dir,series.series_id.tolist(),minimum_interval=.55)
+    data=fred_data(raw_dir,series,first,last)
+    output.parent.mkdir(parents=True,exist_ok=True)
+    with output.open('x') as stream: data.to_csv(stream,index=False)
+    manifest=dict(provider='FRED mirror of BLS CES',retrieved_at=(raw_dir/'retrieved_at.txt').read_text().strip(),
+        vintage='current FRED/BLS NSA; immutable retrieval',output=str(output),rows=len(data),
+        output_sha256=hashlib.sha256(output.read_bytes()).hexdigest(),requested_series=len(series),
+        returned_series=data[['state','sector']].drop_duplicates().shape[0],first=data.date.min(),last=data.date.max(),
+        source_files={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(raw_dir.glob('*.json'))},
+        implementation_sha256=hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest())
+    (raw_dir/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+    print(json.dumps({k:v for k,v in manifest.items() if k!='source_files'},indent=2))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--provider',choices=['bls','fred'],default='bls')
+    parser.add_argument('--private-only',action='store_true',help='Omit government and total nonfarm; preserve ten sectors and requested private total')
     parser.add_argument('--start-year', type=int, default=2000)
     parser.add_argument('--end-year', type=int, default=2025)
     parser.add_argument('--states', nargs='+')
@@ -92,6 +139,10 @@ def main():
     load_dotenv(project.path('.env'))
     key = os.environ.get('BLS_API_KEY')
     series = generate_series_ids(args.states, args.include_totals)
+    if args.private_only: series=series[~series.sector.isin(['Government','Total Nonfarm'])]
+    if args.provider=='fred':
+        download_fred(series,args.start_year,args.end_year,output,raw_dir,args.max_api_requests)
+        return
     batch_size = 50 if key else 20
     chunks = [(y, min(y + 9, args.end_year)) for y in range(args.start_year, args.end_year + 1, 10)]
     ids = series.series_id.tolist()

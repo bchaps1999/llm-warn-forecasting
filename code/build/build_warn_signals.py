@@ -7,7 +7,7 @@ plots. No network, keys or paid calls. These smoothed estimates use full-sample
 information; they are descriptive and not pseudo-real-time forecasts.
 Optional --ragged-start YYYY-MM adds a historical panel with explicit archive
 entry/year gaps; --panels selects which panels to build. --ces-early appends a
-nonoverlapping frozen early CES snapshot. Optional --saved-signals redraws verified saved factors into a NEW figure folder
+nonoverlapping frozen early CES snapshot; --ces-supplement adds refresh states. Optional --saved-signals redraws verified saved factors into a NEW figure folder
 without re-estimation.
 Usage: .venv/bin/python code/build/build_warn_signals.py --notices CSV --predictions CSV --ces-history CSV --ces-refresh CSV --coverage-limits JSON --last-month YYYY-MM --output NEW_DIR --figure-output NEW_FIGURE_DIR
 """
@@ -183,6 +183,7 @@ def main():
     parser.add_argument('--panels',nargs='+',choices=['modern','long','ragged'],default=['modern','long'])
     parser.add_argument('--ragged-start',help='Historical ragged start YYYY-MM; no effective-date substitutions')
     parser.add_argument('--minimum-activity-months',type=int,default=24)
+    parser.add_argument('--ces-supplement',help='Additional refresh states; duplicate state/sector/month rows rejected')
     parser.add_argument('--ces-early',help='Nonoverlapping early CES history, same CSV schema')
     parser.add_argument('--last-month',help='Last admitted complete notice calendar month, YYYY-MM')
     args=parser.parse_args();figures=project.path(args.figure_output)
@@ -207,7 +208,7 @@ def main():
     if any(getattr(args,k) is None for k in required): parser.error('Build mode requires all source/output arguments and --last-month')
     out=project.path(args.output)
     if out.exists() or figures.exists(): raise FileExistsError('Signal/figure outputs must be new')
-    paths={k:project.path(getattr(args,k)) for k in ('notices','predictions','ces_history','ces_refresh','coverage_limits','kl_factor','ces_early') if getattr(args,k) is not None}
+    paths={k:project.path(getattr(args,k)) for k in ('notices','predictions','ces_history','ces_refresh','coverage_limits','kl_factor','ces_early','ces_supplement') if getattr(args,k) is not None}
     if not args.long_start_year <= args.modern_start_year <= args.selection_end_year: parser.error('Invalid panel selection years')
     last_month=pd.Timestamp(args.last_month).to_period('M').to_timestamp()
     notices=pd.read_csv(paths['notices'],low_memory=False,dtype={'dedupe_key':str})
@@ -219,7 +220,9 @@ def main():
         early=pd.read_csv(paths['ces_early'])
         if pd.to_datetime(early.date).max() >= pd.to_datetime(history.date).min(): raise ValueError('Early CES must precede existing history without overlap')
         history=pd.concat([early,history],ignore_index=True)
-    employment,overlap,totals=signals.employment_snapshot(history,pd.read_csv(paths['ces_refresh']))
+    recent=pd.read_csv(paths['ces_refresh'])
+    if 'ces_supplement' in paths: recent=pd.concat([recent,pd.read_csv(paths['ces_supplement'])],ignore_index=True)
+    employment,overlap,totals=signals.employment_snapshot(history,recent)
     out.mkdir(parents=True);figures.mkdir(parents=True)
     overlap.to_csv(out/'ces_overlap_revisions.csv',index=False);totals.to_csv(out/'ces_partition_check.csv',index=False)
     if 'ragged' in args.panels:

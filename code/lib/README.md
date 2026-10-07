@@ -29,7 +29,7 @@ documented in `project.py`; modules in this folder import each other directly.
 | `warn_signals.py` | library | Balanced/ragged archive support, conserved probability workers and matched CES intensity panels | build/build_warn_signals.py |
 | `classification_retry.py` | library | Locked one-attempt credit-decline recovery with retained old caps, raw-response verification and new merged lineage | build/classify/recover_credit_declines.py |
 | `warn_composition.py` | library | Matched WARN shares, employment/intensity accounting and fixed geographic sensitivities | explore/analyze_warn_composition.py |
-| `vacancies.py` | library | Frozen FRED retrieval, exact four-group accounting and vacancy level aggregation | explore/plot_sector_vacancies.py |
+| `vacancies.py` | library | Frozen FRED retrieval with optional request pacing, exact four-group accounting and vacancy level aggregation | explore/plot_sector_vacancies.py |
 | `forecast_pipeline.py` | library | Origin-truncated feature assembly, archived K&L alignment and matched VAR forecasts | run/run_forecasts.py |
 | `warn_history.py` | library | Historical state-month count support and K&L overlap diagnostics | explore/audit_warn_history.py |
 | `forecast_plots.py` | library | Saved rebuilt forecast ratios by panel/period | run/make_paper_figures.py |

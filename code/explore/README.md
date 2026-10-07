@@ -15,3 +15,4 @@ Diagnostics and descriptive plots. Not part of the adopted forecasting results.
 | `plot_sector_vacancies.py` | entry point | Compare selected-state sector WARN rates with explicitly national JOLTS vacancies | manual |
 | `verify_forecast_run.py` | entry point | Independent saved-error evaluation and source/cutoff checks | manual |
 | `audit_warn_history.py` | entry point | Audit ragged warn-live count support against K&L monthly inputs | manual |
+| `verify_warn_history.py` | entry point | Independent raw-notice historical rate/mask/accounting and balanced-default regression verification | manual |

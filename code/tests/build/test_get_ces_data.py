@@ -59,4 +59,18 @@ class CesBuildTests(unittest.TestCase):
                 self.assertFalse(pathlib.Path(t+'/raw').exists())
 
 
+
+    def test_fred_mirror_metadata_and_requested_years(self):
+        m=builder();series=m.generate_series_ids(['IL'],True).iloc[[0]];sid=series.iloc[0].series_id
+        with tempfile.TemporaryDirectory() as t:
+            root=pathlib.Path(t)
+            metadata=dict(seriess=[dict(id=sid,frequency='Monthly',units='Thousands of Persons',seasonal_adjustment_short='NSA',title='All Employees: Mining and Logging in Illinois')])
+            (root/(sid+'_metadata.json')).write_text(json.dumps(metadata))
+            (root/(sid+'_observations.json')).write_text(json.dumps(dict(observations=[dict(date='1996-01-01',value='20.1'),dict(date='2026-01-01',value='30.2')])))
+            frame=m.fred_data(root,series,1996,1999)
+            self.assertEqual(len(frame),1);self.assertEqual(frame.employment_thousands.iloc[0],20.1)
+            metadata['seriess'][0]['seasonal_adjustment_short']='SA'
+            (root/(sid+'_metadata.json')).write_text(json.dumps(metadata))
+            with self.assertRaises(ValueError):m.fred_data(root,series,1996,1999)
+
 if __name__ == '__main__': unittest.main()
