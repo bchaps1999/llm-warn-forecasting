@@ -1,0 +1,58 @@
+{
+  "code_commit": "db78b542a66b5ef4fc899083e41e517e4190cd8f",
+  "runs": [
+    {
+      "run": "exp011_chat_preflight",
+      "attempts": 1,
+      "reserved_usd": "0.005",
+      "reported_usd": "0.0001872",
+      "checkpoint_sha256": "cb3a87048fe4e92ac751193ff50d7e5157b2b37e0824c70d7d6de8d2c8153bf8",
+      "predictions_sha256": "430b0e6a8ef3d871a434bb67cfafec388839d63468091e9202cebca7d22f7d95",
+      "run_fingerprint": "5f967427b514e2d951bd325270704e50f4423469392dc9bcf1a3c04ff29773b5",
+      "scores_absent": true,
+      "served_models": [
+        "openai/gpt-4.1-mini"
+      ]
+    },
+    {
+      "run": "exp011_chat_pilot",
+      "attempts": 100,
+      "reserved_usd": "0.500",
+      "reported_usd": "0.0179552",
+      "checkpoint_sha256": "c7151766003c20f890fca61ff28ed2e0bc7614afb00795d40fe9d5a6a5ecd601",
+      "predictions_sha256": "8814d159ee69963b2fb8d72cfae7b53bc1985f9bcd3dd9bac7861116541f7c11",
+      "run_fingerprint": "926fe8a3cb6007ce8275da260e51ef2126799ec2573b19e874a8c7809f9ab79e",
+      "scores_absent": true,
+      "served_models": [
+        "openai/gpt-4.1-mini"
+      ]
+    }
+  ],
+  "new_reported_usd": "0.0181424",
+  "cumulative_reported_usd": "0.070152224",
+  "cumulative_reserved_usd": "2.535",
+  "remaining_unreserved_usd": "2.465",
+  "prior_unknown_cost_allowance_usd": "0.01",
+  "naics": {
+    "accuracy": 0.71,
+    "coverage": 0.97,
+    "failures": 0,
+    "level": "NAICS",
+    "macro_f1": 0.5972685422520949,
+    "missing": 0,
+    "missing_workers": 0,
+    "n": 100,
+    "pool": "kl_exposed_sparse",
+    "split": "benchmark",
+    "unknown": 3,
+    "worker_accuracy": 0.6459430979978925,
+    "workers": 12337.0
+  },
+  "correct": 71,
+  "covered": 97,
+  "conditional_accuracy": 0.7319587628865979,
+  "interpretation": "Exposed identical sparse packets. Output protocol comparison, not proof of establishment accuracy or a controlled comparison against the historical task. No new labels or site evidence were added.",
+  "original_summary_sha256": "f4002920344ae0d29fdcba19a4064a5acce399a2798037d6ed946bff3b4a1cf3",
+  "provenance_correction": "output/reports/classification/exp011_provenance.json",
+  "evaluation_report": "output/reports/classification/exp011_chat_reviewed.json"
+}

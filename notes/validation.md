@@ -60,3 +60,7 @@ Commands, hashes, limitations and output paths are in EXP-009. Richer evaluation
 | Independent checks |Jev count, workers,715 source groups/100selected, replay and paid receipts recomputed | Final chat review recorded in EXP-010 |
 
 These sparse exposed records do not establish establishment-level accuracy or deployment performance. Richer independent evidence and fresh reference auditing remain further work.
+
+## 2026-10-06 (EXP-011)
+
+49 tests passed after the completed-resume fix. Live follow-up: 100/100 valid; 71 correct NAICS, 3 unknown, 97 covered; 12,337 workers. Reviewed evaluation independently recomputes identical metrics. CSV ordering discrepancy changes hashes only: reconstructed initial hashes match historical summaries and all keyed rows match checkpoints. Reverse-order resume regression checks bytes and mtimes for predictions, receipts and checkpoint with no added sends. Historical reports preserved; see EXP-011 correction artifacts. No establishment identity or fresh held-out accuracy claim.

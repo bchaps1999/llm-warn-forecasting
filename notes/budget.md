@@ -24,3 +24,7 @@ The offline Jev replay creates synthetic runner reservations but incurred no new
 ## EXP-011 allocation (before execution)
 
 User 2026-10-06: continue. Reserve $0.505 for label/evidence-only chat follow-up: one preflight 0.005 plus 100 pilot attempts0.005each. Existing permanent reservations2.03; maximum after this experiment2.535 of5.00; unallocated2.465. Same GPT-4.1-mini rates checked in EXP-010; request <=4096bytes, output <=600tokens, conservative bound about0.0026/request. No new Jev requests or paid enrichment. Do not reuse old run budget as new funds.
+
+## EXP-011 final ledger
+
+101 additional paid attempts, all with reported usage: preflight $0.0001872, pilot $0.0179552, total $0.0181424. Reserve $0.505 permanently; cumulative reservations $2.535, unreserved $2.465. Cumulative known reported charges $0.070152224 across 304 paid attempts; one earlier unknown-cost preflight still retains $0.01. No paid Jev or extra evidence retrieval. Current hashes/costs: `output/reports/classification/exp011_summary_reviewed.json`; initial reports preserved with the correction in `exp011_provenance.json`.

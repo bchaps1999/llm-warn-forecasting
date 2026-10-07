@@ -1,0 +1,22 @@
+{
+  "code_commit": "7ceb3e0eeff1a6ae2ab1f803a23ac1826819bf15",
+  "cause": "Completed resume reordered CSV rows; original reports preserved. Keyed predictions and checkpoints unchanged.",
+  "runs": [
+    {
+      "run": "exp010_chat_pilot",
+      "receipt_order_sha256": "02b233e309b4a5120d319fcfa9e4677031d904a00995392dfbb3c55f4048df7d",
+      "current_predictions_sha256": "6b84429b4a36aacf324817d9c30ec1ca570aae740a0c4ecae8557a4bbb96fc15",
+      "checkpoint_sha256": "68ebacf8c8461f6ebd7c3da214022197c4f84b5d3e43106506375d75ae781da6",
+      "row_count": 100,
+      "keyed_rows_equal": true
+    },
+    {
+      "run": "exp011_chat_pilot",
+      "receipt_order_sha256": "3fb454bca1c8ccf564ab20b52a70762a0a6e09d113a4a51f7b08a093cea37735",
+      "current_predictions_sha256": "8814d159ee69963b2fb8d72cfae7b53bc1985f9bcd3dd9bac7861116541f7c11",
+      "checkpoint_sha256": "c7151766003c20f890fca61ff28ed2e0bc7614afb00795d40fe9d5a6a5ecd601",
+      "row_count": 100,
+      "keyed_rows_equal": true
+    }
+  ]
+}
