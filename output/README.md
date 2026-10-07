@@ -28,3 +28,9 @@ EXP-013 mandatory-probability Jev scores, coverage and budget ledger are in `rep
 EXP-014 offline replay and probability/reference audit are in `reports/classification/exp014_*.json`. Use `exp014_jev_scores_numeric.json` for current rounding diagnostics; the first replay is preserved. No additional paid calls.
 
 EXP-015 paired Jev definitions and fixed-mixture sensitivity are in `reports/classification/exp015_*.json`; candidate predictions in `tables/classification/exp015_jev_definitions/`. Definitions did not improve the benchmark; default remains label-only, and mixtures are diagnostic only.
+
+## Complete warn-live rebuild
+
+`reports/classification/exp019_credit_halt_reviewed.json` is the immutable audited funding checkpoint; `exp019_account_preflight.json` records a free provider balance query. The full-source production journal, responses, receipts and rolling prediction/summary exports remain local.
+
+After classification completes, `build_warn_signals.py` writes analysis tables to a NEW `tables/signals/` directory and PNG/PDF plots to a separately specified NEW `figures/signals/` directory. Outputs include TotalWARN and included-sector aggregate, ten sector/TNT intensity and residual composition factors, state decisions, exclusion waterfalls, matched rates, coverage and published-factor diagnostics. Empirical extraction currently awaits funding/completion; synthetic test plots are not research results.

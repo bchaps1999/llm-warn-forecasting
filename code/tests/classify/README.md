@@ -5,6 +5,7 @@ Offline tests for masked packets, grouped reference splits, typed decisions, adm
 | `__init__.py` | library | Enable unittest discovery | unittest |
 | `test_classification_pipeline.py` | test | Synthetic adapter, leakage, Jev/chat parsing, replay, cost, resume, export and denominator checks | unittest |
 | `test_classification_journal.py` | test | 100-row concurrent replay, durable dual-cap admission, usage/crash recovery, halt guards and exact reuse | unittest |
+| `test_classification_recovery.py` | test | Mocked provider balance checks, temporary credit-halt funding/identity/schema/lock guards and unchanged jobs/accounting | unittest |
 | `classification_replay.json` | fixture | Two Jev events: classified and abstained, optional usage/model fields | CLI integration test |
 | `test_notice_matching.py` | test | Date, multiplicity, leakage, provenance and immutable candidate-bundle checks | unittest |
 | `test_classification_scores.py` | test | Analytical log loss, rounding bounds, Brier, weighting and probability coverage checks | unittest |

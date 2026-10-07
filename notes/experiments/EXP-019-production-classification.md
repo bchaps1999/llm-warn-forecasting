@@ -1,6 +1,6 @@
 # EXP-019 — Full warn-live rich-input classification
 
-**Status:** planned. **Purpose:** exploratory production build. **Date:** 2026-10-07.
+**Status:** blocked on provider funding. **Purpose:** exploratory production build. **Date:** 2026-10-07.
 
 ## Question and design
 
@@ -39,3 +39,19 @@ Infrastructure codeec6c6ed96211d0ffe1a503ec99d6481765d1d2a0,12journaltests and10
 Continuation used the identical command/settings with `--max-requests 88305`, log output/reports/logs/exp019_full.log. No repeated benchmark requests. Rawresponse+cost authoritative in output/tables/classification/exp019_jev_full/journal.sqlite3. Results follow after completion.
 
 Independentcanaryrecomputation: first100nonreusedjobs/ordinals0–99,100valid expectedmodel;133430inputtokens×USD0.000000042=USD0.005604060, matches usage/receipts/accountedcharges.20sectorvectors/operationalargmax independently reconstructed:85unchanged,14hundredthroundingprojections,1floatingpointnormalization. No fitted probabilityadjustments; transformations are frozen parser behavior.
+
+## Provider credit halt — 2026-10-07
+
+Fullcontinuation stopped safely(exit2) at63329newvalidresponses+1152verifiedreuses=64481validof88305.18requests returnedHTTP402Insufficientcredits;23806notices remainpending. Frozenjournalidentity unchanged, no auto-retries/refunds/costreleases. All18caps0.027 retained becauseusage absent. Independentlyrecomputed ledger:knownnewcost3.600783900+unknowncaps0.027+prioraccounted0.172146246=3.799930146;projectUSD10remaining6.200069854. Reports exp019_credit_halt_reviewed.json pluscurrentjournal/exports.
+
+Read-only GET /api/v1/credits succeeded200withremainingaccountcredit approximately -USD0.01140759; this is shared provider account funding, not this project'sbudget. No paidmodelcalls inthischeck. Primary shouldhavecheckedaccountbalancebeforescale-up; addverifiedpositivebalance preflight beforeauditedcredit-halt reset. Providerdocumentation: https://openrouter.ai/docs/api/api-reference/credits/get-remaining-credits . Userasked asynchronouslytofundaccountorstop; no fundingreplyyet. Do not reset/resumeuntil funding restored.
+
+Expectedremainingserviceconsumption approximately USD1.5–2, safelywithinprojectceiling. Onlypendingnotices mayresume;18declinedrecordsremainfailed/reserved unlessseparatelyreviewedmanualrecovery authorizes another attempt andkeepsoldreceipts/caps. Nevermarkpending/failedrowsasclassified orrunfullsignalbuilderonthispartialexport.
+
+Safe resume procedure prepared/tested, not executed:
+```sh
+.venv/bin/python code/build/classify/clear_credit_halt.py --run output/tables/classification/exp019_jev_full --funding-restored --reason 'User restored provider funding; continue original USD10 campaign'
+```
+Requires explicitfundingassertion plusfreeverifiedpositiveGETcreditbalance; exclusivelylocksproject/run, validatesfrozenidentity/schema/402-onlyerrors/accounting, andclears halt/counter inoneFULLtransaction withdurableauditevent. Jobstates/rawresponses/receipts/charges/unknowncaps stayunchanged; no refund/retry/modelcall. Frozenproductionrunnerbytes/hash areunchanged. Thenrepeat original fullcommandonlytoresume pendingrows. Header/docsidentifyfreeaccountnetworkrequestandkeyhandling.13syntheticrecoverytests passed beforefinalreview/fullsuite. Actualcredit-halt clearances:0.
+
+Finalrecovery verification:15mockedrecoverytests pass; fullsuite173passes afterstrictlimit_sourceopenrouter_credits guard inparsed/raw-string envelopes, withactualsaved18/18errorsrecognizedreadonly. Independentcode reviewclear; helper notexecuted. Originaljournalbytehash equalsstoredSHA6002247cfe9559bf3ba101a0934fdade5a5f29c6470fa83be8dd2e3a31f0d167; resumeidentitypreserved.

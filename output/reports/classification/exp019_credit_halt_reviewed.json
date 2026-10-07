@@ -1,0 +1,32 @@
+{
+  "attempts": 63347,
+  "counts": {
+    "completed": 63329,
+    "failure": 18,
+    "pending": 23806,
+    "reused": 1152
+  },
+  "halt_reason": "consecutive_failure_threshold",
+  "local_accounted_usd": "3.6277839",
+  "mode": "execute",
+  "pause_reason": "",
+  "project_accounted_usd": "3.799930146",
+  "reused": 1152,
+  "run_fingerprint": "2d96fbd65d2162121d0d0323766a77280ce1f6158262c7707d7253c38266728f",
+  "status": "halted",
+  "unknown_usage_n": 18,
+  "classified_valid": 64481,
+  "source_rows": 88305,
+  "known_new_cost_usd": "3.600783900",
+  "retained_new_caps_usd": "0.027",
+  "prior_accounted_usd": "0.172146246",
+  "remaining_project_budget_usd": "6.200069854",
+  "independently_reconciled": true,
+  "block": "OpenRouter account credits exhausted; all18failures HTTP402, no retries",
+  "code_commit": "ec6c6ed96211d0ffe1a503ec99d6481765d1d2a0",
+  "files": {
+    "output/tables/classification/exp019_jev_full/predictions.csv": "d0e70181b1b7d20e1331494169a39e887b1ee5074ff07cd58a0987b574b0bd2c",
+    "output/tables/classification/exp019_jev_full/receipts.jsonl": "5303b39847674e436ff07d537809b09bfd5f5812750a5d619c016ebc08154aef",
+    "output/tables/classification/exp019_jev_full/summary.json": "3e19e143db20f9568fc784f6dac551bc406629f9dcd4d07c7b37941108a1e934"
+  }
+}

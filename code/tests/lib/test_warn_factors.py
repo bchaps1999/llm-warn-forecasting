@@ -40,6 +40,11 @@ class WarnFactorsTest(unittest.TestCase):
         self.assertTrue(result['diagnostics']['converged'])
         self.assertLess(abs(result['diagnostics']['ar']), 1)
         self.assertGreater(result['diagnostics']['Q'], 0)
+        history = np.asarray(result['diagnostics']['log_likelihood'])
+        self.assertTrue((np.diff(history) >= -1e-8 * np.maximum(1, np.abs(history[:-1]))).all())
+        self.assertTrue(all(update['objective_change'] <= 0 for update in result['diagnostics']['transition_updates']))
+        self.assertEqual(result['diagnostics']['ar_bounds'], [-.999, .999])
+        self.assertAlmostEqual(result['diagnostics']['Q'], 1-result['diagnostics']['ar']**2)
         np.testing.assert_allclose(result['calendar_effects'].mean(), 0, atol=1e-12)
         np.testing.assert_allclose(result['transformed'].mean(), 0, atol=1e-12)
         np.testing.assert_allclose(result['transformed'].std(ddof=0), 1, atol=1e-12)
@@ -62,6 +67,9 @@ class WarnFactorsTest(unittest.TestCase):
         self.assertTrue(result['factor'].index.equals(rates.index))
         self.assertEqual(result['diagnostics']['entirely_missing_months'], 1)
         self.assertEqual(result['diagnostics']['missing_cells'], 19)
+        self.assertTrue(all(update['transitions'] == len(rates) for update in result['diagnostics']['transition_updates']))
+        history = np.asarray(result['diagnostics']['log_likelihood'])
+        self.assertTrue((np.diff(history) >= -1e-8 * np.maximum(1, np.abs(history[:-1]))).all())
 
     def test_composition_partialling_and_unlogged_residual_factor(self):
         rates, latent = synthetic(); rng = np.random.default_rng(45)
@@ -87,13 +95,47 @@ class WarnFactorsTest(unittest.TestCase):
         json.dumps(residuals.attrs['diagnostics'], allow_nan=False)
 
     def test_candidate_stationarity_q_and_finite_guards(self):
-        rates, _ = synthetic()
         for ar, q, expected in [(1.001, 1, 'stationary'), (1, 1, 'stationary'),
                                  (.5, 0, 'positive'), (.5, -1, 'positive'), (.5, np.nan, 'Nonfinite')]:
             candidate = (np.array([[ar]]), np.array([[q]]), np.ones((4, 1)), np.eye(4))
-            with self.subTest(ar=ar, q=q), patch.object(factors.dfm_em, 'maximize_func', return_value=candidate):
+            with self.subTest(ar=ar, q=q):
                 with self.assertRaisesRegex(RuntimeError, expected):
-                    factors.fit_factor(rates, rates.mean(axis=1))
+                    factors._normalize(*candidate, 1e-4, np.zeros(4, dtype=int))
+
+    def test_constrained_transition_moments_include_initial_state(self):
+        F = np.array([[10., 2., 3.]])
+        P = np.array([[[.1, .2, .3]]]); cov = np.array([[[.4, .5]]])
+        a, q, details = factors._constrained_transition(F, P, cov, .5)
+        self.assertEqual(details['transitions'], 2)
+        self.assertAlmostEqual(details['S00'], 104.3)
+        self.assertAlmostEqual(details['S11'], 13.5)
+        self.assertAlmostEqual(details['S10'], 26.9)
+        self.assertLess(details['objective_change'], 0)
+        grid = np.linspace(-.999, .999, 10001)
+        objectives = factors._transition_objective(grid, 2, 104.3, 13.5, 26.9)
+        self.assertLessEqual(details['objective'], float(objectives.min()) + 1e-10)
+        self.assertAlmostEqual(q[0, 0], 1-a[0, 0]**2)
+
+    def test_constrained_transition_selects_both_boundaries(self):
+        for sign in [-1, 1]:
+            F = (10 * np.array([sign**t for t in range(11)], dtype=float))[None, :]
+            a, q, details = factors._constrained_transition(F, np.zeros((1, 1, 11)), np.zeros((1, 1, 10)), 0.)
+            self.assertEqual(a[0, 0], sign * .999)
+            self.assertTrue(details['boundary'])
+            self.assertLess(details['objective_change'], 0)
+            self.assertGreater(q[0, 0], 0)
+
+    def test_initial_ar_is_bounded_without_loading_rescaling(self):
+        values = np.column_stack([np.arange(1., 21.), 2*np.arange(1., 21.)])
+        observed = np.ones(values.shape, dtype=bool)
+        a, q, loading, _, details = factors._initial(values, observed, 1e-4, np.zeros(2, dtype=int))
+        self.assertGreater(details['initial_ols_ar'], .999)
+        self.assertTrue(details['initial_ar_clipped'])
+        self.assertEqual(a[0, 0], .999)
+        self.assertEqual(q[0, 0], 1-a[0, 0]**2)
+        _, _, vectors = np.linalg.svd(values, full_matrices=False)
+        latent = values @ vectors[0]; latent /= latent.std()
+        np.testing.assert_allclose(loading[:, 0], latent @ values / (latent @ latent))
 
     def test_no_failed_convergence_fallback_and_explicit_r_floor(self):
         rates, _ = synthetic()

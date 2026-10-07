@@ -30,6 +30,9 @@ repository root; commands below are root-relative.
 | `lib/notice_matching.py` | library | Exact-key candidate audit; snapshot row IDs and unaudited date roles | `build/classify/build_match_candidates.py` |
 | `lib/classification_scores.py` | library | Strict vectors, proper scores, reliability and expected worker shares | classification evaluator and model parser |
 | `lib/classification_diagnostics.py` | library | Public benchmark strata, confusion/class balance and employer-group bootstrap sampling stability | build/classify/evaluate_classification.py |
+| `lib/classification_recovery.py` | library | Credit-only audited halt reset preserving jobs, receipts and charges | build/classify/clear_credit_halt.py |
+| `build/classify/clear_credit_halt.py` | entry point | Free verified provider credit check and explicit safe halt clearance | manual |
+| `tests/classify/test_classification_recovery.py` | test | Credit-only/funding/schema/lock guards and unchanged accounting | unittest |
 | `lib/classification_journal.py` | library | Locked SQLite production ledger, durable reservations/settlement and exact prior-run reuse | build/classify/apply_production.py |
 | `build/classify/apply_production.py` | entry point | Eight HTTP workers under local/global budgets with canary resume and periodic exports | manual |
 | `tests/classify/test_classification_journal.py` | test | Concurrent 100-row replay, cap/crash/usage/halt guards and verified reuse | unittest |

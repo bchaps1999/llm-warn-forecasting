@@ -9,6 +9,7 @@ makes paid OpenRouter calls. No empirical industry priors or tuning search.
 | `prepare_classification.py` | entry point | Freeze masked inputs, complete rich warn-live production or full/labelled/paired matched validation | manual |
 | `apply_model.py` | entry point | Budgeted serial Jev/chat execution, dry run, replay, receipts and compatibility export | manual |
 | `apply_production.py` | entry point | All-notice eight-worker execution with durable dual-budget ledger, canary resume and verified exact reuse | manual |
+| `clear_credit_halt.py` | entry point | Free provider credits GET followed by audited credit-only halt clearance after explicit restored-funding assertion | manual |
 | `evaluate_classification.py` | entry point | Score by reference pool/split with optional benchmark strata, confusion and employer-group sampling-stability intervals | manual |
 | `build_match_candidates.py` | entry point | Audit K&L/LayoffData candidates or corroborate K&L/warn-live pairs | manual |
 | `aggregate_classification.py` | entry point | Allocate hard and expected workers by explicit date role with accounting | manual |
@@ -39,6 +40,24 @@ Execution and dry runs select development packets by default. Use explicit
 frozen evaluation, and `--split all` for a deliberate production pass. Split
 selection is part of the resumable run fingerprint. Dry runs save inspectable
 requests; execute into a different output directory.
+
+After the user restores account funding, the command
+`clear_credit_halt.py --run RUN --funding-restored --reason TEXT` may clear only
+a registered run's consecutive-failure halt when every failed event is HTTP402
+with an Insufficient credits error whose `error.metadata.limit_source` is exactly
+`openrouter_credits`. Actual live responses are outer JSON strings; parsed replay
+and nested-error-string compatibility forms are also supported. Missing or other
+limit sources cannot be cleared by restored account funding. Before clearance it loads the environment/.env
+key and makes one free authenticated [OpenRouter credits GET](https://openrouter.ai/docs/api/api-reference/credits/get-credits)
+with a 30-second timeout, requiring HTTP200 and finite numeric
+`total_credits - total_usage > 0` using Decimal arithmetic. Unavailable/malformed
+or nonpositive balances block clearance. Available credit and the check timestamp
+are recorded; keys and raw headers are not. The library itself remains offline.
+It holds the fixed project budget lock and
+run lock, preserves every job/receipt/response/reservation/charge, and appends
+`credit_recovery_events` in the SQLite metadata. It sends no model requests, refunds
+no reservations and retries no failures. Resume the original unchanged production
+command to process only pending notices; other halt types cannot use this helper.
 
 Live execution requires `--execute`, `--budget-usd`, and `--max-call-usd`, with
 `OPENROUTER_API_KEY` in the environment or project `.env`. Every attempt permanently

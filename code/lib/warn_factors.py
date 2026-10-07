@@ -14,6 +14,52 @@ import pandas as pd
 
 import dfm_em
 
+AR_BOUNDS = (-.999, .999)
+ROOT_REAL_TOLERANCE = 1e-9
+
+
+def _transition_objective(ar, transitions, s00, s11, s10):
+    variance = 1 - ar * ar
+    return transitions * np.log(variance) + (s11 - 2 * ar * s10 + ar * ar * s00) / variance
+
+
+def _constrained_transition(F, P, cov, previous_ar):
+    """Globally minimize the stationary-unit-variance transition objective.
+
+    Include all T transitions from smoothed F0 through FT, even missing months.
+    The fixed N(0,1) initial prior has no parameter-dependent objective term.
+    All real derivative-cubic roots in the frozen bounds and both endpoints
+    are compared with the previous feasible AR, ensuring no objective increase.
+    Roots are numerically real when abs(imag)<=1e-9*max(1,abs(real)).
+    """
+    transitions = F.shape[1] - 1
+    if (F.shape != (1, transitions + 1) or P.shape != (1, 1, transitions + 1)
+            or cov.shape != (1, 1, transitions) or transitions < 1
+            or not all(np.isfinite(v).all() for v in (F, P, cov))):
+        raise RuntimeError('Invalid smoothed transition moments')
+    if not np.isfinite(previous_ar) or not AR_BOUNDS[0] <= previous_ar <= AR_BOUNDS[1]:
+        raise RuntimeError('Previous AR must be feasible within frozen bounds')
+    s00 = float(np.sum(F[0, :-1] ** 2 + P[0, 0, :-1]))
+    s11 = float(np.sum(F[0, 1:] ** 2 + P[0, 0, 1:]))
+    s10 = float(np.sum(F[0, :-1] * F[0, 1:] + cov[0, 0, :]))
+    if not np.isfinite([s00, s11, s10]).all():
+        raise RuntimeError('Nonfinite summed transition moments')
+    roots = np.roots([transitions, -s10, s00 + s11 - transitions, -s10])
+    candidates = [previous_ar, *AR_BOUNDS]
+    for root in roots:
+        if abs(root.imag) <= ROOT_REAL_TOLERANCE * max(1, abs(root.real)) and AR_BOUNDS[0] <= root.real <= AR_BOUNDS[1]:
+            candidates.append(float(root.real))
+    objectives = [_transition_objective(a, transitions, s00, s11, s10) for a in candidates]
+    if not np.isfinite(objectives[0]):
+        raise RuntimeError('Nonfinite previous transition objective')
+    feasible = [(float(value), float(ar)) for ar, value in zip(candidates, objectives) if np.isfinite(value)]
+    objective, ar = min(feasible, key=lambda item: item[0])
+    details = dict(transitions=transitions, S00=s00, S11=s11, S10=s10,
+                   previous_objective=float(objectives[0]), objective=objective,
+                   objective_change=objective - float(objectives[0]),
+                   boundary=ar in AR_BOUNDS)
+    return np.array([[ar]]), np.array([[1 - ar * ar]]), details
+
 
 def _panel(frame):
     """Require one ordered row per consecutive calendar month, preserving masks."""
@@ -80,8 +126,9 @@ def _initial(values, observed, floor, floor_counts):
     denominator = float(factor[:-1] @ factor[:-1])
     if denominator <= 0:
         raise RuntimeError('Initial AR is unidentified')
-    ar = float(factor[:-1] @ factor[1:] / denominator)
-    innovation = float(np.mean((factor[1:] - ar * factor[:-1]) ** 2))
+    # Unit-PCA loadings stay unchanged: constrain only the initialization AR.
+    initial_ols_ar = float(factor[:-1] @ factor[1:] / denominator)
+    ar = float(np.clip(initial_ols_ar, *AR_BOUNDS))
     loading = np.empty((values.shape[1], 1)); measurement = np.zeros((values.shape[1], values.shape[1]))
     for state in range(values.shape[1]):
         mask = observed[:, state]
@@ -90,7 +137,9 @@ def _initial(values, observed, floor, floor_counts):
             raise RuntimeError('Initial loading is unidentified')
         loading[state, 0] = factor[mask] @ values[mask, state] / denominator
         measurement[state, state] = np.mean((values[mask, state] - loading[state, 0] * factor[mask]) ** 2)
-    return _normalize(np.array([[ar]]), np.array([[innovation]]), loading, measurement, floor, floor_counts)
+    parameters = _normalize(np.array([[ar]]), np.array([[1 - ar * ar]]), loading, measurement, floor, floor_counts)
+    return (*parameters, dict(initial_ar=ar, initial_ols_ar=initial_ols_ar,
+                              initial_ar_clipped=ar != initial_ols_ar))
 
 
 def fit_factor(rates, anchor=None, transform=True, *, tolerance=1e-6, max_iterations=5000,
@@ -109,6 +158,9 @@ def fit_factor(rates, anchor=None, transform=True, *, tolerance=1e-6, max_iterat
     Reject likelihood decreases larger than likelihood_decrease_tolerance times
     max(1, abs(previous likelihood)) BEFORE checking convergence. This allowance
     covers numerical drift only; it is not permission for a deteriorating fit.
+    Each M-step globally solves the constrained AR transition objective on
+    [-.999,.999], with Q=1-a² and fixed initial N(0,1). Initialization uses a
+    unit-PCA factor and bounded OLS AR; loadings are never iteratively rescaled.
     """
     frame, calendar = _panel(rates)
     if type(max_iterations) is not int or not 1 <= max_iterations <= 5000:
@@ -156,16 +208,20 @@ def fit_factor(rates, anchor=None, transform=True, *, tolerance=1e-6, max_iterat
     for state in range(states):
         mask[state, state, :] = observed[:, state]
     floors = np.zeros(states, dtype=int)
-    A, Q, loading, R = _initial(values, observed, r_floor, floors)
+    A, Q, loading, R, initialization = _initial(values, observed, r_floor, floors)
     zero = np.zeros((1, 1)); prior = np.ones((1, 1))
     F, P, cov, likelihood = dfm_em.kalman_func(zero, prior, values, loading, R, A, Q, mask)
     history = [float(likelihood)]
     if not np.isfinite(likelihood) or not all(np.isfinite(v).all() for v in (F, P, cov)):
         raise RuntimeError('Nonfinite initial Kalman output')
-    converged = False; relative = None
+    converged = False; relative = None; transition_updates = []
     for iteration in range(1, max_iterations + 1):
-        candidate = dfm_em.maximize_func(values, mask, R, F, P, cov)
-        A, Q, loading, R = _normalize(*candidate, r_floor, floors)
+        # Reuse only the measurement M-step; unconstrained A/Q are discarded.
+        _, _, candidate_loading, candidate_R = dfm_em.maximize_func(values, mask, R, F, P, cov)
+        A, Q, update = _constrained_transition(F, P, cov, float(A[0, 0]))
+        transition_updates.append(update)
+        # Q/(1-a²) is exactly one, so this guard/floor cannot rescale loadings.
+        A, Q, loading, R = _normalize(A, Q, candidate_loading, candidate_R, r_floor, floors)
         F, P, cov, likelihood = dfm_em.kalman_func(zero, prior, values, loading, R, A, Q, mask)
         if not np.isfinite(likelihood) or not all(np.isfinite(v).all() for v in (F, P, cov)):
             raise RuntimeError('Nonfinite Kalman output after EM update')
@@ -199,6 +255,11 @@ def fit_factor(rates, anchor=None, transform=True, *, tolerance=1e-6, max_iterat
         log_likelihood_decreases=int(np.sum(np.diff(history) < 0)),
         likelihood_note='K&L Gaussian kernel omits parameter-independent observation constants',
         ar=float(A[0, 0]), Q=float(Q[0, 0]), stationary_factor_variance=1.0,
+        ar_bounds=list(AR_BOUNDS), ar_boundary_estimate=float(A[0, 0]) in AR_BOUNDS,
+        initialization=initialization, root_real_tolerance=ROOT_REAL_TOLERANCE,
+        ar_boundary_iterations=sum(update['boundary'] for update in transition_updates),
+        transition_m_step='Global derivative-cubic roots and endpoints; Q=1-a²; fixed N(0,1) prior; no iterative loading rescaling',
+        transition_updates=transition_updates,
         r_floor=r_floor, r_floor_events={str(state): int(count) for state, count in zip(included, floors)},
         original_state_universe=[str(state) for state in frame.columns], original_state_count=len(frame.columns),
         informative_states=[str(state) for state in included], informative_state_count=states,

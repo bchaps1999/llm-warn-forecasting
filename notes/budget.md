@@ -74,3 +74,11 @@ User approves fullbenchmark after explanation that completed confirmed charges n
 ## Project authorization raised to $10 (user, 2026-10-07)
 
 User explicitly raises the cumulative total budget to $10 and authorizes production classification of the full warn-live dataset, infrastructure improvements, state reassessment and signal plots. Prior accounted spending remains $0.172146246 (known reported $0.162146246 plus unknown allowance $0.01); remaining $9.827853754. This is a $5 increase in the cumulative ceiling, not a new per-run budget. Production admission must reserve a conservative cap before every send, finalize confirmed costs, and retain unknown/ambiguous reservations. Allocation and exact pricing/input sizes follow infrastructure review. No subagent paid calls.
+
+## EXP-019 registered production allocation
+
+Cumulative ceiling USD10; prior accounted USD0.172146246. One project-wide registered campaign, local rolling allowance9.5, perattemptcap0.0015,8HTTPworkers. Reservation before send; known costs settle, unknown caps retained; no automatic resend. Exact1152benchmarkresponses verifiedreused atzero newcharge.100new-attempt canary passed atUSD0.005604060, independently matched133430prompttokens×USD0.000000042. Full88305source-notice campaign continues on the same frozen journal; final cost reconciliation follows completion. Registration prevents a second directory from allocating the same prior balance.
+
+## EXP-019 provider funding block (independently reconciled)
+
+63347newattempts:63329completed/18HTTP402creditdeclines;1152benchmarkreuses incurzero newcharge. KnownnewcostUSD3.600783900;18unknowncapsUSD0.027remainreserved. CumulativeknownUSD3.762930146 + unknownallowancesUSD0.037 =accountedUSD3.799930146;remainingUSD6.200069854 ofUSD10ceiling. No retriedrequests. Provideraccountbalanceapproximately -USD0.01140759 causedhalt; it isseparatefromtheproject'sspendingauthority. Report output/reports/classification/exp019_credit_halt_reviewed.json. Awaituserfundingconfirmation;verifyproviderbalancebeforeauditedreset/resume.

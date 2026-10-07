@@ -48,16 +48,28 @@ class PipelineTests(unittest.TestCase):
             spec=importlib.util.spec_from_file_location('signal_pipeline_test',project.path('code','build','build_warn_signals.py'))
             module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
             args=['signals','--notices',str(root/'notices.csv'),'--predictions',str(root/'predictions.csv'),'--ces-history',str(root/'history.csv'),
-                  '--ces-refresh',str(root/'refresh.csv'),'--kl-factor',str(root/'published.csv'),'--coverage-limits',str(root/'limits.json'),'--output',str(root/'output'),'--figure-output',str(root/'figures')]
+                  '--ces-refresh',str(root/'refresh.csv'),'--kl-factor',str(root/'published.csv'),'--coverage-limits',str(root/'limits.json'),'--last-month','2026-08','--output',str(root/'output'),'--figure-output',str(root/'figures')]
             with patch.object(sys,'argv',args): module.main()
             summary=json.loads((root/'output'/'summary.json').read_text())
             self.assertEqual(summary['failed_fits'],[])
             factors=pd.read_csv(root/'output'/'factors.csv');self.assertTrue(np.isfinite(factors.factor).all())
-            self.assertEqual(factors.groupby('panel').signal.nunique().to_dict(),{'long':14,'modern':14})
+            self.assertEqual(factors.groupby('panel').signal.nunique().to_dict(),{'long':15,'modern':15})
             for name in ['warn_signals.png','sector_signals.png','state_coverage.png','kl_comparison.png']:self.assertTrue((root/'figures'/name).stat().st_size>1000)
             for panel in ['long','modern']:
                 waterfall=pd.read_csv(root/'output'/f'{panel}_exclusion_waterfall.csv')
                 self.assertEqual(waterfall.rows.sum(),len(notices))
                 self.assertAlmostEqual(waterfall.known_workers.sum(),sum(n['employees_affected'] for n in notices))
+
+    def test_published_comparison_reports_available_fit_when_total_warn_failed(self):
+        spec=importlib.util.spec_from_file_location('signal_comparison_test',project.path('code','build','build_warn_signals.py'))
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        dates=pd.date_range('2015-01-01',periods=3,freq='MS')
+        factors=pd.DataFrame([dict(panel=panel,signal='Aggregate',date=date,factor=float(i)) for panel in ['modern','long'] for i,date in enumerate(dates)])
+        published=pd.DataFrame(dict(month=dates.strftime('%Y-%m'),**{'WARN Factor':[0.,2.,1.]}))
+        with tempfile.TemporaryDirectory() as directory:
+            root=pathlib.Path(directory);tables=root/'tables';figures=root/'figures';tables.mkdir();figures.mkdir();summary={}
+            module.compare_published(factors,published,tables,summary,figures)
+            self.assertEqual(summary['published_factor_comparison']['modern']['included_sector_aggregate_comparison']['months'],3)
+            self.assertTrue((tables/'kl_included_aggregate_comparison.csv').exists())
 
 if __name__=='__main__': unittest.main()

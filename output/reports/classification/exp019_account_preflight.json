@@ -1,0 +1,6 @@
+{
+  "endpoint": "GET /api/v1/credits",
+  "http_status": 200,
+  "paid_model_calls": 0,
+  "remaining_usd": -0.011407590000001022
+}

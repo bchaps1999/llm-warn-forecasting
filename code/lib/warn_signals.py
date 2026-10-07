@@ -27,7 +27,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def select_states(notices, limits, start_year, end_year=2025):
+def select_states(notices, limits, start_year, end_year):
     """Select before classification outcomes, by annual reporting-date support."""
     frame = notices.copy()
     frame['year'] = pd.to_datetime(frame.notification_reference_date, errors='coerce').dt.year
@@ -54,7 +54,9 @@ def employment_snapshot(history, recent):
         if data.duplicated(keys).any(): raise ValueError('Duplicate CES observations')
     overlap=history.merge(recent,on=keys,suffixes=('_history','_refresh'))
     overlap['revision_thousands']=overlap.employment_thousands_refresh-overlap.employment_thousands_history
-    data=pd.concat([history[history.date < '2025-01-01'],recent],ignore_index=True)
+    if recent.empty: raise ValueError('CES refresh cannot be empty')
+    boundary=recent.date.min()
+    data=pd.concat([history[history.date < boundary],recent],ignore_index=True)
     partition=data[data.sector.isin(CES_CODES)].pivot(index=['state','date'],columns='sector',values='employment_thousands').reindex(columns=list(CES_CODES))
     total=partition.sum(axis=1,min_count=len(CES_CODES)).rename('partition_total')
     direct=data[data.sector=='Total Private'].set_index(['state','date']).employment_thousands.rename('direct_total')
@@ -67,7 +69,7 @@ def employment_snapshot(history, recent):
     # Direct totals cannot cure missing sector denominators in a sector comparison.
     check.loc[check.partition_total.isna(),'employment_thousands']=np.nan
     totals=check.reset_index()[['state','date','employment_thousands']].assign(sector='Aggregate')
-    selected=pd.concat([data[data.sector.isin(CES_CODES)][['state','date','sector','employment_thousands']],totals])
+    selected=pd.concat([data[data.sector.isin(CES_CODES)][['state','date','sector','employment_thousands']],totals,totals.assign(sector='TotalWARN'),totals.assign(sector='excluded_mass')])
     groups=[]
     for name,sectors in [('Tradable',TRADABLE),('Nontradable',[s for s in CES_CODES if s not in TRADABLE])]:
         part=partition[sectors].sum(axis=1,min_count=len(sectors)).rename('employment_thousands').reset_index().assign(sector=name)
@@ -83,6 +85,8 @@ def classify_workers(notices, predictions, date_field='notification_reference_da
     if set(predictions.id)-set(notices.dedupe_key): raise ValueError('Unknown prediction ID')
     frame=notices.merge(predictions[['id','status','choice','probabilities']],left_on='dedupe_key',right_on='id',how='left',validate='one_to_one')
     frame['date']=pd.to_datetime(frame[date_field],errors='coerce').dt.to_period('M').dt.to_timestamp()
+    frame['reference_date']=pd.to_datetime(frame.notification_reference_date,errors='coerce').dt.to_period('M').dt.to_timestamp()
+    frame['date_role_missing']=frame.date.isna()&frame.reference_date.notna()
     frame['workers']=pd.to_numeric(frame.employees_affected,errors='coerce')
     if (frame.workers.dropna()<0).any() or not np.isfinite(frame.workers.dropna()).all(): raise ValueError('Invalid workers')
     frame['amendment']=pd.to_numeric(frame.is_amendment,errors='coerce').fillna(0).eq(1)
@@ -100,12 +104,13 @@ def classify_workers(notices, predictions, date_field='notification_reference_da
         frame[sector]=vectors[:,[CODES.index(c) for c in codes]].sum(axis=1)*frame.workers
         frame['hard_'+sector]=frame.workers*np.where(frame.valid_class,frame.choice.isin(codes).astype(float),np.nan)
     frame['excluded_mass']=vectors[:,[CODES.index('11'),CODES.index('92')]].sum(axis=1)*frame.workers
+    frame['TotalWARN']=frame.workers
     frame['Aggregate']=frame[list(CES_CODES)].sum(axis=1,min_count=len(CES_CODES))
     frame['Tradable']=frame[TRADABLE].sum(axis=1,min_count=len(TRADABLE))
     frame['Nontradable']=frame[[s for s in CES_CODES if s not in TRADABLE]].sum(axis=1,min_count=6)
     valid=frame.valid_class & frame.workers.notna()
     if not np.allclose((frame.Aggregate+frame.excluded_mass)[valid],frame.workers[valid],atol=1e-6): raise ValueError('Worker mass not conserved')
-    audit=dict(rows=len(frame), predictions=len(predictions), classified=int(frame.valid_class.sum()),
+    audit=dict(rows=len(frame), source_known_worker_mass=float(frame.workers.sum()), predictions=len(predictions), classified=int(frame.valid_class.sum()),
         missing_workers=int(frame.workers.isna().sum()), missing_date=int(frame.date.isna().sum()),
         amendments=int(frame.amendment.sum()), pending_or_failed=int((~frame.valid_class).sum()),
         classified_worker_mass=float(frame.workers[valid].sum()),
@@ -122,14 +127,17 @@ def monthly_panel(frame, employment, states, limits, start, end):
     grid=pd.MultiIndex.from_product([states,months],names=['state','date'])
     source=frame[frame.state.isin(states)&frame.date.between(months[0],months[-1])].copy()
     use=source[~source.amendment & ~source.unresolved_scope].copy()
-    columns=['Aggregate',*CES_CODES,'Tradable','Nontradable']
+    columns=['TotalWARN','Aggregate',*CES_CODES,'Tradable','Nontradable','excluded_mass']
     workers=use.groupby(['state','date'])[columns].sum(min_count=1).reindex(grid)
     counts=use.groupby(['state','date']).size().reindex(grid,fill_value=0)
     bad=use.assign(bad=use.workers.isna()|~use.valid_class).groupby(['state','date']).bad.sum().reindex(grid,fill_value=0)
     # An admitted month with no rows is zero observed archive activity, not proof of no filings.
     workers.loc[counts.eq(0)]=0
     unresolved=source.assign(unresolved=source.amendment|source.unresolved_scope).groupby(['state','date']).unresolved.sum().reindex(grid,fill_value=0)
-    workers.loc[bad.gt(0)|unresolved.gt(0)]=np.nan
+    unavailable_date=frame[frame.state.isin(states)&frame.date_role_missing&frame.reference_date.between(months[0],months[-1])].groupby(['state','reference_date']).size()
+    unavailable_date.index=unavailable_date.index.set_names(['state','date'])
+    unavailable_date=unavailable_date.reindex(grid,fill_value=0)
+    workers.loc[bad.gt(0)|unresolved.gt(0)|unavailable_date.gt(0)]=np.nan
     available=pd.Series(True,index=grid)
     # Conservative notification-year proxy for report-year gaps, explicitly NOT an exact mapping.
     # Supplementary coverage is unresolved; keep flagged years masked rather than infer completeness.
@@ -139,11 +147,14 @@ def monthly_panel(frame, employment, states, limits, start, end):
     emp=employment[employment.sector.isin(CES_CODES)].pivot(index=['state','date'],columns='sector',values='employment_thousands').reindex(index=grid,columns=list(CES_CODES))
     common_employment=emp.notna().all(axis=1)&emp.gt(0).all(axis=1)
     workers.loc[~available|~common_employment]=np.nan
+    observed=workers.TotalWARN.notna()
+    if not np.allclose(workers.TotalWARN[observed],(workers.Aggregate+workers.excluded_mass)[observed],atol=1e-6):
+        raise ValueError('TotalWARN is not included plus excluded worker mass')
     long=workers.reset_index().melt(id_vars=['state','date'],var_name='sector',value_name='workers')
     long=long.merge(employment,on=['state','date','sector'],how='left',validate='many_to_one')
     long['rate_per_10000']=long.workers/(long.employment_thousands*1000)*10000
     long.loc[long.employment_thousands.le(0),'rate_per_10000']=np.nan
-    count_frame=pd.DataFrame(dict(notices=counts,incomplete_notice_rows=bad,unresolved_revision_scope_rows=unresolved,archive_available=available,complete_positive_employment=common_employment)).reset_index()
+    count_frame=pd.DataFrame(dict(notices=counts,incomplete_notice_rows=bad,unresolved_revision_scope_rows=unresolved,archive_available=available,complete_positive_employment=common_employment,date_role_missing_rows=unavailable_date)).reset_index()
     long=long.merge(count_frame,on=['state','date'],validate='many_to_one')
     return long, use
 
@@ -153,7 +164,7 @@ def exclusion_waterfall(frame,panel,states,start,end):
     cells=panel[panel.sector=='Aggregate'].set_index(['state','date'])
     records=frame.copy()
     lookup=pd.MultiIndex.from_frame(records[['state','date']])
-    for column in ['archive_available','complete_positive_employment','incomplete_notice_rows','unresolved_revision_scope_rows']:
+    for column in ['archive_available','complete_positive_employment','incomplete_notice_rows','unresolved_revision_scope_rows','date_role_missing_rows']:
         records[column]=cells[column].reindex(lookup).to_numpy()
     category=pd.Series('eligible',index=records.index)
     checks=[('amendment',records.amendment),('unresolved_worker_scope',records.unresolved_scope),
@@ -163,7 +174,8 @@ def exclusion_waterfall(frame,panel,states,start,end):
         ('incomplete_employment_partition',records.complete_positive_employment.eq(False)),
         ('missing_workers',records.workers.isna()),('failed_or_pending_classification',~records.valid_class),
         ('incomplete_revision_scope_cell',records.unresolved_revision_scope_rows.gt(0)),
-        ('incomplete_worker_classification_cell',records.incomplete_notice_rows.gt(0))]
+        ('incomplete_worker_classification_cell',records.incomplete_notice_rows.gt(0)),
+        ('incomplete_date_role_cell',records.date_role_missing_rows.gt(0))]
     for name,mask in checks:
         category.loc[category.eq('eligible')&mask]=name
     records['exclusion']=category

@@ -23,13 +23,14 @@ class SignalTests(unittest.TestCase):
     def test_mass_conservation_and_missing_cells(self):
         d,p=self.data();frame,audit=w.classify_workers(d,p)
         self.assertAlmostEqual(audit['included_worker_mass'],80)
+        self.assertEqual(frame.TotalWARN.iloc[0],100)
         self.assertAlmostEqual(audit['excluded_sector_mass'],20)
         hard=w.hard_allocation(frame)
         self.assertEqual(hard.Aggregate.iloc[0],100)
         self.assertEqual(hard.Manufacturing.iloc[0],100)
         self.assertEqual(hard.excluded_mass.iloc[0],0)
         self.assertEqual(frame.Aggregate.iloc[0],80)
-        employment=pd.DataFrame([dict(state='AL',date=pd.Timestamp(f'2024-{m:02d}-01'),sector=s,employment_thousands=1.) for m in (1,2) for s in ['Aggregate',*w.CES_CODES,'Tradable','Nontradable']])
+        employment=pd.DataFrame([dict(state='AL',date=pd.Timestamp(f'2024-{m:02d}-01'),sector=s,employment_thousands=1.) for m in (1,2) for s in ['TotalWARN','Aggregate',*w.CES_CODES,'Tradable','Nontradable','excluded_mass']])
         panel,_=w.monthly_panel(frame,employment,['AL'],dict(assertions=[]),'2024-01-01','2024-02-01')
         self.assertEqual(panel[(panel.date.dt.month==2)&(panel.sector=='Aggregate')].workers.iloc[0],0)
         limits=dict(assertions=[dict(state='AL',start_year=2024,end_year=2024)])
@@ -49,7 +50,7 @@ class SignalTests(unittest.TestCase):
         d,p=self.data();extra=d.copy();extra['dedupe_key']='b';extra['is_amendment']=1
         d=pd.concat([d,extra],ignore_index=True);p=pd.concat([p,p.assign(id='b')],ignore_index=True)
         frame,_=w.classify_workers(d,p)
-        emp=pd.DataFrame([dict(state='AL',date=pd.Timestamp('2024-01-01'),sector=s,employment_thousands=1.) for s in ['Aggregate',*w.CES_CODES,'Tradable','Nontradable']])
+        emp=pd.DataFrame([dict(state='AL',date=pd.Timestamp('2024-01-01'),sector=s,employment_thousands=1.) for s in ['TotalWARN','Aggregate',*w.CES_CODES,'Tradable','Nontradable','excluded_mass']])
         panel,_=w.monthly_panel(frame,emp,['AL'],dict(assertions=[]),'2024-01-01','2024-01-01')
         self.assertTrue(panel.workers.isna().all())
         waterfall,rows=w.exclusion_waterfall(frame,panel,['AL'],'2024-01-01','2024-01-01')
@@ -64,6 +65,13 @@ class SignalTests(unittest.TestCase):
         panel,_=w.monthly_panel(frame,emp,['AL'],dict(assertions=[]),'2024-01-01','2024-01-01')
         self.assertTrue(panel.workers.isna().all())
         self.assertTrue(panel.rate_per_10000.isna().all())
+    def test_missing_notice_date_is_not_false_zero_in_sensitivity(self):
+        d,p=self.data();d['notice_date']=np.nan
+        frame,_=w.classify_workers(d,p,'notice_date')
+        employment=pd.DataFrame([dict(state='AL',date=pd.Timestamp('2024-01-01'),sector=s,employment_thousands=1.) for s in ['TotalWARN','Aggregate',*w.CES_CODES,'Tradable','Nontradable','excluded_mass']])
+        panel,_=w.monthly_panel(frame,employment,['AL'],dict(assertions=[]),'2024-01-01','2024-01-01')
+        self.assertTrue(panel.workers.isna().all())
+        self.assertTrue(panel.date_role_missing_rows.eq(1).all())
     def test_state_selection_does_not_depend_on_classification(self):
         d,_=self.data();other=d.copy();other['state']='NY';other['notification_reference_date']='2025-01-01'
         decisions=w.select_states(pd.concat([d,other]),dict(assertions=[]),2024,2025)
