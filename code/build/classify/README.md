@@ -72,3 +72,5 @@ The separate matching audit never creates trusted notice IDs or classification p
 ```
 
 Default dates are 2019-01-01 through 2019-12-31; adjust `--start-date` and `--end-date`. Known unsupported K&L notice-date roles are excluded, all surviving date roles remain unaudited, and original ambiguous Cartesian edges remain visible before effective-date guards. Separate references do not influence matching. Every link and reference-unit verification flag is false. Do not feed these snapshot row IDs to the `kl` classification adapter.
+
+K&L `naics_2digit` references accept explicit sector names and numeric NAICS codes. Named references use an exact allowlist mapped to canonical codes; unknown names remain invalid. Raw values are retained and normalization never affects candidate keys or eligibility.

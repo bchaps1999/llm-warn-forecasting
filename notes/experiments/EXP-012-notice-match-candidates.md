@@ -19,3 +19,15 @@ Architecture reviewedbeforeimplementation. Scout roughcounts(1476singletonkeys,6
 Implementation completed and independently reviewed before the data build. Reviewer found no blockers; optional raw-year bucket normalization was fixed, with an equivalent-spelling regression. Period contradictions retain candidate edges but exclude diagnostic selection. Source references always remain separate; no classifier adapter integration. Full suite result recorded below before commit.
 
 Pre-build checks: `.venv/bin/python -m unittest discover -s code/tests -v` passed 68 tests (including 19 matching tests); all offline. Log `/tmp/warn-exp012-final-tests.log`. Repository hygiene passed. Independent implementation review found no blocking issue. No source build or paid calls before this code milestone.
+
+## First source build and reference-format correction
+
+Code commit `fde3ea6f731837430a565c69c89926f893282864`. Exact command:
+
+```sh
+.venv/bin/python code/build/classify/build_match_candidates.py --kl-dir data/raw/kl_replication/Sections2_3/data/data_input/2021m12update2/state_WARN --layoffdata data/raw/warn_raw.csv --output data/derived/classification/exp012_match_candidates > output/reports/logs/exp012_match_candidates.log 2>&1
+```
+
+Exit 0. The first audit and manifest remain frozen. Real input exposed a reference-format bug: `naics_2digit` contains named sectors, so the numeric parser marked all nonempty values invalid. Those statuses describe parser incompatibility, not invalid underlying labels. Add an explicit named-sector mapping, test it without affecting matches, commit before rerunning to a new directory. No reference scoring or notice adoption from the first build. All raw source hashes are in its manifest; 28 individual K&L CSV hashes added to the source manifest with original retrieval date unknown. No source download, FRED, model calls, forecast origins or horizons.
+
+Reference-format correction implemented with exact K&L and canonical sector names, no fuzzy inference. `.venv/bin/python -m unittest discover -s code/tests -v` passed 71 tests, including 22 matching checks and reference-only invariance tests; log `/tmp/warn-exp012-reference-tests.log`. No paid calls. Code commit will precede corrected build.

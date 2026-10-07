@@ -305,6 +305,76 @@ class NoticeMatchingTest(unittest.TestCase):
         self.assertTrue(all(r['code_status'] == 'missing' and r['field_present'] == 'False' for r in missing))
 
 
+    def test_named_naics_references_exact_allowlist_and_numeric_compatibility(self):
+        expected = {
+            'Agriculture, forestry, fishing, and hunting': '11', 'Mining': '21',
+            'Utilities': '22', 'Construction': '23', 'Manufacturing': '31-33',
+            'Wholesale trade': '42', 'Retail trade': '44-45',
+            'Transportation and warehousing': '48-49', 'Information': '51',
+            'Finance and insurance': '52', 'Real estate rental and leasing': '53',
+            'Professional and technical services': '54',
+            'Management of companies and enterprises': '55',
+            'Administrative and waste services': '56', 'Educational services': '61',
+            'Health care and social assistance': '62',
+            'Arts, entertainment, and recreation': '71',
+            'Accommodation and food services': '72',
+            'Other services (excl public administration)': '81',
+            'Public administration': '92'}
+        for name, code in expected.items():
+            with self.subTest(name=name):
+                self.assertEqual(matching.parse_naics_reference(name), (code, 'valid'))
+        for name, code in [('Retail Trade', '44-45'),
+                           ('Professional, Scientific, and Technical Services', '54'),
+                           ('  Manufacturing  ', '31-33'), ('31', '31'),
+                           ('31.0', '31'), ('31-33', '31-33'), ('44-45', '44-45')]:
+            self.assertEqual(matching.parse_naics_reference(name), (code, 'valid'))
+        self.assertEqual(matching.parse_naics_reference('  '), ('', 'missing'))
+        for name in ['Unknown', 'manufacturing', 'Manufacturing plant',
+                     'Retail trade?', 'Professional and Business Services', '99', 'NaN']:
+            self.assertEqual(matching.parse_naics_reference(name), ('', 'invalid'))
+
+    def test_named_reference_fixture_preserves_raw_hashes_and_join_invariance(self):
+        names = ['Manufacturing', 'Retail trade', '', 'Unknown industry']
+        source = self.sources([kl(naics_2digit=name) for name in names], [ld()])
+        before_hash = matching.digest(source)
+        output, result = self.build('named')
+        refs = read_csv(output / 'references.csv')
+        self.assertEqual([r['code_raw'] for r in refs], names)
+        self.assertEqual([r['code'] for r in refs], ['31-33', '44-45', '', ''])
+        self.assertEqual([r['code_status'] for r in refs], ['valid', 'valid', 'missing', 'invalid'])
+        self.assertEqual(matching.digest(source), before_hash)
+        manifest = json.loads((output / 'manifest.json').read_text())
+        self.assertEqual(manifest['inputs'][0]['sha256'], before_hash)
+        self.assertEqual(result['candidate_edges'], 4)
+        self.assertEqual(result['diagnostic_candidates'], 0)
+        for row in read_csv(output / 'source_rows.csv'):
+            if row['namespace'] == 'kl':
+                self.assertEqual(row['source_sha256'], before_hash)
+        # Change valid/missing/invalid reference availability without changing keys.
+        self.sources([kl(naics_2digit=name) for name in ['31', 'Other services (excl public administration)',
+                                                      'Manufacturing', '']], [ld()])
+        changed, _ = self.build('changed')
+        def normalized(bundle):
+            return [{k: v for k, v in row.items()
+                     if k not in {'pair_id', 'kl_row_id', 'layoffdata_row_id'}}
+                    for row in read_csv(bundle / 'candidates.csv')]
+        self.assertEqual(normalized(output), normalized(changed))
+        self.assertTrue(all(r['notice_link_verified'] == r['reference_unit_verified'] == 'False'
+                            for r in refs))
+
+    def test_singleton_named_reference_status_never_changes_eligibility(self):
+        baseline = None
+        for index, name in enumerate(['Manufacturing', 'Retail trade', '', 'Unknown industry', '31']):
+            self.sources([kl(naics_2digit=name)], [ld()])
+            output, result = self.build(f'label{index}')
+            self.assertEqual(result['diagnostic_candidates'], 1)
+            edge = read_csv(output / 'candidates.csv')[0]
+            normalized = {k: v for k, v in edge.items()
+                          if k not in {'pair_id', 'kl_row_id', 'layoffdata_row_id'}}
+            if baseline is None:
+                baseline = normalized
+            self.assertEqual(normalized, baseline)
+
     def test_requested_year_missing_day_counts_are_separate(self):
         self.sources([kl(date_notice='', year_notice='2019'),
                       kl(date_notice='2019m4', year_notice='2019'),

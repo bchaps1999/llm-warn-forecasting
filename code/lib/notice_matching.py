@@ -25,6 +25,7 @@ from pathlib import Path
 
 import project
 from geography import KL_STATE_ABBREVS, US_STATE_ABBREV
+from classification_data import NAICS_CODES
 
 SCHEMA = 'warn-notice-candidate-audit-v1'
 MONTHS = {m: n for n, m in enumerate(
@@ -34,6 +35,22 @@ STATES.update({v.casefold(): v for v in US_STATE_ABBREV.values()})
 NAICS = {'11', '21', '22', '23', '31', '32', '33', '31-33', '42', '44', '45',
          '44-45', '48', '49', '48-49', '51', '52', '53', '54', '55', '56', '61',
          '62', '71', '72', '81', '92'}
+# Exact K&L sector names observed in naics_2digit; no fuzzy or CES-group inference.
+# Canonical codes/names share the classifier's NAICS vocabulary. CES constants
+# in sectors.py combine several NAICS sectors and cannot invert these references.
+KL_NAICS_NAMES = dict(zip(
+    ('Agriculture, forestry, fishing, and hunting', 'Mining', 'Utilities',
+     'Construction', 'Manufacturing', 'Wholesale trade', 'Retail trade',
+     'Transportation and warehousing', 'Information', 'Finance and insurance',
+     'Real estate rental and leasing', 'Professional and technical services',
+     'Management of companies and enterprises', 'Administrative and waste services',
+     'Educational services', 'Health care and social assistance',
+     'Arts, entertainment, and recreation', 'Accommodation and food services',
+     'Other services (excl public administration)', 'Public administration'),
+    ('11', '21', '22', '23', '31-33', '42', '44-45', '48-49', '51', '52',
+     '53', '54', '55', '56', '61', '62', '71', '72', '81', '92')))
+NAICS_REFERENCE_NAMES = {name: code for code, name in NAICS_CODES.items()}
+NAICS_REFERENCE_NAMES.update(KL_NAICS_NAMES)
 SOURCE_FIELDS = [
     'row_id', 'namespace', 'relative_path', 'source_sha256', 'row_ordinal',
     'file_state', 'state_raw', 'state', 'state_status', 'state_file_mismatch',
@@ -109,6 +126,24 @@ def parse_workers(raw):
         return str(int(number)), 'valid'
     except (InvalidOperation, ValueError, OverflowError):
         return '', 'invalid'
+
+
+def parse_naics_reference(raw):
+    """Parse reference-only exact sector names or existing numeric NAICS codes.
+
+    Whitespace at the edges is ignored. Names otherwise match an explicit
+    allowlist exactly; no case folding, substring or fuzzy matching. Unknown
+    nonempty references remain invalid. This function never constructs keys.
+    """
+    value = str(raw or '').strip()
+    if not value:
+        return '', 'missing'
+    if value in NAICS_REFERENCE_NAMES:
+        return NAICS_REFERENCE_NAMES[value], 'valid'
+    normalized, status = parse_workers(value)
+    if status != 'valid':
+        normalized = value
+    return (normalized, 'valid') if normalized in NAICS else ('', 'invalid')
 
 
 def parse_state(raw):
@@ -216,8 +251,7 @@ def read_snapshot(path, namespace, relative_path, file_state, start, end):
                 value = raw_code.strip()
                 normalized, status = parse_workers(value)
                 if 'naics' in field.lower():
-                    normalized = normalized if status == 'valid' else value
-                    status = ('missing' if not value else 'valid' if normalized in NAICS else 'invalid')
+                    normalized, status = parse_naics_reference(raw_code)
                 references.append(dict(zip(REFERENCE_FIELDS, [
                     row_id, field, field in fields, raw_code, normalized if status == 'valid' else '', status,
                     False, False])))
