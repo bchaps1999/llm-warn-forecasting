@@ -1,0 +1,53 @@
+{
+  "interpretation": "Exploratory descriptive correlations, not forecast evaluation; subperiods recorded before recomputation",
+  "results": [
+    {
+      "panel": "long",
+      "period": "all_common",
+      "months": 238,
+      "first": "2006-01-01",
+      "last": "2025-10-01",
+      "correlation": 0.9610149527349194
+    },
+    {
+      "panel": "long",
+      "period": "pre_2020",
+      "months": 168,
+      "first": "2006-01-01",
+      "last": "2019-12-01",
+      "correlation": 0.8947620998957316
+    },
+    {
+      "panel": "long",
+      "period": "2022_onward",
+      "months": 46,
+      "first": "2022-01-01",
+      "last": "2025-10-01",
+      "correlation": 0.9279376123355082
+    },
+    {
+      "panel": "modern",
+      "period": "all_common",
+      "months": 130,
+      "first": "2015-01-01",
+      "last": "2025-10-01",
+      "correlation": 0.9683446582647515
+    },
+    {
+      "panel": "modern",
+      "period": "pre_2020",
+      "months": 60,
+      "first": "2015-01-01",
+      "last": "2019-12-01",
+      "correlation": 0.6277330189482941
+    },
+    {
+      "panel": "modern",
+      "period": "2022_onward",
+      "months": 46,
+      "first": "2022-01-01",
+      "last": "2025-10-01",
+      "correlation": 0.9205695578126125
+    }
+  ]
+}

@@ -34,4 +34,4 @@ EXP-001 and EXP-002 were **backfilled from saved artifacts on 2026-10-02**. Back
 | [EXP-018](experiments/EXP-018-full-rich-benchmark.md) | Frozen rich-input evaluation of all1152matched K&L labels, employer-group uncertainty | 69.4% NAICS /72.1% CES /83.9% TNT; 47NAICSzeros | Budget/code checks and independent metrics/bootstrap/provenance/cost review passed |
 
 | [EXP-019](experiments/EXP-019-production-classification.md) | Scalable full warn-live rich-input classification, cumulative $10 cap | Complete; independently verified | 88305valid;19manualrecoveries;USD5.162accounted |
-| [EXP-020](experiments/EXP-020-warn-live-signals.md) | Reassess states and build comparable aggregate/sector factors and plots | First intensity fits converged; worker-support correction | OKall202workersmissing; corrected28/12-state rerunplanned |
+| [EXP-020](experiments/EXP-020-warn-live-signals.md) | Reassess states and build comparable aggregate/sector factors and plots | Complete; independently verified | 28/12states;30convergedfits;187tests;descriptiveplots |

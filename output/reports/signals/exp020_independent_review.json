@@ -1,0 +1,42 @@
+{
+  "outcome": "pass",
+  "code_commit": "ed5b3ee2118570bb7d0c85a4817ce5cdd3a0ada7",
+  "reviewer": "independent read-only agent; no refits",
+  "panels": {
+    "modern": {
+      "states": 28,
+      "positive_composition_cells": 2693
+    },
+    "long": {
+      "states": 12,
+      "positive_composition_cells": 2146
+    }
+  },
+  "converged_fits": 30,
+  "iterations_range": [
+    4,
+    132
+  ],
+  "measurement_floor_events": 0,
+  "hash_checks": {
+    "sources": 6,
+    "tables": 76,
+    "figures": 8
+  },
+  "unchanged_shared_intensity_values": 5432,
+  "factors_sha256": "c7d1eed29203e1e2ec6964ecf0ca1798b2e412815d8efa84b5357744e33cce1c",
+  "checks": [
+    "source-only worker availability and state selection",
+    "worker mass, matched employment denominators and common masks",
+    "source-wide exclusion waterfall reconciliation",
+    "stationarity, positive variances, convergence and sign anchors",
+    "positive-total composition observations and control orthogonality",
+    "independent common-month and subperiod K&L correlations",
+    "first run preserved and shared intensity factors unchanged"
+  ],
+  "limits": [
+    "Full-sample descriptive smoothing, not forecasting evidence",
+    "Archive availability does not certify complete statewide reporting",
+    "Modern pre-2020 agreement is weaker than whole-period correlation"
+  ]
+}
