@@ -59,3 +59,7 @@ as calibrated weights. Paid receipts remain local; offline replay is not spendin
 EXP-011 simplifies new chat outputs to sector choice and supporting evidence IDs.
 No confidence or probability vector is generated; legacy optional scores remain
 readable for historical replay. Jev continues to preserve its raw typed scores.
+
+New prediction CSVs use deterministic notice-ID order. A completed resume keeps
+identical checkpoint, receipt and prediction files byte-identical without updating
+their modification times. EXP-011 documents the historical ordering discrepancy.

@@ -245,11 +245,19 @@ def run(bundle, destination, *, backend='jev', model='typesafe/jev-1.13', execut
 
         def save():
             # Receipts and reservations share one atomic checkpoint as source of truth.
-            data.atomic_text(checkpoint, data.canonical(state) + '\n')
-            data.atomic_text(destination / 'receipts.jsonl', ''.join(
-                data.canonical(r) + '\n' for r in state['receipts']))
-            data.atomic_text(destination / 'predictions.csv', data.csv_text(
-                list(state['predictions'].values()), data.PREDICTION_FIELDS))
+            artifacts = {
+                checkpoint: data.canonical(state) + '\n',
+                destination / 'receipts.jsonl': ''.join(
+                    data.canonical(r) + '\n' for r in state['receipts']),
+                destination / 'predictions.csv': data.csv_text(
+                    [state['predictions'][ident] for ident in sorted(state['predictions'])],
+                    data.PREDICTION_FIELDS),
+            }
+            for path, content in artifacts.items():
+                # Preserve identical artifacts, including modification times. CSV
+                # order cannot depend on pre/post-checkpoint dictionary insertion.
+                if not path.exists() or path.read_bytes() != content.encode():
+                    data.atomic_text(path, content)
 
         def prediction(packet, status, result=None):
             result = result or {}

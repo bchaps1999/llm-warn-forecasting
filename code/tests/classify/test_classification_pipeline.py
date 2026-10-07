@@ -199,6 +199,27 @@ class ClassificationPipelineTest(unittest.TestCase):
         result = llm.parse_response(self.response(probabilities=probs)['response'], packet, 'jev')
         self.assertEqual(result['probabilities'], probs)
 
+    def test_completed_resume_preserves_all_artifact_bytes_and_mtimes(self):
+        bundle = self.bundle([
+            dict(id='n2', company='Beta', actual_code='23'),
+            dict(id='n1', company='Alpha', actual_code='23')])
+        run = self.base / 'stable_run'
+        calls = []
+        def sender(req, ident, attempt):
+            calls.append(ident)
+            return self.response('23')
+        self.execute(bundle, run, transport=sender)
+        self.assertEqual(calls, ['n2', 'n1'])
+        self.assertEqual([p['id'] for p in data.read_csv(run / 'predictions.csv')], ['n1', 'n2'])
+        files = ['checkpoint.json', 'receipts.jsonl', 'predictions.csv']
+        before = {name: ((run / name).read_bytes(), (run / name).stat().st_mtime_ns)
+                  for name in files}
+        self.execute(bundle, run, transport=sender)
+        self.assertEqual(calls, ['n2', 'n1'])
+        after = {name: ((run / name).read_bytes(), (run / name).stat().st_mtime_ns)
+                 for name in files}
+        self.assertEqual(before, after)
+
     def test_chat_request_only_choice_and_evidence(self):
         packet = data.masked_packet(dict(company='Alpha', workers=4), 'x')
         body = llm.request(packet, 'chat', 'm')['body']
