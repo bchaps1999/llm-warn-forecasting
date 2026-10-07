@@ -50,6 +50,7 @@ def main():
         eb=(j[actual]-j[pred]).to_numpy();em=(j[actual]-j[pred+'_m']).to_numpy()
         if config.get('with_hat'):
             expected_nested=row.benchmark=='Baseline' or (row.benchmark=='Aggregate' and row.model in ('Aggregate_TNT','Aggregate_Four'))
+            if row.benchmark in ('CountHat_Level','CountHat_Change') and row.model in (row.benchmark+'_TNT',row.benchmark+'_Four'):expected_nested=True
             assert bool(row.nested)==expected_nested
         calculated={'ratio':float(np.sqrt(np.dot(em,em)/np.dot(eb,eb)))}
         months=j.index.year.to_numpy()*12+j.index.month.to_numpy()

@@ -126,3 +126,5 @@ Completed historical forecasting comparisons: [results and limitations](output/r
 WARN-hat sensitivity: add `--with-hat` to the historical forecast command. It fits logged positive state worker counts and sums backtransformed common components using fixed within-origin state membership. Factor and hat levels/changes are compared separately. See [EXP-028](notes/experiments/EXP-028-warn-hat-reconstruction.md).
 
 Count-scale reconstruction trial completed: [EXP-028 results](output/reports/exp028_results.md) and [historical hat comparison](output/figures/forecasts/exp028_full/count_hat_2008-2017.png). The nonlinear hat in changes improves historical unemployment forecasts substantially; recent results are mixed.972fits/2301comparisons verified,220tests pass; all original forecasts unchanged. The rate-factor default is retained.
+
+Sector augmentation of count-hat benchmarks: add `--hat-sectors --with-hat` to the historical forecasting command. EXP-029 compares T/NT and four-group composition against matching hat changes (primary) and levels (sensitivity), keeping prior controls.

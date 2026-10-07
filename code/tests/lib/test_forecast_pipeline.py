@@ -116,3 +116,17 @@ class VintageTests(unittest.TestCase):
         second,other,_=forecast_sources.rebuild_origin((notices,frame,employment,limits),origin)
         pd.testing.assert_frame_equal(first,second);pd.testing.assert_frame_equal(cells,other)
         self.assertEqual(audit['states'],['IL','WI'])
+
+
+class HatSectorTests(unittest.TestCase):
+    def test_exact_nesting_and_preserved_controls(self):
+        original=pipeline.model_columns('ragged',True)
+        extended=pipeline.model_columns('ragged',True,True)
+        for model,columns in original.items():self.assertEqual(extended[model],columns)
+        for mode in ('Level','Change'):
+            name='CountHat_'+mode
+            self.assertEqual(extended[name+'_TNT'],original[name]+['Composition'])
+            self.assertEqual(extended[name+'_Four'],original[name]+['Group_0','Group_1','Group_2'])
+        self.assertEqual(len(extended),len(original)+4)
+        self.assertNotIn('CountHat_Change_Four',pipeline.model_columns('modern',True,True))
+        with self.assertRaises(ValueError):pipeline.model_columns('ragged',False,True)

@@ -204,3 +204,7 @@ EXP-027 uses origin-specific24-activity-month state admission and source/CES sup
 ## DEC-025 — Count-scale common-component sensitivity (2026-10-07; working)
 
 User requested a K&L-like hat adjustment. EXP-028 fits logged positive expected workers on the same origin support, subtracts prior log-calendar effects, and sums exp(state mean + state std × loading × factor) over a fixed informative origin universe. This is a reconstructed seasonally adjusted common component without a Jensen correction, not expected total layoffs; historical missing cells are model imputations. Zeros are missing for the log fit; positive fractional expected workers retained. Compare factor/hat levels and changes, without selecting the best specification after viewing outcomes. Baseline nesting gets CW; comparisons to the original aggregate or between alternative one-predictor controls are nonnested with DM only. Default rate pipeline unchanged.
+
+## DEC-026 — Sector augmentation of WARN-hat (2026-10-07; working)
+
+EXP-029 adds existing T/NT and three four-group share factors to CountHat_Change (primary) and CountHat_Level (sensitivity). Reuse the prior origin-fitted sector signals, including rate-aggregate partialling, to isolate augmentation. Each model retains exactly its benchmark's macro and hat columns; test nesting with CW. Freeze all four additions before results. No period-dependent winner selection or default adoption.

@@ -7,7 +7,7 @@ Outputs: durable per-origin checkpoints, fitted features/diagnostics, forecast
 errors, matched origin audit and hash/config provenance under NEW run label.
 No network/API keys/paid calls. Source vintages and state choices retrospective;
 all numerical transforms/fits use rows through T-1 only;137-month VAR window. One numeric job at once.
-Usage: .venv/bin/python code/run/run_forecasts.py --run_label LABEL [--test_mode | --subsample | --only_vintage YYYY-MM-DD] [--transform rate|log1p] [--resume] [--historical --signals FOLDER --fred_snapshot LABEL] [--with-hat]
+Usage: .venv/bin/python code/run/run_forecasts.py --run_label LABEL [--test_mode | --subsample | --only_vintage YYYY-MM-DD] [--transform rate|log1p] [--resume] [--historical --signals FOLDER --fred_snapshot LABEL] [--with-hat] [--hat-sectors]
 """
 import sys, pathlib  # bootstrap: put code/lib on sys.path (see code/lib/project.py)
 sys.path.insert(0, str(next(p / 'code' / 'lib' for p in pathlib.Path(__file__).resolve().parents
@@ -33,10 +33,12 @@ def main():
     parser.add_argument('--test_mode',action='store_true');parser.add_argument('--subsample',action='store_true')
     parser.add_argument('--only_vintage');parser.add_argument('--transform',choices=['rate','log1p'],default='rate')
     parser.add_argument('--with-hat',action='store_true',help='Compare log-count factor and backtransformed hat levels/changes')
+    parser.add_argument('--hat-sectors',action='store_true',help='Add fixed T/NT and four-group composition to hat level/change benchmarks')
     parser.add_argument('--historical',action='store_true',help='Reconstruct ragged source support at every origin')
     parser.add_argument('--window-months',type=int,default=137)
     parser.add_argument('--resume',action='store_true');args=parser.parse_args()
     if sum([args.test_mode,args.subsample,bool(args.only_vintage)])>1:parser.error('Choose at most one short-run mode')
+    if args.hat_sectors and not args.with_hat:parser.error('--hat-sectors requires --with-hat')
     folder=project.path(args.signals);summary=json.loads((folder/'summary.json').read_text())
     paths={'rates':folder/'monthly_rates.csv','signal_summary':folder/'summary.json','groups':project.path(args.group_cells),
         'macro':project.data_raw('fred',args.fred_snapshot,'fred_monthly.csv'),'kl':project.path(args.kl_archive)}
@@ -67,7 +69,7 @@ def main():
     horizons=[0,1,2,3,4,5,6,7,8,9,12,18,24]
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=project.root(),text=True).strip()
     config=dict(code_commit=commit,sources={k:dict(path=str(p.relative_to(project.root())),sha256=warn_signals.digest(p)) for k,p in paths.items()},
-        origins={k:[str(x.date()) for x in v] for k,v in origins.items()},horizons=horizons,transform=args.transform,window_months=args.window_months,historical=args.historical,with_hat=args.with_hat,
+        origins={k:[str(x.date()) for x in v] for k,v in origins.items()},horizons=horizons,transform=args.transform,window_months=args.window_months,historical=args.historical,with_hat=args.with_hat,hat_sectors=args.hat_sectors,
         factor_inputs='Stationary level aggregate + residual share factors; archived KL first differences',
         hat_design='Positive log worker counts; centered log calendar effects; fixed origin-state common-component sum exp(mean+std*loading*factor); factor/hat level and change controls' if args.with_hat else None,
         covid_mask='2020-01..2021-12 input NaNs, VAR current/3 prior calendar months excluded',
@@ -87,7 +89,7 @@ def main():
                 try:
                     audit=None;origin_rates,origin_cells=rates,cells
                     if source_bundle is not None:origin_rates,origin_cells,audit=forecast_sources.rebuild_origin(source_bundle,origin)
-                    rows,diag,features=pipeline.run_origin(origin_rates,origin_cells,macro,archives,origin,panel,horizons,args.transform,args.window_months,args.with_hat)
+                    rows,diag,features=pipeline.run_origin(origin_rates,origin_cells,macro,archives,origin,panel,horizons,args.transform,args.window_months,args.with_hat,args.hat_sectors)
                     if audit is not None:diag['source_support']=audit
                     features.to_csv(checkpoint/(name+'_features.csv'),index=False)
                     result=dict(rows=rows,diagnostics=diag)
@@ -100,7 +102,7 @@ def main():
     forecasts=pipeline.evaluate_rows(all_rows,macro);forecasts.to_csv(out/'unmatched_forecasts.csv',index=False)
     kept=[];alignment=[]
     for panel,x in forecasts.groupby('panel'):
-        core=[m for m in pipeline.model_columns(panel,args.with_hat) if not m.startswith('KL_')]
+        core=[m for m in pipeline.model_columns(panel,args.with_hat,args.hat_sectors) if not m.startswith('KL_')]
         sets=[set(x[x.model==m].origin_date) for m in core];common=set.intersection(*sets)
         alignment.append(dict(panel=panel,requested=len(origins[panel]),common=len(common),core_models=core))
         kept.append(x[x.origin_date.isin(common)])

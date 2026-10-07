@@ -75,4 +75,23 @@ def plot_rebuilt(evaluation, folder, run_label, configuration=None):
             fig.tight_layout(rect=(0,.18,1,.94))
             for extension in ['png','pdf']:fig.savefig(folder/f'count_hat_{period}.{extension}',dpi=180)
             plt.close(fig)
+    if (configuration or {}).get('hat_sectors'):
+        for mode in ('Change','Level'):
+            for period in ('2008-2017','2022+'):
+                benchmark='CountHat_'+mode
+                part=evaluation[(evaluation.period==period)&(evaluation.benchmark==benchmark)]
+                fig,axes=plt.subplots(1,3,figsize=(14,4.5))
+                for ax,(outcome,title) in zip(axes,[('ur_ssur','Unemployment: flow method'),('ur_var','Unemployment: direct VAR'),('d_uspriv','Private payroll change')]):
+                    for suffix,label,color in [('TNT','Hat + T/NT','#009E73'),('Four','Hat + four groups','#D55E00')]:
+                        x=part[(part.outcome==outcome)&(part.model==benchmark+'_'+suffix)].sort_values('horizon')
+                        ax.plot(x.horizon,x.ratio,label=label,color=color,marker='o',markersize=3)
+                    ax.axhline(1,color='gray',linestyle='--');ax.set_title(title);ax.set_xlabel('Horizon (months)');ax.grid(alpha=.2)
+                axes[0].set_ylabel('RMSPE / matching WARN-hat (below 1 is better)')
+                handles,labels=axes[0].get_legend_handles_labels();fig.legend(handles,labels,loc='lower center',ncol=2,frameon=False)
+                display='2009–2017' if period=='2008-2017' else period
+                fig.suptitle('Incremental sector information · hat '+mode.lower()+' · '+display)
+                fig.text(.02,.01,'Conditional pseudo-real-time; current vintages; origin-specific sector factors; common origins.',fontsize=8)
+                fig.tight_layout(rect=(0,.16,1,.94))
+                for extension in ['png','pdf']:fig.savefig(folder/f'hat_sectors_{mode.lower()}_{period}.{extension}',dpi=180)
+                plt.close(fig)
     (folder/'SOURCE_RUN.txt').write_text(run_label+'\n')

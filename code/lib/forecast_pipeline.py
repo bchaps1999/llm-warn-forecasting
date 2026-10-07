@@ -2,7 +2,8 @@
 
 Python extends masked AR1/VAR helpers. Inputs: frozen state rates/group cells,
 macro levels and exact K&L vintage columns. Exact flows and optional rolling
-VAR window extend the existing implementation. Outputs: features, fit diagnostics,
+VAR window extend the existing implementation. Optional hat-sector models reuse
+origin-fitted share factors and retain exact benchmark columns. Outputs: features, fit diagnostics,
 point forecasts and actuals. No network, paid calls or API keys. Current source
 vintages and archive assumptions imply conditional pseudo-real-time. Source
 admission/support are rebuilt by forecast_sources for historical inputs.
@@ -96,17 +97,24 @@ def kl_series(archive,origin,index):
     return values.reindex(index)
 
 
-def model_columns(panel,with_hat=False):
+def model_columns(panel,with_hat=False,hat_sectors=False):
+    if hat_sectors and not with_hat:raise ValueError("Hat sectors require count-hat features")
     models={'Baseline':BASE,'Aggregate':BASE+['Aggregate'],'Aggregate_TNT':BASE+['Aggregate','Composition']}
     if panel in ('long','ragged'):models['Aggregate_Four']=BASE+['Aggregate','Group_0','Group_1','Group_2']
     models.update(KL_ArchivedWARN=BASE+['KL_ArchivedWARN'],KL_ArchivedFactor=BASE+['KL_ArchivedFactor'])
     if with_hat:
         models.update(CountFactor_Level=BASE+['CountFactor'],CountFactor_Change=BASE+['CountFactorChange'],
             CountHat_Level=BASE+['CountHat'],CountHat_Change=BASE+['CountHatChange'])
+    if hat_sectors:
+        for mode in ('Level','Change'):
+            benchmark='CountHat_'+mode
+            models[benchmark+'_TNT']=models[benchmark]+['Composition']
+            if panel in ('long','ragged'):
+                models[benchmark+'_Four']=models[benchmark]+['Group_0','Group_1','Group_2']
     return models
 
 
-def run_origin(rates,cells,macro,archives,origin,panel,horizons,transform='rate',window_months=None,with_hat=False):
+def run_origin(rates,cells,macro,archives,origin,panel,horizons,transform='rate',window_months=None,with_hat=False,hat_sectors=False):
     origin=pd.Timestamp(origin);end=origin-pd.offsets.MonthBegin(1)
     features,diagnostics=fit_features(rates,cells,origin,panel,transform,with_hat)
     current=macro.loc[:end];base=macro_features(current).reindex(features.index);data=base.join(features)
@@ -117,7 +125,7 @@ def run_origin(rates,cells,macro,archives,origin,panel,horizons,transform='rate'
         if window_months<24:raise ValueError('At least24 training months required')
         data=data.loc[end-pd.DateOffset(months=window_months-1):end]
         if len(data)!=window_months:raise ValueError('Insufficient calendar history for rolling window')
-    models=model_columns(panel,with_hat);rows=[];failures={};fit_rows={};fit_condition={};roots={}
+    models=model_columns(panel,with_hat,hat_sectors);rows=[];failures={};fit_rows={};fit_condition={};roots={}
     ok=excluded_row_mask(data.index,COVID_START,COVID_END,3)
     for model,cols in models.items():
         if not set(cols)<=set(data):failures[model]='No archived K&L vintage';continue
