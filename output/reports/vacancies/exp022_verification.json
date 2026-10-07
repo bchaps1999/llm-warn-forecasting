@@ -1,0 +1,169 @@
+{
+  "hash_checks": true,
+  "pooled_source_recomputation": true,
+  "vacancy_source_recomputation": true,
+  "direct_smoothing_recomputation": true,
+  "standardization_checks": true,
+  "groups": [
+    {
+      "panel": "long",
+      "sector": "Construction",
+      "months": 248,
+      "common": 237,
+      "first": "2006-01-01",
+      "last": "2026-08-01"
+    },
+    {
+      "panel": "long",
+      "sector": "Financial Activities",
+      "months": 248,
+      "common": 237,
+      "first": "2006-01-01",
+      "last": "2026-08-01"
+    },
+    {
+      "panel": "long",
+      "sector": "Information",
+      "months": 248,
+      "common": 237,
+      "first": "2006-01-01",
+      "last": "2026-08-01"
+    },
+    {
+      "panel": "long",
+      "sector": "Leisure and Hospitality",
+      "months": 248,
+      "common": 237,
+      "first": "2006-01-01",
+      "last": "2026-08-01"
+    },
+    {
+      "panel": "long",
+      "sector": "Manufacturing",
+      "months": 248,
+      "common": 237,
+      "first": "2006-01-01",
+      "last": "2026-08-01"
+    },
+    {
+      "panel": "long",
+      "sector": "Mining and Logging",
+      "months": 248,
+      "common": 237,
+      "first": "2006-01-01",
+      "last": "2026-08-01"
+    },
+    {
+      "panel": "long",
+      "sector": "Other Services",
+      "months": 248,
+      "common": 237,
+      "first": "2006-01-01",
+      "last": "2026-08-01"
+    },
+    {
+      "panel": "long",
+      "sector": "Private Education and Health Services",
+      "months": 248,
+      "common": 237,
+      "first": "2006-01-01",
+      "last": "2026-08-01"
+    },
+    {
+      "panel": "long",
+      "sector": "Professional and Business Services",
+      "months": 248,
+      "common": 237,
+      "first": "2006-01-01",
+      "last": "2026-08-01"
+    },
+    {
+      "panel": "long",
+      "sector": "Trade, Transportation, and Utilities",
+      "months": 248,
+      "common": 237,
+      "first": "2006-01-01",
+      "last": "2026-08-01"
+    },
+    {
+      "panel": "modern",
+      "sector": "Construction",
+      "months": 140,
+      "common": 129,
+      "first": "2015-01-01",
+      "last": "2026-08-01"
+    },
+    {
+      "panel": "modern",
+      "sector": "Financial Activities",
+      "months": 140,
+      "common": 129,
+      "first": "2015-01-01",
+      "last": "2026-08-01"
+    },
+    {
+      "panel": "modern",
+      "sector": "Information",
+      "months": 140,
+      "common": 129,
+      "first": "2015-01-01",
+      "last": "2026-08-01"
+    },
+    {
+      "panel": "modern",
+      "sector": "Leisure and Hospitality",
+      "months": 140,
+      "common": 129,
+      "first": "2015-01-01",
+      "last": "2026-08-01"
+    },
+    {
+      "panel": "modern",
+      "sector": "Manufacturing",
+      "months": 140,
+      "common": 129,
+      "first": "2015-01-01",
+      "last": "2026-08-01"
+    },
+    {
+      "panel": "modern",
+      "sector": "Mining and Logging",
+      "months": 140,
+      "common": 129,
+      "first": "2015-01-01",
+      "last": "2026-08-01"
+    },
+    {
+      "panel": "modern",
+      "sector": "Other Services",
+      "months": 140,
+      "common": 129,
+      "first": "2015-01-01",
+      "last": "2026-08-01"
+    },
+    {
+      "panel": "modern",
+      "sector": "Private Education and Health Services",
+      "months": 140,
+      "common": 129,
+      "first": "2015-01-01",
+      "last": "2026-08-01"
+    },
+    {
+      "panel": "modern",
+      "sector": "Professional and Business Services",
+      "months": 140,
+      "common": 129,
+      "first": "2015-01-01",
+      "last": "2026-08-01"
+    },
+    {
+      "panel": "modern",
+      "sector": "Trade, Transportation, and Utilities",
+      "months": 140,
+      "common": 129,
+      "first": "2015-01-01",
+      "last": "2026-08-01"
+    }
+  ]
+}

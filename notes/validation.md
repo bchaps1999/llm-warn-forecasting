@@ -136,3 +136,7 @@ Historical composition visualization: saved-factor redraw at23d244f exited0; sou
 ## EXP-021 composition diagnostics
 
 Full unittest discovery passed; source notice totals reconcile to matched saved rates. Separate direct arithmetic reproduced endpoint shares and decomposition; all saved hashes verified. See `output/reports/composition/exp021_verification.json` and `output/reports/logs/exp021_tests.log`. Agent review unavailable at thread limit; descriptive findings retain reporting/classification limitations.
+
+## EXP-022 vacancy plots
+
+Repository hygiene10tests passed. Exact FRED industry titles, monthly/NSA/rate metadata checked. Separate source arithmetic verified all20sector-panel comparisons, pool rates, direct rolling averages, normalization and hashes (`output/reports/vacancies/exp022_verification.json`). National geography mismatch explicitly labelled. First financial mapping superseded; checked results only.

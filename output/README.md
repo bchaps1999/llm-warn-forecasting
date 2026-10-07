@@ -38,3 +38,5 @@ After classification completes, `build_warn_signals.py` writes analysis tables t
 `figures/signals/exp020_historical_composition/` redraws the verified saved factors with modern and long-history composition lines, including a standalone `composition_signals.png`/`.pdf`. `plot_provenance.json` verifies unchanged factor data and records that nothing was re-estimated.
 
 Composition diagnostics: `tables/composition/exp021_checked/` and `figures/composition/exp021_checked/` are the completed EXP-021 checks; `exp021_decline` preserves the first run. `reports/composition/exp021_results.md` interprets the accounting and timing; `exp021_verification.json` records separate arithmetic and hash checks.
+
+Vacancy comparisons: `figures/vacancies/exp022_checked/`, `tables/vacancies/exp022_checked/` and `reports/vacancies/exp022_results.md`. National JOLTS geography explicitly differs from WARN state panels. `exp022_national` preserves the superseded narrower financial mapping.

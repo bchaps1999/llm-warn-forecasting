@@ -106,3 +106,5 @@ To redraw the saved aggregate/sector plots with both modern and historical compo
 `code/explore/analyze_warn_composition.py` diagnoses actual tradable WARN shares against sector employment structure, fixed geographic weights and notice/classifier/date sensitivities from verified saved inputs. It writes new descriptive diagnostics and makes no model calls. EXP-021 records the exploratory design and results.
 
 Tradable-share diagnostics and interpretation: [EXP-021 report](output/reports/composition/exp021_results.md); checked annual plots and accounting tables are under `output/figures/composition/exp021_checked/` and `output/tables/composition/exp021_checked/`.
+
+Industry vacancy comparisons: [EXP-022 report](output/reports/vacancies/exp022_results.md). `code/explore/plot_sector_vacancies.py` compares selected-state WARN rates with explicitly national JOLTS; checked plots under `output/figures/vacancies/exp022_checked/`.

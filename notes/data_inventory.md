@@ -64,3 +64,7 @@ EXP020 BLSrefresh: data/raw/ces/2026-10-07-refresh.csv,7540monthlyrows/29states/
 ## Worker-field support correction (2026-10-07; EXP-020)
 
 The frozenwarn-liveexport has202Oklahoma notices, allwithmissingemployees_affected. Annualreference-datepresence alone thereforedoesnotestablishworker-basedsignalavailability. Worker-basedpanels now requireatleastoneselection-window reference-dated finite nonnegativeworkerrecord; zerocountsqualify. OKexcludedfrom28modern/12long panels. Sourceunchanged; allnotices/classifications retainedandexclusionaccountingpreserved. SeeDEC021 andthefirstpreservedcompositionfailureinEXP020.
+
+## EXP-022 JOLTS vacancy snapshots
+
+`data/raw/fred/2026-10-07-jolts-checked/` stores10national industry job-opening rate series (monthly NSA), FRED metadata and observations, retrieved2026-10-07. Exact titles and hashes checked; manifest records all files. `2026-10-07-jolts/` preserves the superseded first Finance/Insurance mapping. Current-vintage only; no joint state-industry vacancies. See EXP-022.

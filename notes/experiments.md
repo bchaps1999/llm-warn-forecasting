@@ -38,4 +38,4 @@ EXP-001 and EXP-002 were **backfilled from saved artifacts on 2026-10-02**. Back
 
 | [EXP-021](experiments/EXP-021-tradable-share-decline.md) | Diagnose raw WARN composition, employment structure and coverage behind the declining factor | Completed | Verified accounting and timing comparisons;194tests; reporting/classification limits remain |
 
-| [EXP-022](experiments/EXP-022-sector-vacancies.md) | Compare sector WARN layoffs and vacancy signals with explicit geography | Planned | Check joint state-industry availability before plotting |
+| [EXP-022](experiments/EXP-022-sector-vacancies.md) | Compare sector WARN layoffs and vacancy signals with explicit geography | Completed | User-selected national fallback;20comparisons independently recomputed; explicit geography mismatch |

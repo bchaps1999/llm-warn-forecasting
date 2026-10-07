@@ -1,0 +1,154 @@
+{
+  "code_commit": "92d49269f439c13221727f266ef1e0cc3f1e9ecb",
+  "sources": {
+    "output/tables/signals/exp020_worker_complete/monthly_rates.csv": "e039e67d8280d76469a0456a78cb5fc8904024e17249e4dd95fe853d66056e26",
+    "output/tables/signals/exp020_worker_complete/summary.json": "514b4decc77f56c93f0cae42532ff9a45dab317cdbb630ba98ab09d6aba688c1",
+    "data/raw/fred/2026-10-07-jolts-checked/JTU110099JOR_metadata.json": "983442c22208e45130f091dfa9deabca01b573815bd1d7ba414220a1f919125f",
+    "data/raw/fred/2026-10-07-jolts-checked/JTU110099JOR_observations.json": "68ff7a460525e93aeae34ccb0e62fe6b73ee1d024f26e6018c0643ec7b9ee862",
+    "data/raw/fred/2026-10-07-jolts-checked/JTU2300JOR_metadata.json": "eacf58d6a4f62f5af1c1ada7b71bd4dc04574e32d750cc63ca224d40a53c5355",
+    "data/raw/fred/2026-10-07-jolts-checked/JTU2300JOR_observations.json": "a3cc94d08b81c507fac4b09084ba26b5d63181abdf7eb13fb430185d74b73539",
+    "data/raw/fred/2026-10-07-jolts-checked/JTU3000JOR_metadata.json": "fb04f6b082ddffe921de2e3492658fd4924b7064a869173df9d8c75331fc5305",
+    "data/raw/fred/2026-10-07-jolts-checked/JTU3000JOR_observations.json": "c544862fe18abcd333f0513094957122cc7dd56a123f0b9461139d798ed0ca9a",
+    "data/raw/fred/2026-10-07-jolts-checked/JTU4000JOR_metadata.json": "4ea7c98b3c0674508ace3bc053fb0704eff0dbdc15edcffae74491842e6b1877",
+    "data/raw/fred/2026-10-07-jolts-checked/JTU4000JOR_observations.json": "6c9da6e98c087dcb403d3488db1f9caf22225c3d67285d93854ca88a7c140e1a",
+    "data/raw/fred/2026-10-07-jolts-checked/JTU510099JOR_metadata.json": "45df9e355eee34b73f074cdf080638e6d2ee9964c0637a3ebd7114cae0098c8d",
+    "data/raw/fred/2026-10-07-jolts-checked/JTU510099JOR_observations.json": "7137c2337a21001a21dea9054c73c55bb86f96f794513c53364770ef2e1eb432",
+    "data/raw/fred/2026-10-07-jolts-checked/JTU5100JOR_metadata.json": "a477b96deae24724a6e74f27a0cd3c88f45217865a599fba841f21d3c4262e50",
+    "data/raw/fred/2026-10-07-jolts-checked/JTU5100JOR_observations.json": "5ae5596b472fe013abe537069630395d49bc1cf0f7cc21c511a1d6718601fbba",
+    "data/raw/fred/2026-10-07-jolts-checked/JTU540099JOR_metadata.json": "b5e45b8f14a807243780745e276eb3b93f9b5d13ddfd8954cd881e200de130c5",
+    "data/raw/fred/2026-10-07-jolts-checked/JTU540099JOR_observations.json": "417c1c95b33951fde96cfe0767b7f90b25261185d87778f235fd734c89b48486",
+    "data/raw/fred/2026-10-07-jolts-checked/JTU6000JOR_metadata.json": "e657ba52b657bf2d0f3c3d998a0fc9b029e58929f396b6893f2da414c30f0cec",
+    "data/raw/fred/2026-10-07-jolts-checked/JTU6000JOR_observations.json": "6e0538514124270715becbca672cb73ee76298086cd936651751edd668189493",
+    "data/raw/fred/2026-10-07-jolts-checked/JTU7000JOR_metadata.json": "d061a823a47729ef4048058dac8c3acd513bbf116c0550c369bb17a052fbb613",
+    "data/raw/fred/2026-10-07-jolts-checked/JTU7000JOR_observations.json": "7b64bb48b57a683cf71b30bc7f415a823ac88cc7081010ad8313479b71a2849a",
+    "data/raw/fred/2026-10-07-jolts-checked/JTU8100JOR_metadata.json": "054f7b41d8a9bc0e20ee737e39ec49b009450d28dfa9a1c1d4fc2a2b1f770b4e",
+    "data/raw/fred/2026-10-07-jolts-checked/JTU8100JOR_observations.json": "953df2d21794e2aacbe5ff18d22240033773eaa1eba6d96affda774c88384c5a",
+    "data/raw/fred/2026-10-07-jolts-checked/retrieved_at.txt": "d68eb4694e8f8ef9be1abe5f7bd1001583003f7bd58f4c80874ee886eb87bbca"
+  },
+  "series": {
+    "Mining and Logging": {
+      "series": "JTU110099JOR",
+      "title": "Job Openings: Mining and Logging",
+      "units": "Rate",
+      "url": "https://fred.stlouisfed.org/series/JTU110099JOR"
+    },
+    "Construction": {
+      "series": "JTU2300JOR",
+      "title": "Job Openings: Construction",
+      "units": "Rate",
+      "url": "https://fred.stlouisfed.org/series/JTU2300JOR"
+    },
+    "Manufacturing": {
+      "series": "JTU3000JOR",
+      "title": "Job Openings: Manufacturing",
+      "units": "Rate",
+      "url": "https://fred.stlouisfed.org/series/JTU3000JOR"
+    },
+    "Trade, Transportation, and Utilities": {
+      "series": "JTU4000JOR",
+      "title": "Job Openings: Trade, Transportation, and Utilities",
+      "units": "Rate",
+      "url": "https://fred.stlouisfed.org/series/JTU4000JOR"
+    },
+    "Information": {
+      "series": "JTU5100JOR",
+      "title": "Job Openings: Information",
+      "units": "Rate",
+      "url": "https://fred.stlouisfed.org/series/JTU5100JOR"
+    },
+    "Financial Activities": {
+      "series": "JTU510099JOR",
+      "title": "Job Openings: Financial Activities",
+      "units": "Rate",
+      "url": "https://fred.stlouisfed.org/series/JTU510099JOR"
+    },
+    "Professional and Business Services": {
+      "series": "JTU540099JOR",
+      "title": "Job Openings: Professional and Business Services",
+      "units": "Rate",
+      "url": "https://fred.stlouisfed.org/series/JTU540099JOR"
+    },
+    "Private Education and Health Services": {
+      "series": "JTU6000JOR",
+      "title": "Job Openings: Private Education and Health Services",
+      "units": "Rate",
+      "url": "https://fred.stlouisfed.org/series/JTU6000JOR"
+    },
+    "Leisure and Hospitality": {
+      "series": "JTU7000JOR",
+      "title": "Job Openings: Leisure and Hospitality",
+      "units": "Rate",
+      "url": "https://fred.stlouisfed.org/series/JTU7000JOR"
+    },
+    "Other Services": {
+      "series": "JTU8100JOR",
+      "title": "Job Openings: Other Services",
+      "units": "Rate",
+      "url": "https://fred.stlouisfed.org/series/JTU8100JOR"
+    }
+  },
+  "panels": {
+    "long": [
+      "AL",
+      "FL",
+      "IA",
+      "IL",
+      "KS",
+      "KY",
+      "NY",
+      "OH",
+      "OR",
+      "TX",
+      "WA",
+      "WI"
+    ],
+    "modern": [
+      "AK",
+      "AL",
+      "AZ",
+      "CA",
+      "CO",
+      "CT",
+      "FL",
+      "IA",
+      "ID",
+      "IL",
+      "IN",
+      "KS",
+      "KY",
+      "LA",
+      "MD",
+      "ME",
+      "NC",
+      "NE",
+      "NY",
+      "OH",
+      "OR",
+      "RI",
+      "SD",
+      "TX",
+      "UT",
+      "VA",
+      "WA",
+      "WI"
+    ]
+  },
+  "rows": 3880,
+  "limitations": [
+    "National vacancy geography differs from WARN state panels",
+    "Openings stock rate vs notification-based displacement flow",
+    "12-month smoothing blurs turning points",
+    "Current vintage and full-overlap standardization are not real-time",
+    "WARN private-sector labels do not prove establishment private ownership"
+  ],
+  "outputs": {
+    "output/tables/vacancies/exp022_checked/monthly_comparisons.csv": "16b54de3bad18d63dc7cf7a602bcd5cc95bf9a4b9514141078a4444625989163",
+    "output/tables/vacancies/exp022_checked/standardization.csv": "84ef0a988cdcdefb945989292a676b2f369f5491b25fe5814101900afae3167e",
+    "output/figures/vacancies/exp022_checked/modern_sector_overlays.pdf": "adf93e3f4f655cd6d90d6d4831fa107e19882bba33c7e796d680ce08d78a2a18",
+    "output/figures/vacancies/exp022_checked/modern_sector_overlays.png": "88e2c07d8497df58d8b3938f04077e9f0b77b1cd7a59926777f5414d6e9e6e7c",
+    "output/figures/vacancies/exp022_checked/manufacturing_rates.png": "0d4764b0de2e2bb4b248ef86cd5a0f8db43ec8ea596deb78a5755c8022c7f360",
+    "output/figures/vacancies/exp022_checked/manufacturing_rates.pdf": "5e91ca8357a6cfe758bc941b6e1f57a3fd57fc447305cfea45a955d2223547fe",
+    "output/figures/vacancies/exp022_checked/long_sector_overlays.pdf": "f2d40586fdac12b27577e6373f80d9575e44d722c93beb62a4cb0d2666f2125e",
+    "output/figures/vacancies/exp022_checked/long_sector_overlays.png": "ae799d277ff5fe442601c7bd5ddf5981b27875bf2afec5b1ac1c79242d538c8e"
+  }
+}
