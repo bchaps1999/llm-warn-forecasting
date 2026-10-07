@@ -6,6 +6,8 @@ Offline tests for masked packets, grouped reference splits, typed decisions, adm
 | `test_classification_pipeline.py` | test | Synthetic adapter, leakage, Jev/chat parsing, replay, cost, resume, export and denominator checks | unittest |
 | `classification_replay.json` | fixture | Two Jev events: classified and abstained, optional usage/model fields | CLI integration test |
 | `test_notice_matching.py` | test | Date, multiplicity, leakage, provenance and immutable candidate-bundle checks | unittest |
+| `test_classification_scores.py` | test | Analytical log loss, Brier, weighting and probability coverage checks | unittest |
+| `test_probability_contract.py` | test | Forced contracts, rounded Jev projection and monthly mass conservation | unittest |
 
 Run `.venv/bin/python -m unittest discover -s code/tests/classify -v`.
 

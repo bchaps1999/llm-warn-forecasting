@@ -50,7 +50,7 @@ class ClassificationPipelineTest(unittest.TestCase):
     def execute(self, bundle, directory=None, **kwargs):
         return llm.run(bundle, directory or self.base / 'run', execute=True,
                        budget_usd=kwargs.pop('budget_usd', '1'),
-                       selected=kwargs.pop('selected', ('benchmark',)),
+                       selected=kwargs.pop('selected', ('benchmark',)), contract=kwargs.pop('contract', 'legacy'),
                        max_call_usd=kwargs.pop('max_call_usd', '.1'), **kwargs)
 
     @staticmethod
@@ -68,7 +68,7 @@ class ClassificationPipelineTest(unittest.TestCase):
                    employer_family='SECRET_FAMILY', site_address='SECRET_MAILING')
         packet = data.masked_packet(row, 'x')
         data.validate_packet(packet)
-        request = llm.request(packet, 'jev', 'typesafe/jev-1.13')
+        request = llm.request(packet, 'jev', 'typesafe/jev-1.13', contract='legacy')
         wire = data.canonical(request)
         self.assertNotIn('SECRET', wire)
         facts = packet['evidence']['notice']
@@ -155,14 +155,14 @@ class ClassificationPipelineTest(unittest.TestCase):
                               dict(id='n2', company='Alpha', city='Canton', actual_code='31-33')])
         packets, _, _, _ = data.load_bundle(bundle)
         self.assertNotEqual(data.fingerprint(packets[0]), data.fingerprint(packets[1]))
-        self.assertNotEqual(llm.request(packets[0], 'jev', 'm'), llm.request(packets[1], 'jev', 'm'))
+        self.assertNotEqual(llm.request(packets[0], 'jev', 'm', contract='legacy'), llm.request(packets[1], 'jev', 'm', contract='legacy'))
         calls = []
         self.execute(bundle, transport=lambda req, ident, attempt: calls.append(ident) or self.response())
         self.assertEqual(calls, ['n1', 'n2'])
 
     def test_live_provider_schema_and_jev_rounding_precision(self):
         packet = data.masked_packet({'company': 'Alpha'}, 'x')
-        schema = llm.request(packet, 'chat', 'm')['body']['response_format']['json_schema']['schema']
+        schema = llm.request(packet, 'chat', 'm', contract='legacy')['body']['response_format']['json_schema']['schema']
         self.assertNotIn('uniqueItems', schema['properties']['evidence_ids'])
         choices = {'a': 'A', 'b': 'B', 'c': 'C'}
         rounded = {'a': .33, 'b': .33, 'c': .33}
@@ -183,7 +183,7 @@ class ClassificationPipelineTest(unittest.TestCase):
         duplicate = {'choices': [{'message': {'content': json.dumps(
             {'choice': '23', 'evidence_ids': ['notice', 'notice']})}}]}
         with self.assertRaises(ValueError):
-            llm.parse_response(duplicate, packet, 'chat')
+            llm.parse_response(duplicate, packet, 'chat', contract='legacy')
 
     def test_valid_jev_chat_unknown_no_invented_probabilities(self):
         packet = data.masked_packet(dict(company='Alpha', workers=4), 'x')
@@ -191,12 +191,12 @@ class ClassificationPipelineTest(unittest.TestCase):
             response = (self.response('unknown', 'none')['response'] if backend == 'jev' else
                         {'choices': [{'message': {'content': json.dumps(
                             {'choice': 'unknown', 'evidence_ids': []})}}]})
-            result = llm.parse_response(response, packet, backend)
+            result = llm.parse_response(response, packet, backend, contract='legacy')
             self.assertEqual(result['choice'], 'unknown')
             self.assertIsNone(result['probabilities'])
             self.assertIsNone(result['confidence'])
         probs = {key: 1 if key == '31-33' else 0 for key in data.CHOICES}
-        result = llm.parse_response(self.response(probabilities=probs)['response'], packet, 'jev')
+        result = llm.parse_response(self.response(probabilities=probs)['response'], packet, 'jev', contract='legacy')
         self.assertEqual(result['probabilities'], probs)
 
     def test_completed_resume_preserves_all_artifact_bytes_and_mtimes(self):
@@ -222,7 +222,7 @@ class ClassificationPipelineTest(unittest.TestCase):
 
     def test_chat_request_only_choice_and_evidence(self):
         packet = data.masked_packet(dict(company='Alpha', workers=4), 'x')
-        body = llm.request(packet, 'chat', 'm')['body']
+        body = llm.request(packet, 'chat', 'm', contract='legacy')['body']
         schema = body['response_format']['json_schema']['schema']
         self.assertEqual(set(schema['properties']), {'choice', 'evidence_ids'})
         self.assertEqual(set(schema['required']), {'choice', 'evidence_ids'})
@@ -247,7 +247,7 @@ class ClassificationPipelineTest(unittest.TestCase):
         for payload, confidence, probs in ((minimal, None, None), (legacy, .7, probabilities)):
             with self.subTest(legacy='confidence' in payload):
                 fixture = {'choices': [{'message': {'content': json.dumps(payload)}}]}
-                self.assertEqual(llm.parse_response(fixture, packet, 'chat'),
+                self.assertEqual(llm.parse_response(fixture, packet, 'chat', contract='legacy'),
                                  {**minimal, 'confidence': confidence, 'probabilities': probs})
 
     def test_chat_bad_code_and_duplicate_evidence_rejected(self):
@@ -256,7 +256,7 @@ class ClassificationPipelineTest(unittest.TestCase):
                         {'choice': '23', 'evidence_ids': ['notice', 'notice']}):
             with self.subTest(payload=payload), self.assertRaises(ValueError):
                 llm.parse_response({'choices': [{'message': {'content': json.dumps(payload)}}]},
-                                   packet, 'chat')
+                                   packet, 'chat', contract='legacy')
 
     def test_malformed_choices_evidence_and_probabilities_fail(self):
         packet = data.masked_packet(dict(company='Alpha'), 'x')
@@ -267,11 +267,11 @@ class ClassificationPipelineTest(unittest.TestCase):
                self.response(probabilities={key: 1 if key == '23' else 0 for key in data.CHOICES})]
         for response in bad:
             with self.subTest(response=response), self.assertRaises(ValueError):
-                llm.parse_response(response['response'], packet, 'jev')
+                llm.parse_response(response['response'], packet, 'jev', contract='legacy')
         for content in ('not json', '{"choice": "23", "evidence_ids": ["fake"]}',
                         '{"choice": "23", "evidence_ids": ["notice"], "extra": 1}'):
             with self.assertRaises((ValueError, KeyError)):
-                llm.parse_response({'choices': [{'message': {'content': content}}]}, packet, 'chat')
+                llm.parse_response({'choices': [{'message': {'content': content}}]}, packet, 'chat', contract='legacy')
 
     def test_dry_run_persists_requests_never_network_or_references(self):
         bundle = self.bundle()
@@ -450,7 +450,7 @@ class ClassificationPipelineTest(unittest.TestCase):
             self.assertEqual(by_key.setdefault(row['employer_key'], split), split)
         self.assertEqual(split_map['n0']['group'], split_map['n63']['group'])
         self.assertNotIn('SECRET_KEY', data.canonical(packets))
-        self.assertNotIn('SECRET_KEY', data.canonical(llm.request(packets[0], 'jev', 'm')))
+        self.assertNotIn('SECRET_KEY', data.canonical(llm.request(packets[0], 'jev', 'm', contract='legacy')))
 
     def test_export_rejects_stale_same_id_packet_and_changed_source(self):
         source = self.csv([dict(notice_id='same', company='Factory', number_of_workers='20')])
@@ -504,7 +504,7 @@ class ClassificationPipelineTest(unittest.TestCase):
         commands = [
             ('prepare_classification.py', ['--source', 'kl', str(source), 'id', '--output', str(bundle)]),
             ('apply_model.py', ['--bundle', str(bundle), '--output', str(run), '--execute',
-                                '--budget-usd', '1', '--max-call-usd', '.1', '--split', 'benchmark', '--replay',
+                                '--budget-usd', '1', '--max-call-usd', '.1', '--contract', 'legacy', '--split', 'benchmark', '--replay',
                                 str(project.path('code', 'tests', 'classify', 'classification_replay.json'))]),
             ('evaluate_classification.py', ['--bundle', str(bundle), '--predictions',
                                           str(run / 'predictions.csv'), '--output', str(report)])]

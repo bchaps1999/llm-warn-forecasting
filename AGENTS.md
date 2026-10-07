@@ -58,7 +58,7 @@ Do industry-level WARN layoff notices, classified into NAICS sectors by an LLM, 
 Write down the planned verification before running, and the actual result before reporting numbers. Choose checks that test the research claim.
 
 1. **Ingest:** source hash and row count; required columns; valid dates; duplicates and update notices; failed retrievals kept separate from true zeros.
-2. **Classification:** accuracy at NAICS, CES and T/NT level on held-out labels; class balance of predictions vs labels; provenance of any prompt priors (no test-set information in prompts).
+2. **Classification:** accuracy, log loss and unhalved Brier at NAICS, CES and T/NT level on held-out labels, with notice/worker weighting and valid-probability coverage; class balance of predictions vs labels; provenance of any prompt priors (no test-set information in prompts).
 3. **Aggregation:** active states by month; numerator and denominator cover the same states and sectors; CES weights' vintage; rebuilt K&L WARN_hat vs the published factor.
 4. **Forecasting:** information set strictly before each origin (including seasonal adjustment, DFM, state windows and weights); no lags spanning excluded periods; identical origin sets across compared models; sample sizes per horizon.
 5. **Evaluation:** nested-model tests (Clark–West) one-sided, with HAC lags matched to the horizon; separate p-values per outcome; results by subperiod (2008–17, 2022+); note how many specifications were searched; independent recomputation of reported numbers from saved errors.
@@ -105,3 +105,7 @@ Classify affected establishment activity, not the parent enterprise by default. 
 ## Project model-call budget (user, 2026-10-06)
 
 The user approved $5 total for future paid calls in this project, not $5 per run. Record allocations, durable reservations and reported costs in `notes/budget.md`; include retries, failures and unknown usage. Do not reset the budget for a new experiment or backend. Subagents make no paid calls. Further calls within the remaining budget need no repeated approval; increasing the total requires the user.
+
+## Probability classification (user, 2026-10-07)
+
+New classifications require a 20-sector probability vector and hard argmax without abstention. Weak evidence remains probabilistic uncertainty; supporting evidence may be absent. Preserve model responses, raw probabilities and any explicit numerical transform. No empirical industry priors or 2019-share calibration. Transport/schema failures stay failures, with unallocated worker mass visible. Proper scores use valid predictions with explicit denominators; exact zero log loss is infinite, with a separately named clipped companion. Fitted calibration needs a separate employer-group calibration set and design; fixed-bin diagnostics alone do not establish calibration. Historical replay stays explicit.

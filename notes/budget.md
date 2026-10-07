@@ -28,3 +28,9 @@ User 2026-10-06: continue. Reserve $0.505 for label/evidence-only chat follow-up
 ## EXP-011 final ledger
 
 101 additional paid attempts, all with reported usage: preflight $0.0001872, pilot $0.0179552, total $0.0181424. Reserve $0.505 permanently; cumulative reservations $2.535, unreserved $2.465. Cumulative known reported charges $0.070152224 across 304 paid attempts; one earlier unknown-cost preflight still retains $0.01. No paid Jev or extra evidence retrieval. Current hashes/costs: `output/reports/classification/exp011_summary_reviewed.json`; initial reports preserved with the correction in `exp011_provenance.json`.
+
+## EXP-013 allocation (before paid execution)
+
+2026-10-07: user approved mandatory-probability implementation. Allocate up to $1.010 for two one-notice preflights and 100 notices per backend, with one attempt per notice and $0.005 permanent reservation per attempted request. Existing reservations $2.535; maximum cumulative $3.545, leaving $1.455 unreserved. Stop a backend if its preflight is invalid; no automatic retries or extra tuning. Same frozen sparse exposed packets for both models; no unverified matching candidates used.
+
+Public pricing refreshed 2026-10-07: GPT-4.1-mini prompt $0.40/million, completion $1.60/million; Jev prompt $0.042/million and completion $0. Frozen JSON snapshots in data/raw/openrouter, hashes in source manifest. Request cap 5,000 bytes, chat output cap 1,600 tokens: conservative one-token-per-byte bound $0.00456, below $0.005. Jev's entire 32,000-token advertised context costs $0.001344, also below allowance. Dry run must confirm all requests fit before any send. No web-search tool is requested. The $1.010 is an admission reservation, not predicted billing.

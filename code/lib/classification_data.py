@@ -20,6 +20,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 import project
+from classification_scores import probability_report
 from sectors import get_ces_sector_from_label, TRADABLE_SECTORS, NONTRADABLE_SECTORS
 
 SCHEMA = "warn-establishment-v1"
@@ -49,7 +50,9 @@ ALIASES = {
 REFERENCE_FIELDS = ['id', 'source', 'source_row', 'source_id', 'group', 'pool',
                     'naics', 'naics_level', 'naics_basis', 'workers']
 PREDICTION_FIELDS = ['id', 'status', 'choice', 'evidence_ids', 'confidence',
-                     'probabilities', 'packet_hash', 'run_fingerprint']
+                     'probabilities', 'packet_hash', 'run_fingerprint',
+                     'raw_probabilities', 'probability_transform', 'prediction_contract',
+                     'provider_choice', 'raw_probability_sum']
 
 
 def resolve(value):
@@ -378,13 +381,17 @@ def grouping(code, level):
 
 
 def evaluate(directory, prediction_path, selected=('benchmark', 'test')):
-    """Count missing, failed and abstained rows as incorrect, in separate pools."""
+    """Retain all-row hard metrics; score valid forced vectors by pool and split."""
     if not selected or set(selected) - {'benchmark', 'test', 'calibration'}:
         raise ValueError('Evaluation excludes development; choose benchmark/test/calibration')
     packets, references, splits, metadata = load_bundle(directory)
     packet_map, predictions = unique(packets), unique(read_csv(prediction_path))
     if set(predictions) - set(packet_map):
         raise ValueError('Prediction IDs outside bundle')
+    run_fingerprints = {p['run_fingerprint'] for p in predictions.values()
+                        if p.get('run_fingerprint')}
+    if len(run_fingerprints) > 1:
+        raise ValueError('Mixed prediction run fingerprints')
     for ident, prediction in predictions.items():
         if prediction.get('packet_hash') != fingerprint(packet_map[ident]):
             raise ValueError('Prediction packet fingerprint mismatch')
@@ -403,7 +410,7 @@ def evaluate(directory, prediction_path, selected=('benchmark', 'test')):
             excluded[row['pool']] += 1
             continue
         pools[(row['pool'], split)].append(row)
-    metrics, shares = [], []
+    metrics, shares, probability_metrics, expected_shares, per_row_scores = [], [], [], [], []
     for (pool, split), rows in sorted(pools.items()):
         statuses = [predictions.get(r['id'], {}).get('status', 'missing') for r in rows]
         choices = [predictions.get(r['id'], {}).get('choice', 'unknown')
@@ -414,6 +421,16 @@ def evaluate(directory, prediction_path, selected=('benchmark', 'test')):
         for level in ('NAICS', 'CES', 'TNT'):
             actual = [grouping(r['naics'], level) for r in rows]
             predicted = [grouping(c, level) for c in choices]
+            probability_metrics_row = probability_report(
+                actual, [dict(predictions.get(r['id'], {}), id=r['id']) for r in rows], weights,
+                NAICS_CODES, {code: grouping(code, level) for code in NAICS_CODES})
+            probability_metrics_row['missing_workers'] = sum(not r['workers'] for r in rows)
+            per_row_scores.extend(dict(pool=pool, split=split, level=level, **score)
+                                  for score in probability_metrics_row.pop('per_row_scores'))
+            expected_shares.extend(dict(pool=pool, split=split, level=level, **share)
+                                   for share in probability_metrics_row.pop('expected_worker_shares'))
+            probability_metrics.append(dict(pool=pool, split=split, level=level,
+                                            **probability_metrics_row))
             classes = sorted((set(actual) | set(predicted)) - {'unknown'})
             f1s = []
             for category in classes:
@@ -440,6 +457,12 @@ def evaluate(directory, prediction_path, selected=('benchmark', 'test')):
                                    actual_share=aw / total_workers if total_workers else None,
                                    predicted_share=pw / total_workers if total_workers else None,
                                    share_bias=(pw - aw) / total_workers if total_workers else None))
-    return {'metrics': metrics, 'worker_shares': shares, 'excluded': dict(excluded),
+    return {'metrics': metrics, 'worker_shares': shares,
+            'probability_metrics': probability_metrics,
+            'expected_worker_shares': expected_shares, 'per_row_scores': per_row_scores,
+            'excluded': dict(excluded),
             'bundle_hash': fingerprint(metadata), 'predictions_sha256': file_hash(prediction_path),
-            'splits': list(selected), 'probabilities_calibrated': False}
+            'splits': list(selected), 'probabilities_calibrated': False,
+            'run_fingerprint': next(iter(run_fingerprints), None),
+            'probability_diagnostics': 'Descriptive fixed 10-bin top-confidence reliability; no fitted calibration or class priors.',
+            'employer_cluster_uncertainty': 'deferred'}

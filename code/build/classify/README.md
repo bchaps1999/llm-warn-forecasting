@@ -8,8 +8,9 @@ makes paid OpenRouter calls. No empirical industry priors or tuning search.
 |---|---|---|---|
 | `prepare_classification.py` | entry point | Freeze masked packets, separate references, employer-group splits and source hashes | manual |
 | `apply_model.py` | entry point | Budgeted serial Jev/chat execution, dry run, replay, receipts and compatibility export | manual |
-| `evaluate_classification.py` | entry point | Score by reference pool and split, retaining failures and abstentions in denominators | manual |
+| `evaluate_classification.py` | entry point | Score by reference pool and split, proper scores, coverage and full-row accuracy | manual |
 | `build_match_candidates.py` | entry point | Audit new K&L/LayoffData candidate links; no verified identity or classifier integration | manual |
+| `aggregate_classification.py` | entry point | Allocate hard and expected workers by explicit date role with accounting | manual |
 
 Inputs use explicit adapters: `saved-test` for the sparse exposed K&L predictions,
 `kl` for restored matched inputs with true notice IDs, `warn-live` for notice-keyed
@@ -54,12 +55,12 @@ fingerprint with `predicted_naics_code` and `predicted_naics_label`. It does not
 Live protocol checks in EXP-010: chat schemas omit unsupported `uniqueItems` but
 local evidence duplicates are rejected. Jev hundredth-valued probability outputs
 are accepted within n*0.005 rounding error (21 choices: 0.895–1.105); other
-precision and chat retain 1e-6 tolerance. Raw values are never normalized or used
-as calibrated weights. Paid receipts remain local; offline replay is not spending.
+precision and chat retain 1e-6 tolerance in legacy replay. Historical raw values
+are never rewritten; the new probability contract below defines operational transforms. Paid receipts remain local; offline replay is not spending.
 
-EXP-011 simplifies new chat outputs to sector choice and supporting evidence IDs.
-No confidence or probability vector is generated; legacy optional scores remain
-readable for historical replay. Jev continues to preserve its raw typed scores.
+EXP-011 historically simplified chat outputs to sector choice and supporting evidence IDs.
+That minimal contract remains available only for historical replay. New runs
+use the mandatory probability contract below; raw typed scores remain preserved.
 
 New prediction CSVs use deterministic notice-ID order. A completed resume keeps
 identical checkpoint, receipt and prediction files byte-identical without updating
@@ -74,3 +75,17 @@ The separate matching audit never creates trusted notice IDs or classification p
 Default dates are 2019-01-01 through 2019-12-31; adjust `--start-date` and `--end-date`. Known unsupported K&L notice-date roles are excluded, all surviving date roles remain unaudited, and original ambiguous Cartesian edges remain visible before effective-date guards. Separate references do not influence matching. Every link and reference-unit verification flag is false. Do not feed these snapshot row IDs to the `kl` classification adapter.
 
 K&L `naics_2digit` references accept explicit sector names and numeric NAICS codes. Named references use an exact allowlist mapped to canonical codes; unknown names remain invalid. Raw values are retained and normalization never affects candidate keys or eligibility.
+
+## Probability contract
+
+New executions require probabilities for every canonical NAICS sector and a hard argmax choice; no unknown/abstention choice. Evidence may be empty when unsupported. Default `--contract probability`; `--contract legacy` is only for offline historical replay. Old outputs are preserved. Chat requires exact sector keys and simplex validity; malformed replies remain failures. Jev raw scores are retained separately from an operational vector: nonunit hundredth-rounded scores are projected within closed ±0.005 rounding intervals onto the simplex, with transformation metadata. This is a numerical convention, not calibration.
+
+Evaluation adds natural-log loss (null plus an infinity flag for true-class zeros), explicitly clipped loss at 1e-15, unhalved multiclass Brier, notice/worker weighting, coverage, saved per-row scores and fixed-bin reliability. Proper scores condition on valid probabilities; failures remain in full accuracy denominators. CES/TNT probabilities sum NAICS mass before argmax. Existing hard-choice group metrics remain for continuity. No fitted calibration or industry priors; employer-clustered uncertainty remains deferred.
+
+Probability-weighted aggregation is separate from the historical forecast build:
+
+```sh
+.venv/bin/python code/build/classify/aggregate_classification.py --bundle BUNDLE --predictions RUN/predictions.csv --date-field received_date --output NEW_DIR
+```
+
+Outputs contain hard/expected monthly sector totals and accounting for unallocated worker mass and absent dates/states/workers. Choose one explicit date role; no inference of reporting coverage, public availability or true zeros. No automatic switch to forecasting inputs.

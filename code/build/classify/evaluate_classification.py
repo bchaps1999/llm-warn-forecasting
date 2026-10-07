@@ -2,7 +2,8 @@
 
 Python extends the existing classifier. Inputs: frozen bundle and predictions
 CSV (including exposed historical predictions). Outputs: NEW JSON report with
-NAICS/CES/TNT accuracy, macro-F1, worker accuracy and worker/share bias; missing,
+NAICS/CES/TNT accuracy, proper probability scores, reliability and expected
+worker shares; missing,
 failed and unknown rows remain in denominators. Development is never scored.
 No network, API keys or paid calls. Default splits: benchmark and test.
 Usage: .venv/bin/python code/build/classify/evaluate_classification.py --bundle BUNDLE --predictions CSV --output REPORT [--split benchmark --split test]

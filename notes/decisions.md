@@ -100,7 +100,7 @@ Statuses describe the current research state: `proposed`, `working` (a usable co
 
 ## DEC-010 — Minimal chat output contract
 
-**Date:** 2026-10-06. **Status:** working. **Related:** DEC-009, EXP-010, EXP-011.
+**Date:** 2026-10-06. **Status:** superseded for new execution by DEC-012; historical replay retained. **Related:** DEC-009, EXP-010, EXP-011.
 
 - **Decision:** New chat requests ask only for a valid sector choice and supporting evidence IDs. Confidence and probability vectors are absent for new chat runs; historical replay can still parse supplied optional scores. Jev typed outputs are unchanged.
 - **Motivation:** EXP-010 produced 15 invalid generated probability distributions out of 100 chat replies; those vectors are unnecessary for a label/evidence decision and are not calibrated probabilities.
@@ -113,3 +113,9 @@ Statuses describe the current research state: `proposed`, `working` (a usable co
 **Date:** 2026-10-06. **Status:** working. **Related:** DEC-009, EXP-012.
 
 Build a new offline exact state/date/workers candidate pool rather than infer missing keys for the old 924 benchmark rows. Preserve ambiguous edges before effective-date guards, honor K&L's documented notice-date exclusions and keep reference codes separate. Snapshot row IDs do not imply notice identity; matching counts cannot certify date-role equivalence or establishment label units. Adoption and classification scoring require independent corroboration and are not part of this audit.
+
+## DEC-012 — Require sector probabilities without abstention
+
+**Date:** 2026-10-07. **Status:** working. **Related:** DEC-009, DEC-010, EXP-013.
+
+User instruction: score with log loss alongside accuracy, use probabilities, and prohibit model abstention. Default new successful outputs contain probabilities over all 20 sectors and an argmax sector. Uncertainty remains in probabilities; evidence IDs may be empty when support is absent. Failures remain failures. Evaluate proper scores and worker weighting with explicit coverage; probability-weighted worker aggregation accompanies hard assignments. No calibrated-probability claim, class-prior adjustment or calibration fitting on exposed references. DEC-010 minimal chat contract is superseded for new execution, retained only for historical replay.

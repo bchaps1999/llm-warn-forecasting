@@ -4,7 +4,8 @@ Python extends the existing classifier. Inputs: prepared bundle, explicit model
 and limits; optional replay fixtures; optional source CSV for true-ID export.
 Outputs: NEW run directory with keyed predictions.csv, atomic checkpoint.json
 and receipts.jsonl; optional NEW compatibility CSV preserves source rows/workers.
-Default dry run makes no network calls. Default split is dev; choose benchmark
+New predictions require 20 sector probabilities without abstention; historical
+legacy contracts are restricted to offline replay. Default dry run makes no network calls. Default split is dev; choose benchmark
 explicitly for exposed K&L or --split all for a production pass. --execute without --replay makes PAID
 OpenRouter requests, reads OPENROUTER_API_KEY from environment/.env and requires
 --budget-usd and --max-call-usd. The latter must conservatively bound every
@@ -28,6 +29,8 @@ def main():
     parser.add_argument('--output', required=True)
     parser.add_argument('--backend', choices=['jev', 'chat'], default='jev')
     parser.add_argument('--model')
+    parser.add_argument('--contract', choices=['probability', 'legacy'], default='probability',
+                        help='Default mandatory sector probabilities; legacy only for historical replay')
     parser.add_argument('--execute', action='store_true')
     parser.add_argument('--budget-usd')
     parser.add_argument('--max-call-usd')
@@ -58,7 +61,7 @@ def main():
         max_requests=args.max_requests, max_request_bytes=args.max_request_bytes,
         max_tokens=args.max_tokens, max_attempts=args.max_attempts,
         replay=data.resolve(args.replay) if args.replay else None,
-        selected=args.split or ('dev',))
+        selected=args.split or ('dev',), contract=args.contract)
     if args.export_source:
         data.compatibility_export(data.resolve(args.export_source),
                                   data.read_csv(data.resolve(args.output) / 'predictions.csv'),

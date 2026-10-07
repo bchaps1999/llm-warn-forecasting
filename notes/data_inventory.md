@@ -50,3 +50,5 @@ The existing 28 `2021m12update2/state_WARN/*/WARN_*_clean_NAICS.csv` source file
 `data/derived/classification/exp012_match_candidates/` is the first offline build. Its numeric-only reference parser incorrectly treats K&L's named sector values as invalid; preserve that build with this correction. Named-sector normalization is a subsequent reference-only correction and must not change candidate links. Candidate snapshot IDs do not certify notice identity, date-role equivalence or establishment label units; they cannot replace the missing historical matched input.
 
 Corrected reference parsing is frozen separately in `data/derived/classification/exp012_match_candidates_named/`. Source rows and candidate CSV bytes match the first build; references/audit/manifest differ explicitly. Complete parsed-count and source-hash evidence is in the bundle manifest; tracked summary is `output/reports/classification/exp012_match_summary.json`.
+
+EXP-013 freezes refreshed 2026-10-07 public OpenRouter model pricing and Jev availability JSON under `data/raw/openrouter/`; source hashes are in the manifest. No agency notices or labels changed.

@@ -70,3 +70,7 @@ pipeline has exploratory protocol pilots recorded in EXP-010/011. EXP-012 builds
 ## Offline notice matching audit
 
 `code/build/classify/build_match_candidates.py` builds a separate immutable K&L/LayoffData candidate bundle with configurable full-day date bounds. See `code/build/classify/README.md` for its command. Candidate row IDs identify source snapshot rows; date roles, notice identity and reference units still require verification before classification evaluation. This command makes no model calls.
+
+## Probability classification
+
+New classifier runs require 20-sector probabilities without abstention. Evaluation includes log loss, Brier, worker weighting and coverage. `aggregate_classification.py` writes separate hard/expected monthly sector totals with unallocated-worker accounting; select the date role explicitly. See `code/build/classify/README.md`. Old classifications and forecasting inputs remain preserved.
