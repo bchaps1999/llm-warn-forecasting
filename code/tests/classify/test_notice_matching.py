@@ -11,6 +11,7 @@ sys.path.insert(0, str(next(p / "code" / "lib" for p in pathlib.Path(__file__).r
                             if (p / "code" / "lib" / "project.py").is_file())))
 
 import csv
+import gzip
 import json
 import tempfile
 import subprocess
@@ -455,6 +456,264 @@ class NoticeMatchingTest(unittest.TestCase):
         self.assertEqual(sum(b['source_counts']['kl']['rows'] for b in coverage), counts['rows'])
         manifest = json.loads((output / 'manifest.json').read_text())
         self.assertEqual(manifest['inputs'][-1]['physical_lines'], 3)
+
+
+class WarnLiveMatchingTest(unittest.TestCase):
+    """Synthetic warn-live adoption guards and frozen preparation interface."""
+
+    setUp = NoticeMatchingTest.setUp
+    sources = NoticeMatchingTest.sources
+
+    def warn_sources(self, kl_rows=None, warn_rows=None, compressed=False):
+        self.sources(kl_rows, [])
+        path = self.base / ('warn.csv.gz' if compressed else 'warn.csv')
+        default = {'state': 'CA', 'notice_date': '2019-01-01',
+                   'employees_affected': '10', 'effective_date': '2019-03-01',
+                   'notice_date_precision': '', 'notice_date_basis': '',
+                   'effective_date_precision': '', 'effective_date_basis': '',
+                   'dedupe_key': 'frozen-notice', 'employer_name': 'Real notice employer',
+                   'agency_received_date': '2019-01-01', 'worker_count_scope': 'unknown',
+                   'source_details': '{"notice_date":"2019-01-01"}',
+                   'is_amendment': '0', 'is_amended': '0', 'current_version': '1',
+                   'naics': '31', 'sic': '2000', 'industry': 'Derived industry'}
+        records = [dict(default, **r) for r in ([{}] if warn_rows is None else warn_rows)]
+        fields = list(dict.fromkeys([*default, *(k for r in records for k in r)]))
+        if compressed:
+            with gzip.open(path, 'wt', encoding='utf-8', newline='') as stream:
+                writer = csv.DictWriter(stream, fieldnames=fields)
+                writer.writeheader()
+                writer.writerows(records)
+        else:
+            write_source(path, records, fields)
+        return path
+
+    def warn_build(self, path, name='warn-bundle', **kwargs):
+        output = self.base / name
+        result = matching.build_bundle(self.kl_dir, output=output, warn_live=path,
+                                       full_history=kwargs.pop('full_history', True), **kwargs)
+        return output, result
+
+    def test_warn_gzip_preparation_contract_and_hashes(self):
+        path = self.warn_sources(compressed=True)
+        output, result = self.warn_build(path)
+        self.assertEqual(result['adopted_pairs'], 1)
+        self.assertEqual({p.name for p in output.iterdir()}, {'source_rows.csv', 'candidates.csv',
+            'references.csv', 'audit.json', 'manifest.json', 'adopted_pairs.csv', 'adopted_notices.csv'})
+        pair = read_csv(output / 'adopted_pairs.csv')[0]
+        self.assertEqual(pair['tier'], 'corroborated_exact_dates')
+        self.assertEqual(pair['effective_date'], '2019-03-01')
+        self.assertEqual(pair['scope_unknown'], 'True')
+        self.assertEqual(pair['reference_unit_verified'], 'False')
+        notice = read_csv(output / 'adopted_notices.csv')[0]
+        self.assertEqual(notice['employer_name'], 'Real notice employer')
+        self.assertEqual(notice['dedupe_key'], 'frozen-notice')
+        self.assertEqual(notice['pair_id'], pair['pair_id'])
+        self.assertEqual(notice['kl_row_id'], pair['kl_row_id'])
+        self.assertFalse({'naics', 'sic', 'industry', 'code', 'naics_2digit'} & notice.keys())
+        self.assertEqual(read_csv(output / 'references.csv')[0]['kl_row_id'], pair['kl_row_id'])
+        self.assertEqual(read_csv(output / 'references.csv')[0]['reference_field'], 'naics_2digit')
+        manifest = json.loads((output / 'manifest.json').read_text())
+        self.assertEqual(manifest['date_bounds'], ['0001-01-01', '9999-12-31'])
+        self.assertEqual(manifest['inputs'][-1]['sha256'], matching.digest(path))
+        for name, value in manifest['output_sha256'].items():
+            self.assertEqual(matching.digest(output / name), value)
+        self.assertEqual(len(manifest['config_sha256']), 64)
+        audit = json.loads((output / 'audit.json').read_text())
+        self.assertEqual(audit['field_coverage']['employer_name'], 1)
+        self.assertEqual(audit['source_counts']['warn_live']['rows'], 1)
+        self.assertEqual(len(audit['state_year_coverage']), 2)
+
+    def test_warn_guards_and_no_agency_or_source_detail_substitution(self):
+        changes = [
+            {'notice_date': ''}, {'notice_date': '2019-01-01T00:00:00Z'},
+            {'notice_date': '1/1/2019'}, {'notice_date_precision': 'month'},
+            {'notice_date_basis': 'month_imputed'}, {'effective_date': ''},
+            {'effective_date': '2019-03'}, {'effective_date_precision': 'month'},
+            {'effective_date_basis': 'derived_notice_date'}, {'effective_date_basis': 'imputed'},
+            {'effective_date': '2019-03-02'}, {'effective_date': '2018-12-31'},
+            {'worker_count_scope': 'multi_site'}, {'worker_count_scope': 'company_total'},
+            {'is_amendment': 'true'}, {'is_amended': '1'}, {'current_version': 'false'},
+            {'employees_affected': '0'}, {'employees_affected': '-1'},
+        ]
+        for index, change in enumerate(changes):
+            with self.subTest(change=change):
+                path = self.warn_sources(warn_rows=[change])
+                output, result = self.warn_build(path, f'guard{index}')
+                self.assertEqual(result['adopted_pairs'], 0)
+                self.assertEqual(len(read_csv(output / 'source_rows.csv')), 2)
+                self.assertEqual(len(read_csv(output / 'references.csv')), 1)
+        for index, change in enumerate([{'notice_date_precision': 'day', 'effective_date_precision': 'day'},
+                                        {'worker_count_scope': 'single_site'}, {'current_version': ''}]):
+            path = self.warn_sources(warn_rows=[change])
+            _, result = self.warn_build(path, f'accept{index}')
+            self.assertEqual(result['adopted_pairs'], 1)
+
+    def test_warn_global_ambiguity_survives_acceptance_guards(self):
+        for index, second in enumerate([{'effective_date': '2019-04-01'},
+                                        {'notice_date_precision': 'month'},
+                                        {'notice_date_basis': 'imputed'},
+                                        {'is_amendment': '1'}, {'worker_count_scope': 'multi_site'}]):
+            path = self.warn_sources(warn_rows=[{}, second])
+            output, result = self.warn_build(path, f'ambiguous{index}')
+            self.assertEqual(result['candidate_edges'], 2)
+            self.assertEqual(result['adopted_pairs'], 0)
+            self.assertEqual({r['warn_live_key_multiplicity'] for r in read_csv(output / 'candidates.csv')}, {'2'})
+            audit = json.loads((output / 'audit.json').read_text())
+            self.assertEqual(audit['duplicate_key_groups'][0]['warn_live_multiplicity'], 2)
+            self.assertEqual(audit['duplicate_dedupe_keys'], {'frozen-notice': 2})
+        path = self.warn_sources(kl_rows=[kl(), kl(naics_2digit='', layoff_begin='02mar2019')])
+        _, result = self.warn_build(path, 'ambiguous-kl')
+        self.assertEqual(result['adopted_pairs'], 0)
+        self.assertEqual(result['candidate_edges'], 2)
+
+    def test_warn_inferred_basis_and_unresolved_version_preserve_graph(self):
+        changes = [
+            {'notice_date_basis': 'inferred_from_effective'},
+            {'notice_date_basis': 'inferred_year_from_effective_date'},
+            {'notice_date_basis': 'assumed_day'},
+            {'notice_date_basis': 'default_day'},
+            {'effective_date_basis': 'inferred_from_source'},
+            {'effective_date_basis': 'assumed_day'},
+            {'effective_date_basis': 'default_day'},
+            {'current_version': '2', 'is_amended': ''},
+        ]
+        for index, change in enumerate(changes):
+            with self.subTest(change=change):
+                path = self.warn_sources(warn_rows=[{}, change])
+                output, result = self.warn_build(path, f'unsupported-basis-version{index}')
+                self.assertEqual(result['candidate_edges'], 2)
+                self.assertEqual(result['adopted_pairs'], 0)
+                edges = read_csv(output / 'candidates.csv')
+                self.assertEqual({e['warn_live_key_multiplicity'] for e in edges}, {'2'})
+                expected = ('unresolved_version' if 'current_version' in change else
+                            'effective_unsupported_basis' if 'effective_date_basis' in change else
+                            'notice_unsupported_basis')
+                self.assertIn(expected, edges[1]['adoption_exclusions'].split(';'))
+
+    def test_warn_production_multisite_scope_enums_block_adoption(self):
+        for scope in ('workforce_region', 'itemized_sites'):
+            with self.subTest(scope=scope):
+                path = self.warn_sources(warn_rows=[{'worker_count_scope': scope}])
+                output, result = self.warn_build(path, f'scope-{scope}')
+                self.assertEqual(result['candidate_edges'], 1)
+                self.assertEqual(result['adopted_pairs'], 0)
+                edge = read_csv(output / 'candidates.csv')[0]
+                self.assertEqual(edge['warn_live_key_multiplicity'], '1')
+                self.assertIn('explicit_multisite_scope', edge['adoption_exclusions'].split(';'))
+                self.assertEqual(edge['scope_unknown'], 'False')
+                path = self.warn_sources(warn_rows=[{}, {'worker_count_scope': scope}])
+                output, result = self.warn_build(path, f'duplicate-scope-{scope}')
+                self.assertEqual(result['candidate_edges'], 2)
+                self.assertEqual(result['adopted_pairs'], 0)
+                self.assertEqual({e['warn_live_key_multiplicity']
+                                  for e in read_csv(output / 'candidates.csv')}, {'2'})
+
+    def test_warn_label_mutation_never_changes_adoption(self):
+        baseline = None
+        for index, label in enumerate(['31', 'Unknown industry', '', 'Retail trade']):
+            path = self.warn_sources(kl_rows=[kl(naics_2digit=label)])
+            output, result = self.warn_build(path, f'label-warn{index}')
+            self.assertEqual(result['adopted_pairs'], 1)
+            pair = read_csv(output / 'adopted_pairs.csv')[0]
+            normalized = {k: v for k, v in pair.items() if k not in {'pair_id', 'kl_row_id', 'build_id'}}
+            if baseline is None:
+                baseline = normalized
+            self.assertEqual(normalized, baseline)
+
+    def test_warn_kl_role_period_chronology_and_full_history(self):
+        for index, change in enumerate([{'year_notice': '2018'}, {'month_notice': '2'},
+                                        {'time_notice': '2019m2'}, {'layoff_begin': ''},
+                                        {'layoff_begin': '31dec2018'}]):
+            path = self.warn_sources(kl_rows=[kl(**change)])
+            _, result = self.warn_build(path, f'klguard{index}')
+            self.assertEqual(result['adopted_pairs'], 0)
+        for state, day, accepted in [('PA', '2019-01-01', 0), ('NJ', '2019-01-01', 0),
+                                     ('SC', '2019-01-01', 0), ('MN', '2015-06-01', 1),
+                                     ('MN', '2015-07-01', 0), ('AZ', '2019-06-01', 1),
+                                     ('AZ', '2019-07-01', 0)]:
+            # Keep a single state file in each synthetic fixture.
+            for old in self.kl_dir.glob('*/WARN_*_clean_NAICS.csv'):
+                old.unlink()
+            path = self.warn_sources(kl_rows=[], warn_rows=[{'state': state, 'notice_date': day,
+                                                           'effective_date': day}])
+            (self.kl_dir / 'CA' / 'WARN_CA_clean_NAICS.csv').unlink()
+            write_source(self.kl_dir / state / f'WARN_{state}_clean_NAICS.csv',
+                         [kl(state=state, date_notice=day, layoff_begin=day, year_notice=day[:4],
+                             month_notice=str(int(day[5:7])), time_notice=day[:4] + 'm' + str(int(day[5:7])))], KL_FIELDS)
+            _, result = self.warn_build(path, f'role{state}{day}')
+            self.assertEqual(result['adopted_pairs'], accepted)
+
+    def test_warn_no_overwrite_and_cli_exclusive_flags(self):
+        path = self.warn_sources()
+        output, _ = self.warn_build(path)
+        before = matching.digest(output / 'manifest.json')
+        with self.assertRaises(FileExistsError):
+            self.warn_build(path)
+        self.assertEqual(matching.digest(output / 'manifest.json'), before)
+        with self.assertRaisesRegex(ValueError, 'excludes explicit'):
+            self.warn_build(path, 'bounds', start_date='2019-01-01')
+        with self.assertRaisesRegex(ValueError, 'exactly one'):
+            matching.build_bundle(self.kl_dir, self.ld_path, self.base / 'both', warn_live=path)
+        script = matching.project.path('code', 'build', 'classify', 'build_match_candidates.py')
+        command = [sys.executable, str(script), '--kl-dir', str(self.kl_dir), '--warn-live', str(path),
+                   '--output', str(self.base / 'warn-cli')]
+        good = subprocess.run([*command, '--full-history'], capture_output=True, text=True, check=True)
+        self.assertEqual(json.loads(good.stdout)['adopted_pairs'], 1)
+        for extra in [['--layoffdata', str(self.ld_path)], ['--full-history', '--start-date', '2019-01-01'],
+                       ['--full-history', '--end-date', '2019-12-31']]:
+            bad = subprocess.run([*command, *extra], capture_output=True, text=True)
+            self.assertEqual(bad.returncode, 2)
+
+    def test_warn_source_mutation_and_publication_race(self):
+        path = self.warn_sources(compressed=True)
+        original_digest = matching.digest
+        for target_call in (2, 3):
+            calls = 0
+
+            def changed(source):
+                nonlocal calls
+                value = original_digest(source)
+                if Path(source).resolve() == path.resolve():
+                    calls += 1
+                    if calls == target_call:
+                        return 'changed'
+                return value
+
+            name = f'changed-warn{target_call}'
+            with patch.object(matching, 'digest', side_effect=changed):
+                with self.assertRaisesRegex(ValueError, 'Source changed'):
+                    self.warn_build(path, name)
+            self.assertFalse((self.base / name).exists())
+            self.assertFalse(list(self.base.glob(f'.{name}-*')))
+        original_publish = matching.publish_new_directory
+
+        def race(staging, destination):
+            destination.mkdir()
+            original_publish(staging, destination)
+
+        with patch.object(matching, 'publish_new_directory', side_effect=race):
+            with self.assertRaises(FileExistsError):
+                self.warn_build(path, 'warn-race')
+        self.assertEqual(list((self.base / 'warn-race').iterdir()), [])
+        self.assertFalse(list(self.base.glob('.warn-race-*')))
+
+    def test_warn_serialized_graph_counts_and_date_bounds(self):
+        path = self.warn_sources(kl_rows=[kl(year_notice='2018')],
+                                 warn_rows=[{'notice_date_precision': 'month'}])
+        output, result = self.warn_build(path)
+        self.assertEqual(result['adopted_pairs'], 0)
+        rows = read_csv(output / 'source_rows.csv')
+        audit = json.loads((output / 'audit.json').read_text())
+        for namespace in ('kl', 'warn_live'):
+            saved = [r for r in rows if r['namespace'] == namespace]
+            self.assertEqual(sum(r['match_eligible'] == 'True' for r in saved),
+                             audit['source_counts'][namespace]['match_eligible'])
+        output, _ = self.warn_build(path, 'bounds-normalized', full_history=False,
+                                    start_date='1/1/2019', end_date='12/31/2019')
+        manifest = json.loads((output / 'manifest.json').read_text())
+        self.assertEqual(manifest['date_bounds'], ['2019-01-01', '2019-12-31'])
+        with self.assertRaisesRegex(ValueError, 'Date bounds'):
+            self.warn_build(path, 'empty-bounds', full_history=False, start_date='')
 
 
 if __name__ == '__main__':

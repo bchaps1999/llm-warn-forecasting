@@ -6,11 +6,12 @@ makes paid OpenRouter calls. No empirical industry priors or tuning search.
 
 | File | Kind | Purpose | Called by |
 |---|---|---|---|
-| `prepare_classification.py` | entry point | Freeze masked packets, separate references, employer-group splits and source hashes | manual |
+| `prepare_classification.py` | entry point | Freeze masked source packets or paired rich validation from corroborated matches | manual |
 | `apply_model.py` | entry point | Budgeted serial Jev/chat execution, dry run, replay, receipts and compatibility export | manual |
 | `evaluate_classification.py` | entry point | Score by reference pool and split, proper scores, coverage and full-row accuracy | manual |
-| `build_match_candidates.py` | entry point | Audit new K&L/LayoffData candidate links; no verified identity or classifier integration | manual |
+| `build_match_candidates.py` | entry point | Audit K&L/LayoffData candidates or corroborate K&L/warn-live pairs | manual |
 | `aggregate_classification.py` | entry point | Allocate hard and expected workers by explicit date role with accounting | manual |
+| `snapshot_notice_evidence.py` | entry point | Freeze versioned original source fields from read-only warn-live SQLite | manual |
 
 Inputs use explicit adapters: `saved-test` for the sparse exposed K&L predictions,
 `kl` for restored matched inputs with true notice IDs, `warn-live` for notice-keyed
@@ -66,7 +67,7 @@ New prediction CSVs use deterministic notice-ID order. A completed resume keeps
 identical checkpoint, receipt and prediction files byte-identical without updating
 their modification times. EXP-011 documents the historical ordering discrepancy.
 
-The separate matching audit never creates trusted notice IDs or classification packets. Run offline with a new destination:
+The separate LayoffData matching audit never creates trusted notice IDs or classification packets. Run offline with a new destination:
 
 ```sh
 .venv/bin/python code/build/classify/build_match_candidates.py --kl-dir data/raw/kl_replication/Sections2_3/data/data_input/2021m12update2/state_WARN --layoffdata data/raw/warn_raw.csv --output data/derived/classification/exp012_match_candidates
@@ -95,3 +96,11 @@ EXP-014 Jev probability interpretation derives hard labels from the validated op
 EXP-015 adds an optional fixed `--prompt-profile definitions` to `apply_model.py`, using concise neutral descriptions for all20sector criteria. Default remains `labels`; task, evidence and sector keys are unchanged. Profile and exact criteria enter run/resume identity. This is a bounded exploratory comparison against K&L ground truth, not automatic adoption.
 
 `code/explore/audit_probability_adjustments.py` separately scores the fixed uniform-mixture grid from frozen evaluation reports. Mixing is explicit and label independent; it is not calibration or a 2019-share prior. NAICS argmax is unchanged, while grouped argmax can change. It does not overwrite predictions or feed production aggregation.
+
+## Realistic matched validation
+
+`build_match_candidates.py --warn-live SNAPSHOT --full-history --output NEW_DIR` adds a conservative corroborated route: exact state/notice-day/positive workers, globally unique partners, and independently reported effective-day agreement. Known month-only, inferred, contradictory, amended and explicit aggregate-scope rows remain excluded. Every candidate and source row remains auditable; K&L labels never select links. This is a documented working correspondence rule, not a shared source-ID proof.
+
+`prepare_classification.py --matched-bundle MATCHES --raw-evidence SNAPSHOT.json.gz --exclude-bundle PRIOR --sample-size 100 --seed SEED --output NEW_DIR` saves full rich data plus `trial_rich`/`trial_sparse`. Select one label-valid notice per new test employer group by fixed hash, excluding prior benchmark employers. K&L reference values do not rank the sample. Rich schema preserves observed dates/precision, location/site roles, workers/scope and filing context. Only allowlisted original source fields enter, with field provenance; exported industry/NAICS/SIC and parent enrichments are excluded. Historical minimal packets still load.
+
+`snapshot_notice_evidence.py --database DB --notice-export CSV.gz --output NEW.json.gz` reads the local warn-live database without writing it. Raw source fields are admitted during preparation only after exact core-field/current-version agreement with the frozen export. This is retrospective notice evidence, not proof of historical posting availability.

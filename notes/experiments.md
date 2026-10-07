@@ -26,3 +26,5 @@ EXP-001 and EXP-002 were **backfilled from saved artifacts on 2026-10-02**. Back
 | [EXP-014](experiments/EXP-014-probability-error-audit.md) | Offline protocol, rounding-zero and reference-provenance audit | Replayed:100valid,66correct; rounded-loss bounds and reference audit | 93tests; zero new paid calls; fresh validation pending |
 
 | [EXP-015](experiments/EXP-015-classification-improvements.md) | Fixed sector definitions and label-independent probability sensitivity | Definitions64% vs66%; fixedmixture loss sensitivity built | 101tests; groundtruthK&L; no automatic adoption |
+
+| [EXP-016](experiments/EXP-016-realistic-notice-validation.md) | Match original K&L labels to warn-live and test realistic notice inputs | Planned | Conservative identity matching, label-blind sample, Jev-only bounded trial |

@@ -66,3 +66,7 @@ repository root; commands below are root-relative.
 | `lib/probability_sensitivity.py` | library | Fixed uniform-mixture score sensitivity without fitting | explore/audit_probability_adjustments.py |
 | `explore/audit_probability_adjustments.py` | entry point | Audit predeclared probability mixtures on frozen score reports | manual |
 | `tests/classify/test_probability_sensitivity.py` | test | Mixture algebra, coverage and unchanged NAICS argmax | unittest |
+| `lib/notice_evidence.py` | library | Rich source notice facts with provenance and label masking | classification preparation |
+| `lib/classification_validation.py` | library | Corroborated matched notice validation with paired evidence | build/classify/prepare_classification.py |
+| `build/classify/snapshot_notice_evidence.py` | entry point | Freeze versioned raw source evidence from read-only SQLite | manual |
+| `tests/classify/test_notice_evidence.py` | test | Rich evidence, paired validation and source snapshots | unittest |

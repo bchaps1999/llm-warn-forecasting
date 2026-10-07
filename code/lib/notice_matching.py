@@ -2,7 +2,8 @@
 
 Python extends the existing classifier's CSV tooling, but this is NOT a
 classification adapter. Inputs: sorted K&L state CSV snapshots and an explicit
-raw LayoffData CSV. Outputs: a new immutable audit bundle, never adopted links.
+raw LayoffData CSV or frozen warn-live CSV/gzip. Outputs: a new immutable audit
+bundle; warn-live also emits label-independent exact-date adopted pairs/notices.
 No network, API keys or paid calls. Dates accept only full-day US M/D/YYYY,
 ISO YYYY-MM-DD, or K&L DmonYYYY (English month, e.g. 19nov2007); no imputation.
 Snapshot row identities are namespace/path/hash/one-based parsed row ordinal,
@@ -12,6 +13,7 @@ not trusted notice IDs. All surviving date roles remain unaudited.
 import csv
 import ctypes
 import errno
+import gzip
 import hashlib
 import json
 import os
@@ -451,9 +453,17 @@ def publish_new_directory(staging, destination):
         raise OSError(error, os.strerror(error), str(destination))
 
 
-def build_bundle(kl_dir, layoffdata, output, start_date='2019-01-01',
-                 end_date='2019-12-31', argv=None):
+def build_bundle(kl_dir, layoffdata=None, output=None, start_date=None,
+                 end_date=None, argv=None, *, warn_live=None, full_history=False):
     """Freeze audit outputs in a temporary sibling and atomically publish new directory."""
+    if (layoffdata is None) == (warn_live is None):
+        raise ValueError('Specify exactly one of layoffdata and warn_live')
+    if full_history and (start_date is not None or end_date is not None):
+        raise ValueError('full_history excludes explicit start/end dates')
+    start_date = '0001-01-01' if full_history else '2019-01-01' if start_date is None else start_date
+    end_date = '9999-12-31' if full_history else '2019-12-31' if end_date is None else end_date
+    if warn_live is not None:
+        return build_warn_live_bundle(kl_dir, warn_live, output, start_date, end_date, argv, full_history)
     requested_output = project.path(output)
     if requested_output.exists() or requested_output.is_symlink():
         raise FileExistsError(requested_output)
@@ -520,3 +530,240 @@ def build_bundle(kl_dir, layoffdata, output, start_date='2019-01-01',
             'diagnostic_candidates': audit['candidate_counts']['candidate_for_diagnostic'],
             'notice_link_verified': False, 'reference_unit_verified': False,
             'warnings': audit['warnings']}
+
+
+WARN_SCHEMA = 'warn-notice-matching-warnlive-v1'
+WARN_EXTRA_FIELDS = ['dedupe_key', 'notice_date_precision', 'notice_date_basis',
+                     'effective_date_precision', 'effective_date_basis',
+                     'worker_count_scope', 'scope_unknown', 'adoption_exclusions', 'raw_json']
+WARN_PAIR_FIELDS = [f.replace('layoffdata', 'warn_live') for f in CANDIDATE_FIELDS] + [
+    'dedupe_key', 'notice_date_precision', 'notice_date_basis',
+    'effective_date_precision', 'effective_date_basis', 'worker_count_scope',
+    'scope_unknown', 'effective_date', 'accepted', 'tier', 'adoption_exclusions', 'build_id']
+WARN_RULES = {
+    'primary_key': ['state', 'notice_date', 'positive_workers'],
+    'multiplicity': 'All complete positive-worker triples, before any acceptance guards',
+    'secondary': 'Both independent full-day effective dates present and exactly equal',
+    'precision': 'ISO day only; empty precision is legacy day; explicit precision must be day',
+    'excluded': ['known_role_exclusion', 'state_file_mismatch', 'outside_cohort',
+                 'chronology_anomaly', 'notice_period_contradiction', 'imputed_dates',
+                 'effective_derived_from_notice', 'amendments', 'noncurrent_version', 'explicit_multisite'],
+    'scope': 'Unknown allowed and flagged; no establishment-unit verification',
+    'labels': 'Reference codes never select or disambiguate pairs',
+}
+
+
+def warn_day(raw, precision, basis, effective=False):
+    """Accept ISO calendar days only, with no timestamp conversion or imputation."""
+    value = str(raw or '').strip()
+    parsed, status = parse_date(value)
+    if status == 'valid' and not re.fullmatch(r'\d{4}-\d{2}-\d{2}', value):
+        status = 'invalid'
+    if precision.strip().lower() not in {'', 'day'}:
+        status = 'insufficient_precision'
+    basis = basis.strip().lower()
+    if any(token in basis for token in ('imput', 'infer', 'assum', 'default')) or (effective and 'notice' in basis):
+        status = 'unsupported_basis'
+    return (parsed if status == 'valid' else ''), status
+
+
+def read_warn_live(path, start, end):
+    """Read all frozen CSV/gzip rows and retain raw evidence separately from keys."""
+    before = digest(path)
+    opener = gzip.open if path.suffix == '.gz' else open
+    rows, raw_rows = [], {}
+    with opener(path, 'rt', encoding='utf-8-sig', newline='') as stream:
+        reader = csv.DictReader(stream)
+        fields = reader.fieldnames or []
+        if len(set(fields)) != len(fields) or not {
+                'state', 'employees_affected', 'notice_date', 'effective_date', 'dedupe_key'}.issubset(fields):
+            raise ValueError(f'Invalid or missing warn-live columns: {path}')
+        if {'pair_id', 'kl_row_id', 'build_id', 'warn_live_row_id'} & set(fields):
+            raise ValueError('warn-live input contains reserved matching identity columns')
+        for ordinal, raw in enumerate(reader, 1):
+            if None in raw or any(v is None for v in raw.values()):
+                raise ValueError(f'Malformed CSV row {ordinal}: {path}')
+            row = {f: '' for f in SOURCE_FIELDS + WARN_EXTRA_FIELDS}
+            row_id = snapshot_row_id('warn_live', path.name, before, ordinal)
+            state, ss = parse_state(raw['state'])
+            notice, ns = warn_day(raw['notice_date'], raw.get('notice_date_precision', ''),
+                                  raw.get('notice_date_basis', ''))
+            effective, es = warn_day(raw['effective_date'], raw.get('effective_date_precision', ''),
+                                     raw.get('effective_date_basis', ''), effective=True)
+            workers, ws = parse_workers(raw['employees_affected'])
+            # Precision/basis restrictions are acceptance guards, not graph filters.
+            graph_notice, graph_ns = parse_date(raw['notice_date'])
+            if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', raw['notice_date'].strip()):
+                graph_ns = 'invalid'
+            notice = graph_notice if graph_ns == 'valid' else ''
+            complete = ss == graph_ns == ws == 'valid' and workers != '0'
+            cohort = 'unknown' if not notice else 'selected' if start <= notice <= end else 'outside'
+            scope = raw.get('worker_count_scope', '').strip().lower()
+            unknown_scope = scope in {'', 'unknown', 'unspecified'}
+            exclusions = []
+            if not complete:
+                exclusions.append('incomplete_or_nonpositive_key')
+            if ns != 'valid':
+                exclusions.append('notice_' + ns)
+            if cohort != 'selected':
+                exclusions.append('cohort_' + cohort)
+            if es != 'valid':
+                exclusions.append('effective_' + es)
+            chronology = bool(notice and effective and effective < notice)
+            if chronology:
+                exclusions.append('chronology_anomaly')
+            if any(raw.get(f, '').strip().lower() in {'1', 'true', 'yes'}
+                   for f in ('is_amendment', 'is_amended', 'is_update', 'is_version')):
+                exclusions.append('amendment_or_version')
+            if raw.get('current_version', '').strip().lower() in {'0', 'false', 'no'}:
+                exclusions.append('noncurrent_version')
+            version = raw.get('current_version', '').strip()
+            if re.fullmatch(r'[+]?\d+', version) and int(version) > 1:
+                exclusions.append('unresolved_version')
+            if (scope in {'workforce_region', 'itemized_sites'}
+                    or re.search(r'multi|statewide|company|enterprise|regional|aggregate|all.?sites', scope)):
+                exclusions.append('explicit_multisite_scope')
+            row.update(row_id=row_id, namespace='warn_live', relative_path=path.name,
+                       source_sha256=before, row_ordinal=ordinal, state_raw=raw['state'],
+                       state=state, state_status=ss, state_file_mismatch=False,
+                       notice_date_raw=raw['notice_date'], notice_date=notice, notice_date_status=ns,
+                       workers_raw=raw['employees_affected'], workers=workers, workers_status=ws,
+                       zero_workers=workers == '0', effective_date_raw=raw['effective_date'],
+                       effective_date=effective, effective_date_status=es,
+                       year_notice_contradiction=False, notice_month_contradiction=False,
+                       chronology_anomaly=chronology, cohort_status=cohort, in_cohort=cohort == 'selected',
+                       date_role_status='unaudited', complete_key=complete, match_eligible=complete,
+                       exclusions=';'.join(exclusions), adoption_exclusions=';'.join(exclusions),
+                       company=raw.get('employer_name', ''), city=raw.get('affected_site_city', ''),
+                       county=raw.get('county_name', ''), year_in_requested_range=False,
+                       requested_year_without_exact_notice_day=False, scope_unknown=unknown_scope,
+                       raw_json=json.dumps(raw, sort_keys=True))
+            for field in WARN_EXTRA_FIELDS[:6]:
+                row[field] = raw.get(field, '')
+            rows.append(row)
+            raw_rows[row_id] = raw
+    if digest(path) != before:
+        raise ValueError(f'Source changed during read: {path}')
+    with opener(path, 'rt', encoding='utf-8-sig', newline='') as stream:
+        physical_lines = sum(1 for _ in stream)
+    return rows, raw_rows, {'namespace': 'warn_live', 'path': str(path),
+        'relative_path': path.name, 'sha256': before, 'parsed_rows': len(rows),
+        'physical_lines': physical_lines, 'columns': fields}
+
+
+def build_warn_live_bundle(kl_dir, warn_live, output, start, end, argv, full_history):
+    """Freeze exact-date adopted correspondences without exposing K&L codes to notices."""
+    requested = project.path(output)
+    if requested.exists() or requested.is_symlink():
+        raise FileExistsError(requested)
+    kl_dir, warn_live, output = map(resolve, (kl_dir, warn_live, output))
+    start, ss = parse_date(start)
+    end, es = parse_date(end)
+    if ss != 'valid' or es != 'valid' or start > end:
+        raise ValueError('Date bounds must be full valid days in ascending order')
+    paths = sorted(kl_dir.glob('*/WARN_*_clean_NAICS.csv'))
+    if not paths:
+        raise ValueError('No K&L */WARN_*_clean_NAICS.csv sources')
+    rows, references, inputs, states = [], [], [], []
+    for path in paths:
+        match = re.fullmatch(r'WARN_([A-Za-z]{2})_clean_NAICS.csv', path.name)
+        state, status = parse_state(match[1] if match else '')
+        if status != 'valid' or parse_state(path.parent.name)[0] != state:
+            raise ValueError(f'Inconsistent K&L file/directory state: {path}')
+        source, refs, metadata = read_snapshot(path, 'kl', path.relative_to(kl_dir).as_posix(), state, start, end)
+        rows.extend(source)
+        references.extend(refs)
+        inputs.append(metadata)
+        states.append(state)
+    source, raw_rows, metadata = read_warn_live(warn_live, start, end)
+    rows.extend(source)
+    inputs.append(metadata)
+    if len({r['row_id'] for r in rows}) != len(rows):
+        raise ValueError('Snapshot row ID collision')
+    # Reuse the old exact graph machinery with a temporary namespace alias only.
+    # Multiplicity includes rows that later fail precision/role/update/scope guards.
+    for row in rows:
+        row['match_eligible'] = row['complete_key'] and row['workers'] != '0'
+    graph_rows = [dict(r, namespace='layoffdata' if r['namespace'] == 'warn_live' else 'kl',
+                       match_eligible=r['match_eligible']) for r in rows]
+    candidates = make_candidates(graph_rows)
+    config = {'schema': WARN_SCHEMA, 'rules': WARN_RULES, 'date_bounds': [start, end],
+              'full_history': full_history}
+    config_hash = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
+    code_hashes = {name: digest(path) for name, path in (
+        ('notice_matching.py', Path(__file__)),
+        ('build_match_candidates.py', project.path('code', 'build', 'classify', 'build_match_candidates.py')))}
+    build_id = hashlib.sha256(json.dumps([config_hash, inputs, code_hashes], sort_keys=True).encode()).hexdigest()
+    by_id = {r['row_id']: r for r in rows}
+    edges, adopted, notices = [], [], []
+    notice_fields = [f for f in metadata['columns'] if not re.search(r'naics|sic|industry|ces.*code', f, re.I)]
+    notice_fields += ['pair_id', 'kl_row_id', 'warn_live_row_id', 'build_id']
+    for candidate in candidates:
+        left, right = by_id[candidate['kl_row_id']], by_id[candidate['layoffdata_row_id']]
+        reasons = candidate['diagnostic_exclusions'].split(';') if candidate['diagnostic_exclusions'] else []
+        reasons += [s for r in (left, right) for s in r['exclusions'].split(';') if s]
+        if candidate['effective_comparison'] != 'agree':
+            reasons.append('effective_exact_agreement_required')
+        if candidate['chronology_anomaly']:
+            reasons.append('chronology_anomaly')
+        accepted = not reasons
+        edge = {k.replace('layoffdata', 'warn_live'): v for k, v in candidate.items()}
+        edge.update({f: right[f] for f in WARN_PAIR_FIELDS if f in WARN_EXTRA_FIELDS and f != 'raw_json'})
+        edge.update(effective_date=right['effective_date'], accepted=accepted,
+                    tier='corroborated_exact_dates' if accepted else '',
+                    adoption_exclusions=';'.join(sorted(set(reasons))), build_id=build_id)
+        edges.append(edge)
+        if accepted:
+            adopted.append(edge)
+            notice = {f: raw_rows[right['row_id']][f] for f in notice_fields[:-4]}
+            notice.update(pair_id=edge['pair_id'], kl_row_id=left['row_id'],
+                          warn_live_row_id=right['row_id'], build_id=build_id)
+            notices.append(notice)
+    if len({e['pair_id'] for e in edges}) != len(edges):
+        raise ValueError('Candidate pair ID collision')
+    audit = summarize(graph_rows, candidates, references, states, start, end)
+    audit.update(schema=WARN_SCHEMA, interpretation='Exact-date corroborated pairs; K&L ground-truth references kept separate. Unknown scope is not site-unit verification.',
+                 graph_policy='Saved match_eligible denotes complete positive-worker triple eligibility only. All role/cohort/precision/update/scope guards apply after global multiplicities.',
+                 diagnostic_policy=WARN_RULES, effective_signed_diff_definition='warn-live effective day minus K&L layoff_begin day',
+                 accepted_pairs=len(adopted), adoption_exclusions=dict(Counter(
+                     s for e in edges for s in e['adoption_exclusions'].split(';') if s)), build_id=build_id)
+    for counts in [audit['source_counts'], *(b['source_counts'] for b in audit['state_month_coverage'])]:
+        counts['warn_live'] = counts.pop('layoffdata')
+    groups = defaultdict(Counter)
+    for r in graph_rows:
+        if r['match_eligible']:
+            groups[(r['state'], r['notice_date'], r['workers'])][r['namespace']] += 1
+    audit['duplicate_key_groups'] = [dict(state=k[0], notice_date=k[1], workers=k[2],
+        kl_multiplicity=c['kl'], warn_live_multiplicity=c['layoffdata'])
+        for k, c in sorted(groups.items()) if max(c.values()) > 1]
+    audit['duplicate_dedupe_keys'] = {k: n for k, n in Counter(
+        r['dedupe_key'] for r in source if r['dedupe_key']).items() if n > 1}
+    audit['state_year_coverage'] = [dict(namespace=n, state=s, year=y, rows=count)
+        for (n, s, y), count in sorted(Counter((r['namespace'], r['state'] or 'UNKNOWN',
+            r['notice_date'][:4] or 'UNKNOWN') for r in rows).items())]
+    audit['field_coverage'] = {f: sum(bool(r.get(f, '').strip()) for r in raw_rows.values())
+                               for f in metadata['columns']}
+    output.parent.mkdir(parents=True, exist_ok=True)
+    staging = Path(tempfile.mkdtemp(prefix='.' + output.name + '-', dir=output.parent))
+    try:
+        tables = {'source_rows.csv': (rows, SOURCE_FIELDS + WARN_EXTRA_FIELDS),
+                  'candidates.csv': (edges, WARN_PAIR_FIELDS), 'references.csv': (references, REFERENCE_FIELDS),
+                  'adopted_pairs.csv': (adopted, WARN_PAIR_FIELDS), 'adopted_notices.csv': (notices, notice_fields)}
+        for name, (records, fields) in tables.items():
+            write_csv(staging / name, [{f: r.get(f, '') for f in fields} for r in records], fields)
+        (staging / 'audit.json').write_text(json.dumps(audit, indent=2) + '\n', encoding='utf-8')
+        manifest = dict(schema=WARN_SCHEMA, build_id=build_id, argv=list(argv or []), code_commit=code_commit(),
+            code_sha256=code_hashes, inputs=inputs, namespace_roots={'kl': str(kl_dir), 'warn_live': str(warn_live.parent)},
+            config=config, config_sha256=config_hash, date_bounds=[start, end], full_history=full_history,
+            output_sha256={p.name: digest(p) for p in sorted(staging.iterdir())},
+            output_rows={n: len(t[0]) for n, t in tables.items()}, csv_schema={n: t[1] for n, t in tables.items()})
+        (staging / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+        for item in inputs:
+            if digest(Path(item['path'])) != item['sha256']:
+                raise ValueError(f"Source changed before publication: {item['path']}")
+        publish_new_directory(staging, output)
+    finally:
+        if staging.exists():
+            shutil.rmtree(staging)
+    return dict(output=str(output), source_rows=len(rows), candidate_edges=len(edges),
+                adopted_pairs=len(adopted), build_id=build_id, warnings=audit['warnings'])

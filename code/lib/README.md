@@ -16,10 +16,12 @@ documented in `project.py`; modules in this folder import each other directly.
 | `forecast_tests.py` | library | One-sided Clark–West and DM/HLN tests with horizon-matched HAC lags | `run/evaluate_forecasts.py` |
 | `classification_data.py` | library | Masked packets, source adapters, grouped splits, frozen bundles, compatibility exports and evaluation | `build/classify/*.py` |
 | `llm_classify.py` | library | Typed Jev/chat requests, strict responses, guarded serial execution and offline replay | `build/classify/apply_model.py` |
-| `notice_matching.py` | library | Immutable offline exact-key candidate audit with date-role exclusions and separate references | `build/classify/build_match_candidates.py`, `classification_aggregation.py` (no-replace publisher) |
+| `notice_matching.py` | library | Immutable exact-key candidate audit and corroborated warn-live adoption with separate references | `build/classify/build_match_candidates.py`, `classification_aggregation.py` (no-replace publisher) |
 | `classification_scores.py` | library | Strict vectors, proper scores, rounding bounds, reliability and expected worker shares | classification evaluator and model parser |
 | `classification_aggregation.py` | library | Hard and expected monthly worker totals with unallocated mass | build/classify/aggregate_classification.py |
 | `probability_sensitivity.py` | library | Fixed uniform-mixture score sensitivity without fitting or adoption | explore/audit_probability_adjustments.py |
+| `notice_evidence.py` | library | Source-only rich notice facts with field provenance and code masking | classification_data.py, classification_validation.py |
+| `classification_validation.py` | library | Full and paired employer-group validation from corroborated K&L/warn-live links | build/classify/prepare_classification.py |
 
 `dfm_em.py`, `seasonal.py` and `fcast_eval.py` are ports of the K&L replication
 package (`data/raw/kl_replication/`).

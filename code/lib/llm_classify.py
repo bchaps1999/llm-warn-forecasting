@@ -5,7 +5,7 @@ backend/model settings and optional offline response fixtures. Outputs: keyed
 predictions, atomic checkpoint and attempt receipts with raw responses/usage.
 Imports and dry runs make no network calls. Explicit execute without replay
 makes PAID OpenRouter requests using OPENROUTER_API_KEY from environment/.env.
-No reference labels or source metadata enter requests. New chat requests ask
+No reference labels or derived industry enrichments enter requests. New chat requests ask
 for all 20 sector probabilities and an argmax choice, without abstention.
 Explicit legacy replay retains old optional scores. Raw responses and Jev
 rounding transforms are retained; scores are not assumed calibrated. Optional
@@ -366,6 +366,7 @@ def run(bundle, destination, *, backend='jev', model='typesafe/jev-1.13', execut
               'taxonomy': taxonomy,
               'implementation_sha256': data.file_hash(__file__),
               'data_implementation_sha256': data.file_hash(data.__file__),
+              'evidence_implementation_sha256': data.file_hash(data.notice_evidence.__file__),
               'scores_implementation_sha256': data.file_hash(scores.__file__)}
     identity = data.fingerprint({'bundle': metadata, 'packets': packets, 'config': config})
     requests = {p['id']: request(p, backend, model, max_tokens, contract, prompt_profile) for p in packets}

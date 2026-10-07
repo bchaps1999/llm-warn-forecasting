@@ -139,3 +139,11 @@ For Jev's mandatory probability contract, response acceptance depends on valid t
 Treat K&L labels as benchmark ground truth (user clarification). Test one fixed Jev taxonomy-definition profile on identical packets, preserving label-only default. No employer-specific error rules, prompt search or empirical industry-share priors. Examine predeclared uniform-mixture probabilities at epsilon0,.01,.05,.10 in separate offline diagnostics; do not select/adopt a mixing strength from exposed benchmark scores or call it calibration. Positive mixing preserves NAICS argmax and trades probability sharpness for finite zero-label loss. Current production behavior is unchanged until an explicit adoption decision.
 
 EXP-015 result: definitions failed to improve NAICS accuracy, Brier or log loss in the paired 100-notice sample; retain the label-only default. All fixed-mixture settings are reported separately. No epsilon selection or production probability change. Next accuracy work should add richer notice evidence.
+
+## DEC-016 — Realistic notice validation from corroborated K&L/warn-live matches
+
+**Date:** 2026-10-07. **Status:** working. **Related:** EXP-016.
+
+Use original K&L labels as truth after label-independent exact notice matching to immutable warn-live rows. The K&L CSVs lack employer/site identity, so require mutually unique state/notice-day/worker candidates plus exact independently reported effective day, excluding known month-only roles, contradictory chronology and unresolved updates/scope conflicts. These are working corroborated matches, not proof from a shared agency ID. Retain all unmatched/ambiguous source rows and provenance. No 2019-only cohort.
+
+Build a rich source-evidence schema and a paired employer/worker ablation. Only observed notice information enters rich requests; derived company/industry enrichments and reference codes remain outside. Extract explicitly identified raw agency text, never dump source_details wholesale. Freeze employer groups, exclude prior sparse-benchmark employers, and sample one notice per new test group deterministically without sector balancing. Retain full matched data and all exclusions. Primary owns source/ledger/Git, paid trial allocation follows feasible-pair and dry-run review.

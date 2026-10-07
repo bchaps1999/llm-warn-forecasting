@@ -113,3 +113,5 @@ New classifications require a 20-sector probability vector and hard argmax witho
 Current probability backend (user, 2026-10-07): keep Jev only for now. No automatic chat/model sweep; generic chat code is retained for explicitly specified future comparisons.
 
 K&L benchmark interpretation (user, 2026-10-07): treat K&L industry labels as ground truth for benchmark accuracy and proper scores. Verify row correspondence where needed; independent establishment-label adjudication is not a prerequisite for iterating this benchmark. Keep exposed-sample limitations explicit.
+
+Realistic validation inputs (user, 2026-10-07; EXP-016): match original K&L labeled notices to warn-live where corroborated, then use available notice context in the classifier. K&L codes remain scoring references, never matching inputs or model evidence. Source-provided activity text needs field provenance; derived industry/code/enterprise enrichments remain excluded. Preserve unmatched/ambiguous notices and paired sparse inputs for evaluation.

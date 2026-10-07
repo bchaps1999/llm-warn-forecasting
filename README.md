@@ -78,3 +78,5 @@ Current probability work uses Jev only (user, 2026-10-07). New classifier runs r
 Jev operational labels derive from valid probability vectors; provider choices remain diagnostics. Scoring also reports log-loss bounds under an explicit hundredth-rounding assumption, alongside unchanged exact scores (EXP-014).
 
 Optional Jev `--prompt-profile definitions` and offline fixed-mixture sensitivity are exploratory tools recorded in EXP-015. K&L labels are benchmark ground truth; default requests and production probabilities remain unchanged pending adoption.
+
+Realistic K&L/warn-live validation uses the corroborated `--warn-live --full-history` matching route and paired rich/sparse preparation. Original source evidence is version aligned and derived labels are masked; see `code/build/classify/README.md`.

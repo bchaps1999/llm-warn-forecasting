@@ -20,6 +20,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 import project
+import notice_evidence
 from classification_scores import probability_report
 from sectors import get_ces_sector_from_label, TRADABLE_SECTORS, NONTRADABLE_SECTORS
 
@@ -164,6 +165,13 @@ def masked_packet(row, ident):
 
 
 def validate_packet(packet):
+    if isinstance(packet, dict) and packet.get('schema') == notice_evidence.RICH_SCHEMA:
+        if set(packet) != {'id', 'schema', 'evidence'} or not isinstance(packet['id'], str) or not packet['id'].strip():
+            raise ValueError('Invalid rich packet schema')
+        if not isinstance(packet['evidence'], dict) or set(packet['evidence']) != {'notice'}:
+            raise ValueError('Unexpected rich evidence')
+        notice_evidence.validate_facts(packet['evidence']['notice'])
+        return
     if set(packet) != {'id', 'schema', 'evidence'} or packet['schema'] != SCHEMA:
         raise ValueError('Invalid packet schema')
     evidence = packet['evidence']
@@ -302,13 +310,15 @@ def prepare(sources, destination, seed='EXP-009'):
 def load_bundle(directory, include_references=True):
     directory = Path(directory)
     metadata = json.loads((directory / 'metadata.json').read_text())
-    if metadata['schema'] != SCHEMA:
+    if metadata['schema'] not in {SCHEMA, notice_evidence.RICH_SCHEMA}:
         raise ValueError('Bundle schema mismatch')
     for name, digest in metadata['files'].items():
         if Path(name).name != name or file_hash(directory / name) != digest:
             raise ValueError('Bundle hash mismatch')
     packets = [json.loads(line) for line in (directory / 'packets.jsonl').read_text().splitlines()]
     for packet in packets:
+        if packet.get('schema') != metadata['schema']:
+            raise ValueError('Packet/bundle schema mismatch')
         validate_packet(packet)
     references = read_csv(directory / 'references.csv') if include_references else []
     splits = read_csv(directory / 'splits.csv')
