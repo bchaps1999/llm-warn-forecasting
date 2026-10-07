@@ -1,0 +1,12 @@
+exclusion,rows,known_workers,missing_worker_rows
+amendment,592,47664.0,68
+conservative_coverage_exclusion,265,21851.0,42
+eligible,52545,5655922.0,0
+incomplete_employment_partition,612,76281.0,0
+incomplete_revision_scope_cell,4612,496102.0,0
+incomplete_worker_classification_cell,7223,754065.0,0
+missing_reporting_date,18752,1798858.0,567
+missing_workers,885,0.0,885
+outside_window,1345,210029.0,12
+state_outside_panel,446,44778.0,219
+unresolved_worker_scope,1028,186979.0,20

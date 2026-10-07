@@ -3,7 +3,7 @@
 Python extends the existing K&L Kalman/EM numerical code rather than introducing
 an R implementation. Inputs: monthly pandas T-by-state rate/share panels with
 NaN observation masks, and an aligned pooled-rate or mean-residual sign anchor.
-Outputs: factor Series, loadings, savable transformed inputs and JSON-safe
+Outputs: factor Series, conditional posterior standard errors, loadings, transformed inputs and JSON-safe
 numerical diagnostics; composition residuals preserve missing months. No files,
 network, API keys or paid calls. Full-sample descriptive estimation is not a
 pseudo-real-time forecast. No failed-fit fallback or unobserved-history zeros.

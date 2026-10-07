@@ -125,3 +125,7 @@ Budget reconciliation (user-approved, 2026-10-07): completed attempts with confi
 Full rebuild (user, 2026-10-07): classify the complete frozen warn-live notice set after reviewing production infrastructure, reassess state inclusion using K&L choices and warn-live source coverage, adapt factor construction as needed, and produce aggregate/sector signal plots. Continue autonomously through these phases; pause only for consequential unresolved design concerns. No new forecast-performance claim is required from these descriptive plots.
 
 Forecast rebuild (user,2026-10-07; EXP-025): compare rebuilt aggregate/sector information with macro baseline and archived K&L vintages where available. Never substitute full-sample plotted factors into forecast inputs. Current forecasting uses frozen current-vintage source panels, origin-truncated transformations and fixed retrospective state selection; describe these limits. Default intensity is unlogged employment-normalized rate with calendar effects; explicit log1p sensitivity only. Group composition uses3coordinates, education/health reference.
+
+## Historical extension guidance (user, 2026-10-07)
+
+Prioritize warn-live when extending our own historical series. Exact K&L reconstruction is not required: use K&L as a reference for historical span and comparison, without merging its notice counts or legacy sources automatically. A ragged state panel is acceptable with explicit coverage gaps and matched denominators. Keep descriptive full-sample extensions separate from origin-specific forecasting inputs.

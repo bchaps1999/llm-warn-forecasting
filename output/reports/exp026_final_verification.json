@@ -1,0 +1,33 @@
+{
+  "verified": true,
+  "verification_commit": "47f9a90f7e99a9d57d252a9e809c5a40526466fb",
+  "estimation_commit": "47f9a90f7e99a9d57d252a9e809c5a40526466fb",
+  "source_rows": 88305,
+  "selected_states": 40,
+  "months": 362,
+  "signals": 15,
+  "independent_workers_and_rates": true,
+  "worker_mass_conserved": true,
+  "hashes_checked": true,
+  "maximum_worker_difference": 3.637978807091713e-12,
+  "maximum_rate_difference": 2.2737367544323206e-13,
+  "monthly_support": {
+    "first": 3,
+    "last": 22,
+    "minimum": 1,
+    "maximum": 38
+  },
+  "first_month_states": {
+    "IL": 1983.39,
+    "OR": 939.22,
+    "WI": 951.463
+  },
+  "limitations": [
+    "Conditional archive-span/year zeros are not certified completeness",
+    "Full-sample retrospective selection and smoothing",
+    "Model intervals omit source/classification/parameter uncertainty"
+  ],
+  "published_aggregate_correlation": 0.9488530420509408,
+  "published_common_months": 352,
+  "balanced_default_outputs_unchanged": true
+}

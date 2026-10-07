@@ -1,6 +1,6 @@
 # EXP-026 — Reconstruct K&L historical WARN support from warn-live
 
-**Status:** planned. **Purpose:** exploratory. **Date:**2026-10-07. **Owner/reviewer:** primary; delegation attempted, session thread limit.
+**Status:** completed; historical extension descriptive, forecasting pending. **Purpose:** exploratory. **Date:**2026-10-07. **Owner/reviewer:** primary; delegation attempted, session thread limit.
 
 ## Question and plan
 
@@ -67,3 +67,25 @@ Initial fitted output independent check passed: `exp026_initial_extension_verifi
 Final implementation checks: full212tests passed (`exp026_final_tests.log`,30.843sec); after legend/window fixes, both synthetic balanced and ragged end-to-end cases passed (`exp026_ragged_cli_tests.log`,25.894sec), including July start,15signals and finite0–1posterior standard errors. Hygiene10/10passed (`exp026_final_build_hygiene.log`). Final fit will use committed implementation and NEW exp026_historical_complete output/figures, source supplement argument plus the same frozen early/history/refresh/notices/probabilities/limits/published reference inputs. Public K&L reference is comparison only, not a build input for any WARN signal. Plot conditional model intervals exclude source/classification/parameter uncertainty.
 
 Final source correction: raw FRED pull succeeded (2860rows,143series/13states), but exp026_historical_complete failed before any fit on duplicate CES rows. I had mistakenly includedCO in the additional-state list although the original refresh already covers it. Duplicate rejection worked. Direct comparison found220overlap cells, all identical. Preserve both raw snapshots; freeze the nonoverlapping12states/2640rows in `data/derived/ces/exp026_ragged_refresh.csv` with parent/output hashes and explicit CO exclusion in adjacent manifest. No source values changed. Final fit now NEW exp026_historical_final directories/log, same committed1d88974code, --ces-supplement points to this distinct-state derived CSV. Previous incomplete directory preserved.
+
+Final descriptive reporting check before interpreting the published-factor agreement: recompute matched correlations for1996–2005,2006–2019,2022+ and the common full period excluding2020–2021, alongside period average/minimum state support. These fixed historical regimes diagnose whether agreement is purely the COVID peak; they are not specification selection or predictive evaluation. Save NEW exp026_extension_diagnostics.json from immutable saved factor/support/reference rows. No model changes or fits.
+
+## Final results and execution record
+
+Build command at47f9a90:
+
+```sh
+OPENBLAS_NUM_THREADS=1 MPLBACKEND=Agg MPLCONFIGDIR=/private/tmp/warn-mpl .venv/bin/python code/build/build_warn_signals.py --panels ragged --ragged-start 1996-07 --notices data/raw/warn_live/2026-10-06-bc03ef628e50.csv.gz --predictions data/derived/classification/exp019_credit_recovery/predictions.csv --ces-early data/raw/ces/2026-10-07-historical-extension.csv --ces-history data/raw/ces/2026-10-07-existing-history.csv --ces-refresh data/raw/ces/2026-10-07-refresh.csv --ces-supplement data/derived/ces/exp026_ragged_refresh.csv --coverage-limits data/raw/warn_live/2026-10-07-coverage/coverage_limits.json --kl-factor data/raw/kl_factor/WARNFactors_20251114.csv --last-month 2026-08 --output output/tables/signals/exp026_historical_final --figure-output output/figures/signals/exp026_historical_final > output/reports/logs/exp026_extension_final.log 2>&1
+```
+
+Independent verification:
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python code/explore/verify_warn_history.py --signals output/tables/signals/exp026_historical_final --balanced-signals output/tables/signals/exp020_worker_complete --output output/reports/exp026_final_verification.json
+```
+
+All15fits converged,40archives,362months1996July–2026August,52545eligible notices/5655922knownworkers. Support3initial,peak38,22final; four1997months below3states. Aggregate/published correlation0.948853 over352months,0.916039 excluding2020–2021; descriptive only. Independent raw allocation/rates/hashes/masks/accounting/convergence checks passed; maximum errors3.64e-12workers/2.27e-13rate. Default balanced workers/rates/denominators unchanged. Full212tests passed; later ragged/July-start/posterior-error end-to-end cases and hygiene passed. Visual inspection completed. Report `output/reports/exp026_results.md`, final verification and fixed-period diagnostics JSONs, final tables/figures paths above. Source SHA256 and current-vintage retrieval2026-10-07are in frozen summary, source manifests and report. No paid model calls. All earlier source failures/pre-fit aborts and first limited-refresh fit preserved.
+
+Next: origin-specific ragged support reconstruction before a new forecast run; no retrospective annual activity, archive endpoints or full-sample parameters in origin inputs. Conditional zeros and thin early coverage remain working choices, not completeness certifications.
+
+Source manifest/inventory descriptions corrected to13retrieved states/12additional states; CO is retained in raw retrieval but excluded from the distinct-state build supplement. Source values/hashes unchanged. Independent CES source-lineage check passed286FRED/6BLSresponse hashes and exact2640-row supplement (`exp026_ces_lineage_verification.json`).

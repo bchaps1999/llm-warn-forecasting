@@ -1,0 +1,38 @@
+{
+  "inputs": {
+    "output/tables/signals/exp026_historical_final/factors.csv": "6cf61ed3585865e9756c60ceff9f358ae243196a7f7c874e2a0f97d9bb2dda1f",
+    "data/raw/kl_factor/WARNFactors_20251114.csv": "25dbe2d559fd926e6d1706760bcae4d7f89ed7be1e0330dd451aef9847d25184",
+    "output/tables/signals/exp026_historical_final/ragged_monthly_support.csv": "56fef68871f93a4ee365b5e244576e952c6d8904489a38f1227d0b0ef5973657"
+  },
+  "periods": [
+    {
+      "period": "1996-2005",
+      "months": 114,
+      "correlation": 0.8505261063952353,
+      "mean_observed_states": 7.008771929824562,
+      "minimum_observed_states": 1
+    },
+    {
+      "period": "2006-2019",
+      "months": 168,
+      "correlation": 0.9084829190067537,
+      "mean_observed_states": 23.375,
+      "minimum_observed_states": 10
+    },
+    {
+      "period": "2022+",
+      "months": 46,
+      "correlation": 0.936474836468393,
+      "mean_observed_states": 34.54347826086956,
+      "minimum_observed_states": 28
+    },
+    {
+      "period": "excluding2020-2021",
+      "months": 328,
+      "correlation": 0.9160391796712626,
+      "mean_observed_states": 19.253048780487806,
+      "minimum_observed_states": 1
+    }
+  ],
+  "interpretation": "Descriptive correlations of different full-sample sources/models; no predictive or replication inference"
+}

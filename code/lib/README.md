@@ -6,7 +6,7 @@ documented in `project.py`; modules in this folder import each other directly.
 
 | File | Kind | Purpose | Called by |
 |---|---|---|---|
-| `warn_factors.py` | library | Unit-variance AR(1) factors with globally constrained transition M-step, bounded PCA initialization, likelihood guard, state exclusions and composition residuals | build/build_warn_signals.py |
+| `warn_factors.py` | library | Unit-variance AR(1) factors and conditional posterior errors with globally constrained transition M-step, bounded PCA initialization, likelihood guard, state exclusions and composition residuals | build/build_warn_signals.py |
 | `project.py` | library | Repository root (folder holding AGENTS.md) and `path`, `data_raw`, `data_derived`, `output` helpers | every script |
 | `geography.py` | library | `US_STATE_ABBREV`, `KL_STATE_NAMES`, `KL_STATE_ABBREVS` (K&L 28 states) | build, explore and run scripts |
 | `sectors.py` | library | `get_ces_sector_from_label`, `get_supersector`, goods/services and tradable/non-tradable CES sector lists | `build/aggregate_sector_data.py`, `explore/check_correlation.py`, `run/run_forecasts.py`, `run/make_paper_figures.py` |
@@ -31,7 +31,7 @@ documented in `project.py`; modules in this folder import each other directly.
 | `warn_composition.py` | library | Matched WARN shares, employment/intensity accounting and fixed geographic sensitivities | explore/analyze_warn_composition.py |
 | `vacancies.py` | library | Frozen FRED retrieval with optional request pacing, exact four-group accounting and vacancy level aggregation | explore/plot_sector_vacancies.py |
 | `forecast_pipeline.py` | library | Origin-truncated feature assembly, archived K&L alignment and matched VAR forecasts | run/run_forecasts.py |
-| `warn_history.py` | library | Historical state-month count support and K&L overlap diagnostics | explore/audit_warn_history.py |
+| `warn_history.py` | library | Historical state-month count support and K&L overlap diagnostics | explore/audit_warn_history.py, warn_signals.py, build/build_warn_signals.py |
 | `forecast_plots.py` | library | Saved rebuilt forecast ratios by panel/period | run/make_paper_figures.py |
 
 `dfm_em.py`, `seasonal.py` and `fcast_eval.py` are ports of the K&L replication
