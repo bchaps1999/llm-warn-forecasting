@@ -54,3 +54,5 @@ Corrected reference parsing is frozen separately in `data/derived/classification
 EXP-013 freezes refreshed 2026-10-07 public OpenRouter model pricing and Jev availability JSON under `data/raw/openrouter/`; source hashes are in the manifest. No agency notices or labels changed.
 
 EXP-016: frozen current-version warn-live raw-extra sidecar `data/raw/warn_live/2026-10-07-notice-source-evidence.json.gz`, 88,302 records, SHA256 a8a417556fba8e78445cab2a57d95cae41e79b61fd918c96ebfc4f77db868988. Read-only extraction aligned against immutable October6export; three missing export keys. Retrospective snapshot; not historical notice-date availability. See EXP-016 note and bundle manifests.
+
+EXP019/020 frozen warn-live coverage context in data/raw/warn_live/2026-10-07-coverage/ (registry, annual/source counts, assessment and explicit limits). Source snapshot hashes are recorded there and in source_manifest. Current annual inventory reconciles88305admittedrows; unknowncompleteness is not zero coverage. No source notice data altered.

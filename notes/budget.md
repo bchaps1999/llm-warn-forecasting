@@ -70,3 +70,7 @@ User approves fullbenchmark after explanation that completed confirmed charges n
 ## EXP-018 completed receipt ledger
 
 1152 additional one-shot attempts, all completed with reported costs; reported $0.068066502, unknown allowance $0. New in-flight caps totaled $1.728 and are finalized at reported costs after review. Cumulative known reported $0.162146246; earlier unknown remains $0.01; cumulative accounted $0.172146246, remaining $4.827853754. Cumulative live attempts 1,946. No retries or extra calls. Source hashes in exp018_execution_summary.json.
+
+## Project authorization raised to $10 (user, 2026-10-07)
+
+User explicitly raises the cumulative total budget to $10 and authorizes production classification of the full warn-live dataset, infrastructure improvements, state reassessment and signal plots. Prior accounted spending remains $0.172146246 (known reported $0.162146246 plus unknown allowance $0.01); remaining $9.827853754. This is a $5 increase in the cumulative ceiling, not a new per-run budget. Production admission must reserve a conservative cap before every send, finalize confirmed costs, and retain unknown/ambiguous reservations. Allocation and exact pricing/input sizes follow infrastructure review. No subagent paid calls.

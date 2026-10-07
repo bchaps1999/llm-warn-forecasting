@@ -104,7 +104,7 @@ Classify affected establishment activity, not the parent enterprise by default. 
 
 ## Project model-call budget (user, 2026-10-06)
 
-The user approved $5 total for future paid calls in this project, not $5 per run. Record allocations, durable reservations and reported costs in `notes/budget.md`; include retries, failures and unknown usage. Do not reset the budget for a new experiment or backend. Subagents make no paid calls. Further calls within the remaining budget need no repeated approval; increasing the total requires the user.
+The user initially approved $5 total and raised the cumulative ceiling to $10 on 2026-10-07, not $10 per run. Record allocations, durable reservations and reported costs in `notes/budget.md`; include retries, failures and unknown usage. Do not reset the budget for a new experiment or backend. Subagents make no paid calls. Further calls within the remaining budget need no repeated approval; increasing the total requires the user.
 
 ## Probability classification (user, 2026-10-07)
 
@@ -120,4 +120,6 @@ Realistic validation inputs (user, 2026-10-07; EXP-016): match original K&L labe
 
 Retain all valid K&L-labeled warn-live matches as a public-reference validation benchmark. Prior employer exposure is a reporting flag rather than a blanket exclusion; dev/test partitions need not restrict an unfitted benchmark trial. Use employer groups when sampling to avoid duplicate employers dominating. Preserve the earlier new-test policy for reproducing its initial diagnostic. Exposure flags and labels never enter classifier evidence.
 
-Budget reconciliation (user-approved, 2026-10-07): completed attempts with confirmed usage costs finalize at those costs; keep full conservative allowance for unknown billing and reserve caps before in-flight sends. Preserve historical allocation records; cumulative finalized costs plus unknown and active reservations must remain within the original $5 authorization.
+Budget reconciliation (user-approved, 2026-10-07): completed attempts with confirmed usage costs finalize at those costs; keep full conservative allowance for unknown billing and reserve caps before in-flight sends. Preserve historical allocation records; cumulative finalized costs plus unknown and active reservations must remain within the current cumulative authorization ($10 as of 2026-10-07).
+
+Full rebuild (user, 2026-10-07): classify the complete frozen warn-live notice set after reviewing production infrastructure, reassess state inclusion using K&L choices and warn-live source coverage, adapt factor construction as needed, and produce aggregate/sector signal plots. Continue autonomously through these phases; pause only for consequential unresolved design concerns. No new forecast-performance claim is required from these descriptive plots.
