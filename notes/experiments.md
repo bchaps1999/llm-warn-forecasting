@@ -47,3 +47,5 @@ EXP-001 and EXP-002 were **backfilled from saved artifacts on 2026-10-02**. Back
 | [EXP-025](experiments/EXP-025-rebuilt-forecast-comparison.md) | Rebuilt panels and per-origin factors vs macro and archived K&L | Completed with limitation |918fits/1131comparisons verified; early VAR instability blocks historical claims; K&L forecast-window/flow/vintage differences documented |
 
 | [EXP-026](experiments/EXP-026-historical-warn-reconstruction.md) | Extend own warn-live signals to1996 with a ragged archive panel | Completed; descriptive |40archives/362months/15converged fits; independent raw-rate checks; sparse early coverage |
+
+| [EXP-027](experiments/EXP-027-historical-forecast-rerun.md) | Origin-rebuilt historical WARN and rolling-window forecast comparisons | Planned | Source/coverage reconstruction, exact flows and137-month window; independent arithmetic planned |

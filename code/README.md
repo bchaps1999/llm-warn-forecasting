@@ -17,6 +17,8 @@ repository root; commands below are root-relative.
 
 | File | Kind | Purpose | Called by |
 |---|---|---|---|
+| `build/get_macro_history.py` | entry point | Immutable pre2000 macro extension preserving later parent | manual |
+| `lib/forecast_sources.py` | library | Origin-specific source admission and four worker shares | run/run_forecasts.py |
 | `lib/project.py` | library | Locate the repo root (folder holding AGENTS.md) and build data/output paths | every script |
 | `lib/geography.py` | library | `US_STATE_ABBREV`, K&L 28 states as names and abbreviations | build, explore, run scripts |
 | `lib/sectors.py` | library | NAICS label to CES sector map; goods/services and tradable/non-tradable lists | `build/aggregate_sector_data.py`, `explore/check_correlation.py`, `run/run_forecasts.py`, `run/make_paper_figures.py` |

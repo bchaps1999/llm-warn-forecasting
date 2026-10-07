@@ -7,6 +7,7 @@ workflow documented in `classify/README.md`.
 
 | File | Kind | Purpose | Called by |
 |---|---|---|---|
+| `get_macro_history.py` | entry point | Frozen pre2000 FRED macro extension preserving later parent values | manual |
 | `run_build.py` | entry point | Run clean, aggregate, seasonal adjustment and explore plots in order | manual |
 | `clean_warn_data.py` | entry point | `data/raw/warn_raw*.csv` to `data/derived/clean/warn_clean.csv`, `warn_companies.csv` | `run_build.py` |
 | `get_ces_data.py` | entry point | Explicit state/year BLS/FRED pull to a new CSV and immutable raw-response directory (network) | manual |

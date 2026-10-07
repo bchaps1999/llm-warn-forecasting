@@ -13,6 +13,10 @@ import numpy as np
 import forecast_pipeline as pipeline
 import forecast_tests
 import warn_factors
+import forecast_sources
+import warn_signals
+from warn_history import prepare_notices
+from vacancies import GROUPS
 
 
 class VintageTests(unittest.TestCase):
@@ -61,3 +65,54 @@ class VintageTests(unittest.TestCase):
         self.assertTrue(result['missing'].isna().all())
         self.assertEqual(result.attrs['diagnostics']['states']['missing']['excluded'],'unidentified_origin_regression')
         self.assertTrue(result['valid'].notna().all())
+
+    def test_exact_flow_identity(self):
+        dates=pd.date_range('1996-01-01',periods=8,freq='MS')
+        f=.4;s=.02;lf=100000.;u=[5000.]
+        for _ in range(7):u.append((1-np.exp(-f-s))*s*lf/(f+s)+np.exp(-f-s)*u[-1])
+        short=np.array(u[1:])-np.exp(-f)*np.array(u[:-1])
+        macro=pd.DataFrame({'UNRATE':np.array(u)/lf*100,'CLF16OV':lf,'UEMPLT5':np.r_[np.nan,short]/1.1549,'ICSA':200000.,'USPRIV':np.arange(8)+100000.},index=dates)
+        result=pipeline.macro_features(macro)
+        np.testing.assert_allclose(np.exp(result.ln_find.iloc[1:]),f,atol=1e-10)
+        np.testing.assert_allclose(np.exp(result.ln_sep.iloc[1:]),s,atol=1e-10)
+
+    def test_rolling_calendar_window_and_roots(self):
+        dates=pd.date_range('1990-01-01',periods=240,freq='MS');rng=np.random.default_rng(9)
+        features=pd.DataFrame(rng.normal(size=(240,2)),index=dates,columns=['Aggregate','Composition'])
+        macro=pd.DataFrame({'UNRATE':5.,'CLF16OV':100000.,'UEMPLT5':2000.,'ICSA':200000.,'USPRIV':100000.},index=dates)
+        base=pd.DataFrame(rng.normal(scale=.01,size=(240,5)),index=dates,columns=pipeline.BASE)
+        base['ln_find']+=np.log(.4);base['ln_sep']+=np.log(.02)
+        with patch.object(pipeline,'fit_features',return_value=(features,{})),patch.object(pipeline,'macro_features',return_value=base):
+            rows,diag,_=pipeline.run_origin(None,None,macro,{},dates[-1]+pd.offsets.MonthBegin(1),'modern',[0,24],window_months=137)
+        self.assertEqual(diag['training_calendar_months'],137)
+        self.assertEqual(diag['var_rows']['Aggregate'],135)
+        self.assertEqual(diag['training_start'],str(dates[-137].date()))
+        self.assertTrue(all(np.isfinite(x) for x in diag['var_spectral_radius'].values()))
+        self.assertEqual(len(rows),6)
+
+    def test_origin_support_does_not_use_future_activity(self):
+        dates=pd.date_range('1996-07-01',periods=48,freq='MS');rows=[]
+        for state in ['IL','WI']:
+            for date in dates:
+                # Quiet new-year January cannot be admitted by future February.
+                if date==pd.Timestamp('1999-01-01'):continue
+                rows.append(dict(state=state,dedupe_key=state+str(date.date()),notification_reference_date=date,
+                    notice_date=date,effective_date=date,employees_affected=10,is_amendment=0,
+                    notification_reference_date_basis='notice_date',worker_count_scope='site'))
+        notices=prepare_notices(pd.DataFrame(rows));frame=notices.copy()
+        frame['date']=frame.notification_reference_date;frame['reference_date']=frame['date']
+        frame['date_role_missing']=False;frame['unresolved_scope']=False;frame['valid_class']=True
+        frame['Aggregate']=10.;frame['TotalWARN']=10.;frame['excluded_mass']=0.
+        for col in warn_signals.CES_CODES:frame[col]=1.
+        frame['Tradable']=4.;frame['Nontradable']=6.
+        for col in GROUPS:frame[col]=2.5
+        employment=pd.DataFrame([dict(state=state,date=date,sector=sector,employment_thousands=100.)
+            for state in ['IL','WI'] for date in dates for sector in [*warn_signals.CES_CODES,'Aggregate','Tradable','Nontradable','TotalWARN','excluded_mass']])
+        limits={'assertions':[]};origin=pd.Timestamp('1999-02-01')
+        first,cells,audit=forecast_sources.rebuild_origin((notices,frame,employment,limits),origin)
+        self.assertTrue(first.loc[first.date==pd.Timestamp('1999-01-01'),'workers'].isna().all())
+        future=frame.date>=origin;frame.loc[future,list(GROUPS)]=1e9
+        employment.loc[employment.date>=origin,'employment_thousands']=1e9
+        second,other,_=forecast_sources.rebuild_origin((notices,frame,employment,limits),origin)
+        pd.testing.assert_frame_equal(first,second);pd.testing.assert_frame_equal(cells,other)
+        self.assertEqual(audit['states'],['IL','WI'])

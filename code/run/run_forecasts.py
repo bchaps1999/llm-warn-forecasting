@@ -1,12 +1,13 @@
 """Run rebuilt masked WARN forecasting comparisons and archived K&L benchmarks.
 
-Python extends existing AR1/VAR helpers. Inputs: verified EXP-020 monthly rates,
+Python extends existing AR1/VAR helpers. Inputs: verified monthly rates and optional
+EXP-026 source lineage for per-origin ragged reconstruction,
 EXP-024 four-group state cells, frozen macro snapshot and K&L real-time XLSX.
 Outputs: durable per-origin checkpoints, fitted features/diagnostics, forecast
 errors, matched origin audit and hash/config provenance under NEW run label.
 No network/API keys/paid calls. Source vintages and state choices retrospective;
-all numerical transforms/fits use rows through T-1 only. One numeric job at once.
-Usage: .venv/bin/python code/run/run_forecasts.py --run_label LABEL [--test_mode | --subsample | --only_vintage YYYY-MM-DD] [--transform rate|log1p] [--resume]
+all numerical transforms/fits use rows through T-1 only;137-month VAR window. One numeric job at once.
+Usage: .venv/bin/python code/run/run_forecasts.py --run_label LABEL [--test_mode | --subsample | --only_vintage YYYY-MM-DD] [--transform rate|log1p] [--resume] [--historical --signals FOLDER --fred_snapshot LABEL]
 """
 import sys, pathlib  # bootstrap: put code/lib on sys.path (see code/lib/project.py)
 sys.path.insert(0, str(next(p / 'code' / 'lib' for p in pathlib.Path(__file__).resolve().parents
@@ -19,6 +20,7 @@ import pandas as pd
 import project
 import warn_signals
 import forecast_pipeline as pipeline
+import forecast_sources
 
 
 def main():
@@ -30,15 +32,26 @@ def main():
     parser.add_argument('--kl-archive',default=str(project.data_raw('kl_replication','Sections4_5_62_Appdx','section_6_2','warn_factors_rt.xlsx')))
     parser.add_argument('--test_mode',action='store_true');parser.add_argument('--subsample',action='store_true')
     parser.add_argument('--only_vintage');parser.add_argument('--transform',choices=['rate','log1p'],default='rate')
+    parser.add_argument('--historical',action='store_true',help='Reconstruct ragged source support at every origin')
+    parser.add_argument('--window-months',type=int,default=137)
     parser.add_argument('--resume',action='store_true');args=parser.parse_args()
     if sum([args.test_mode,args.subsample,bool(args.only_vintage)])>1:parser.error('Choose at most one short-run mode')
     folder=project.path(args.signals);summary=json.loads((folder/'summary.json').read_text())
     paths={'rates':folder/'monthly_rates.csv','signal_summary':folder/'summary.json','groups':project.path(args.group_cells),
         'macro':project.data_raw('fred',args.fred_snapshot,'fred_monthly.csv'),'kl':project.path(args.kl_archive)}
     if warn_signals.digest(paths['rates'])!=summary['files']['monthly_rates.csv']:raise ValueError('WARN snapshot hash mismatch')
-    group_summary=json.loads((paths['groups'].parent/'summary.json').read_text())
-    if warn_signals.digest(paths['groups'])!=group_summary['outputs'][str(paths['groups'].relative_to(project.root()))]:raise ValueError('Group cell hash mismatch')
-    rates=pd.read_csv(paths['rates'],parse_dates=['date']);cells=pd.read_csv(paths['groups'],parse_dates=['date'])
+    source_bundle=None
+    if args.historical:
+        paths.pop('groups')
+        for key in ('notices','predictions','ces_early','ces_history','ces_refresh','ces_supplement','coverage_limits'):
+            paths[key]=project.path(summary['sources'][key]['path'])
+            if warn_signals.digest(paths[key])!=summary['sources'][key]['sha256']:raise ValueError('Source hash mismatch: '+key)
+        source_bundle=forecast_sources.prepare_sources(paths)
+        rates=pd.read_csv(paths['rates'],parse_dates=['date']);cells=pd.DataFrame()
+    else:
+        group_summary=json.loads((paths['groups'].parent/'summary.json').read_text())
+        if warn_signals.digest(paths['groups'])!=group_summary['outputs'][str(paths['groups'].relative_to(project.root()))]:raise ValueError('Group cell hash mismatch')
+        rates=pd.read_csv(paths['rates'],parse_dates=['date']);cells=pd.read_csv(paths['groups'],parse_dates=['date'])
     macro=pd.read_csv(paths['macro'],index_col=0,parse_dates=True)
     if macro.index.has_duplicates or not macro.index.equals(pd.date_range(macro.index.min(),macro.index.max(),freq='MS')):raise ValueError('Macro calendar invalid')
     archives={name:pd.read_excel(paths['kl'],sheet_name=sheet,index_col=0) for name,sheet in [('KL_ArchivedWARN','warn_hat'),('KL_ArchivedFactor','factors')]}
@@ -49,14 +62,14 @@ def main():
     if args.test_mode:long_origins=pd.DatetimeIndex(['2009-01-01','2017-12-01','2022-04-01','2026-09-01'])
     if args.subsample:long_origins=long_origins[::6]
     if args.only_vintage:long_origins=pd.DatetimeIndex([pd.Timestamp(args.only_vintage)])
-    origins={'long':long_origins,'modern':long_origins[long_origins>=pd.Timestamp('2022-04-01')]}
+    origins={'ragged':long_origins} if args.historical else {'long':long_origins,'modern':long_origins[long_origins>=pd.Timestamp('2022-04-01')]}
     horizons=[0,1,2,3,4,5,6,7,8,9,12,18,24]
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=project.root(),text=True).strip()
     config=dict(code_commit=commit,sources={k:dict(path=str(p.relative_to(project.root())),sha256=warn_signals.digest(p)) for k,p in paths.items()},
-        origins={k:[str(x.date()) for x in v] for k,v in origins.items()},horizons=horizons,transform=args.transform,
+        origins={k:[str(x.date()) for x in v] for k,v in origins.items()},horizons=horizons,transform=args.transform,window_months=args.window_months,historical=args.historical,
         factor_inputs='Stationary level aggregate + residual share factors; archived KL first differences',
         covid_mask='2020-01..2021-12 input NaNs, VAR current/3 prior calendar months excluded',
-        limitations=['Fixed retrospective state selection','Current-vintage WARN/CES/macroeconomic reconstruction','No historical release lag replay','K&L archive ends2021Dec; no later vintage substitution','Four groups available long panel only'])
+        limitations=['Origin-specific source admission/support' if args.historical else 'Fixed retrospective state selection','Current-vintage WARN/CES/macroeconomic reconstruction','No historical release lag replay','K&L archive ends2021Dec; no later vintage substitution','Four groups use aggregate common support; education/health reference'])
     out=project.output('tables','forecasts',args.run_label)
     if out.exists():
         if not args.resume:raise FileExistsError('Use new run label or --resume')
@@ -70,7 +83,10 @@ def main():
             else:
                 start=time.time()
                 try:
-                    rows,diag,features=pipeline.run_origin(rates,cells,macro,archives,origin,panel,horizons,args.transform)
+                    audit=None;origin_rates,origin_cells=rates,cells
+                    if source_bundle is not None:origin_rates,origin_cells,audit=forecast_sources.rebuild_origin(source_bundle,origin)
+                    rows,diag,features=pipeline.run_origin(origin_rates,origin_cells,macro,archives,origin,panel,horizons,args.transform,args.window_months)
+                    if audit is not None:diag['source_support']=audit
                     features.to_csv(checkpoint/(name+'_features.csv'),index=False)
                     result=dict(rows=rows,diagnostics=diag)
                 except (ValueError,RuntimeError) as error:result=dict(rows=[],diagnostics=dict(panel=panel,origin_date=str(origin.date()),factor_failure=str(error)))

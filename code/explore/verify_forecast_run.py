@@ -76,7 +76,13 @@ def main():
     fits=0;excluded={};bounds=0;iterations=[]
     for path in sorted((folder/'origins').glob('*.json')):
         record=json.loads(path.read_text());d=record['diagnostics'];origin=pd.Timestamp(d['origin_date'])
+        if 'factor_failure' in d:
+            assert not record['rows'];continue
         assert pd.Timestamp(d['cutoff'])<origin
+        if config.get('historical'):
+            assert d['training_calendar_months']==config['window_months']
+            assert pd.Timestamp(d['source_support']['latest_source_month'])<origin
+            assert d['source_support']['groups_conserved']
         f=pd.read_csv(path.with_name(path.stem+'_features.csv'),parse_dates=['date'])
         assert f.date.max()<origin
         for name,fit in d['factor_fits'].items():

@@ -20,7 +20,18 @@ def macro_features(macro):
     probability=1-(u-short)/u.shift(1)
     # Invalid flow probabilities stay missing rather than log infinities.
     probability=probability.where(probability.between(0,1,inclusive='neither'))
-    find=-np.log1p(-probability);sep=short/((x.CLF16OV-u)*(1-.5*probability))
+    find=-np.log1p(-probability)
+    # Original K&L flow identity uses prior-month labor force and unemployment.
+    prior=u.shift(1).to_numpy();labor=x.CLF16OV.shift(1).to_numpy();f=find.to_numpy();target=u.to_numpy()
+    lower=np.zeros(len(x));upper=np.full(len(x),1-1e-12)
+    valid=np.isfinite(prior)&np.isfinite(labor)&np.isfinite(f)&np.isfinite(target)
+    for _ in range(80):
+        guess=(lower+upper)/2;srate=-np.log1p(-guess);decay=np.exp(-f-srate)
+        implied=(1-decay)*srate*labor/(f+srate)+decay*prior
+        lower=np.where(implied<target,guess,lower);upper=np.where(implied>=target,guess,upper)
+    sep=pd.Series(-np.log1p(-(lower+upper)/2),index=x.index).where(valid)
+    implied=(1-np.exp(-f-sep))*sep*labor/(f+sep)+np.exp(-f-sep)*prior
+    sep=sep.where(np.abs(implied-target)<1e-7)
     return pd.DataFrame(dict(ln_find=np.log(find),ln_sep=np.log(sep),d_ln_ur=np.log(x.UNRATE).diff(),
         ln_uic=np.log(x.ICSA),d_uspriv=x.USPRIV.diff()),index=x.index).replace([np.inf,-np.inf],np.nan)
 
@@ -40,7 +51,7 @@ def origin_inputs(rates,cells,origin,panel):
     a=r[(r.sector=='Aggregate')&r.workers.notna()&r.employment_thousands.gt(0)].groupby('date')[['workers','employment_thousands']].sum()
     inputs['anchor']=(10*a.workers/a.employment_thousands).reindex(grid)
     inputs['tradable_share']=inputs['Tradable_workers']/inputs['Aggregate_workers'].where(inputs['Aggregate_workers']>0)
-    if panel=='long':
+    if panel in ('long','ragged'):
         g=cells[cells.date<=end].copy()
         total=g.groupby(['state','date']).workers.sum(min_count=4)
         for group in FOUR:
@@ -59,7 +70,7 @@ def fit_features(rates,cells,origin,panel,transform='rate'):
         fit=warn_factors.fit_factor(centered,inputs['anchor'],transform=False)
     else:raise ValueError('Unknown intensity transform')
     features['Aggregate']=fit['factor'];diagnostics['Aggregate']=fit['diagnostics']
-    for name,key in [('Composition','tradable_share'),*[(f'Group_{i}',g) for i,g in enumerate(FOUR) if panel=='long']]:
+    for name,key in [('Composition','tradable_share'),*[(f'Group_{i}',g) for i,g in enumerate(FOUR) if panel in ('long','ragged')]]:
         residuals=warn_factors.composition_residuals(inputs[key],features.Aggregate,exclude_unidentified=True)
         fit=warn_factors.fit_factor(residuals,transform=False)
         features[name]=fit['factor'];diagnostics[name]={**fit['diagnostics'],'partialling':residuals.attrs['diagnostics']}
@@ -78,19 +89,23 @@ def kl_series(archive,origin,index):
 
 def model_columns(panel):
     models={'Baseline':BASE,'Aggregate':BASE+['Aggregate'],'Aggregate_TNT':BASE+['Aggregate','Composition']}
-    if panel=='long':models['Aggregate_Four']=BASE+['Aggregate','Group_0','Group_1','Group_2']
+    if panel in ('long','ragged'):models['Aggregate_Four']=BASE+['Aggregate','Group_0','Group_1','Group_2']
     models.update(KL_ArchivedWARN=BASE+['KL_ArchivedWARN'],KL_ArchivedFactor=BASE+['KL_ArchivedFactor'])
     return models
 
 
-def run_origin(rates,cells,macro,archives,origin,panel,horizons,transform='rate'):
+def run_origin(rates,cells,macro,archives,origin,panel,horizons,transform='rate',window_months=None):
     origin=pd.Timestamp(origin);end=origin-pd.offsets.MonthBegin(1)
     features,diagnostics=fit_features(rates,cells,origin,panel,transform)
     current=macro.loc[:end];base=macro_features(current).reindex(features.index);data=base.join(features)
     for name,archive in archives.items():
         series=kl_series(archive,origin,data.index)
         if series is not None:data[name]=series.diff() # K&L benchmark follows original differenced input.
-    models=model_columns(panel);rows=[];failures={};fit_rows={};fit_condition={}
+    if window_months is not None:
+        if window_months<24:raise ValueError('At least24 training months required')
+        data=data.loc[end-pd.DateOffset(months=window_months-1):end]
+        if len(data)!=window_months:raise ValueError('Insufficient calendar history for rolling window')
+    models=model_columns(panel);rows=[];failures={};fit_rows={};fit_condition={};roots={}
     ok=excluded_row_mask(data.index,COVID_START,COVID_END,3)
     for model,cols in models.items():
         if not set(cols)<=set(data):failures[model]='No archived K&L vintage';continue
@@ -104,7 +119,10 @@ def run_origin(rates,cells,macro,archives,origin,panel,horizons,transform='rate'
             design=np.array(design);scaled=design.copy();scale=scaled[:,1:].std(axis=0);scale[scale==0]=1;scaled[:,1:]/=scale
             if np.linalg.matrix_rank(scaled)<scaled.shape[1]:raise ValueError('Rank-deficient VAR design')
             fit_condition[model]=float(np.linalg.cond(scaled))
-            coefs,_=fit_var(x,lags=2,row_ok=ok);fc=forecast_var(coefs,y[-2:],2,max(horizons)+1)
+            coefs,_=fit_var(x,lags=2,row_ok=ok)
+            k=len(cols);companion=np.zeros((2*k,2*k));companion[:k]=coefs[1:].T;companion[k:,:k]=np.eye(k)
+            roots[model]=float(np.max(np.abs(np.linalg.eigvals(companion))))
+            fc=forecast_var(coefs,y[-2:],2,max(horizons)+1)
             if not np.isfinite(fc).all():raise ValueError('Nonfinite VAR forecasts')
             z=pd.DataFrame(fc,columns=cols);ur_var=float(current.UNRATE.iloc[-1])*np.exp(z.d_ln_ur.cumsum().to_numpy())
             ur=[];previous=float(current.UNRATE.iloc[-1])/100
@@ -116,7 +134,7 @@ def run_origin(rates,cells,macro,archives,origin,panel,horizons,transform='rate'
             for h in horizons:rows.append(dict(panel=panel,origin_date=str(origin.date()),target_date=str((origin+pd.DateOffset(months=h)).date()),horizon=h,model=model,pred_ur=ur[h],pred_ur_var=ur_var[h],pred_d_uspriv=float(z.d_uspriv.iloc[h])))
         except (ValueError,np.linalg.LinAlgError) as error:failures[model]=str(error)
     features=features.reset_index(names='date')
-    return rows,dict(panel=panel,origin_date=str(origin.date()),cutoff=str(end.date()),factor_fits=diagnostics,model_failures=failures,var_rows=fit_rows,var_scaled_condition=fit_condition),features
+    return rows,dict(panel=panel,origin_date=str(origin.date()),cutoff=str(end.date()),factor_fits=diagnostics,model_failures=failures,var_rows=fit_rows,var_scaled_condition=fit_condition,var_spectral_radius=roots,training_start=str(data.index.min().date()),training_end=str(data.index.max().date()),training_calendar_months=len(data)),features
 
 
 def evaluate_rows(rows,macro):
