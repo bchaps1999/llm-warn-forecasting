@@ -105,6 +105,7 @@ repository root; commands below are root-relative.
 |---|---|---|---|
 | `build/build_warn_signals.py` | entry point | Comparable descriptive WARN factors and verified saved-factor redraws | manual |
 | `explore/plot_sector_vacancies.py` | entry point | Selected-state WARN and national sector vacancies; dated FRED snapshots | manual |
+| `explore/verify_forecast_run.py` | entry point | Independent saved-error evaluation and source/cutoff checks | manual |
 | `lib/vacancies.py` | library | Shared FRED retrieval and conserved four-group WARN/vacancy comparisons | explore/plot_sector_vacancies.py |
 | `tests/lib/test_vacancies.py` | test | Exact four-group conservation and missing retail checks | unittest |
 | `lib/forecast_pipeline.py` | library | Rebuilt vintage inputs, factors, macro transformations and VAR output | run/run_forecasts.py |
