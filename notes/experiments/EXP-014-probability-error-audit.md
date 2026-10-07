@@ -23,3 +23,18 @@ Architecture reviewed protocol and rounded loss-bound design before implementati
 Provider documentation checked2026-10-07: [OpenRouter Jev explanation](https://openrouter.ai/blog/insights/what-is-jev/) and [API tutorial](https://openrouter.ai/blog/tutorials/how-to-use-jev/) describe typed choices and probability outputs; examples display hundredths. They do not establish our proposed closed-interval rounding convention or calibration on WARN notices. Preserve that distinction in the diagnostics.
 
 Pre-run validation: all 92 offline tests passed, including repository hygiene. Independent code review checked full-simplex bounds against 120 synthetic linear-programming cases; missing/invalid operational vectors are excluded from bounds and legacy choice-consistency behavior remains tested. Review blockers resolved before replay.
+
+First replay ran at code commit 1f5103b8edfb50201bb5f8dd77cd985960145b33, using label-free receipt extraction. All100 valid /66 correct /12,337workers; previously invalid169-worker vector accepted with operational81 vs provider11. First bounds cover90rows because strict decimal hundredth detection rejects10 floating serialization artifacts (e.g.0.6900000000000001). Inspection found all10 within1e-16 of exact hundredths, not genuinely finer precision. Preserve first replay/report. Planned correction: explicit1e-12 probability-unit numerical tolerance around nearest hundredth, raw values unchanged, reject genuine finer precision; tests and code commit before separate numeric replay.
+
+## Exact replay commands
+
+Receipt extraction: Python JSON-load EXP013checkpoint; `{r['id']: [r['response']] for r in checkpoint['receipts']}`; assert100uniqueIDs; canonical sortedJSON to `data/derived/classification/exp014_replay_inputs/replay.json`. Provenance records original checkpoint/receipts/predictions/replay hashes, original config/fingerprint and code commit. No labels enter extraction.
+
+```sh
+.venv/bin/python code/build/classify/apply_model.py --bundle data/derived/classification/exp010_pilot --output output/tables/classification/exp014_jev_replay --split benchmark --backend jev --model typesafe/jev-1.13 --execute --replay data/derived/classification/exp014_replay_inputs/replay.json --budget-usd 0.500 --max-call-usd 0.005 --max-requests 100 --max-request-bytes 5000 --max-tokens 1600 --max-attempts 1
+.venv/bin/python code/build/classify/evaluate_classification.py --bundle data/derived/classification/exp010_pilot --predictions output/tables/classification/exp014_jev_replay/predictions.csv --output output/reports/classification/exp014_jev_scores.json
+```
+
+Replay allowance$0.500 is a synthetic admission setting, not a paid allocation or new reservation in the project ledger. Historical usage costs remain in copied receipts; do not count them again. No network/model requests occurred.
+
+Numerical correction validated: all93offline tests pass, including inclusive tolerance boundaries, just-outside tolerance, genuine extra precision and strict[0,1]checks. This correction changes diagnostic availability only; raw and operational vectors remain unchanged.

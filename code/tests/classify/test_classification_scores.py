@@ -185,6 +185,30 @@ class ClassificationScoresTest(unittest.TestCase):
                 self.assertFalse(provider_choice_rounding_compatible(raw, data.NAICS_CODES, '23'))
         json.dumps(self.bounds(json.dumps(valid)), allow_nan=False)
 
+    def test_rounding_hundredth_numerical_tolerance_preserves_raw_values(self):
+        exact = self.vector(**{'23': .69, '22': .31})
+        expected = self.bounds(exact)
+        for value in (.6900000000000001, .6899999999999999,
+                      .690000000001, .689999999999):
+            raw = {**exact, '23': value}
+            before = raw.copy()
+            serialized = json.dumps(raw)
+            with self.subTest(value=value):
+                self.assertEqual(self.bounds(raw), expected)
+                self.assertEqual(self.bounds(serialized), expected)
+                self.assertTrue(provider_choice_rounding_compatible(raw, data.NAICS_CODES, '23'))
+                self.assertEqual(raw, before)
+                self.assertEqual(json.dumps(raw), serialized)
+        for value in (.6900000000010001, .6899999999989999, .690001, .691):
+            with self.subTest(value=value):
+                raw = {**exact, '23': value}
+                self.assertFalse(self.bounds(raw)['available'])
+                self.assertFalse(self.bounds(json.dumps(raw))['available'])
+                self.assertFalse(provider_choice_rounding_compatible(raw, data.NAICS_CODES, '23'))
+        # Tolerance never relaxes the probability range at zero or one.
+        for value in (-1e-16, 1.0000000000000002):
+            self.assertFalse(self.bounds({**exact, '23': value})['available'])
+
     def test_rounding_group_joint_bounds_ces_and_tnt(self):
         raw = self.vector(**{'23': 1})
         for level in ('CES', 'TNT'):

@@ -19,6 +19,8 @@ def _rounding_box(raw, codes):
 
     The rounding assumption is descriptive, not calibration or smoothing.
     Raw vectors need not sum to one; their interval boxes must contain a simplex.
+    A <=1e-12 probability-unit tolerance around the nearest hundredth handles
+    numerical serialization artifacts only; raw values are never modified.
     """
     codes = tuple(codes)
 
@@ -44,8 +46,9 @@ def _rounding_box(raw, codes):
         if (isinstance(value, bool) or not isinstance(value, (int, float)) or
                 not 0 <= value <= 1 or not math.isfinite(value)):
             raise ValueError('Raw probabilities must be finite numbers in [0, 1]')
-        cents = Decimal(str(value)) * 100
-        if cents != cents.to_integral_value():
+        probability = Decimal(str(value))
+        cents = (probability * 100).to_integral_value()
+        if abs(probability - cents / 100) > Decimal('1e-12'):
             raise ValueError('Raw probabilities must be quantized hundredths')
         tick = 2 * int(cents)
         lower[code], upper[code] = max(0, tick - 1), min(200, tick + 1)
