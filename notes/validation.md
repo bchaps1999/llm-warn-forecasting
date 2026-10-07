@@ -174,3 +174,7 @@ Code c33edcb93409d5cd4055071877c63c42a2d26dd1;221unittests and10hygiene checks p
 ## 2026-10-07 (EXP-030 full comparison redraw)
 
 936baseline-relative RMSPE ratios independently recomputed from EXP-029 errors; max discrepancy9.99e-16; source hashes recorded. Both historical/recent plots visually inspected;10hygiene checks passed. No data or forecast changes. Evidence: output/reports/exp030_verification.json.
+
+## 2026-10-07 (EXP-031 historical gain audit)
+
+All27saved-error diagnostic ratios/counts match frozen EXP-029 evaluation. Persistence uses prior-calendar-month UNRATE and matching targets; no model fits. Absolute RMSPE and recession-concentration results: output/tables/forecasts/exp029_full/historical_gain_audit.csv. These are post-result descriptive checks, not confirmatory validation.
