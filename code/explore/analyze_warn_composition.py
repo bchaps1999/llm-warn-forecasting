@@ -103,7 +103,7 @@ def packet_context(bundle,predictions,source_ids):
         facts=packet['evidence']['notice'];fields=facts.get('source_fields',{})
         names=[classification_data.notice_evidence.key_name(k.split(':')[-1]) for k in fields]
         activity=any(k.startswith(('industry','businessdescription','businesstype')) for k in names)
-        address=bool(facts.get('location')) and any(str(v).strip() for k,v in facts.get('location',{}).items() if 'address' in k.casefold())
+        address=any('address' in k and str(v).strip() for k,v in fields.items())
         p=np.array(list(json.loads(probabilities.loc[packet['id']]).values()),dtype=float)
         rows.append(dict(dedupe_key=packet['id'],activity_text=activity,address_text=address,
             max_probability=float(p.max()),entropy=float(-(p[p>0]*np.log(p[p>0])).sum())))
