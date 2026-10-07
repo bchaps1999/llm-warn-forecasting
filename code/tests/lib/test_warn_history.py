@@ -37,6 +37,7 @@ class HistoryTests(unittest.TestCase):
         source['worker_count_scope']=['site','site','multi_site']
         x=history.monthly_counts(history.prepare_notices(source),['WI'],'2000-01-01','2000-02-01',{'assertions':[]})
         self.assertEqual(x.known_workers.tolist(),[10,20]);self.assertTrue(x.conditional_workers.isna().all())
+        self.assertEqual(x.reported_workers_candidate.tolist(),[10,20])
 
     def test_effective_date_does_not_fill_missing_reference(self):
         source=self.notices([None],[10]);source['effective_date']='1996-07-01'
@@ -57,3 +58,13 @@ class HistoryTests(unittest.TestCase):
         self.assertAlmostEqual(r.live_over_kl_shared,.5)
         limit={'assertions':[dict(state='WI',start_year=2000,end_year=2000)]}
         self.assertTrue(history.monthly_counts(frame,['WI'],'2000-01-01','2000-03-01',limit).conditional_workers.isna().all())
+
+    def test_pooled_conventions_preserve_distinct_support(self):
+        frame=history.prepare_notices(self.notices(['2000-01-01','2000-02-01'],[10,20]))
+        x=history.monthly_counts(frame,['WI'],'2000-01-01','2000-02-01',{'assertions':[]})
+        x['kl_workers']=[10,np.nan];x.loc[0,'conditional_workers']=np.nan
+        monthly=history.pooled_comparisons(x)
+        self.assertTrue(np.isnan(monthly.live_shared_workers.iloc[0]))
+        self.assertEqual(monthly.live_reported_shared_workers.iloc[0],10)
+        self.assertEqual(monthly.kl_input_mass_reported_fraction.iloc[0],1)
+        self.assertTrue(np.isnan(monthly.kl_total_workers.iloc[1]))

@@ -86,6 +86,10 @@ def monthly_counts(frame, states, start, end, limits):
         result.loc[mask, 'coverage_limit'] = True
     supported = result.reference_activity_year & result.inside_reference_span & ~result.coverage_limit
     clean = supported & result.conservative_issue.eq(0)
+    # K&L-like reported-count diagnostic retains known sums alongside issue flags.
+    # Unknown workers are not asserted to be zero; all-unknown active cells stay NaN.
+    result['reported_workers_candidate'] = result.known_workers.where(supported)
+    result.loc[supported & result.notice_rows.eq(0), 'reported_workers_candidate'] = 0.
     result['conditional_workers'] = result.known_workers.where(clean)
     result.loc[clean & result.notice_rows.eq(0), 'conditional_workers'] = 0.
     result['conditional_zero'] = clean & result.notice_rows.eq(0)
@@ -126,14 +130,14 @@ def state_inventory(frame, kl, panel):
     return pd.DataFrame(records)
 
 
-def overlap_summaries(panel):
+def overlap_summaries(panel, count_column='conditional_workers'):
     """Separate coverage of benchmark input mass from worker-count agreement."""
     records = []
     for label, start, end in PERIODS:
         selected = panel[panel.date.between(start, end) & panel.kl_workers.notna()]
         for state, group in [('ALL', selected), *list(selected.groupby('state'))]:
             total = float(group.kl_workers.sum())
-            shared = group.conditional_workers.notna()
+            shared = group[count_column].notna()
             positive = group.kl_workers.gt(0)
             same = shared & positive
             benchmark_shared = float(group.loc[shared, 'kl_workers'].sum())
@@ -141,10 +145,11 @@ def overlap_summaries(panel):
                 live_activity_cells=int(group.notice_rows.gt(0).sum()), shared_conditional_cells=int(shared.sum()),
                 kl_workers=total, kl_workers_in_supported_cells=benchmark_shared,
                 kl_input_mass_supported_fraction=benchmark_shared/total if total else np.nan,
-                live_workers_shared=float(group.loc[shared, 'conditional_workers'].sum()),
-                live_over_kl_shared=float(group.loc[shared, 'conditional_workers'].sum())/benchmark_shared if benchmark_shared else np.nan,
-                positive_kl_cells=int(positive.sum()), exact_shared_positive_cells=int(np.isclose(group.loc[same, 'kl_workers'], group.loc[same, 'conditional_workers'], rtol=0, atol=1e-8).sum()),
-                conditional_zeros=int(group.loc[shared, 'conditional_zero'].sum())))
+                live_workers_shared=float(group.loc[shared, count_column].sum()),
+                live_over_kl_shared=float(group.loc[shared, count_column].sum())/benchmark_shared if benchmark_shared else np.nan,
+                positive_kl_cells=int(positive.sum()), exact_shared_positive_cells=int(np.isclose(group.loc[same, 'kl_workers'], group.loc[same, count_column], rtol=0, atol=1e-8).sum()),
+                conditional_zeros=int((shared & group.notice_rows.eq(0)).sum()),
+                shared_issue_cells=int((shared & group.conservative_issue.gt(0)).sum())))
     return pd.DataFrame(records)
 
 
@@ -154,12 +159,17 @@ def pooled_comparisons(panel):
     for date, group in panel.groupby('date'):
         observed = group.kl_workers.notna()
         shared = observed & group.conditional_workers.notna()
+        reported = observed & group.reported_workers_candidate.notna()
         mass = float(group.loc[observed, 'kl_workers'].sum()) if observed.any() else np.nan
         shared_kl = float(group.loc[shared, 'kl_workers'].sum()) if shared.any() else np.nan
         records.append(dict(date=date, kl_states=int(observed.sum()),
             live_states_with_activity=int(group.notice_rows.gt(0).sum()),
             live_states_conditional=int(group.conditional_workers.notna().sum()), shared_states=int(shared.sum()),
+            live_states_reported=int(group.reported_workers_candidate.notna().sum()), reported_shared_states=int(reported.sum()),
             kl_total_workers=mass, kl_shared_workers=shared_kl,
             live_shared_workers=float(group.loc[shared, 'conditional_workers'].sum()) if shared.any() else np.nan,
-            kl_input_mass_supported_fraction=shared_kl/mass if mass and np.isfinite(mass) else np.nan))
+            kl_input_mass_supported_fraction=shared_kl/mass if mass and np.isfinite(mass) else np.nan,
+            kl_reported_shared_workers=float(group.loc[reported, 'kl_workers'].sum()) if reported.any() else np.nan,
+            live_reported_shared_workers=float(group.loc[reported, 'reported_workers_candidate'].sum()) if reported.any() else np.nan,
+            kl_input_mass_reported_fraction=float(group.loc[reported, 'kl_workers'].sum())/mass if mass and np.isfinite(mass) else np.nan))
     return pd.DataFrame(records)

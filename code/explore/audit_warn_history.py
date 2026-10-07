@@ -55,12 +55,15 @@ def state_csv_inventory(folder, states, kl):
 def plots(monthly, panel, states, output):
     fig, axes = plt.subplots(3,1,figsize=(13,9),sharex=True,layout='constrained')
     axes[0].plot(monthly.date,monthly.kl_states.where(monthly.kl_total_workers.notna()),label='K&L monthly input states',color='#333333')
-    axes[0].plot(monthly.date,monthly.live_states_conditional,label='warn-live conditional archive-span states',color='#0072B2')
+    axes[0].plot(monthly.date,monthly.live_states_reported,label='warn-live reported-count support',color='#0072B2')
+    axes[0].plot(monthly.date,monthly.live_states_conditional,label='warn-live conservative complete cells',color='#D55E00')
     axes[0].plot(monthly.date,monthly.shared_states.where(monthly.kl_total_workers.notna()),label='Shared conditional state support',color='#D55E00')
     axes[0].set_ylabel('States');axes[0].legend(frameon=False,ncol=1)
-    axes[1].plot(monthly.date,100*monthly.kl_input_mass_supported_fraction,color='#0072B2')
+    axes[1].plot(monthly.date,100*monthly.kl_input_mass_reported_fraction,color='#0072B2',label='Reported-count candidate')
+    axes[1].plot(monthly.date,100*monthly.kl_input_mass_supported_fraction,color='#D55E00',label='Conservative complete cells')
+    axes[1].legend(frameon=False)
     axes[1].set_ylabel('K&L input worker mass\nin supported cells (%)');axes[1].set_ylim(0,105)
-    for column,label,color in [('kl_shared_workers','K&L counts, shared states','#333333'),('live_shared_workers','warn-live counts, same states','#0072B2')]:
+    for column,label,color in [('kl_reported_shared_workers','K&L counts, shared reported support','#333333'),('live_reported_shared_workers','warn-live reported counts, same states','#0072B2')]:
         axes[2].plot(monthly.date,monthly[column]/1000,label=label,color=color,lw=1)
     axes[2].set_ylabel('Known workers (thousands)');axes[2].legend(frameon=False)
     for ax in axes:ax.grid(alpha=.2)
@@ -69,7 +72,7 @@ def plots(monthly, panel, states, output):
     for ext in ['png','pdf']:fig.savefig(output/f'historical_support.{ext}',dpi=180)
     plt.close(fig)
     fig, axes = plt.subplots(1,2,figsize=(15,9),sharey=True,layout='constrained')
-    for ax,column,title in zip(axes,['kl_workers','conditional_workers'],['K&L observed input months','warn-live conditional archive-span months']):
+    for ax,column,title in zip(axes,['kl_workers','reported_workers_candidate'],['K&L observed input months','warn-live reported-count archive-span months']):
         data=panel.pivot(index='state',columns='date',values=column).reindex(states)
         ax.imshow(data.notna().to_numpy(),aspect='auto',interpolation='nearest',cmap='Blues',vmin=0,vmax=1)
         ticks=[i for i,d in enumerate(data.columns) if d.month==1 and d.year%5==0]
@@ -101,7 +104,7 @@ def main():
     panel=warn_history.monthly_counts(frame,states,'1996-07-01',args.last_month,limits)
     target=kl.rename_axis('date').rename_axis('state',axis=1).stack(future_stack=True).rename('kl_workers').reset_index()
     panel=panel.merge(target,on=['state','date'],how='left',validate='one_to_one')
-    inventory=warn_history.state_inventory(frame,kl,panel);periods=warn_history.overlap_summaries(panel);monthly=warn_history.pooled_comparisons(panel)
+    inventory=warn_history.state_inventory(frame,kl,panel);periods=pd.concat([warn_history.overlap_summaries(panel).assign(scenario='conservative'),warn_history.overlap_summaries(panel,'reported_workers_candidate').assign(scenario='reported_counts')],ignore_index=True);monthly=warn_history.pooled_comparisons(panel)
     original_records,extra_hashes,differences=state_csv_inventory(project.data_raw('kl_replication','Sections2_3','data','data_input','2021m12update2','state_WARN'),states,kl)
     output.mkdir(parents=True);figure_output.mkdir(parents=True)
     for name,data in [('state_months',panel),('state_inventory',inventory),('period_overlap',periods),('monthly_support',monthly),('original_notice_schemas',original_records),('original_monthly_discrepancies',differences)]:data.to_csv(output/f'{name}.csv',index=False)
