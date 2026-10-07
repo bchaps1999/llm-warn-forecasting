@@ -71,9 +71,9 @@ def decompose(first, last):
         first_rates_last_weights_share=f10,last_rates_first_weights_share=f01)
 
 
-def period_tables(cells, panel):
+def period_tables(cells, panel, windows=None):
     frames=[];summaries=[]
-    for label,(start,end) in zip(('early','late'),WINDOWS[panel]):
+    for label,(start,end) in zip(('early','late'),windows or WINDOWS[panel]):
         x=cells[cells.year.between(start,end)]
         t=sector_totals(x);t['period']=label;t['first_year']=start;t['last_year']=end
         t['state_months']=len(x[['state','date']].drop_duplicates())
