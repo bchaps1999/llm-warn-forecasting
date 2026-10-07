@@ -34,7 +34,7 @@ class PipelineTests(unittest.TestCase):
                 for (sector,codes),weight in zip(w.CES_CODES.items(),weights):probabilities[codes[0]]=float(weight)
                 choice=max(probabilities,key=probabilities.get)
                 notices.append(dict(dedupe_key=ident,state=state,notification_reference_date=str(date.date()),notice_date=str(date.date()),
-                    notification_reference_date_basis='notice_date',employees_affected=workers,is_amendment=0,worker_count_scope='unknown'))
+                    effective_date=str(date.date()),notice_date_precision='day',notification_reference_date_basis='notice_date',employees_affected=workers,is_amendment=0,worker_count_scope='unknown'))
                 predictions.append(dict(id=ident,status='completed',choice=choice,probabilities=json.dumps(probabilities)))
                 for sector in w.CES_CODES:employment.append(dict(state=state,date=str(date.date()),sector=sector,employment_thousands=100.))
                 employment.append(dict(state=state,date=str(date.date()),sector='Total Private',employment_thousands=1000.))
@@ -59,6 +59,17 @@ class PipelineTests(unittest.TestCase):
                 waterfall=pd.read_csv(root/'output'/f'{panel}_exclusion_waterfall.csv')
                 self.assertEqual(waterfall.rows.sum(),len(notices))
                 self.assertAlmostEqual(waterfall.known_workers.sum(),sum(n['employees_affected'] for n in notices))
+            ragged_args=[str(root/'ragged') if arg==str(root/'output') else str(root/'ragged_figures') if arg==str(root/'figures') else arg for arg in args]
+            ragged_args+=['--panels','ragged','--ragged-start','2006-07']
+            with patch.object(sys,'argv',ragged_args): module.main()
+            ragged_summary=json.loads((root/'ragged'/'summary.json').read_text())
+            self.assertEqual(ragged_summary['failed_fits'],[])
+            self.assertEqual(ragged_summary['panels']['ragged']['start'],'2006-07-01')
+            self.assertEqual(ragged_summary['panels']['ragged']['selection_mode'],'ragged')
+            self.assertTrue((root/'ragged_figures'/'historical_extension.png').stat().st_size>1000)
+            ragged_factor=pd.read_csv(root/'ragged'/'factors.csv')
+            self.assertEqual(ragged_factor.signal.nunique(),15)
+            self.assertTrue(ragged_factor.standard_error.between(0,1).all())
 
     def test_published_comparison_reports_available_fit_when_total_warn_failed(self):
         spec=importlib.util.spec_from_file_location('signal_comparison_test',project.path('code','build','build_warn_signals.py'))

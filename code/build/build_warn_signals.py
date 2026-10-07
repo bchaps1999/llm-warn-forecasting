@@ -60,6 +60,7 @@ def plots(factors,output,main_states,last):
     draw_composition(axs[1],factors)
     for panel,label in [('modern','Modern panel'),('long','Long-history panel'),('ragged','Historical ragged panel')]:
         x=factors[(factors.panel==panel)&(factors.signal=='TotalWARN')]
+        if x.empty: continue
         axs[2].plot(x.date,x.factor,label=label,lw=1.5)
     axs[2].legend(frameon=False);axs[2].set_ylabel('All-WARN factor (model SD)')
     for ax in axs:
@@ -98,6 +99,7 @@ def plot_coverage(rates,output):
     fig,axs=plt.subplots(2,1,figsize=(12,6),sharex=True,layout='constrained')
     for panel,label in [('modern','Modern'),('long','Long history'),('ragged','Historical ragged')]:
         x=rates[(rates.panel==panel)&(rates.sector=='Aggregate')].copy()
+        if x.empty: continue
         support=x.groupby('date').rate_per_10000.count()
         axs[0].plot(support.index,support,label=label)
         composition=x.assign(positive=x.workers.gt(0)).groupby('date').positive.sum()
@@ -245,7 +247,8 @@ def main():
         if ragged:
             sector_employment=employment[employment.sector.isin(signals.CES_CODES)].pivot(index=['state','date'],columns='sector',values='employment_thousands').reindex(columns=list(signals.CES_CODES))
             complete=sector_employment.notna().all(axis=1)&sector_employment.gt(0).all(axis=1)
-            supported_states=set(sector_employment.loc[complete].index.get_level_values('state'))
+            in_window=sector_employment.index.get_level_values('date').to_series(index=sector_employment.index).between(start,last_month)
+            supported_states=set(sector_employment.loc[complete & in_window].index.get_level_values('state'))
             no_denominator=decisions.selected & ~decisions.state.isin(supported_states)
             decisions.loc[no_denominator,'selected']=False
             decisions.loc[no_denominator,'selection_exclusion']='no_complete_positive_CES_partition'
