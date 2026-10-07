@@ -1,0 +1,519 @@
+{
+  "code_commit": "db4b95cbdf78fd26c44c177f0e488e92ce60aef4",
+  "code_commit_basis": "Read git HEAD; checked committed and working code bytes against numeric checkpoint implementation hashes.",
+  "code_sha256": {
+    "code/lib/classification_data.py": "b0f3de9c4a167060e0efa9605247b37ecb9cb1983c98a65fecfe931c5a636be9",
+    "code/lib/classification_scores.py": "1b13d22467248da844afc2df4d41ddfdff775c5a7a02b0e0fdc7441adde3eb40",
+    "code/lib/llm_classify.py": "1755fb6dee6c5d16601adb60625bcac704e97fc601b21f73e6a209b2e280476e"
+  },
+  "conclusions": [
+    "No blocking discrepancies in corrected saved outputs.",
+    "All 99 previously valid operational probability strings and hard choices remain identical.",
+    "Rescued row :35 chooses 81, provider choice 11 is nonmaximal but feasible under the closed rounding simplex.",
+    "All 100 rows now have bounds; exact/clipped operational scores unchanged by numeric correction.",
+    "First replay remains preserved, with its 90-row bound summaries independently reproduced.",
+    "All 24 hashes from prior live review remain unchanged."
+  ],
+  "corrected_run": {
+    "all100_operational_vectors_and_choices_unchanged_from_first": true,
+    "old99_unchanged": true,
+    "path": "output/tables/classification/exp014_jev_replay_numeric/",
+    "rounding_compatibility_false_to_true_ids": [
+      "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:31",
+      "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:37",
+      "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:55",
+      "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:59",
+      "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:66",
+      "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:7",
+      "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:72",
+      "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:94",
+      "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:96",
+      "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:98"
+    ],
+    "run_fingerprint": "41e6a8a738789358fc33452827631a0657f8e585b43f0ca4af184f89f5b04c92"
+  },
+  "cost_interpretation": "All 100 response strings match old paid receipts; replay mode uses hashed local fixtures. Retained usage cost and reservations are replay metadata, not new paid usage. Provider billing not independently accessed.",
+  "experiment": "EXP-014",
+  "first_replay_comparison": {
+    "CES": {
+      "final_available_n": 100,
+      "final_available_workers": 12337,
+      "first_available_n": 90,
+      "first_available_workers": 11217.0,
+      "first_summary": {
+        "available_n": 90,
+        "available_workers": 11217.0,
+        "coverage": 0.9,
+        "n": 100,
+        "rounding_policy": "assumed_closed_hundredth_v1",
+        "total_workers": 12337.0,
+        "unavailable_n": 10,
+        "unavailable_workers": 1120.0,
+        "unweighted": {
+          "log_loss_lower": 0.7806594519620292,
+          "log_loss_lower_infinite": false,
+          "log_loss_upper": null,
+          "log_loss_upper_infinite": true
+        },
+        "worker_coverage": 0.9092161789738186,
+        "worker_weighted": {
+          "log_loss_lower": 0.6363198417561614,
+          "log_loss_lower_infinite": false,
+          "log_loss_upper": null,
+          "log_loss_upper_infinite": true
+        }
+      }
+    },
+    "NAICS": {
+      "final_available_n": 100,
+      "final_available_workers": 12337,
+      "first_available_n": 90,
+      "first_available_workers": 11217.0,
+      "first_summary": {
+        "available_n": 90,
+        "available_workers": 11217.0,
+        "coverage": 0.9,
+        "n": 100,
+        "rounding_policy": "assumed_closed_hundredth_v1",
+        "total_workers": 12337.0,
+        "unavailable_n": 10,
+        "unavailable_workers": 1120.0,
+        "unweighted": {
+          "log_loss_lower": 1.1097334085353177,
+          "log_loss_lower_infinite": false,
+          "log_loss_upper": null,
+          "log_loss_upper_infinite": true
+        },
+        "worker_coverage": 0.9092161789738186,
+        "worker_weighted": {
+          "log_loss_lower": 0.8801388524750278,
+          "log_loss_lower_infinite": false,
+          "log_loss_upper": null,
+          "log_loss_upper_infinite": true
+        }
+      }
+    },
+    "TNT": {
+      "final_available_n": 100,
+      "final_available_workers": 12337,
+      "first_available_n": 90,
+      "first_available_workers": 11217.0,
+      "first_summary": {
+        "available_n": 90,
+        "available_workers": 11217.0,
+        "coverage": 0.9,
+        "n": 100,
+        "rounding_policy": "assumed_closed_hundredth_v1",
+        "total_workers": 12337.0,
+        "unavailable_n": 10,
+        "unavailable_workers": 1120.0,
+        "unweighted": {
+          "log_loss_lower": 0.2649092809882776,
+          "log_loss_lower_infinite": false,
+          "log_loss_upper": 0.3141025819343069,
+          "log_loss_upper_infinite": false
+        },
+        "worker_coverage": 0.9092161789738186,
+        "worker_weighted": {
+          "log_loss_lower": 0.20871576355508467,
+          "log_loss_lower_infinite": false,
+          "log_loss_upper": 0.2467528776060229,
+          "log_loss_upper_infinite": false
+        }
+      }
+    }
+  },
+  "first_replay_identity": {
+    "historical_cost_replayed_usd": "0.003726996",
+    "input_sha256": {
+      "code/lib/classification_data.py": "b0f3de9c4a167060e0efa9605247b37ecb9cb1983c98a65fecfe931c5a636be9",
+      "code/lib/classification_scores.py": "1b13d22467248da844afc2df4d41ddfdff775c5a7a02b0e0fdc7441adde3eb40",
+      "code/lib/llm_classify.py": "1755fb6dee6c5d16601adb60625bcac704e97fc601b21f73e6a209b2e280476e",
+      "code/lib/sectors.py": "9f9ebef6dcf9cbc5002ec833d5bcf58b153feeef3339a89b4869a686724b4a8a",
+      "data/derived/classification/exp010_pilot/historical_predictions.csv": "16229618b39c72deb5b8658f75d86bf6e50777fb5b21aa865b84497c4a0e2fee",
+      "data/derived/classification/exp010_pilot/metadata.json": "fa482cdfa57d9259f38cdc4c842649a84c3e0dfc840b5c9d5e6bf017bd47a8b1",
+      "data/derived/classification/exp010_pilot/packets.jsonl": "8c61b0227e20d6a8755f3b91092ca873664a36bad5ca58e771795eb66dedeacd",
+      "data/derived/classification/exp010_pilot/references.csv": "e6c6d2ee6c5b8d54db1aec305babce10739dfae7767746f819a6409b96c0ae28",
+      "data/derived/classification/exp010_pilot/splits.csv": "de979c55de5b4114e7e2bb4f173d7cec74836a10d7da9a5eebfd190de385086a",
+      "data/derived/classification/exp010_preflight/historical_predictions.csv": "f9b5f433d5bdcf17d8b82e9a16f6c9b7d60e845d52ec492a787adf66eb494156",
+      "data/derived/classification/exp010_preflight/metadata.json": "40490cbe18f987a7b55f37da2898caf9c4bc98bc1552430894527e62ae51daeb",
+      "data/derived/classification/exp010_preflight/packets.jsonl": "d16f6098964c2631c05b1e2c563aada2d581397dd41ef039076d9f28e3f100d1",
+      "data/derived/classification/exp010_preflight/references.csv": "3dafed980d27fdbb1f15490434cf2495c1a0d870fd9bca6742fac72da06a66fc",
+      "data/derived/classification/exp010_preflight/splits.csv": "b2f257743c46db549cefe5a32e5da2a56fb8e92b32056dfda6eda5cfb2222ea9",
+      "data/derived/classification/exp010_sources_grouped/pilot.csv": "5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816",
+      "data/derived/classification/exp010_sources_grouped/preflight.csv": "d448e283235e766038d683c9d05222c99b7a69d7218cdf9840a20662557a2898",
+      "data/derived/classification/exp014_replay_inputs/provenance.json": "8f16b23d170d65faa93edb442dc73b680990d8955542e616fd85a86d83822a96",
+      "data/derived/classification/exp014_replay_inputs/replay.json": "0a5909cf7c1a942b1d1084da59761683cf3705b1f28378856435005717b4b31d",
+      "output/reports/classification/exp013_jev_scores.json": "004898418ecc72dad725ae40d2335f11c421129f7d873af4acb7f1f1e626d7ad",
+      "output/reports/classification/exp013_live_reviewed.json": "54a71221841539ecfa362384a298d7e202027c0e10bad5effbb4164fb635df68",
+      "output/reports/classification/exp013_reviewed.json": "a8f0f75e606e1df5a9c9c41afed8cd2faf0ff59091d99f88e8dea9fbc6f2fc6f",
+      "output/reports/classification/exp013_summary.json": "3c24b290a03390cbc7298fb824f5dd45ac90a5c75b7570be6915aa9739edd836",
+      "output/reports/classification/exp014_jev_scores.json": "793eed6024b7d715792dd8820f9e6b1c6c43796a11e4467dbcd39f28c383df5e",
+      "output/reports/classification/exp014_jev_scores_numeric.json": "f0f138127a31bc5a79e45c1247041c9daa60133d9e4a3ac20274ffb88c4ca33e",
+      "output/reports/classification/exp014_summary.json": "b4176d546cee2edcdce7e070e63e38bcd88ff17f7644e38fd578538a8ef04a34",
+      "output/tables/classification/exp013_chat_preflight/checkpoint.json": "22abcc2bf437fabe2e2299a0e71d769744947729e54d8896721d4f2d61a44431",
+      "output/tables/classification/exp013_chat_preflight/predictions.csv": "17be31cfea6fbec9e7d622e182ca3ed8006241167f356d783adc0eb1921b0b0b",
+      "output/tables/classification/exp013_chat_preflight/receipts.jsonl": "e41b89fcfaac3aa05d6402d929424e49c5d3370c2492079f665d37324724b6e4",
+      "output/tables/classification/exp013_jev_pilot/checkpoint.json": "52c2884ae7417587b0602a11b44198de09366ae398db3d43bc09042e99b1a434",
+      "output/tables/classification/exp013_jev_pilot/predictions.csv": "c3b428d639c9310b7e9b86a886b3fc079e46fcdb1e680537084e2173a0c8ad30",
+      "output/tables/classification/exp013_jev_pilot/receipts.jsonl": "a63b97024a4feede495e88bb7abb8b89d3d2da6d4c8139c855ac2f8cacbb7d77",
+      "output/tables/classification/exp013_jev_preflight/checkpoint.json": "11ca94c499a9488d5d2b3860cd7fc80b17c125608721bf3a3b13d8fd11364e29",
+      "output/tables/classification/exp013_jev_preflight/predictions.csv": "fc12863cfe94f1987ab37dc5097afd3febd3f67060b2486d3ad74564992de6e3",
+      "output/tables/classification/exp013_jev_preflight/receipts.jsonl": "939578000f613ac5261b3b6cbf41b04d65328a27b7d28641a435e9ce8f504931",
+      "output/tables/classification/exp014_jev_replay/checkpoint.json": "4adbb8fec91c72c3723aa17322ec571ea3edc70d0ec6db559756695e869203af",
+      "output/tables/classification/exp014_jev_replay/predictions.csv": "94d35fc9a6ae02ae1e7058639ba0717767c8864f037672b24f714cde4d2ad262",
+      "output/tables/classification/exp014_jev_replay/receipts.jsonl": "def07b880b855cb9908af69fba41e16403f2771c1f36d173233d99c7bf4b3bd3",
+      "output/tables/classification/exp014_jev_replay_numeric/checkpoint.json": "e4c1e476860529f536dff28c578f1924102cd7dea1cb181cff2eaf86875df4c7",
+      "output/tables/classification/exp014_jev_replay_numeric/predictions.csv": "45ab96a5d53da981b8fcf3200a4830710ca54f65a8dba2c14f57d67921f5a8b6",
+      "output/tables/classification/exp014_jev_replay_numeric/receipts.jsonl": "b4ae917fd5acb5824f5749d88ac6d53ba06ef98734eb556231895e24c7f54cc8"
+    },
+    "new_paid_calls": 0,
+    "original_hashes_unchanged": 24,
+    "paid_call_evidence": "Replay mode, exact fixture hash and identical historical response strings for all 100 receipts; injected replay transport bypasses live transport. Historical costs are not new charges. No provider billing audit.",
+    "receipt_events_byte_string_identical": 100,
+    "rescued": {
+      "actual": "31-33",
+      "choice": "81",
+      "operational": {
+        "11": 0.29,
+        "21": 0.0,
+        "22": 0.01,
+        "23": 0.06,
+        "31-33": 0.06,
+        "42": 0.0,
+        "44-45": 0.01,
+        "48-49": 0.01,
+        "51": 0.01,
+        "52": 0.0,
+        "53": 0.0,
+        "54": 0.05,
+        "55": 0.11,
+        "56": 0.05,
+        "61": 0.0,
+        "62": 0.02,
+        "71": 0.0,
+        "72": 0.01,
+        "81": 0.3,
+        "92": 0.01
+      },
+      "provider_choice": "11",
+      "raw": {
+        "11": 0.29,
+        "21": 0,
+        "22": 0.01,
+        "23": 0.06,
+        "31-33": 0.06,
+        "42": 0,
+        "44-45": 0.01,
+        "48-49": 0.01,
+        "51": 0.01,
+        "52": 0,
+        "53": 0,
+        "54": 0.05,
+        "55": 0.11,
+        "56": 0.05,
+        "61": 0,
+        "62": 0.02,
+        "71": 0,
+        "72": 0.01,
+        "81": 0.3,
+        "92": 0.01
+      },
+      "raw_sum": 1.0,
+      "rounding_compatible": true,
+      "workers": "169.0"
+    },
+    "rescued_id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:35",
+    "status": "identity_checks_passed",
+    "unchanged_valid_rows": 99
+  },
+  "independent_method": "No project functions imported. Standard-library identity/arithmetic; SciPy linear programs for 300 group interval pairs and all 100 provider-choice feasibility checks. Explicit independently transcribed canonical CES/TNT mappings.",
+  "limits": [
+    "Closed hundredth rounding is an explicit assumption, not a provider guarantee or calibration.",
+    "Exposed sparse benchmark arithmetic only; does not validate establishment reference labels.",
+    "No network or paid calls made by verifier; no independent billing-system audit."
+  ],
+  "new_paid_calls": 0,
+  "primary_summary_role": "Hashed for provenance only; not used to verify scores.",
+  "recomputed": {
+    "CES": {
+      "hard_accuracy": 0.72,
+      "rows": 100,
+      "summary": {
+        "unweighted": {
+          "brier": 0.388386365,
+          "clipped": 2.673603595429993,
+          "loss": null,
+          "lower": 0.8199152226743854,
+          "prob_correct": 0.73,
+          "upper": null
+        },
+        "worker_weighted": {
+          "brier": 0.31682725768014913,
+          "clipped": 1.820806582614131,
+          "loss": null,
+          "lower": 0.6449279662884829,
+          "prob_correct": 0.7989786820134555,
+          "upper": null
+        }
+      },
+      "worker_hard_accuracy": 0.718894382751074,
+      "workers": 12337.0
+    },
+    "NAICS": {
+      "hard_accuracy": 0.66,
+      "rows": 100,
+      "summary": {
+        "unweighted": {
+          "brier": 0.47120045,
+          "clipped": 3.260325755351385,
+          "loss": null,
+          "lower": 1.1720388727380209,
+          "prob_correct": 0.66,
+          "upper": null
+        },
+        "worker_weighted": {
+          "brier": 0.3926711064278187,
+          "clipped": 2.2151975858951993,
+          "loss": null,
+          "lower": 0.8772217261008532,
+          "prob_correct": 0.684850449866256,
+          "upper": null
+        }
+      },
+      "worker_hard_accuracy": 0.684850449866256,
+      "workers": 12337.0
+    },
+    "TNT": {
+      "hard_accuracy": 0.87,
+      "rows": 100,
+      "summary": {
+        "unweighted": {
+          "brier": 0.17732238,
+          "clipped": 0.27233187005794995,
+          "loss": 0.27233187005794995,
+          "lower": 0.2512627966744902,
+          "prob_correct": 0.87,
+          "upper": 0.2991084529631536
+        },
+        "worker_weighted": {
+          "brier": 0.14296119121342302,
+          "clipped": 0.2153494717216967,
+          "loss": 0.2153494717216967,
+          "lower": 0.1993210981553134,
+          "prob_correct": 0.8878981924292778,
+          "upper": 0.23741478138496125
+        }
+      },
+      "worker_hard_accuracy": 0.8878981924292778,
+      "workers": 12337.0
+    }
+  },
+  "replayed_historical_cost_usd": "0.003726996",
+  "reproduce_command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B - <<'PY'\nimport json\nfrom pathlib import Path\nsaved=json.loads(Path('output/reports/classification/exp014_reviewed.json').read_text())\nexec(compile(saved['verifier_source'], '<exp014-independent-verifier>', 'exec'))\nprint(result['status'])\nPY",
+  "rescued_row": {
+    "actual": "31-33",
+    "bounds": {
+      "CES": {
+        "actual": "Manufacturing",
+        "log_loss_lower": 2.7333680090865,
+        "log_loss_upper": 2.900422093749666,
+        "log_loss_upper_infinite": false,
+        "probability_lower": 0.055,
+        "probability_upper": 0.065
+      },
+      "NAICS": {
+        "actual": "31-33",
+        "log_loss_lower": 2.7333680090865,
+        "log_loss_upper": 2.900422093749666,
+        "log_loss_upper_infinite": false,
+        "probability_lower": 0.055,
+        "probability_upper": 0.065
+      },
+      "TNT": {
+        "actual": "T",
+        "log_loss_lower": 0.941608539858445,
+        "log_loss_upper": 1.0642108619507773,
+        "log_loss_upper_infinite": false,
+        "probability_lower": 0.345,
+        "probability_upper": 0.39
+      }
+    },
+    "choice": "81",
+    "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:35",
+    "operational": {
+      "11": 0.29,
+      "21": 0.0,
+      "22": 0.01,
+      "23": 0.06,
+      "31-33": 0.06,
+      "42": 0.0,
+      "44-45": 0.01,
+      "48-49": 0.01,
+      "51": 0.01,
+      "52": 0.0,
+      "53": 0.0,
+      "54": 0.05,
+      "55": 0.11,
+      "56": 0.05,
+      "61": 0.0,
+      "62": 0.02,
+      "71": 0.0,
+      "72": 0.01,
+      "81": 0.3,
+      "92": 0.01
+    },
+    "provider_choice": "11",
+    "raw": {
+      "11": 0.29,
+      "21": 0,
+      "22": 0.01,
+      "23": 0.06,
+      "31-33": 0.06,
+      "42": 0,
+      "44-45": 0.01,
+      "48-49": 0.01,
+      "51": 0.01,
+      "52": 0,
+      "53": 0,
+      "54": 0.05,
+      "55": 0.11,
+      "56": 0.05,
+      "61": 0,
+      "62": 0.02,
+      "71": 0,
+      "72": 0.01,
+      "81": 0.3,
+      "92": 0.01
+    },
+    "raw_sum": 1.0,
+    "rounding_compatible": true,
+    "workers": "169.0"
+  },
+  "runtime": {
+    "python": "3.13.2",
+    "scipy": "1.16.3"
+  },
+  "source_sha256": {
+    "code/lib/classification_data.py": "b0f3de9c4a167060e0efa9605247b37ecb9cb1983c98a65fecfe931c5a636be9",
+    "code/lib/classification_scores.py": "1b13d22467248da844afc2df4d41ddfdff775c5a7a02b0e0fdc7441adde3eb40",
+    "code/lib/llm_classify.py": "1755fb6dee6c5d16601adb60625bcac704e97fc601b21f73e6a209b2e280476e",
+    "code/lib/sectors.py": "9f9ebef6dcf9cbc5002ec833d5bcf58b153feeef3339a89b4869a686724b4a8a",
+    "data/derived/classification/exp010_pilot/historical_predictions.csv": "16229618b39c72deb5b8658f75d86bf6e50777fb5b21aa865b84497c4a0e2fee",
+    "data/derived/classification/exp010_pilot/metadata.json": "fa482cdfa57d9259f38cdc4c842649a84c3e0dfc840b5c9d5e6bf017bd47a8b1",
+    "data/derived/classification/exp010_pilot/packets.jsonl": "8c61b0227e20d6a8755f3b91092ca873664a36bad5ca58e771795eb66dedeacd",
+    "data/derived/classification/exp010_pilot/references.csv": "e6c6d2ee6c5b8d54db1aec305babce10739dfae7767746f819a6409b96c0ae28",
+    "data/derived/classification/exp010_pilot/splits.csv": "de979c55de5b4114e7e2bb4f173d7cec74836a10d7da9a5eebfd190de385086a",
+    "data/derived/classification/exp010_preflight/historical_predictions.csv": "f9b5f433d5bdcf17d8b82e9a16f6c9b7d60e845d52ec492a787adf66eb494156",
+    "data/derived/classification/exp010_preflight/metadata.json": "40490cbe18f987a7b55f37da2898caf9c4bc98bc1552430894527e62ae51daeb",
+    "data/derived/classification/exp010_preflight/packets.jsonl": "d16f6098964c2631c05b1e2c563aada2d581397dd41ef039076d9f28e3f100d1",
+    "data/derived/classification/exp010_preflight/references.csv": "3dafed980d27fdbb1f15490434cf2495c1a0d870fd9bca6742fac72da06a66fc",
+    "data/derived/classification/exp010_preflight/splits.csv": "b2f257743c46db549cefe5a32e5da2a56fb8e92b32056dfda6eda5cfb2222ea9",
+    "data/derived/classification/exp010_sources_grouped/pilot.csv": "5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816",
+    "data/derived/classification/exp010_sources_grouped/preflight.csv": "d448e283235e766038d683c9d05222c99b7a69d7218cdf9840a20662557a2898",
+    "data/derived/classification/exp014_replay_inputs/provenance.json": "8f16b23d170d65faa93edb442dc73b680990d8955542e616fd85a86d83822a96",
+    "data/derived/classification/exp014_replay_inputs/replay.json": "0a5909cf7c1a942b1d1084da59761683cf3705b1f28378856435005717b4b31d",
+    "output/reports/classification/exp013_jev_scores.json": "004898418ecc72dad725ae40d2335f11c421129f7d873af4acb7f1f1e626d7ad",
+    "output/reports/classification/exp013_live_reviewed.json": "54a71221841539ecfa362384a298d7e202027c0e10bad5effbb4164fb635df68",
+    "output/reports/classification/exp013_reviewed.json": "a8f0f75e606e1df5a9c9c41afed8cd2faf0ff59091d99f88e8dea9fbc6f2fc6f",
+    "output/reports/classification/exp013_summary.json": "3c24b290a03390cbc7298fb824f5dd45ac90a5c75b7570be6915aa9739edd836",
+    "output/reports/classification/exp014_jev_scores.json": "793eed6024b7d715792dd8820f9e6b1c6c43796a11e4467dbcd39f28c383df5e",
+    "output/reports/classification/exp014_jev_scores_numeric.json": "f0f138127a31bc5a79e45c1247041c9daa60133d9e4a3ac20274ffb88c4ca33e",
+    "output/reports/classification/exp014_summary.json": "b4176d546cee2edcdce7e070e63e38bcd88ff17f7644e38fd578538a8ef04a34",
+    "output/tables/classification/exp013_chat_preflight/checkpoint.json": "22abcc2bf437fabe2e2299a0e71d769744947729e54d8896721d4f2d61a44431",
+    "output/tables/classification/exp013_chat_preflight/predictions.csv": "17be31cfea6fbec9e7d622e182ca3ed8006241167f356d783adc0eb1921b0b0b",
+    "output/tables/classification/exp013_chat_preflight/receipts.jsonl": "e41b89fcfaac3aa05d6402d929424e49c5d3370c2492079f665d37324724b6e4",
+    "output/tables/classification/exp013_jev_pilot/checkpoint.json": "52c2884ae7417587b0602a11b44198de09366ae398db3d43bc09042e99b1a434",
+    "output/tables/classification/exp013_jev_pilot/predictions.csv": "c3b428d639c9310b7e9b86a886b3fc079e46fcdb1e680537084e2173a0c8ad30",
+    "output/tables/classification/exp013_jev_pilot/receipts.jsonl": "a63b97024a4feede495e88bb7abb8b89d3d2da6d4c8139c855ac2f8cacbb7d77",
+    "output/tables/classification/exp013_jev_preflight/checkpoint.json": "11ca94c499a9488d5d2b3860cd7fc80b17c125608721bf3a3b13d8fd11364e29",
+    "output/tables/classification/exp013_jev_preflight/predictions.csv": "fc12863cfe94f1987ab37dc5097afd3febd3f67060b2486d3ad74564992de6e3",
+    "output/tables/classification/exp013_jev_preflight/receipts.jsonl": "939578000f613ac5261b3b6cbf41b04d65328a27b7d28641a435e9ce8f504931",
+    "output/tables/classification/exp014_jev_replay/checkpoint.json": "4adbb8fec91c72c3723aa17322ec571ea3edc70d0ec6db559756695e869203af",
+    "output/tables/classification/exp014_jev_replay/predictions.csv": "94d35fc9a6ae02ae1e7058639ba0717767c8864f037672b24f714cde4d2ad262",
+    "output/tables/classification/exp014_jev_replay/receipts.jsonl": "def07b880b855cb9908af69fba41e16403f2771c1f36d173233d99c7bf4b3bd3",
+    "output/tables/classification/exp014_jev_replay_numeric/checkpoint.json": "e4c1e476860529f536dff28c578f1924102cd7dea1cb181cff2eaf86875df4c7",
+    "output/tables/classification/exp014_jev_replay_numeric/predictions.csv": "45ab96a5d53da981b8fcf3200a4830710ca54f65a8dba2c14f57d67921f5a8b6",
+    "output/tables/classification/exp014_jev_replay_numeric/receipts.jsonl": "b4ae917fd5acb5824f5749d88ac6d53ba06ef98734eb556231895e24c7f54cc8"
+  },
+  "status": "passed",
+  "synthetic_replay_reservation_usd": "0.500",
+  "verifier_source": "\nimport csv, hashlib, io, json, math\nfrom pathlib import Path\nfrom decimal import Decimal\nroot=Path.cwd()\nhashes={}\ndef read(path):\n    b=(root/path).read_bytes();hashes[path]=hashlib.sha256(b).hexdigest();return b\ndef js(path):return json.loads(read(path))\ndef rows(path):return list(csv.DictReader(io.StringIO(read(path).decode())))\ndef indexed(items):\n    d={r['id']:r for r in items};assert len(d)==len(items);return d\ndef canonical(x):return json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False)\ndef digest(x):return hashlib.sha256(canonical(x).encode()).hexdigest()\nprior=js('output/reports/classification/exp013_live_reviewed.json')\nfor p,h in prior['input_sha256'].items():read(p);assert hashes[p]==h,(p,'old artifact changed')\nprov=js('data/derived/classification/exp014_replay_inputs/provenance.json')\nfor p,h in prov['source_sha256'].items():read(p);assert hashes[p]==h,(p,'extraction hash mismatch')\noldbase='output/tables/classification/exp013_jev_pilot/'\nnewbase='output/tables/classification/exp014_jev_replay/'\nold=js(oldbase+'checkpoint.json');new=js(newbase+'checkpoint.json')\nop=indexed(rows(oldbase+'predictions.csv'));np=indexed(rows(newbase+'predictions.csv'))\noldreceipts=indexed([json.loads(x) for x in read(oldbase+'receipts.jsonl').splitlines()])\nnewreceipts=indexed([json.loads(x) for x in read(newbase+'receipts.jsonl').splitlines()])\nfixtures=js('data/derived/classification/exp014_replay_inputs/replay.json')\npackets=indexed([json.loads(x) for x in read('data/derived/classification/exp010_pilot/packets.jsonl').splitlines()])\nrefs=indexed(rows('data/derived/classification/exp010_pilot/references.csv'))\nassert set(op)==set(np)==set(oldreceipts)==set(newreceipts)==set(fixtures)==set(packets)==set(refs)\nassert len(np)==100\nassert new['config']['mode']=='replay'\nassert new['config']['replay_sha256']==hashes['data/derived/classification/exp014_replay_inputs/replay.json']\nassert old['receipts']==list(oldreceipts.values()) and new['receipts']==list(newreceipts.values())\nunchanged=[];rescued=[]\ncodes=['11','21','22','23','31-33','42','44-45','48-49','51','52','53','54','55','56','61','62','71','72','81','92']\nfor ident,p in np.items():\n    assert p['status']=='completed'\n    assert fixtures[ident]==[oldreceipts[ident]['response']]\n    assert newreceipts[ident]['response']==oldreceipts[ident]['response']\n    assert newreceipts[ident]['request_hash']==oldreceipts[ident]['request_hash']\n    assert newreceipts[ident]['packet_hash']==p['packet_hash']==op[ident]['packet_hash']==digest(packets[ident])\n    assert p['run_fingerprint']==new['run_fingerprint']\n    rawreply=json.loads(oldreceipts[ident]['response']['response'])\n    raw=rawreply['answers']['sector']['probabilities']\n    assert json.loads(p['raw_probabilities'])==raw\n    v=json.loads(p['probabilities']);assert set(v)==set(codes) and abs(sum(v.values())-1)<1e-12\n    assert p['choice']==max(codes,key=lambda c:v[c])\n    assert p['provider_choice']==rawreply['answers']['sector']['choice']\n    for field,values in [('provider_choice_is_raw_argmax',raw),('provider_choice_is_operational_argmax',v)]:\n        assert p[field]==str(values[p['provider_choice']]==max(values.values()))\n    if op[ident]['status']=='completed':\n        assert p['probabilities']==op[ident]['probabilities']\n        assert p['choice']==op[ident]['choice']\n        assert p['raw_probabilities']==op[ident]['raw_probabilities']\n        unchanged.append(ident)\n    else:rescued.append(ident)\nassert len(unchanged)==99 and len(rescued)==1 and rescued[0].endswith(':35')\nr=np[rescued[0]];raw=json.loads(r['raw_probabilities']);v=json.loads(r['probabilities'])\nmass=sum(raw.values());assert all(v[c]==raw[c]/mass for c in codes)\nassert r['provider_choice']=='11' and r['choice']=='81'\nassert r['provider_choice_is_raw_argmax']==r['provider_choice_is_operational_argmax']=='False'\nassert r['provider_choice_rounding_compatible']=='True'\nassert max(0,raw['81']-.005)<=min(1,raw['11']+.005)\nfrom scipy.optimize import linprog\nbox=[(max(0,raw[c]-.005),min(1,raw[c]+.005)) for c in codes]\ninequalities=[]\nfor i in range(1,20):\n    a=[0]*20;a[i]=1;a[0]=-1;inequalities.append(a)\nassert linprog([0]*20,A_ub=inequalities,b_ub=[0]*19,A_eq=[[1]*20],b_eq=[1],bounds=box,method='highs').success\ncost=sum(Decimal(r['reported_cost_usd']) for r in newreceipts.values())\nassert cost==sum(Decimal(r['reported_cost_usd']) for r in oldreceipts.values())\nidentity_result=dict(status='identity_checks_passed',unchanged_valid_rows=len(unchanged),rescued_id=rescued[0],\n    rescued=dict(raw=raw,operational=v,actual=refs[rescued[0]]['naics'],workers=refs[rescued[0]]['workers'],\n        provider_choice=r['provider_choice'],choice=r['choice'],rounding_compatible=True,raw_sum=mass),\n    original_hashes_unchanged=len(prior['input_sha256']),receipt_events_byte_string_identical=100,\n    historical_cost_replayed_usd=str(cost),new_paid_calls=0,\n    paid_call_evidence='Replay mode, exact fixture hash and identical historical response strings for all 100 receipts; injected replay transport bypasses live transport. Historical costs are not new charges. No provider billing audit.',\n    input_sha256=hashes)\n\n\nimport subprocess, platform\nhead=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()\nfirst_report=js('output/reports/classification/exp014_jev_scores.json')\nnb='output/tables/classification/exp014_jev_replay_numeric/'\nnc=js(nb+'checkpoint.json'); nn=indexed(rows(nb+'predictions.csv'))\nnr=indexed([json.loads(x) for x in read(nb+'receipts.jsonl').splitlines()])\nreport=js('output/reports/classification/exp014_jev_scores_numeric.json')\nassert set(nn)==set(np)==set(nr)\nassert nc['config']['mode']=='replay' and nc['config']['replay_sha256']==new['config']['replay_sha256']\nassert nc['receipts']==list(nr.values()) and len(nr)==100\ncode_hashes={}\nfor filename,field in [('llm_classify.py','implementation_sha256'),('classification_data.py','data_implementation_sha256'),('classification_scores.py','scores_implementation_sha256')]:\n    p='code/lib/'+filename\n    read(p);assert hashes[p]==nc['config'][field]\n    committed=subprocess.check_output(['git','show',head+':'+p])\n    assert hashlib.sha256(committed).hexdigest()==hashes[p]\n    code_hashes[p]=hashes[p]\nread('code/lib/sectors.py')\nfor ident,p in nn.items():\n    assert p['status']=='completed'\n    for field in ('probabilities','raw_probabilities','choice','provider_choice','packet_hash','probability_transform','provider_choice_is_raw_argmax','provider_choice_is_operational_argmax'):\n        assert p[field]==np[ident][field],(ident,field)\n    assert p['run_fingerprint']==nc['run_fingerprint']\n    assert nr[ident]['response']==oldreceipts[ident]['response']\n    assert nr[ident]['request_hash']==oldreceipts[ident]['request_hash']\n    assert nr[ident]['packet_hash']==digest(packets[ident])\nassert report['predictions_sha256']==hashes[nb+'predictions.csv']\nassert report['run_fingerprint']==nc['run_fingerprint']\nces={}\nfor name,sectors in [\n ('Mining and Logging',['11','21']),('Construction',['23']),('Manufacturing',['31-33']),\n ('Trade, Transportation, and Utilities',['22','42','44-45','48-49']),\n ('Information',['51']),('Financial Activities',['52','53']),\n ('Professional and Business Services',['54','55','56']),\n ('Private Education and Health Services',['61','62']),\n ('Leisure and Hospitality',['71','72']),('Other Services',['81']),('Government',['92'])]:\n    ces.update({c:name for c in sectors})\ntradable={'Mining and Logging','Manufacturing','Information','Financial Activities'}\nmaps={'NAICS':{c:c for c in codes},'CES':ces,'TNT':{c:('T' if ces[c] in tradable else 'NT') for c in codes}}\ndetails={(r['id'],r['level']):r for r in report['per_row_scores']}\nassert len(details)==len(report['per_row_scores'])==300\ndef close(a,b):\n    assert math.isclose(a,b,rel_tol=1e-10,abs_tol=1e-11),(a,b)\ndef bounds(raw,group,label):\n    centers=[]\n    for c in codes:\n        x=Decimal(str(raw[c]));cent=(x*100).to_integral_value()\n        assert abs(x-cent/100)<=Decimal('1e-12')\n        centers.append(float(cent/100))\n    box=[(max(0,x-.005),min(1,x+.005)) for x in centers]\n    objective=[float(group[c]==label) for c in codes]\n    low=linprog(objective,A_eq=[[1]*20],b_eq=[1],bounds=box,method='highs')\n    high=linprog([-x for x in objective],A_eq=[[1]*20],b_eq=[1],bounds=box,method='highs')\n    assert low.success and high.success\n    l=max(0,low.fun);h=min(1,-high.fun)\n    return l,h\nrecomputed={};zero_examples={};all_bounds={}\nfor level,group in maps.items():\n    items=[]\n    for ident,p in nn.items():\n        ref=refs[ident];label=group[ref['naics']];weight=float(ref['workers'])\n        v=json.loads(p['probabilities']);raw=json.loads(p['raw_probabilities'])\n        grouped={g:sum(v[c] for c in codes if group[c]==g) for g in dict.fromkeys(group.values())}\n        truth=grouped[label];top=max(grouped,key=grouped.get)\n        l,h=bounds(raw,group,label)\n        d=details[ident,level];b=d['rounding_log_loss_bounds']\n        assert d['actual']==label and d['workers']==weight and d['probability_scored']\n        close(d['actual_probability'],truth)\n        assert b['available']\n        close(b['actual_probability_lower'],l);close(b['actual_probability_upper'],h)\n        assert b['log_loss_upper_infinite']==(l==0)\n        assert b['log_loss_lower_infinite']==(h==0)\n        if l:close(b['log_loss_upper'],-math.log(l))\n        else:assert b['log_loss_upper'] is None\n        if h:close(b['log_loss_lower'],-math.log(h))\n        else:assert b['log_loss_lower'] is None\n        loss=-math.log(truth) if truth else None\n        clipped=-math.log(max(truth,1e-15))\n        brier=sum((x-(g==label))**2 for g,x in grouped.items())\n        assert d['log_loss_infinite']==(truth==0)\n        if truth:close(d['log_loss'],loss)\n        else:assert d['log_loss'] is None\n        close(d['brier'],brier);close(d['clipped_log_loss_eps_1e_15'],clipped)\n        items.append(dict(id=ident,weight=weight,hard=group[p['choice']]==label,prob_correct=top==label,\n                          loss=loss,clipped=clipped,brier=brier,lower=-math.log(h) if h else None,\n                          upper=-math.log(l) if l else None,probability_lower=l,probability_upper=h))\n        all_bounds[ident,level]=dict(actual=label,probability_lower=l,probability_upper=h,\n                                  log_loss_lower=-math.log(h) if h else None,\n                                  log_loss_upper=-math.log(l) if l else None,log_loss_upper_infinite=l==0)\n    metric=next(m for m in report['probability_metrics'] if m['level']==level)\n    hard=next(m for m in report['metrics'] if m['level']==level)\n    assert metric['scored_n']==metric['n']==100\n    assert metric['rounding_log_loss_bounds']['available_n']==100\n    weight_total=sum(x['weight'] for x in items);close(weight_total,12337)\n    for k in ('scored_workers','total_workers'):close(metric[k],weight_total)\n    for k in ('available_workers','total_workers'):close(metric['rounding_log_loss_bounds'][k],weight_total)\n    close(hard['accuracy'],sum(x['hard'] for x in items)/100)\n    close(hard['worker_accuracy'],sum(x['weight']*x['hard'] for x in items)/weight_total)\n    summary={}\n    for weighted,name in [(False,'unweighted'),(True,'worker_weighted')]:\n        def mean(key):\n            eligible=[x for x in items if not weighted or x['weight']>0]\n            if any(x[key] is None for x in eligible):return None\n            return math.fsum(x[key]*(x['weight'] if weighted else 1) for x in eligible)/(weight_total if weighted else 100)\n        values={k:mean(k) for k in ('loss','clipped','brier','lower','upper','prob_correct')}\n        for key,dest in [('loss','log_loss'),('clipped','clipped_log_loss_eps_1e_15'),('brier','brier'),('prob_correct','probability_argmax_accuracy')]:\n            if values[key] is None:assert metric[name][dest] is None\n            else:close(metric[name][dest],values[key])\n        assert metric[name]['log_loss_infinite']==(values['loss'] is None)\n        for key in ('lower','upper'):\n            val=values[key];saved=metric['rounding_log_loss_bounds'][name]\n            assert saved['log_loss_'+key+'_infinite']==(val is None)\n            if val is None:assert saved['log_loss_'+key] is None\n            else:close(saved['log_loss_'+key],val)\n        summary[name]=values\n    recomputed[level]=dict(hard_accuracy=hard['accuracy'],worker_hard_accuracy=hard['worker_accuracy'],\n                           workers=weight_total,rows=100,summary=summary)\nzero_id=next(ident for ident,p in nn.items() if json.loads(p['probabilities'])[refs[ident]['naics']]==0)\nzero_example=dict(id=zero_id,actual_naics=refs[zero_id]['naics'],workers=refs[zero_id]['workers'],\n                  raw=json.loads(nn[zero_id]['raw_probabilities']),\n                  operational=json.loads(nn[zero_id]['probabilities']),\n                  bounds={level:all_bounds[zero_id,level] for level in maps})\nassert sum(json.loads(p['probabilities'])[refs[i]['naics']]==0 for i,p in nn.items())==7\n# Independently test full-simplex choice feasibility for all 100 rows.\ndiagnostic_changes=[]\nfor ident,p in nn.items():\n    raw=json.loads(p['raw_probabilities']);center={c:round(raw[c]*100)/100 for c in codes}\n    j=codes.index(p['provider_choice']);matrix=[]\n    for i in range(20):\n        if i==j:continue\n        a=[0]*20;a[i]=1;a[j]=-1;matrix.append(a)\n    feasible=linprog([0]*20,A_ub=matrix,b_ub=[0]*19,A_eq=[[1]*20],b_eq=[1],\n        bounds=[(max(0,center[c]-.005),min(1,center[c]+.005)) for c in codes],method='highs').success\n    assert p['provider_choice_rounding_compatible']==str(feasible)\n    if p['provider_choice_rounding_compatible']!=np[ident]['provider_choice_rounding_compatible']:\n        diagnostic_changes.append(ident)\nassert len(diagnostic_changes)==10\nassert sum(Decimal(x['reported_cost_usd']) for x in nr.values())==cost\n# Recompute original 90-row summaries using the first report's explicit eligible set.\nfirst_comparison={}\nfor level in maps:\n    eligible={r['id'] for r in first_report['per_row_scores'] if r['level']==level and r['rounding_log_loss_bounds']['available']}\n    assert len(eligible)==90\n    weights={i:float(refs[i]['workers']) for i in eligible}\n    fm=next(m for m in first_report['probability_metrics'] if m['level']==level)['rounding_log_loss_bounds']\n    close(sum(weights.values()),fm['available_workers'])\n    for weighted,name in [(False,'unweighted'),(True,'worker_weighted')]:\n        for endpoint in ('lower','upper'):\n            selected=[i for i in eligible if not weighted or weights[i]>0]\n            vals=[all_bounds[i,level]['log_loss_'+endpoint] for i in selected]\n            infinite=any(v is None for v in vals)\n            assert fm[name]['log_loss_'+endpoint+'_infinite']==infinite\n            if not infinite:\n                avg=math.fsum(v*(weights[i] if weighted else 1) for i,v in zip(selected,vals))/(sum(weights.values()) if weighted else len(eligible))\n                close(fm[name]['log_loss_'+endpoint],avg)\n    first_comparison[level]=dict(first_available_n=90,final_available_n=100,first_available_workers=sum(weights.values()),\n        final_available_workers=12337,first_summary=fm)\nfor path,h in list(hashes.items()):\n    assert hashlib.sha256((root/path).read_bytes()).hexdigest()==h,('input changed during review',path)\nresult=dict(status='passed',experiment='EXP-014',code_commit=head,\n    code_commit_basis='Read git HEAD; checked committed and working code bytes against numeric checkpoint implementation hashes.',\n    independent_method='No project functions imported. Standard-library identity/arithmetic; SciPy linear programs for 300 group interval pairs and all 100 provider-choice feasibility checks. Explicit independently transcribed canonical CES/TNT mappings.',\n    source_sha256=hashes,code_sha256=code_hashes,first_replay_identity=identity_result,\n    corrected_run=dict(path=nb,run_fingerprint=nc['run_fingerprint'],all100_operational_vectors_and_choices_unchanged_from_first=True,\n        old99_unchanged=True,rounding_compatibility_false_to_true_ids=diagnostic_changes),\n    rescued_row=dict(identity_result['rescued'],id=rescued[0],bounds={level:all_bounds[rescued[0],level] for level in maps}),\n    zero_row=zero_example,recomputed=recomputed,first_replay_comparison=first_comparison,\n    zero_naics_rows=7,new_paid_calls=0,replayed_historical_cost_usd=str(cost),\n    synthetic_replay_reservation_usd=nc['reserved_usd'],\n    cost_interpretation='All 100 response strings match old paid receipts; replay mode uses hashed local fixtures. Retained usage cost and reservations are replay metadata, not new paid usage. Provider billing not independently accessed.',\n    conclusions=['No blocking discrepancies in corrected saved outputs.',\n      'All 99 previously valid operational probability strings and hard choices remain identical.',\n      'Rescued row :35 chooses 81, provider choice 11 is nonmaximal but feasible under the closed rounding simplex.',\n      'All 100 rows now have bounds; exact/clipped operational scores unchanged by numeric correction.',\n      'First replay remains preserved, with its 90-row bound summaries independently reproduced.',\n      'All 24 hashes from prior live review remain unchanged.'],\n    limits=['Closed hundredth rounding is an explicit assumption, not a provider guarantee or calibration.',\n      'Exposed sparse benchmark arithmetic only; does not validate establishment reference labels.',\n      'No network or paid calls made by verifier; no independent billing-system audit.'],\n    runtime=dict(python=platform.python_version(),scipy=__import__('scipy').__version__))\n\nread('output/reports/classification/exp014_summary.json')\nresult['primary_summary_role']='Hashed for provenance only; not used to verify scores.'\n",
+  "verifier_source_sha256": "1cceb70dbc896bf4a7a365c645acedf866c1ec6c8be97eb2febb6b8cdf5f8597",
+  "zero_naics_rows": 7,
+  "zero_row": {
+    "actual_naics": "53",
+    "bounds": {
+      "CES": {
+        "actual": "Financial Activities",
+        "log_loss_lower": 4.605170185988091,
+        "log_loss_upper": null,
+        "log_loss_upper_infinite": true,
+        "probability_lower": 0,
+        "probability_upper": 0.01
+      },
+      "NAICS": {
+        "actual": "53",
+        "log_loss_lower": 5.298317366548036,
+        "log_loss_upper": null,
+        "log_loss_upper_infinite": true,
+        "probability_lower": 0,
+        "probability_upper": 0.005
+      },
+      "TNT": {
+        "actual": "T",
+        "log_loss_lower": 0.2744368457017603,
+        "log_loss_upper": 0.32158362412746233,
+        "log_loss_upper_infinite": false,
+        "probability_lower": 0.725,
+        "probability_upper": 0.76
+      }
+    },
+    "id": "saved:5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816:13",
+    "operational": {
+      "11": 0.0,
+      "21": 0.0,
+      "22": 0.0,
+      "23": 0.01,
+      "31-33": 0.73,
+      "42": 0.01,
+      "44-45": 0.0,
+      "48-49": 0.0,
+      "51": 0.0,
+      "52": 0.0,
+      "53": 0.0,
+      "54": 0.08,
+      "55": 0.14,
+      "56": 0.01,
+      "61": 0.0,
+      "62": 0.01,
+      "71": 0.0,
+      "72": 0.0,
+      "81": 0.01,
+      "92": 0.0
+    },
+    "raw": {
+      "11": 0,
+      "21": 0,
+      "22": 0,
+      "23": 0.01,
+      "31-33": 0.73,
+      "42": 0.01,
+      "44-45": 0,
+      "48-49": 0,
+      "51": 0,
+      "52": 0,
+      "53": 0,
+      "54": 0.08,
+      "55": 0.14,
+      "56": 0.01,
+      "61": 0,
+      "62": 0.01,
+      "71": 0,
+      "72": 0,
+      "81": 0.01,
+      "92": 0
+    },
+    "workers": "56.0"
+  }
+}

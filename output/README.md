@@ -24,3 +24,5 @@ EXP-011 minimal chat protocol results are in `reports/classification/exp011_*.js
 EXP-012 candidate matching summaries are in `reports/classification/exp012_*.json`; full source rows, edges and separate references remain in ignored immutable `data/derived/classification/exp012_match_candidates*/` bundles. These are correspondence diagnostics, not verified classifier validation labels.
 
 EXP-013 mandatory-probability Jev scores, coverage and budget ledger are in `reports/classification/exp013_*.json`. The chat preflight failed and stopped; the synthetic expected/hard totals under `tables/classification/exp013_synthetic_aggregate/` verify arithmetic only. Current scope is Jev; no calibrated-probability or fresh establishment-validation claim.
+
+EXP-014 offline replay and probability/reference audit are in `reports/classification/exp014_*.json`. Use `exp014_jev_scores_numeric.json` for current rounding diagnostics; the first replay is preserved. No additional paid calls.

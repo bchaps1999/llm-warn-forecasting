@@ -1,6 +1,6 @@
 # EXP-014 — Probability protocol, quantization and reference audit
 
-**Date:** 2026-10-07. **Status:** planned. **Purpose:** exploratory.
+**Date:** 2026-10-07. **Status:** completed offline and independently reviewed. **Purpose:** exploratory.
 
 User asks to continue iterating, with Jev only, no abstention, proper scores and a cumulative $5 budget. Audit retained EXP-013 responses offline before spending again. Questions: does rejecting a valid probability vector because provider choice differs discard usable information; how much do hundredth-rounding zeros constrain interpretation of log loss; and are apparent sparse-benchmark errors distinguishable from reference/matching problems?
 
@@ -14,7 +14,11 @@ Planned checks: valid vector with conflicting provider choice gets deterministic
 
 ## Results
 
-Pending.
+Final numeric replay: all100valid vectors, no abstentions, 12,337workers; NAICS66%, CES72%, T/NT87% hard-label accuracy. Allprior99valid vectors/hard labels unchanged. Rescued169-worker row uses81 (0.30) vs provider11 (0.29); true reference31-33 receives0.06. Provider11 can tie81 under the assumed rounding box.
+
+Seven true-class zeros /554workers still make exact NAICS log loss infinite. Brier0.47120045 (worker-weighted0.3926711064); clipped1e-15 log loss3.2603257554 (weighted2.2151975859), explicitly a sensitivity score. Conditional rounding bounds cover100rows: NAICS average lower1.1720388727 with infinite upper; weighted lower0.8772217261 with infinite upper. T/NT bounds[0.2512627967,0.2991084530], weighted[0.1993210982,0.2374147814]. The quantization assumption cannot establish calibration or resolve labels.
+
+Provenance and machine-readable metrics: `output/reports/classification/exp014_summary.json`; corrected scores:`exp014_jev_scores_numeric.json`. Original EXP013 files and first EXP014 replay remain unchanged. No empirical dated aggregation or forecast run. Next priority is reconstructing/verifying notice-level reference matches before tuning or scaling paid classification.
 
 Reference tracing checkpoint: EXP-001 describes matching state/received-date/workers but original matched inputs, join route and exact code revision are missing. Historical test_model.py at8148c46 merely exports labels already present in warn_ind_test.csv; it does not reconstruct upstream matching. Saved924rows have717employer IDs; repeated IDs can carry different sector references (Intel31-33/42, General Motors31-33/55). Exported actual_code/sector/industry internally agree, but this is not notice identity or establishment truth. No labels changed. The seven apparent errors cannot be settled from employer names. Treat these scores as exposed continuity diagnostics until independent references are verified.
 
@@ -38,3 +42,11 @@ Receipt extraction: Python JSON-load EXP013checkpoint; `{r['id']: [r['response']
 Replay allowance$0.500 is a synthetic admission setting, not a paid allocation or new reservation in the project ledger. Historical usage costs remain in copied receipts; do not count them again. No network/model requests occurred.
 
 Numerical correction validated: all93offline tests pass, including inclusive tolerance boundaries, just-outside tolerance, genuine extra precision and strict[0,1]checks. This correction changes diagnostic availability only; raw and operational vectors remain unchanged.
+
+Final replay uses code commit db4b95cbdf78fd26c44c177f0e488e92ce60aef4. Exact commands match the first replay above with output directory `output/tables/classification/exp014_jev_replay_numeric` and score destination `output/reports/classification/exp014_jev_scores_numeric.json`. Source paths/SHA-256, original run config/fingerprint and both replay hashes are recorded in exp014_summary.json. No FRED retrieval or forecast origins/horizons.
+
+Primary preservation check: SHA-256 of all original checkpoint/receipt/prediction sources still matches extraction provenance. All100 first/final replay raw probabilities, operational probabilities, hard choices and statuses are byte-identical by keyed CSV field; numerical correction affects diagnostic availability only.
+
+Next bounded experiment should verify a label-free set of candidate notice identities using state/date/workers and original source context, then adjudicate whether each reference code describes the affected establishment. Keep ambiguous matches and company-only codes explicit; do not select matches by agreement with model output or change labels based on employer intuition. Only verified matches can support a fresh evaluation. No new model call is necessary for that audit.
+
+Independent result review passed at code commit db4b95c: all99priorvectors/choices unchanged, rescuedrow35 diagnostics, all100 row/group bounds and aggregate scores independently recomputed, source hashes and copied responses unchanged, no new paid-call evidence. Full verifier/reproduction command/source hashes retained in `output/reports/classification/exp014_reviewed.json`. No unresolved code/arithmetic review blockers; notice identity and reference-unit validity remain research limitations.
