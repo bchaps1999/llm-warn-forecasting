@@ -19,8 +19,11 @@ Entry point for the project's empirical record. [AGENTS.md](../AGENTS.md) says h
 
 - EXP-009 (2026-10-06): neutral establishment classification pipeline replaces prior tuning; 44 tests and independent review pass. Real preparation and historical scoring completed offline; live pilot and downstream adoption pending.
 
-- [budget.md](budget.md): cumulative $5 paid-call budget and experiment allocations.
+- [budget.md](budget.md): cumulative $10 paid-call budget and experiment allocations.
 
 - EXP-010: live Jev/chat pilot completed on100 identical sparse K&L packets; reference matching and abstention reported separately. $5budget recorded; no model selected or downstream migration.
 
 - EXP-015: Jev definitions comparison did not improve K&L benchmark accuracy (64% vs66%); separate fixed probability-mixture sensitivity improves loss on the exposed sample. Default remains label-only, no mixing adopted.
+
+- EXP-019: complete frozen warn-live classification with reviewed concurrent/durable infrastructure and a cumulative USD10guard.
+- EXP-020: modern/long state-panel reassessment, matched CES vintage snapshots and descriptive aggregate/sector/composition signals; source completeness remains a working assumption.

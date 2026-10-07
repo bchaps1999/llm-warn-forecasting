@@ -1,0 +1,186 @@
+"""Extract full-sample aggregate, sector and composition WARN factors and plots.
+
+Python extends the existing numerical/classification pipeline. Inputs: frozen
+notices/probabilities, CES history/refresh and coverage-limit JSON. Outputs: NEW
+state decisions, matched monthly rates, factors/loadings/diagnostics and PNG/PDF
+plots. No network, keys or paid calls. These smoothed estimates use full-sample
+information; they are descriptive and not pseudo-real-time forecasts.
+Usage: .venv/bin/python code/build/build_warn_signals.py --notices CSV --predictions CSV --ces-history CSV --ces-refresh CSV --coverage-limits JSON --output NEW_DIR --figure-output NEW_FIGURE_DIR
+"""
+import sys, pathlib  # bootstrap: put code/lib on sys.path (see code/lib/project.py)
+sys.path.insert(0, str(next(p / 'code' / 'lib' for p in pathlib.Path(__file__).resolve().parents
+                            if (p / 'code' / 'lib' / 'project.py').is_file())))
+import argparse
+import json
+import subprocess
+import numpy as np
+import pandas as pd
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+import project
+import warn_signals as signals
+import warn_factors
+
+
+def pooled(panel,sector,metric='rate_per_10000'):
+    data=panel[panel.sector==sector]
+    if metric=='rate_per_10000':
+        valid=data.rate_per_10000.notna()
+        out=data[valid].groupby('date')[['workers','employment_thousands']].sum()
+        return out.workers/(out.employment_thousands*1000)*10000
+    return data.groupby('date')[metric].mean()
+
+
+def plots(factors,output,main_states,last):
+    plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False})
+    main=factors[factors.panel=='modern'].pivot(index='date',columns='signal',values='factor')
+    fig,axs=plt.subplots(3,1,figsize=(12,10),sharex=False,layout='constrained')
+    for name in ['Aggregate','Tradable','Nontradable']:
+        if name in main: axs[0].plot(main.index,main[name],label=name,lw=1.7)
+    axs[0].set_title(f'WARN signals · {len(main_states)}-state working archive panel · January 2015–{last:%B %Y}',loc='left',weight='bold')
+    axs[0].legend(ncol=3,frameon=False);axs[0].set_ylabel('Intensity factor (model SD)')
+    if 'Composition' in main: axs[1].plot(main.index,main.Composition,color='#8c3a74',lw=1.5)
+    axs[1].set_ylabel('Composition factor (model SD)');axs[1].set_title('Tradable share after removing calendar effects and aggregate intensity',loc='left')
+    for panel,label in [('modern','Modern panel'),('long','Long-history panel')]:
+        x=factors[(factors.panel==panel)&(factors.signal=='Aggregate')]
+        axs[2].plot(x.date,x.factor,label=label,lw=1.5)
+    axs[2].legend(frameon=False);axs[2].set_ylabel('Aggregate factor (model SD)')
+    for ax in axs:
+        ax.axhline(0,color='gray',lw=.6);ax.grid(alpha=.15)
+    fig.supxlabel('Full-sample smoothed estimates; probability-weighted workers. Gaps are missing, not zeros.')
+    fig.savefig(output/'warn_signals.png',dpi=180);fig.savefig(output/'warn_signals.pdf');plt.close(fig)
+    fig,axs=plt.subplots(5,2,figsize=(13,13),sharex=True,layout='constrained')
+    for ax,sector in zip(axs.flat,signals.CES_CODES):
+        if sector in main: ax.plot(main.index,main[sector],lw=1.4)
+        if 'Aggregate' in main: ax.plot(main.index,main.Aggregate,color='gray',alpha=.5,lw=.8)
+        ax.set_title(sector,loc='left');ax.axhline(0,color='gray',lw=.5);ax.grid(alpha=.15)
+    fig.suptitle('Sector WARN intensity factors (blue); aggregate intensity (gray) · same state panel')
+    fig.supxlabel('Full-sample smoothed factors, scaled to stationary model variance one. Sector scales are not worker levels.')
+    fig.savefig(output/'sector_signals.png',dpi=180);fig.savefig(output/'sector_signals.pdf');plt.close(fig)
+
+
+
+def plot_coverage(rates,output):
+    fig,axs=plt.subplots(2,1,figsize=(12,6),sharex=True,layout='constrained')
+    for panel,label in [('modern','Modern'),('long','Long history')]:
+        x=rates[(rates.panel==panel)&(rates.sector=='Aggregate')].copy()
+        support=x.groupby('date').rate_per_10000.count()
+        axs[0].plot(support.index,support,label=label)
+        composition=x.assign(positive=x.workers.gt(0)).groupby('date').positive.sum()
+        axs[1].plot(composition.index,composition,label=label)
+    axs[0].set_ylabel('Observed intensity states');axs[1].set_ylabel('Positive-total share states')
+    axs[0].set_title('Actual monthly support · fixed state lists with explicit missing cells',loc='left')
+    for ax in axs: ax.legend(frameon=False);ax.grid(alpha=.15)
+    fig.savefig(output/'state_coverage.png',dpi=180);fig.savefig(output/'state_coverage.pdf');plt.close(fig)
+
+
+
+def compare_published(factors,published,output,summary,figures):
+    published['date']=pd.to_datetime(published['month'],format='%Y-%m')
+    records=[];diagnostics={};fig,axs=plt.subplots(2,1,figsize=(12,7),layout='constrained')
+    for ax,(panel,label) in zip(axs,[('modern','Modern panel'),('long','Long-history panel')]):
+        merged=factors[(factors.panel==panel)&(factors.signal=='Aggregate')].merge(published[['date','WARN Factor']],on='date',validate='one_to_one')
+        if len(merged)<3: continue
+        for key,name in [('factor','new_common_z'),('WARN Factor','kl_common_z')]:
+            merged[name]=(merged[key]-merged[key].mean())/merged[key].std(ddof=0)
+        merged['panel']=panel;records.append(merged)
+        diagnostics[panel]=dict(months=len(merged),first=str(merged.date.min().date()),last=str(merged.date.max().date()),
+            correlation=float(merged.factor.corr(merged['WARN Factor'])),interpretation='Descriptive correlation; different source/state/rate/vintage definitions; no replication or forecast claim')
+        ax.plot(merged.date,merged.new_common_z,label=label,lw=1.5)
+        ax.plot(merged.date,merged.kl_common_z,label='Published K&L factor',lw=1.1,alpha=.7)
+        ax.set_ylabel('Common-period empirical SD');ax.legend(frameon=False);ax.grid(alpha=.15)
+    if records: pd.concat(records).to_csv(output/'kl_factor_comparison.csv',index=False)
+    summary['published_factor_comparison']=diagnostics
+    fig.suptitle('Aggregate signal comparison · each pair standardized over its common months')
+    fig.supxlabel('Different data coverage, denominators and vintages; full-sample descriptive comparison.')
+    fig.savefig(figures/'kl_comparison.png',dpi=180);fig.savefig(figures/'kl_comparison.pdf');plt.close(fig)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    for name in ['notices','predictions','ces-history','ces-refresh','coverage-limits','output','figure-output']:
+        parser.add_argument('--'+name,required=True)
+    parser.add_argument('--kl-factor',help='Optional published aggregate factor for a descriptive comparison')
+    args=parser.parse_args();out=project.path(args.output);figures=project.path(args.figure_output)
+    if out.exists() or figures.exists(): raise FileExistsError('Signal/figure outputs must be new')
+    paths={k:project.path(v) for k,v in vars(args).items() if k not in ('output','figure_output') and v is not None}
+    notices=pd.read_csv(paths['notices'],low_memory=False,dtype={'dedupe_key':str})
+    predictions=pd.read_csv(paths['predictions'],dtype=str,keep_default_na=False)
+    if len(predictions)!=len(notices): raise ValueError('Full source classification must finish before signal extraction')
+    limits=json.loads(paths['coverage_limits'].read_text())
+    employment,overlap,totals=signals.employment_snapshot(pd.read_csv(paths['ces_history']),pd.read_csv(paths['ces_refresh']))
+    out.mkdir(parents=True);figures.mkdir(parents=True)
+    overlap.to_csv(out/'ces_overlap_revisions.csv',index=False);totals.to_csv(out/'ces_partition_check.csv',index=False)
+    frame,audit=signals.classify_workers(notices,predictions)
+    summary=dict(code_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=project.root(),text=True).strip(),
+        sources={k:dict(path=str(v),sha256=signals.digest(v)) for k,v in paths.items()},
+        definition='Full-sample descriptive WARN intensity; unknown archive completeness; nonagricultural/non-public-administration NAICS mass relative to CES employment; ownership unresolved',
+        accounting=audit,panels={})
+    results=[];loadings=[];all_rates=[];failures=[]
+    state_lists={}
+    for label,start in [('modern',2015),('long',2006)]:
+        decisions=signals.select_states(notices,limits,start)
+        decisions.to_csv(out/f'{label}_state_selection.csv',index=False)
+        states=decisions.loc[decisions.selected,'state'].tolist();state_lists[label]=states
+        supported=employment[(employment.state.isin(states))&(employment.sector=='Aggregate')&employment.employment_thousands.notna()]
+        end=min(supported.groupby('state').date.max().min(),pd.Timestamp('2026-09-01'))
+        panel,use=signals.monthly_panel(frame,employment,states,limits,f'{start}-01-01',end)
+        panel['panel']=label;all_rates.append(panel)
+        waterfall,accounted=signals.exclusion_waterfall(frame,panel,states,f'{start}-01-01',end)
+        waterfall.to_csv(out/f'{label}_exclusion_waterfall.csv',index=False)
+        summary['panels'][label]=dict(states=states,start=f'{start}-01-01',end=str(end.date()),eligible_notice_rows=int(accounted.exclusion.eq('eligible').sum()),
+            eligible_known_workers=float(accounted.loc[accounted.exclusion.eq('eligible'),'workers'].sum()),
+            exclusion_waterfall=waterfall.to_dict('records'),conservative_gap_mask='notification-year proxy for flagged source-report-year partial captures; supplementary-source completeness unresolved',
+            masked_state_months=int(panel[panel.sector=='Aggregate'].archive_available.eq(False).sum()),
+            incomplete_state_months=int(panel[panel.sector=='Aggregate'].incomplete_notice_rows.gt(0).sum()))
+        fitted={}
+        for sector in ['Aggregate',*signals.CES_CODES,'Tradable','Nontradable']:
+            rates=panel[panel.sector==sector].pivot(index='date',columns='state',values='rate_per_10000')
+            try:
+                fit=warn_factors.fit_factor(rates,pooled(panel,sector),transform=True)
+                fitted[sector]=fit
+                results.extend(dict(panel=label,signal=sector,date=date,factor=float(value)) for date,value in fit['factor'].items())
+                loading=fit['loadings'].rename_axis('state').reset_index();loading['panel']=label;loading['signal']=sector;loadings.append(loading)
+                fit['transformed'].to_csv(out/f'{label}_{list(signals.CES_CODES).index(sector) if sector in signals.CES_CODES else sector.lower()}_inputs.csv')
+                summary['panels'][label].setdefault('fits',{})[sector]=fit['diagnostics']
+                fit['calendar_effects'].to_csv(out/f'{label}_{list(signals.CES_CODES).index(sector) if sector in signals.CES_CODES else sector.lower()}_calendar_effects.csv')
+            except (ValueError,RuntimeError,np.linalg.LinAlgError) as exc:
+                failures.append(dict(panel=label,signal=sector,error=str(exc)))
+        if 'Aggregate' in fitted:
+            workers=panel[panel.sector.isin(['Aggregate','Tradable'])].pivot(index=['date','state'],columns='sector',values='workers')
+            share=(workers.Tradable/workers.Aggregate.where(workers.Aggregate.gt(0))).unstack('state')
+            try:
+                residual=warn_factors.composition_residuals(share,fitted['Aggregate']['factor'])
+                fit=warn_factors.fit_factor(residual,residual.mean(axis=1),transform=False)
+                results.extend(dict(panel=label,signal='Composition',date=date,factor=float(value)) for date,value in fit['factor'].items())
+                loading=fit['loadings'].rename_axis('state').reset_index();loading['panel']=label;loading['signal']='Composition';loadings.append(loading)
+                residual.to_csv(out/f'{label}_composition_residuals.csv')
+                summary['panels'][label]['fits']['Composition']=fit['diagnostics']
+                summary['panels'][label]['composition_regressions']=residual.attrs.get('diagnostics',{})
+            except (ValueError,RuntimeError,np.linalg.LinAlgError) as exc: failures.append(dict(panel=label,signal='Composition',error=str(exc)))
+        # Same geography sensitivity: notice_date only, using the same masks/denominators.
+        alternative,_=signals.classify_workers(notices,predictions,'notice_date')
+        alt,_=signals.monthly_panel(alternative,employment,states,limits,f'{start}-01-01',end)
+        alt['panel']=label;alt.to_csv(out/f'{label}_notice_date_rates.csv',index=False)
+        hard,_=signals.monthly_panel(signals.hard_allocation(frame),employment,states,limits,f'{start}-01-01',end)
+        hard['panel']=label;hard.to_csv(out/f'{label}_hard_allocation_rates.csv',index=False)
+    factors=pd.DataFrame(results)
+    factors.to_csv(out/'factors.csv',index=False)
+    pd.concat(all_rates).to_csv(out/'monthly_rates.csv',index=False)
+    if loadings: pd.concat(loadings).to_csv(out/'loadings.csv',index=False)
+    summary['failed_fits']=failures
+    if 'kl_factor' in paths and not factors.empty:
+        compare_published(factors,pd.read_csv(paths['kl_factor']),out,summary,figures)
+    # All parameter/input/output hashes permit independent reconstruction of plots.
+    summary['files']={str(p.relative_to(out)):signals.digest(p) for p in sorted(out.glob('*.csv'))}
+    (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    if not factors.empty:
+        plots(factors,figures,state_lists['modern'],pd.Timestamp(summary['panels']['modern']['end']))
+        plot_coverage(pd.concat(all_rates),figures)
+    summary['figures']=dict(directory=str(figures),files={p.name:signals.digest(p) for p in sorted(figures.iterdir()) if p.is_file()})
+    (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    print(json.dumps(dict(output=str(out),panels={k:{a:b for a,b in v.items() if a!='fits'} for k,v in summary['panels'].items()},failed_fits=failures),indent=2))
+    if failures: raise SystemExit(2)
+
+if __name__=='__main__': main()

@@ -62,7 +62,7 @@ Run from the repository root.
 - Tests: `.venv/bin/python -m unittest discover -s code/tests -v`
 
 Classification preparation and evaluation are offline. Only explicit execution of
-`apply_model.py` makes paid OpenRouter calls; dry runs and fixture replays do not.
+`apply_model.py` or `apply_production.py` makes paid OpenRouter calls; dry runs and fixture replays do not.
 See `code/build/classify/README.md` for the prepare/classify/evaluate workflow.
 The original K&L predictions remain an exposed historical benchmark; the new
 pipeline has exploratory protocol pilots recorded in EXP-010/011. EXP-012 builds a separate offline candidate matching audit; fresh establishment-level validation remains pending.
@@ -86,3 +86,15 @@ EXP-016 provides realistic source-evidence validation matched to K&L labels. The
 EXP-017 runs the broader 100-employer rich-input benchmark; results and exposure-stratified checks are recorded in `notes/experiments/EXP-017-broader-rich-benchmark.md`.
 
 Full matched benchmark: `data/derived/classification/exp016_benchmark/labelled` contains 1,152 labeled notices and 831 employer groups. EXP-018 freezes the classifier and evaluates all rows as a public K&L benchmark, with employer-group bootstrap stability intervals and state/evidence/prior-exposure breakdowns. These are benchmark results, not untouched holdout accuracy. See `notes/experiments/EXP-018-full-rich-benchmark.md`.
+
+## Full warn-live classification and descriptive signals
+
+The complete frozen warn-live source is prepared with the same rich evidence construction used for the K&L benchmark. `apply_production.py` classifies every unique notice with unchanged Jev probabilities, an exclusive project-wide budget registration and a durable SQLite journal. Start with100newrequests and increase the pacing limit on the same run after review. Paid execution is authorized up to a cumulative USD10; accounting includes prior attempts and unknown-usage reservations. See `code/build/classify/README.md` for the frozen settings and exact prior-response reuse rules.
+
+`build_warn_signals.py` constructs matched employment-normalized aggregate, ten CES sector, T/NT intensity and residual composition signals. It compares a29-state2015+ working archive panel with a13-state2006+ sensitivity panel. Source coverage is not certified; conservative gap, amendment, geographic-scope, worker and denominator masks are explicit and plotted. These full-sample smoothed descriptive factors do not feed a new forecast evaluation automatically. Historical factor/forecast entry points remain for the prior inputs.
+
+```sh
+.venv/bin/python code/build/build_warn_signals.py --notices data/raw/warn_live/2026-10-06-bc03ef628e50.csv.gz --predictions output/tables/classification/exp019_jev_full/predictions.csv --ces-history data/raw/ces/2026-10-07-existing-history.csv --ces-refresh data/raw/ces/2026-10-07-refresh.csv --coverage-limits data/raw/warn_live/2026-10-07-coverage/coverage_limits.json --kl-factor data/raw/kl_factor/WARNFactors_20251114.csv --output output/tables/signals/NEW_RUN --figure-output output/figures/signals/NEW_RUN
+```
+
+The new directory contains source hashes, state decisions, an exclusion waterfall, rates, factors/loadings, CES vintage diagnostics and a separately specified figure directory with PNG/PDF signal and coverage plots.

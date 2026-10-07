@@ -155,3 +155,19 @@ DEC-016 sampling correction (user2026-10-07): prior exposure and dev/test partit
 **Date:** 2026-10-07. **Status:** adopted for this evaluation. **Related:** EXP-018.
 
 Run the unchanged classifier on all 1,152 matched K&L labels. Prior prompts/results were inspected, so this is a public reference benchmark rather than an untouched test set. Keep every notice in evaluation and resample employer groups for descriptive sampling stability. Report state, source industry/address availability and prior exposure separately; no fitted probability calibration, error-specific prompting or cross-sample claim of richer-evidence benefit. Any model changes informed by this benchmark require separate evaluation evidence.
+
+## DEC-019 — Complete source classification under one registered campaign
+
+**Status:** adopted for production execution. **Related:** EXP-019.
+
+All88305frozen warn-live notices use the unchanged Jev labels/probability contract; no employer-level cache, reference prior or abstention. Exact1152priorresponses reused only after source/request/parser/response/usage revalidation. Eight HTTP workers share one durable SQLite coordinator and one project-wide USD10allocation. Known nonnegative costs settle reservations; ambiguous costs hold them. Single attempt pernotice; halted/ambiguous attempts are never silently resent.100new-attempt canary passed before full continuation.
+
+## DEC-020 — Source-supported descriptive signal rebuild
+
+**Status:** working. **Related:** EXP-020.
+
+29-state2015+ modern panel and13-state2006+ long comparison selected from reporting-date archive support, independent of labels and factor outcomes. K&L28is a diagnostic geography reference; its updated21-state balanced total and day-date exclusions do not define our new source support. Unknown coverage is not certified completeness. Notification-reference date preserves original basis; notice-date-only sensitivity uses the same geography.
+
+Expected industry worker mass drives matched employment-normalized inputs; exclude NAICS11/92mass without renormalization, and preserve source ownership ambiguity. Ten CES employment sectors must all be positive/observed; direct private total checked against theirsum. Conservative flagged source-report-year exclusions use notification-year proxies with unresolved supplementary completeness. Explicit amendment and cross-state-scope ambiguity mask entire affected cells; missing worker/classification rows also mask cells. Empty admitted archive months with noeligible rows are observed-archive zeros only when no unresolved excluded activity exists. Save exclusion waterfalls/support plots.
+
+One-factor AR1EM with observed masks, log1p intensity, calendar effects and standardization; no lost zeros or silent SA/model fallback. Residual state tradable share after removing calendar/aggregate effects gives one composition factor. Smoothed full-sample descriptive estimates are not a forecast improvement test. Historicalforecastinputs preserved; no second active copy of the same analysis pathway.

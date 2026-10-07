@@ -30,6 +30,9 @@ repository root; commands below are root-relative.
 | `lib/notice_matching.py` | library | Exact-key candidate audit; snapshot row IDs and unaudited date roles | `build/classify/build_match_candidates.py` |
 | `lib/classification_scores.py` | library | Strict vectors, proper scores, reliability and expected worker shares | classification evaluator and model parser |
 | `lib/classification_diagnostics.py` | library | Public benchmark strata, confusion/class balance and employer-group bootstrap sampling stability | build/classify/evaluate_classification.py |
+| `lib/classification_journal.py` | library | Locked SQLite production ledger, durable reservations/settlement and exact prior-run reuse | build/classify/apply_production.py |
+| `build/classify/apply_production.py` | entry point | Eight HTTP workers under local/global budgets with canary resume and periodic exports | manual |
+| `tests/classify/test_classification_journal.py` | test | Concurrent 100-row replay, cap/crash/usage/halt guards and verified reuse | unittest |
 | `lib/classification_aggregation.py` | library | Hard and expected monthly worker totals with unallocated mass | build/classify/aggregate_classification.py |
 | `build/classify/aggregate_classification.py` | entry point | Allocate hard and expected workers by explicit date role with accounting | manual |
 | `tests/classify/test_classification_scores.py` | test | Analytical log loss, Brier, weighting and probability coverage checks | unittest |
@@ -80,6 +83,15 @@ repository root; commands below are root-relative.
 
 | File | Kind | Purpose | Called by |
 |---|---|---|---|
-| `lib/classification_journal.py` | library | Locked SQLite production ledger, durable reservations/settlement and exact prior-run reuse | build/classify/apply_production.py |
-| `build/classify/apply_production.py` | entry point | Eight HTTP workers under local/global budgets with canary resume and periodic exports | manual |
-| `tests/classify/test_classification_journal.py` | test | Concurrent 100-row replay, cap/crash/usage/halt guards and verified reuse | unittest |
+| `lib/warn_factors.py` | library | Guarded AR1 descriptive factors and residual composition with observed masks | build/build_warn_signals.py |
+| `tests/lib/test_warn_factors.py` | test | Synthetic factor recovery, missing/zero/calendar and numerical guards | unittest |
+| `lib/warn_signals.py` | library | State support, conserved expected workers and matched employment rates | build/build_warn_signals.py |
+
+| File | Kind | Purpose | Called by |
+|---|---|---|---|
+| `tests/build/test_build_warn_signals.py` | test | End-to-end synthetic source accounting and signal plots | unittest |
+| `tests/build/test_warn_signals.py` | test | Probability conservation, archive gaps and denominator completeness | unittest |
+
+| File | Kind | Purpose | Called by |
+|---|---|---|---|
+| `build/build_warn_signals.py` | entry point | Comparable descriptive WARN intensity/composition factors and plots | manual |

@@ -6,6 +6,7 @@ documented in `project.py`; modules in this folder import each other directly.
 
 | File | Kind | Purpose | Called by |
 |---|---|---|---|
+| `warn_factors.py` | library | Stationary AR(1) factors with material likelihood-decrease guard, uninformative-state exclusions, full-panel masks and composition residuals | build/build_warn_signals.py |
 | `project.py` | library | Repository root (folder holding AGENTS.md) and `path`, `data_raw`, `data_derived`, `output` helpers | every script |
 | `geography.py` | library | `US_STATE_ABBREV`, `KL_STATE_NAMES`, `KL_STATE_ABBREVS` (K&L 28 states) | build, explore and run scripts |
 | `sectors.py` | library | `get_ces_sector_from_label`, `get_supersector`, goods/services and tradable/non-tradable CES sector lists | `build/aggregate_sector_data.py`, `explore/check_correlation.py`, `run/run_forecasts.py`, `run/make_paper_figures.py` |
@@ -16,6 +17,7 @@ documented in `project.py`; modules in this folder import each other directly.
 | `forecast_tests.py` | library | One-sided Clark–West and DM/HLN tests with horizon-matched HAC lags | `run/evaluate_forecasts.py` |
 | `classification_data.py` | library | Masked packets, source adapters, grouped splits, frozen bundles, compatibility exports and evaluation | `build/classify/*.py` |
 | `llm_classify.py` | library | Typed Jev/chat requests, strict responses, guarded serial execution and offline replay | `build/classify/apply_model.py` |
+| `classification_journal.py` | library | Single-coordinator SQLite WAL reservations/settlement, bounded HTTP concurrency and exact verified prior-run reuse | build/classify/apply_production.py |
 | `notice_matching.py` | library | Immutable exact-key candidate audit and corroborated warn-live adoption with separate references | `build/classify/build_match_candidates.py`, `classification_aggregation.py` (no-replace publisher) |
 | `classification_scores.py` | library | Strict vectors, proper scores, rounding bounds, reliability and expected worker shares | classification evaluator and model parser |
 | `classification_diagnostics.py` | library | Public benchmark strata, confusion/class balance and employer-group bootstrap sampling stability with explicit infinity handling | build/classify/evaluate_classification.py |
@@ -23,10 +25,7 @@ documented in `project.py`; modules in this folder import each other directly.
 | `probability_sensitivity.py` | library | Fixed uniform-mixture score sensitivity without fitting or adoption | explore/audit_probability_adjustments.py |
 | `notice_evidence.py` | library | Source-only rich notice facts with field provenance and code masking | classification_data.py, classification_validation.py |
 | `classification_validation.py` | library | Shared rich evidence, complete unlabelled warn-live production and matched full/labelled/paired benchmark preparation | build/classify/prepare_classification.py |
+| `warn_signals.py` | library | State archive support, conserved probability workers and matched CES intensity panels | build/build_warn_signals.py |
 
 `dfm_em.py`, `seasonal.py` and `fcast_eval.py` are ports of the K&L replication
 package (`data/raw/kl_replication/`).
-
-| File | Kind | Purpose | Called by |
-|---|---|---|---|
-| `classification_journal.py` | library | Single-coordinator SQLite WAL reservations/settlement, bounded HTTP concurrency and exact verified prior-run reuse | build/classify/apply_production.py |

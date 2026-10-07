@@ -27,3 +27,15 @@ Single locked SQLite WAL/FULL coordinator,8 HTTP workers, durable reservation be
 Allocation: cumulative USD10 approved; prior accounted USD0.172146246, local rolling allowance9.5 and per-request cap0.0015. Canary100 new attempts, then same frozen run resume pending up to88305totalattempts. Existing1152 benchmark predictions may reuse atzero new cost only after exact verification. No employer cache or label leakage. Implementer reports138 offline tests pass; primary and independent review before paid launch.
 
 Independent infrastructure review cleared100-request canary after fixed project-wide persistent registration prevents duplicate production allocation, and successful/reused responses require allowed served-model identity. Primary reruns journal tests and repository hygiene before commit. Full initial suite138passed; project-lock/model guard tests added afterwards. No paid calls yet.
+
+## Canary and continuation
+
+Infrastructure codeec6c6ed96211d0ffe1a503ec99d6481765d1d2a0,12journaltests and10hygienetests passed. Independentreview cleared frozen model identity/project-wideallocation fixes.
+```sh
+.venv/bin/python code/build/classify/apply_production.py --bundle data/derived/classification/exp019_warn_live --output output/tables/classification/exp019_jev_full --reuse-run output/tables/classification/exp018_jev_full --reuse-bundle data/derived/classification/exp016_benchmark/labelled --model typesafe/jev-1.13 --served-model typesafe/jev-1.13-20260917 --prompt-profile labels --max-tokens 1600 --max-request-bytes 24000 --workers 8 --budget-usd 9.5 --project-budget-usd 10 --prior-spend-usd .172146246 --max-call-usd .0015 --execute --max-requests 100 > output/reports/logs/exp019_canary.log 2>&1
+```
+100/100newresponses valid,100knownusage,only expectedservedversion,20classvectors/argmaxcontractpassed; USD0.005604060newcost.1152priorresponsesverifiedreused,87053pending. Frozenidentity2d96fbd65d2162121d0d0323766a77280ce1f6158262c7707d7253c38266728f.
+
+Continuation used the identical command/settings with `--max-requests 88305`, log output/reports/logs/exp019_full.log. No repeated benchmark requests. Rawresponse+cost authoritative in output/tables/classification/exp019_jev_full/journal.sqlite3. Results follow after completion.
+
+Independentcanaryrecomputation: first100nonreusedjobs/ordinals0–99,100valid expectedmodel;133430inputtokens×USD0.000000042=USD0.005604060, matches usage/receipts/accountedcharges.20sectorvectors/operationalargmax independently reconstructed:85unchanged,14hundredthroundingprojections,1floatingpointnormalization. No fitted probabilityadjustments; transformations are frozen parser behavior.

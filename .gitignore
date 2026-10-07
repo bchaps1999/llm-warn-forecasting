@@ -40,3 +40,10 @@ output/tables/classification/**/requests.jsonl
 output/tables/classification/**/checkpoint.json
 output/tables/classification/**/receipts.jsonl
 output/tables/classification/**/.serial.lock
+
+# Durable production ledger/raw responses and full-source row exports stay local
+output/tables/classification/**/journal.sqlite3*
+output/tables/classification/**/.production.lock
+output/tables/classification/.production_budget.json
+output/tables/classification/.production_budget.lock
+output/tables/classification/exp019_jev_full/predictions.csv
