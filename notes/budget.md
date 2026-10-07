@@ -38,3 +38,7 @@ Public pricing refreshed 2026-10-07: GPT-4.1-mini prompt $0.40/million, completi
 ## EXP-013 current execution ledger
 
 102 paid attempts: Jev preflight +100pilot; chat preflight invalid and backend stopped. Reported additional $0.004234224; permanently reserved $0.510. Cumulative reported $0.074386448 plus the earlier unknown-cost preflight; cumulative reservations $3.045, unreserved $1.955. The unused $0.500 chat-pilot allocation incurred no attempt and no reservation. Synthetic offline replay is excluded. Detailed receipt/checkpoint/prediction hashes and costs: `output/reports/classification/exp013_summary.json`.
+
+## EXP-015 allocation (before execution)
+
+User2026-10-07: continue accuracy/logloss iteration. One fixed Jev definitions profile, same100masked packets, no separate preflight or retries. Allocate$0.500 at$0.005/attempt, max100attempts; existingpermanentreservations$3.045, maximum$3.545, unreservedafterfullrun$1.455. Public dedicated Jev pricing refreshed2026-10-07 and is byte-identical to `data/raw/openrouter/2026-10-07-jev-availability.json` (SHA256556fab0c5da201c07d4eeafd32b48250fb3fa297b69ed0f9e62a7225ca8511ba). Prompt$0.042/million, completion$0; full32000tokencontext$0.001344<$0.005. Dry-run allrequests with10000-bytecap before send. Offline fixed-mixture sensitivity has zero paid allocation and no automatic adoption.

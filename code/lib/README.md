@@ -19,6 +19,7 @@ documented in `project.py`; modules in this folder import each other directly.
 | `notice_matching.py` | library | Immutable offline exact-key candidate audit with date-role exclusions and separate references | `build/classify/build_match_candidates.py`, `classification_aggregation.py` (no-replace publisher) |
 | `classification_scores.py` | library | Strict vectors, proper scores, rounding bounds, reliability and expected worker shares | classification evaluator and model parser |
 | `classification_aggregation.py` | library | Hard and expected monthly worker totals with unallocated mass | build/classify/aggregate_classification.py |
+| `probability_sensitivity.py` | library | Fixed uniform-mixture score sensitivity without fitting or adoption | explore/audit_probability_adjustments.py |
 
 `dfm_em.py`, `seasonal.py` and `fcast_eval.py` are ports of the K&L replication
 package (`data/raw/kl_replication/`).

@@ -8,6 +8,7 @@ Offline tests for masked packets, grouped reference splits, typed decisions, adm
 | `test_notice_matching.py` | test | Date, multiplicity, leakage, provenance and immutable candidate-bundle checks | unittest |
 | `test_classification_scores.py` | test | Analytical log loss, rounding bounds, Brier, weighting and probability coverage checks | unittest |
 | `test_probability_contract.py` | test | Forced contracts, rounded Jev projection and monthly mass conservation | unittest |
+| `test_probability_sensitivity.py` | test | Probability-mixture algebra, coverage and unchanged NAICS argmax | unittest |
 
 Run `.venv/bin/python -m unittest discover -s code/tests/classify -v`.
 

@@ -131,3 +131,9 @@ User chose “Keep Jev only for now” after asking about DeepSeek V4.1 Flash. U
 **Date:** 2026-10-07. **Status:** working. **Related:** DEC-012, EXP-014.
 
 For Jev's mandatory probability contract, response acceptance depends on valid typed sector values and a valid probability vector, not agreement between its separate provider choice and argmax. Hard labels derive from the operational vector with deterministic taxonomy-order ties; retain provider choice and agreement/rounding diagnostics. Chat and legacy replay keep consistency checks. Quantization-aware loss intervals describe a closed ±0.005 rounding assumption without altering probabilities, exact/clipped scores or worker allocations. No label-informed acceptance, smoothing or fitted calibration.
+
+## DEC-015 — Bounded definitions comparison and fixed probability sensitivity
+
+**Date:** 2026-10-07. **Status:** proposed. **Related:** EXP-015, DEC-012/013/014.
+
+Treat K&L labels as benchmark ground truth (user clarification). Test one fixed Jev taxonomy-definition profile on identical packets, preserving label-only default. No employer-specific error rules, prompt search or empirical industry-share priors. Examine predeclared uniform-mixture probabilities at epsilon0,.01,.05,.10 in separate offline diagnostics; do not select/adopt a mixing strength from exposed benchmark scores or call it calibration. Positive mixing preserves NAICS argmax and trades probability sharpness for finite zero-label loss. Current production behavior is unchanged until an explicit adoption decision.

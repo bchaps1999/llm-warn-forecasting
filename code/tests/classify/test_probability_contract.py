@@ -49,6 +49,21 @@ class ProbabilityContractTest(unittest.TestCase):
         self.assertNotIn('unknown', schema['properties']['choice']['enum'])
         self.assertNotIn('Use unknown', chat['messages'][0]['content'])
 
+    def test_definition_profile_changes_only_ordered_criteria(self):
+        packet = self.packet()
+        original = llm.request(packet, 'jev', 'm')['body']
+        defined = llm.request(packet, 'jev', 'm', prompt_profile='definitions')['body']
+        self.assertEqual(original['state'], defined['state'])
+        self.assertEqual(original['questions']['key_evidence'], defined['questions']['key_evidence'])
+        self.assertEqual(original['questions']['sector']['instructions'], defined['questions']['sector']['instructions'])
+        self.assertEqual(list(defined['questions']['sector']['criteria']), list(data.NAICS_CODES))
+        for code, name in data.NAICS_CODES.items():
+            self.assertTrue(defined['questions']['sector']['criteria'][code].startswith(name + '. '))
+        self.assertEqual(llm.criteria(), data.NAICS_CODES)
+        for contract, profile in [('legacy', 'definitions'), ('probability', 'missing')]:
+            with self.assertRaises(ValueError):
+                llm.request(packet, 'jev', 'm', contract=contract, prompt_profile=profile)
+
     def test_forced_choice_empty_evidence_and_deterministic_tie(self):
         parsed = llm.parse_response(self.chat(self.vector(), '92'), self.packet(), 'chat')
         self.assertEqual(parsed['choice'], '11')
@@ -98,6 +113,23 @@ class ProbabilityContractTest(unittest.TestCase):
             with patch.object(data, 'file_hash', side_effect=lambda p: 'changed' if str(p)==str(llm.scores.__file__) else original(p)):
                 with self.assertRaisesRegex(ValueError, 'Resume inputs'):
                     llm.run(bundle, root / 'run', **args)
+
+    def test_prompt_profile_is_frozen_in_run_identity(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / 'source.csv'
+            source.write_text(data.csv_text([dict(id='n', company='Alpha')], ['id', 'company']))
+            bundle = root / 'bundle'
+            data.prepare([('kl', source, 'id')], bundle)
+            labels = llm.run(bundle, root / 'labels', selected=('benchmark',))
+            definitions = llm.run(bundle, root / 'definitions', selected=('benchmark',), prompt_profile='definitions')
+            self.assertNotEqual(labels['run_fingerprint'], definitions['run_fingerprint'])
+            self.assertEqual(definitions['config']['taxonomy'], llm.criteria(prompt_profile='definitions'))
+            args = dict(execute=True, selected=('benchmark',), budget_usd='1', max_call_usd='.01',
+                        transport=lambda *args: {'http_status': 200, 'response': self.jev(self.vector())})
+            llm.run(bundle, root / 'run', **args)
+            with self.assertRaisesRegex(ValueError, 'Resume inputs'):
+                llm.run(bundle, root / 'run', prompt_profile='definitions', **args)
 
     def test_provider_choice_disagreement_is_diagnostic_for_jev_only(self):
         raw = dict.fromkeys(data.NAICS_CODES, 0.)

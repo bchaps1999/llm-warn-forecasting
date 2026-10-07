@@ -91,3 +91,7 @@ Probability-weighted aggregation is separate from the historical forecast build:
 Outputs contain hard/expected monthly sector totals and accounting for unallocated worker mass and absent dates/states/workers. Choose one explicit date role; no inference of reporting coverage, public availability or true zeros. No automatic switch to forecasting inputs.
 
 EXP-014 Jev probability interpretation derives hard labels from the validated operational vector and preserves provider choice as diagnostics. Its disagreement does not reject an otherwise valid Jev distribution; chat and legacy retain their consistency checks. Quantization-aware loss bounds assume closed hundredth-rounding intervals and the full simplex; they are separate diagnostics, not smoothing or calibrated latent probabilities. Exact exported-vector log loss remains unchanged.
+
+EXP-015 adds an optional fixed `--prompt-profile definitions` to `apply_model.py`, using concise neutral descriptions for all20sector criteria. Default remains `labels`; task, evidence and sector keys are unchanged. Profile and exact criteria enter run/resume identity. This is a bounded exploratory comparison against K&L ground truth, not automatic adoption.
+
+`code/explore/audit_probability_adjustments.py` separately scores the fixed uniform-mixture grid from frozen evaluation reports. Mixing is explicit and label independent; it is not calibration or a 2019-share prior. NAICS argmax is unchanged, while grouped argmax can change. It does not overwrite predictions or feed production aggregation.

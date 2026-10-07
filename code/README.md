@@ -63,3 +63,6 @@ repository root; commands below are root-relative.
 | `tests/lib/test_forecast_tests.py` | test | CW and DM vs hand calculations | `.venv/bin/python -m unittest discover -s code/tests -v` |
 | `tests/repo/__init__.py` | test | Package marker for unittest discovery | unittest |
 | `tests/repo/test_repo_hygiene.py` | test | Layout, docstring, path and README checks | `.venv/bin/python -m unittest discover -s code/tests -v` |
+| `lib/probability_sensitivity.py` | library | Fixed uniform-mixture score sensitivity without fitting | explore/audit_probability_adjustments.py |
+| `explore/audit_probability_adjustments.py` | entry point | Audit predeclared probability mixtures on frozen score reports | manual |
+| `tests/classify/test_probability_sensitivity.py` | test | Mixture algebra, coverage and unchanged NAICS argmax | unittest |

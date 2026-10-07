@@ -8,7 +8,8 @@ makes PAID OpenRouter requests using OPENROUTER_API_KEY from environment/.env.
 No reference labels or source metadata enter requests. New chat requests ask
 for all 20 sector probabilities and an argmax choice, without abstention.
 Explicit legacy replay retains old optional scores. Raw responses and Jev
-rounding transforms are retained; scores are not assumed calibrated.
+rounding transforms are retained; scores are not assumed calibrated. Optional
+sector-definition criteria change text only and enter the frozen run identity.
 """
 
 import fcntl
@@ -39,13 +40,53 @@ PROBABILITY_TASK = TASK.replace("Use unknown when evidence is insufficient. ",
     "not by abstaining. Do not invent supporting evidence. ")
 
 
-def request(packet, backend, model, max_tokens=1200, contract="probability"):
+# Neutral sector-level summaries of the Census 2022 NAICS manual; no employer
+# examples or empirical sector shares. This changes criteria text only.
+# https://www.census.gov/naics/reference_files_tools/2022_NAICS_Manual.pdf
+SECTOR_ACTIVITIES = {
+    '11': 'Growing crops, raising animals, forestry, fishing and related support.',
+    '21': 'Extracting minerals, oil or gas and supporting extraction.',
+    '22': 'Providing electric power, natural gas, water or sewage utilities.',
+    '23': 'Building structures and infrastructure; construction trades and contractors.',
+    '31-33': 'Transforming materials or components into new manufactured products.',
+    '42': 'Distributing goods to businesses through wholesale merchants or brokers.',
+    '44-45': 'Selling merchandise mainly to consumers, including retail stores.',
+    '48-49': 'Moving passengers or goods; storing goods and supporting transportation.',
+    '51': 'Publishing and distributing information; telecommunications, hosting and data processing.',
+    '52': 'Financial intermediation, insurance and related financial services.',
+    '53': 'Real estate ownership or services; renting and leasing assets.',
+    '54': 'Providing specialized professional expertise, including engineering and technical consulting.',
+    '55': 'Holding controlling interests or managing other establishments of an enterprise.',
+    '56': 'Providing operational business support, staffing, cleaning or waste services.',
+    '61': 'Providing instruction and training through schools or educational services.',
+    '62': 'Providing health care and social assistance services.',
+    '71': 'Providing entertainment, cultural activities, recreation or spectator sports.',
+    '72': 'Providing lodging or preparing food and drinks for customers.',
+    '81': 'Repair, personal, religious and civic services outside other sectors.',
+    '92': 'Administering government programs and public affairs.',
+}
+PROMPT_PROFILES = ('labels', 'definitions')
+
+
+def criteria(contract='probability', prompt_profile='labels'):
+    """Return ordered sector criteria without reference labels or class priors."""
+    if contract not in CONTRACTS or prompt_profile not in PROMPT_PROFILES:
+        raise ValueError('Unknown prediction contract or prompt profile')
+    if contract == 'legacy' and prompt_profile != 'labels':
+        raise ValueError('Legacy replay requires the historical labels profile')
+    if prompt_profile == 'definitions':
+        return {code: name + '. ' + SECTOR_ACTIVITIES[code]
+                for code, name in NAICS_CODES.items()}
+    return dict(NAICS_CODES if contract == 'probability' else data.CHOICES)
+
+
+def request(packet, backend, model, max_tokens=1200, contract="probability", prompt_profile="labels"):
     data.validate_packet(packet)
     if backend not in URLS or not model.strip():
         raise ValueError('Backend and model are required')
     if contract not in CONTRACTS:
         raise ValueError('Unknown prediction contract')
-    taxonomy = NAICS_CODES if contract == 'probability' else data.CHOICES
+    taxonomy = criteria(contract, prompt_profile)
     task = PROBABILITY_TASK if contract == 'probability' else TASK
     state = {'schema': packet['schema'], 'evidence': packet['evidence']}
     evidence = {key: data.canonical(value) for key, value in packet['evidence'].items()}
@@ -285,7 +326,7 @@ def positive_decimal(value, name):
 
 def run(bundle, destination, *, backend='jev', model='typesafe/jev-1.13', execute=False,
         budget_usd=None, max_call_usd=None, max_requests=100, max_request_bytes=24000,
-        max_tokens=1200, max_attempts=1, replay=None, transport=None, selected=('dev',), contract='probability'):
+        max_tokens=1200, max_attempts=1, replay=None, transport=None, selected=('dev',), contract='probability', prompt_profile='labels'):
     """Dry-run by default. Every attempt permanently consumes a full user cap.
 
     The cap must conservatively bound the provider's price for the selected model
@@ -316,17 +357,18 @@ def run(bundle, destination, *, backend='jev', model='typesafe/jev-1.13', execut
     mode = 'dry-run' if not execute else 'replay' if replay else 'execute'
     if contract not in CONTRACTS:
         raise ValueError('Unknown prediction contract')
-    config = {'contract': contract, 'probability_interpretation': 'operational_argmax_with_provider_choice_diagnostic_v2', 'mode': mode, 'splits': list(selected), 'backend': backend, 'model': model, 'max_requests': max_requests,
+    taxonomy = criteria(contract, prompt_profile)
+    config = {'contract': contract, 'prompt_profile': prompt_profile, 'probability_interpretation': 'operational_argmax_with_provider_choice_diagnostic_v2', 'mode': mode, 'splits': list(selected), 'backend': backend, 'model': model, 'max_requests': max_requests,
               'max_request_bytes': max_request_bytes, 'max_tokens': max_tokens,
               'max_attempts': max_attempts, 'budget_usd': str(budget), 'max_call_usd': str(cap),
               'replay_sha256': data.file_hash(replay) if replay else None,
               'task': PROBABILITY_TASK if contract == 'probability' else TASK,
-              'taxonomy': NAICS_CODES if contract == 'probability' else data.CHOICES,
+              'taxonomy': taxonomy,
               'implementation_sha256': data.file_hash(__file__),
               'data_implementation_sha256': data.file_hash(data.__file__),
               'scores_implementation_sha256': data.file_hash(scores.__file__)}
     identity = data.fingerprint({'bundle': metadata, 'packets': packets, 'config': config})
-    requests = {p['id']: request(p, backend, model, max_tokens, contract) for p in packets}
+    requests = {p['id']: request(p, backend, model, max_tokens, contract, prompt_profile) for p in packets}
     sizes = [len(data.canonical(r['body']).encode()) for r in requests.values()]
     if any(size > max_request_bytes for size in sizes):
         raise ValueError('Request exceeds --max-request-bytes; no truncation or calls made')
