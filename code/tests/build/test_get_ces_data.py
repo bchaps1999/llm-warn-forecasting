@@ -61,7 +61,8 @@ class CesBuildTests(unittest.TestCase):
 
 
     def test_fred_mirror_metadata_and_requested_years(self):
-        m=builder();series=m.generate_series_ids(['IL'],True).iloc[[0]];sid=series.iloc[0].series_id
+        m=builder();series=m.fred_series_ids(m.generate_series_ids(['IL'],True)).iloc[[0]];sid=series.iloc[0].series_id
+        self.assertEqual(sid,'ILNRMNN');self.assertTrue(series.iloc[0].bls_series_id.startswith('SMU'))
         with tempfile.TemporaryDirectory() as t:
             root=pathlib.Path(t)
             metadata=dict(seriess=[dict(id=sid,frequency='Monthly',units='Thousands of Persons',seasonal_adjustment_short='NSA',title='All Employees: Mining and Logging in Illinois')])

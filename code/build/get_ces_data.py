@@ -76,6 +76,19 @@ def generate_series_ids(states=None, include_totals=False):
 
 
 
+
+def fred_series_ids(series):
+    """Use canonical FRED state supersector aliases; retain original BLS IDs."""
+    suffixes={'Mining and Logging':'NRMNN','Construction':'CONSN','Manufacturing':'MFGN',
+        'Trade, Transportation, and Utilities':'TRADN','Information':'INFON',
+        'Financial Activities':'FIREN','Professional and Business Services':'PBSVN',
+        'Private Education and Health Services':'EDUHN','Leisure and Hospitality':'LEIHN',
+        'Other Services':'SRVON','Government':'GOVTN','Total Nonfarm':'NAN'}
+    result=series.copy();result['bls_series_id']=result.series_id
+    result['series_id']=[item.state+suffixes[item.sector] if item.sector in suffixes else item.series_id for item in series.itertuples()]
+    return result
+
+
 def fred_data(raw_dir, series, first, last):
     """Validate exact FRED CES identifiers, NSA monthly units and state titles."""
     from geography import US_STATE_ABBREV
@@ -83,9 +96,10 @@ def fred_data(raw_dir, series, first, last):
     records=[]
     for item in series.itertuples():
         metadata=json.loads((raw_dir/(item.series_id+'_metadata.json')).read_text())['seriess'][0]
+        title_sector='Education and Health Services: Private Education and Health Services' if item.sector=='Private Education and Health Services' else item.sector
         if (metadata['id']!=item.series_id or metadata['frequency']!='Monthly'
                 or metadata['units']!='Thousands of Persons' or metadata['seasonal_adjustment_short']!='NSA'
-                or not metadata['title'].endswith(' in '+state_names[item.state])):
+                or metadata['title']!='All Employees: '+title_sector+' in '+state_names[item.state]):
             raise ValueError('Unexpected FRED CES metadata: '+item.series_id)
         values=json.loads((raw_dir/(item.series_id+'_observations.json')).read_text())['observations']
         for row in values:
@@ -102,6 +116,7 @@ def fred_data(raw_dir, series, first, last):
 def download_fred(series, first, last, output, raw_dir, maximum_requests):
     """Fetch public frozen mirror sources with a bounded request count."""
     from vacancies import fetch_series
+    series=fred_series_ids(series)
     if 2*len(series)>maximum_requests:
         raise ValueError('FRED metadata+observations exceed --max-api-requests')
     print(f'Fetching {len(series)} FRED CES series, two public requests each',flush=True)
@@ -114,9 +129,10 @@ def download_fred(series, first, last, output, raw_dir, maximum_requests):
         output_sha256=hashlib.sha256(output.read_bytes()).hexdigest(),requested_series=len(series),
         returned_series=data[['state','sector']].drop_duplicates().shape[0],first=data.date.min(),last=data.date.max(),
         source_files={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(raw_dir.glob('*.json'))},
+        series_mapping=series[['bls_series_id','series_id','state','sector']].to_dict('records'),
         implementation_sha256=hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest())
     (raw_dir/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
-    print(json.dumps({k:v for k,v in manifest.items() if k!='source_files'},indent=2))
+    print(json.dumps({k:v for k,v in manifest.items() if k not in ('source_files','series_mapping')},indent=2))
 
 
 def main():
