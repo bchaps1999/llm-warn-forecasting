@@ -37,3 +37,6 @@ missfont.log
 
 # Model requests contain source fields; retain locally rather than commit raw packets
 output/tables/classification/**/requests.jsonl
+output/tables/classification/**/checkpoint.json
+output/tables/classification/**/receipts.jsonl
+output/tables/classification/**/.serial.lock

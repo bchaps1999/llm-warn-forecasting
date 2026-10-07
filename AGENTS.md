@@ -101,3 +101,7 @@ The project runs on the user's laptop (16 GB RAM). `run_forecasts.py` is heavy (
 ## Classification rebuild (user, 2026-10-06; DEC-008)
 
 Classify affected establishment activity, not the parent enterprise by default. No empirical industry-share priors or manufacturing defaults. Model selection is a bounded comparison on identical evidence packets, not sequential prompt/batch/temperature/top-p tuning. K&L is an exposed continuity benchmark; source-supported warn-live establishment labels are a separate diagnostic. Keep reference labels outside model inputs; initially omit all industry fields and free text. Group evaluation splits by employer/family. Preserve unknown mass and raw model probabilities without calling them calibrated. Classification execution is a separate explicit-budget workflow; the build runner makes no model calls. Never overwrite historical enhanced data during the rebuild.
+
+## Project model-call budget (user, 2026-10-06)
+
+The user approved $5 total for future paid calls in this project, not $5 per run. Record allocations, durable reservations and reported costs in `notes/budget.md`; include retries, failures and unknown usage. Do not reset the budget for a new experiment or backend. Subagents make no paid calls. Further calls within the remaining budget need no repeated approval; increasing the total requires the user.

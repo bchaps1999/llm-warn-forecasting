@@ -40,3 +40,5 @@ Notice, effective, agency-received and collection dates have different roles. `f
 ## EXP-009 frozen warn-live input (2026-10-06)
 
 Local export copied byte-for-byte to `data/raw/warn_live/2026-10-06-bc03ef628e50.csv.gz`: 88,305 rows; SHA-256 `bc03ef628e502b638b7bac60396dde449cc2a66c4ad8e39053f6674393241e73`. Source path `/Users/brendanchapuis/Projects/warn-live/data/exports/warn_notices.csv.gz` is mutable, so all subsequent preparation uses the frozen copy. 10,534 rows carry `naics_basis=source` and `naics_level=establishment` (eligibility for secondary diagnostic only, not audited truth). No implication of historical posting availability.
+
+EXP-010 freezes public OpenRouter catalog and dedicated Jev endpoint responses under `data/raw/openrouter/2026-10-06-*.json`; source hashes are in the manifest. K&L pilot sources and parent-row selection are in `data/derived/classification/exp010_sources_grouped/`; pilot source SHA-256 `5f3e3ecec4e8b385fd1a4b8a3116f031739921f43b40ae760d708271ef77c816`. No new agency notices or labels were retrieved.
