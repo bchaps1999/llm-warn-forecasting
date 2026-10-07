@@ -59,7 +59,7 @@ repository root; commands below are root-relative.
 | `explore/plot_state_factor.py` | entry point | DFM factors for all K&L states vs goods industries | `build/run_build.py` |
 | `explore/check_correlation.py` | entry point | Print correlations of aggregate, goods and services WARN changes | manual |
 | `explore/estimate_sector_factor.py` | entry point | DFM factor from the state x tradable-sector panel | manual |
-| `run/run_forecasts.py` | entry point | Pseudo-real-time DFM + VAR forecasting exercise (FRED; hours) | manual |
+| `run/run_forecasts.py` | entry point | Rebuilt per-origin masked factors/VAR and archived K&L benchmarks; frozen sources and checkpoints | manual |
 | `run/evaluate_forecasts.py` | entry point | RMSPE ratios and Clark–West/DM tests by outcome, period and horizon for one run | manual |
 | `run/make_paper_figures.py` | entry point | Paper figures and summary tables for one run | manual |
 | `run/estimate_warn_factor.py` | entry point | K&L DFM program on a state-month CSV (paths from arguments) | manual |
@@ -107,3 +107,5 @@ repository root; commands below are root-relative.
 | `explore/plot_sector_vacancies.py` | entry point | Selected-state WARN and national sector vacancies; dated FRED snapshots | manual |
 | `lib/vacancies.py` | library | Shared FRED retrieval and conserved four-group WARN/vacancy comparisons | explore/plot_sector_vacancies.py |
 | `tests/lib/test_vacancies.py` | test | Exact four-group conservation and missing retail checks | unittest |
+| `lib/forecast_pipeline.py` | library | Rebuilt vintage inputs, factors, macro transformations and VAR output | run/run_forecasts.py |
+| `tests/lib/test_forecast_pipeline.py` | test | Origin cutoff, archived K&L timing, missing calendar and model nesting checks | unittest |

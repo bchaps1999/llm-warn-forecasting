@@ -13,7 +13,9 @@ aggregate, which each split sums to).
 
 Inputs:  output/tables/forecasts/<run_label>/forecast_errors.csv
 Outputs: output/tables/forecasts/<run_label>/evaluation.csv
-No network access. First used in EXP-005.
+Rebuilt comparisons: Aggregate_TNT/Four vs Aggregate are nested; rebuilt
+Aggregate vs archived K&L is nonnested and has DM only. Panels evaluated
+separately; HAC uses actual monthly calendar gaps. No network access. EXP-025.
 
 Usage: .venv/bin/python code/run/evaluate_forecasts.py --run_label <run_label>
 """
@@ -38,7 +40,7 @@ OUTCOMES = {
 
 PERIODS = {
     'all': (None, None),
-    '2008-2017': (None, '2019-12-01'),
+    '2008-2017': (None, '2017-12-01'),
     '2022+': ('2022-01-01', None),
 }
 
@@ -47,8 +49,12 @@ KL_SPLIT_MODELS = ['KL_Agg_Tradable_NonTradable', 'KL_Agg_Goods_Services',
 
 
 def model_pairs(models):
-    """Return (benchmark, model) pairs in which the benchmark is nested in the model."""
+    """Return prespecified nested and archived-K&L nonnested comparison pairs."""
     pairs = [('Baseline', m) for m in models if m != 'Baseline']
+    if 'Aggregate' in models:
+        pairs += [('Aggregate',m) for m in ('Aggregate_TNT','Aggregate_Four') if m in models]
+        pairs += [(k,'Aggregate') for k in ('KL_ArchivedWARN','KL_ArchivedFactor') if k in models]
+        return pairs
     kl_models = [m for m in models if (m.startswith('KL_') or m.startswith('All_Three'))
                  and m not in ('KL_WARN_hat', 'KL_Factor')]
     pairs += [('KL_WARN_hat', m) for m in kl_models]
@@ -67,14 +73,20 @@ def compare(df_h, bench, model, pred_col, act_col, h):
     e_b = (j[act_col] - j[pred_col]).to_numpy()
     e_m = (j[act_col] - j[pred_col + '_m']).to_numpy()
     rmspe_b, rmspe_m = np.sqrt(np.mean(e_b ** 2)), np.sqrt(np.mean(e_m ** 2))
-    cw_s, cw_p = clark_west(e_b, e_m, j[pred_col].to_numpy(), j[pred_col + '_m'].to_numpy(), h)
-    dm_s, dm_p = dm_hln(e_b, e_m, h)
-    return dict(n=len(j), rmspe_bench=rmspe_b, rmspe_model=rmspe_m, ratio=rmspe_m / rmspe_b,
+    nested=not (bench.startswith('KL_Archived') and model=='Aggregate')
+    cw_s,cw_p=(clark_west(e_b,e_m,j[pred_col].to_numpy(),j[pred_col+'_m'].to_numpy(),h,dates=j.index) if nested else (np.nan,np.nan))
+    dm_s, dm_p = dm_hln(e_b, e_m, h, dates=j.index)
+    return dict(n=len(j),nested=nested, rmspe_bench=rmspe_b, rmspe_model=rmspe_m, ratio=rmspe_m / rmspe_b,
                 cw_stat=cw_s, cw_p=cw_p, dm_stat=dm_s, dm_p=dm_p)
 
 
 def evaluate(df):
     """Return the evaluation table for a forecast_errors DataFrame."""
+    if 'panel' in df.columns:
+        parts=[]
+        for panel,x in df.groupby('panel'):
+            z=evaluate(x.drop(columns='panel'));z['panel']=panel;parts.append(z)
+        out=pd.concat(parts,ignore_index=True);out.attrs['n_models']=df.model.nunique();return out
     models = sorted(df['model'].unique())
     pairs = model_pairs(models)
     rows = []
@@ -108,8 +120,8 @@ def main():
     print(f"{out.attrs['n_models']} models, {len(out)} comparisons -> {run_dir / 'evaluation.csv'}")
 
     key = out[(out.outcome == 'ur_ssur') & (out.period == 'all')]
-    for bench, model in [('Baseline', 'KL_WARN_hat'), ('KL_WARN_hat', 'KL_Agg'),
-                         ('KL_WARN_hat', 'KL_Agg_Tradable_NonTradable'), ('KL_Agg', 'KL_Agg_Tradable_NonTradable')]:
+    for bench, model in [('Baseline', 'Aggregate'), ('Aggregate', 'Aggregate_TNT'),
+                         ('Aggregate', 'Aggregate_Four'), ('KL_ArchivedWARN', 'Aggregate'), ('KL_ArchivedFactor', 'Aggregate')]:
         k = key[(key.benchmark == bench) & (key.model == model)]
         if len(k):
             print(f"\n{model} vs {bench} (SSUR, all origins)")

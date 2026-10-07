@@ -52,8 +52,9 @@ Run from the repository root.
   (classification is run separately with explicit packets, model and budget)
 - CES employment download (BLS API): `.venv/bin/python code/build/get_ces_data.py --start-year 2025 --end-year 2026 --states AL NY --include-totals --output data/raw/ces/NEW.csv --raw-dir data/raw/ces/NEW-responses`
 - National aggregate series and plot: `.venv/bin/python code/build/build_national_aggregate.py`
-- Forecasting exercise (FRED, or `--fred_snapshot DATE`; hours in full mode; writes `output/tables/forecasts/<run_label>/`):
-  `.venv/bin/python code/run/run_forecasts.py [--test_mode | --subsample] [--n_jobs N] [--run_label NAME]`
+- Rebuilt forecasting comparisons (offline frozen FRED snapshot; sequential origin fits; writes `output/tables/forecasts/<run_label>/`):
+  `.venv/bin/python code/run/run_forecasts.py --run_label NAME [--test_mode | --subsample] [--resume]`
+  Models compare the macro baseline, rebuilt aggregate, aggregate plus T/NT or four-group composition, and both archived K&L series. K&L comparisons end with the archive; reconstructed inputs and fixed state selection imply conditional pseudo-real-time evaluation.
 - Forecast evaluation (Clark–West/DM tables): `.venv/bin/python code/run/evaluate_forecasts.py --run_label <label>`
 - Paper figures and tables (writes `output/figures/paper/`):
   `.venv/bin/python code/run/make_paper_figures.py --run_label <label>`

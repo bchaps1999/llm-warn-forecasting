@@ -16,3 +16,4 @@ scikit-learn==1.7.2
 scipy==1.16.3
 seaborn==0.13.2
 statsmodels==0.14.5
+openpyxl==3.1.5

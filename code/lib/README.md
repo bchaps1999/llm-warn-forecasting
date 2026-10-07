@@ -30,6 +30,7 @@ documented in `project.py`; modules in this folder import each other directly.
 | `classification_retry.py` | library | Locked one-attempt credit-decline recovery with retained old caps, raw-response verification and new merged lineage | build/classify/recover_credit_declines.py |
 | `warn_composition.py` | library | Matched WARN shares, employment/intensity accounting and fixed geographic sensitivities | explore/analyze_warn_composition.py |
 | `vacancies.py` | library | Frozen FRED retrieval, exact four-group accounting and vacancy level aggregation | explore/plot_sector_vacancies.py |
+| `forecast_pipeline.py` | library | Origin-truncated feature assembly, archived K&L alignment and matched VAR forecasts | run/run_forecasts.py |
 
 `dfm_em.py`, `seasonal.py` and `fcast_eval.py` are ports of the K&L replication
 package (`data/raw/kl_replication/`).

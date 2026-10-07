@@ -144,3 +144,7 @@ Repository hygiene10tests passed. Exact FRED industry titles, monthly/NSA/rate m
 ## EXP-024 four groups
 
 197tests passed. Independent raw notice probabilities and national FRED levels reproduce4group rows and vacancy rates; workers and employment conserved; all2351cells retained; direct smoothing/standardization and input/output hashes pass. Figure labels corrected. Verification: output/reports/vacancies/exp024_verification.json. Agent review unavailable at thread limit.
+
+### EXP-025 implementation checks (2026-10-07)
+
+Full suite201/201 passed before pilot; new origin truncation, exact K&L vintage/future rejection, calendar HAC and three-coordinate checks pass. Hygiene10/10. Full log: `output/reports/logs/exp025_tests.log`. Numerical real-data pilot and independent arithmetic review pending.

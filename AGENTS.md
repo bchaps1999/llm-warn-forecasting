@@ -68,7 +68,7 @@ Automated checks live in `code/tests/` (`.venv/bin/python -m unittest discover -
 
 ## Machine resources
 
-The project runs on the user's laptop (16 GB RAM). `run_forecasts.py` is heavy (EM to 20,000 iterations per vintage, joblib parallel).
+The project runs on the user's laptop (16 GB RAM). `run_forecasts.py` fits masked AR1 factors at each origin (up to5,000iterations per fit), sequentially with durable checkpoints.
 - Run at most one heavy job at a time, and don't give parallel subagents overlapping heavy runs.
 - Check `memory_pressure` before a full forecast run; pause and tell the user if free memory is below about 25%.
 - Run long jobs in the background with output to a log file under `output/reports/logs/` so a session exit loses no state; use `--subsample` or `--test_mode` for quick checks.
@@ -123,3 +123,5 @@ Retain all valid K&L-labeled warn-live matches as a public-reference validation 
 Budget reconciliation (user-approved, 2026-10-07): completed attempts with confirmed usage costs finalize at those costs; keep full conservative allowance for unknown billing and reserve caps before in-flight sends. Preserve historical allocation records; cumulative finalized costs plus unknown and active reservations must remain within the current cumulative authorization ($10 as of 2026-10-07).
 
 Full rebuild (user, 2026-10-07): classify the complete frozen warn-live notice set after reviewing production infrastructure, reassess state inclusion using K&L choices and warn-live source coverage, adapt factor construction as needed, and produce aggregate/sector signal plots. Continue autonomously through these phases; pause only for consequential unresolved design concerns. No new forecast-performance claim is required from these descriptive plots.
+
+Forecast rebuild (user,2026-10-07; EXP-025): compare rebuilt aggregate/sector information with macro baseline and archived K&L vintages where available. Never substitute full-sample plotted factors into forecast inputs. Current forecasting uses frozen current-vintage source panels, origin-truncated transformations and fixed retrospective state selection; describe these limits. Default intensity is unlogged employment-normalized rate with calendar effects; explicit log1p sensitivity only. Group composition uses3coordinates, education/health reference.

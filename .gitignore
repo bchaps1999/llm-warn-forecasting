@@ -55,3 +55,6 @@ output/tables/classification/.production_budget.credit_recovery.json
 # Large reproducible state-month rate panels stay local; compact result tables tracked
 output/tables/signals/**/*_rates.csv
 !output/tables/signals/**/pooled_counts_rates.csv
+
+# Reproducible per-origin EM traces and feature checkpoints stay local
+output/tables/forecasts/**/origins/

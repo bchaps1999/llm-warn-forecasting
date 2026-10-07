@@ -46,3 +46,7 @@ Never-tracked data moved with plain `mv`: `data/clean` → `data/derived/clean`,
 ## 2026-10-06 — EXP-009 classification replacement
 
 Last committed old code: `8148c46`. Retire `code/build/classify/{tune_model,try_model,test_model}.py` and the entire `prompts/` directory; rewrite `apply_model.py` and `code/lib/llm_classify.py` with the common packet/runner/backends pipeline. Old code used by EXP-001 (retrospective), preserved historical prediction/tuning outputs unchanged. Restore an old path using `git show 8148c46:<path>`. No copy is kept active. Cleaner no longer feeds historical predictions into clean inputs; build runner no longer invokes paid classification implicitly.
+
+## 2026-10-07 rebuilt forecast pathway (EXP-025)
+
+`code/run/run_forecasts.py` prior38-model implementation replaced in-place by rebuilt frozen-panel workflow. Last commit containing old implementation:535d2d0. Used EXP-002/005 historical runs; frozen results remain. Restore with `git show 535d2d0:code/run/run_forecasts.py > code/run/run_forecasts.py`. Existing AR1/VAR helpers retained; no duplicate active forecast entrypoint.
