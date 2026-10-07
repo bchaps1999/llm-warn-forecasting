@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "run": "exp027_full",
+  "code_commit": "fdfe17b0725e421ff4de85b3d9193d02d6ea660e",
+  "forecast_rows": 11076,
+  "comparisons_recomputed": 897,
+  "max_absolute_discrepancy": {
+    "ratio": 6.661338147750939e-16,
+    "cw_stat": 6.217248937900877e-15,
+    "cw_p": 4.440892098500626e-16,
+    "dm_stat": 2.842170943040401e-14,
+    "dm_p": 1.4432899320127035e-15
+  },
+  "converged_factor_fits": 810,
+  "boundary_fits": 0,
+  "max_iterations": 513,
+  "unidentified_composition_state_fit_counts": {
+    "DE": 312,
+    "KS": 8,
+    "MA": 28,
+    "DC": 200,
+    "MS": 20
+  },
+  "checks": [
+    "source SHA256",
+    "unique forecast keys",
+    "actuals directly from source macro",
+    "saved error identities",
+    "every paired RMSPE/CW/DM via independent calendar pair products",
+    "all checkpoint cutoffs/convergence/likelihood monotonicity"
+  ],
+  "review_limit": "Direct independent arithmetic/provenance checks; separate agent unavailable at session thread limit"
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "panel": "ragged",
+    "requested": 162,
+    "common": 159,
+    "core_models": [
+      "Baseline",
+      "Aggregate",
+      "Aggregate_TNT",
+      "Aggregate_Four"
+    ]
+  }
+]

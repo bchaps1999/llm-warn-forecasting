@@ -1,0 +1,277 @@
+{
+  "passed": true,
+  "origin": "2009-01-01",
+  "states": 13,
+  "rate_rows": 29250,
+  "group_rows": 7800,
+  "checks": [
+    "Actual source full versus future rows removed: exact rate/group equality",
+    "Four group expected worker conservation"
+  ],
+  "source_support": {
+    "states": [
+      "AL",
+      "CT",
+      "FL",
+      "IA",
+      "IL",
+      "KY",
+      "MI",
+      "NY",
+      "OH",
+      "OR",
+      "TX",
+      "WA",
+      "WI"
+    ],
+    "admission": [
+      {
+        "state": "AK",
+        "selected": false,
+        "eligible_activity_months": 6,
+        "minimum_activity_months": 24,
+        "first_eligible_month": "2006-02-01",
+        "last_eligible_month": "2008-11-01",
+        "kl_original": false,
+        "selection_exclusion": "insufficient_source_activity_months",
+        "coverage_status": "retrospective ragged archive support; completeness unknown"
+      },
+      {
+        "state": "AL",
+        "selected": true,
+        "eligible_activity_months": 122,
+        "minimum_activity_months": 24,
+        "first_eligible_month": "1998-07-01",
+        "last_eligible_month": "2008-12-01",
+        "kl_original": true,
+        "selection_exclusion": "",
+        "coverage_status": "retrospective ragged archive support; completeness unknown"
+      },
+      {
+        "state": "CT",
+        "selected": true,
+        "eligible_activity_months": 102,
+        "minimum_activity_months": 24,
+        "first_eligible_month": "1998-01-01",
+        "last_eligible_month": "2008-11-01",
+        "kl_original": true,
+        "selection_exclusion": "",
+        "coverage_status": "retrospective ragged archive support; completeness unknown"
+      },
+      {
+        "state": "DE",
+        "selected": false,
+        "eligible_activity_months": 4,
+        "minimum_activity_months": 24,
+        "first_eligible_month": "2007-01-01",
+        "last_eligible_month": "2008-12-01",
+        "kl_original": false,
+        "selection_exclusion": "insufficient_source_activity_months",
+        "coverage_status": "retrospective ragged archive support; completeness unknown"
+      },
+      {
+        "state": "FL",
+        "selected": true,
+        "eligible_activity_months": 132,
+        "minimum_activity_months": 24,
+        "first_eligible_month": "1998-01-01",
+        "last_eligible_month": "2008-12-01",
+        "kl_original": true,
+        "selection_exclusion": "",
+        "coverage_status": "retrospective ragged archive support; completeness unknown"
+      },
+      {
+        "state": "IA",
+        "selected": true,
+        "eligible_activity_months": 34,
+        "minimum_activity_months": 24,
+        "first_eligible_month": "2005-07-01",
+        "last_eligible_month": "2008-12-01",
+        "kl_original": true,
+        "selection_exclusion": "",
+        "coverage_status": "retrospective ragged archive support; completeness unknown"
+      },
+      {
+        "state": "IL",
+        "selected": true,
+        "eligible_activity_months": 149,
+        "minimum_activity_months": 24,
+        "first_eligible_month": "1996-07-01",
+        "last_eligible_month": "2008-12-01",
+        "kl_original": true,
+        "selection_exclusion": "",
+        "coverage_status": "retrospective ragged archive support; completeness unknown"
+      },
+      {
+        "state": "IN",
+        "selected": false,
+        "eligible_activity_months": 6,
+        "minimum_activity_months": 24,
+        "first_eligible_month": "2008-07-01",
+        "last_eligible_month": "2008-12-01",
+        "kl_original": true,
+        "selection_exclusion": "insufficient_source_activity_months",
+        "coverage_status": "retrospective ragged archive support; completeness unknown"
+      },
+      {
+        "state": "KS",
+        "selected": false,
+        "eligible_activity_months": 18,
+        "minimum_activity_months": 24,
+        "first_eligible_month": "1999-02-01",
+        "last_eligible_month": "2006-09-01",
+        "kl_original": true,
+        "selection_exclusion": "insufficient_source_activity_months",
+        "coverage_status": "retrospective ragged archive support; completeness unknown"
+      },
+      {
+        "state": "KY",
+        "selected": true,
+        "eligible_activity_months": 74,
+        "minimum_activity_months": 24,
+        "first_eligible_month": "1998-10-01",
+        "last_eligible_month": "2008-12-01",
+        "kl_original": false,
+        "selection_exclusion": "",
+        "coverage_status": "retrospective ragged archive support; completeness unknown"
+      },
+      {
+        "state": "LA",
+        "selected": false,
+        "eligible_activity_months": 16,
+        "minimum_activity_months": 24,
+        "first_eligible_month": "2007-01-01",
+        "last_eligible_month": "2008-08-01",
+        "kl_original": true,
+        "selection_exclusion": "insufficient_source_activity_months",
+        "coverage_status": "retrospective ragged archive support; completeness unknown"
+      },
+      {
+        "state": "MI",
+        "selected": true,
+        "eligible_activity_months": 108,
+        "minimum_activity_months": 24,
+        "first_eligible_month": "2000-01-01",
+        "last_eligible_month": "2008-12-01",
+        "kl_original": true,
+        "selection_exclusion": "",
+        "coverage_status": "retrospective ragged archive support; completeness unknown"
+      },
+      {
+        "state": "MO",
+        "selected": false,
+        "eligible_activity_months": 6,
+        "minimum_activity_months": 24,
+        "first_eligible_month": "2006-02-01",
+        "last_eligible_month": "2008-12-01",
+        "kl_original": true,
+        "selection_exclusion": "insufficient_source_activity_months",
+        "coverage_status": "retrospective ragged archive support; completeness unknown"
+      },
+      {
+        "state": "NY",
+        "selected": true,
+        "eligible_activity_months": 31,
+        "minimum_activity_months": 24,
+        "first_eligible_month": "2006-03-01",
+        "last_eligible_month": "2008-12-01",
+        "kl_original": true,
+        "selection_exclusion": "",
+        "coverage_status": "retrospective ragged archive support; completeness unknown"
+      },
+      {
+        "state": "OH",
+        "selected": true,
+        "eligible_activity_months": 96,
+        "minimum_activity_months": 24,
+        "first_eligible_month": "2001-01-01",
+        "last_eligible_month": "2008-12-01",
+        "kl_original": true,
+        "selection_exclusion": "",
+        "coverage_status": "retrospective ragged archive support; completeness unknown"
+      },
+      {
+        "state": "OK",
+        "selected": false,
+        "eligible_activity_months": 0,
+        "minimum_activity_months": 24,
+        "first_eligible_month": "NaT",
+        "last_eligible_month": "NaT",
+        "kl_original": false,
+        "selection_exclusion": "insufficient_source_activity_months",
+        "coverage_status": "retrospective ragged archive support; completeness unknown"
+      },
+      {
+        "state": "OR",
+        "selected": true,
+        "eligible_activity_months": 122,
+        "minimum_activity_months": 24,
+        "first_eligible_month": "1996-07-01",
+        "last_eligible_month": "2008-12-01",
+        "kl_original": true,
+        "selection_exclusion": "",
+        "coverage_status": "retrospective ragged archive support; completeness unknown"
+      },
+      {
+        "state": "SD",
+        "selected": false,
+        "eligible_activity_months": 8,
+        "minimum_activity_months": 24,
+        "first_eligible_month": "2007-05-01",
+        "last_eligible_month": "2008-11-01",
+        "kl_original": false,
+        "selection_exclusion": "insufficient_source_activity_months",
+        "coverage_status": "retrospective ragged archive support; completeness unknown"
+      },
+      {
+        "state": "TX",
+        "selected": true,
+        "eligible_activity_months": 120,
+        "minimum_activity_months": 24,
+        "first_eligible_month": "1999-01-01",
+        "last_eligible_month": "2008-12-01",
+        "kl_original": true,
+        "selection_exclusion": "",
+        "coverage_status": "retrospective ragged archive support; completeness unknown"
+      },
+      {
+        "state": "VT",
+        "selected": false,
+        "eligible_activity_months": 16,
+        "minimum_activity_months": 24,
+        "first_eligible_month": "2003-07-01",
+        "last_eligible_month": "2008-11-01",
+        "kl_original": false,
+        "selection_exclusion": "insufficient_source_activity_months",
+        "coverage_status": "retrospective ragged archive support; completeness unknown"
+      },
+      {
+        "state": "WA",
+        "selected": true,
+        "eligible_activity_months": 59,
+        "minimum_activity_months": 24,
+        "first_eligible_month": "2004-01-01",
+        "last_eligible_month": "2008-12-01",
+        "kl_original": true,
+        "selection_exclusion": "",
+        "coverage_status": "retrospective ragged archive support; completeness unknown"
+      },
+      {
+        "state": "WI",
+        "selected": true,
+        "eligible_activity_months": 150,
+        "minimum_activity_months": 24,
+        "first_eligible_month": "1996-07-01",
+        "last_eligible_month": "2008-12-01",
+        "kl_original": true,
+        "selection_exclusion": "",
+        "coverage_status": "retrospective ragged archive support; completeness unknown"
+      }
+    ],
+    "observed_state_months": 1132,
+    "last_month_active_states": 9,
+    "latest_source_month": "2008-12-01",
+    "cutoff": "2008-12-01",
+    "groups_conserved": true
+  }
+}

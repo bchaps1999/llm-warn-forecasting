@@ -1,0 +1,40 @@
+{
+  "code_commit": "fdfe17b0725e421ff4de85b3d9193d02d6ea660e",
+  "var_fits": 864,
+  "max_spectral_radius": 0.9943387018799328,
+  "unstable_var_fits": 0,
+  "factor_failures": 0,
+  "forecast_ranges": {
+    "pred_ur": {
+      "min": 3.0305739641459155,
+      "max": 17.795898093061382
+    },
+    "pred_ur_var": {
+      "min": 2.9567930866087133,
+      "max": 16.845437400375843
+    },
+    "pred_d_uspriv": {
+      "min": -813.2197078542292,
+      "max": 532.6357275194754
+    }
+  },
+  "core_failed_origins": [
+    "2025-11-01",
+    "2025-12-01",
+    "2026-01-01"
+  ],
+  "aggregate_informative_state_count_range": [
+    13,
+    40
+  ],
+  "source_candidate_state_count_range": [
+    13,
+    42
+  ],
+  "var_complete_row_range": [
+    104,
+    135
+  ],
+  "checks": "Saved diagnostics; independent evaluation and cutoff checks in separate reports",
+  "limitations": "Stationary estimated roots do not establish forecast accuracy or correct historical release information"
+}
