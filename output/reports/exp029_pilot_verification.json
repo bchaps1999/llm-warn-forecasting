@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "run": "exp029_pilot",
+  "code_commit": "c33edcb93409d5cd4055071877c63c42a2d26dd1",
+  "forecast_rows": 676,
+  "comparisons_recomputed": 3237,
+  "max_absolute_discrepancy": {
+    "ratio": 1.7763568394002505e-15,
+    "cw_stat": 0.0,
+    "cw_p": 0.0,
+    "dm_stat": 0.0,
+    "dm_p": 0.0
+  },
+  "converged_factor_fits": 24,
+  "boundary_fits": 0,
+  "max_iterations": 349,
+  "unidentified_composition_state_fit_counts": {
+    "DE": 12,
+    "KS": 4,
+    "DC": 4
+  },
+  "checks": [
+    "source SHA256",
+    "unique forecast keys",
+    "actuals directly from source macro",
+    "saved error identities",
+    "every paired RMSPE/CW/DM via independent calendar pair products",
+    "all checkpoint cutoffs/convergence/likelihood monotonicity",
+    "independent count-hat backtransform from saved state parameters",
+    "hat/factor calendar differences",
+    "nested versus nonnested contrast labels"
+  ],
+  "review_limit": "Direct independent arithmetic/provenance checks; separate agent unavailable at session thread limit"
+}

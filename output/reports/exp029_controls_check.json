@@ -1,0 +1,480 @@
+{
+  "passed": true,
+  "original_rows_unchanged": 19344,
+  "maximum_original_prediction_difference": 0.0,
+  "identical_feature_checkpoints": 162,
+  "identical_nested_training_samples": 324,
+  "var_fits": 2160,
+  "max_root": 0.9985310368072723,
+  "unstable_fits": 0,
+  "failures": [
+    {
+      "origin": "2023-08-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2026-07-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2023-12-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2023-04-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2024-06-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2025-02-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2024-10-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2024-11-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2025-03-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2024-07-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2023-05-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2026-06-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2023-09-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2026-01-01",
+      "failures": {
+        "Baseline": "Forecast history contains NaN",
+        "Aggregate": "Forecast history contains NaN",
+        "Aggregate_TNT": "Forecast history contains NaN",
+        "Aggregate_Four": "Forecast history contains NaN",
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage",
+        "CountFactor_Level": "Forecast history contains NaN",
+        "CountFactor_Change": "Forecast history contains NaN",
+        "CountHat_Level": "Forecast history contains NaN",
+        "CountHat_Change": "Forecast history contains NaN",
+        "CountHat_Level_TNT": "Forecast history contains NaN",
+        "CountHat_Level_Four": "Forecast history contains NaN",
+        "CountHat_Change_TNT": "Forecast history contains NaN",
+        "CountHat_Change_Four": "Forecast history contains NaN"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2022-06-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2022-10-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2023-02-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2025-12-01",
+      "failures": {
+        "Baseline": "Forecast history contains NaN",
+        "Aggregate": "Forecast history contains NaN",
+        "Aggregate_TNT": "Forecast history contains NaN",
+        "Aggregate_Four": "Forecast history contains NaN",
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage",
+        "CountFactor_Level": "Forecast history contains NaN",
+        "CountFactor_Change": "Forecast history contains NaN",
+        "CountHat_Level": "Forecast history contains NaN",
+        "CountHat_Change": "Forecast history contains NaN",
+        "CountHat_Level_TNT": "Forecast history contains NaN",
+        "CountHat_Level_Four": "Forecast history contains NaN",
+        "CountHat_Change_TNT": "Forecast history contains NaN",
+        "CountHat_Change_Four": "Forecast history contains NaN"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2025-04-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2025-08-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2025-09-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2025-05-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2024-01-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2023-03-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2022-11-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2022-07-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2025-06-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2025-10-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2024-02-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2022-12-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2022-04-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2026-03-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2022-08-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2022-09-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2026-02-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2022-05-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2023-01-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2024-03-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2025-11-01",
+      "failures": {
+        "Baseline": "Forecast history contains NaN",
+        "Aggregate": "Forecast history contains NaN",
+        "Aggregate_TNT": "Forecast history contains NaN",
+        "Aggregate_Four": "Forecast history contains NaN",
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage",
+        "CountFactor_Level": "Forecast history contains NaN",
+        "CountFactor_Change": "Forecast history contains NaN",
+        "CountHat_Level": "Forecast history contains NaN",
+        "CountHat_Change": "Forecast history contains NaN",
+        "CountHat_Level_TNT": "Forecast history contains NaN",
+        "CountHat_Level_Four": "Forecast history contains NaN",
+        "CountHat_Change_TNT": "Forecast history contains NaN",
+        "CountHat_Change_Four": "Forecast history contains NaN"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2025-07-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2024-08-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2026-09-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2024-12-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2024-04-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2023-06-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2023-10-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2026-05-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2023-11-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2026-04-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2023-07-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2024-05-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2025-01-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2026-08-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    },
+    {
+      "origin": "2024-09-01",
+      "failures": {
+        "KL_ArchivedWARN": "No archived K&L vintage",
+        "KL_ArchivedFactor": "No archived K&L vintage"
+      },
+      "factor_failure": null
+    }
+  ]
+}

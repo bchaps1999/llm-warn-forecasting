@@ -52,4 +52,4 @@ EXP-001 and EXP-002 were **backfilled from saved artifacts on 2026-10-02**. Back
 
 | [EXP-028](experiments/EXP-028-warn-hat-reconstruction.md) | Reconstruct a count-scale common component and test level/change predictors | Completed; exploratory |972fits/2301verified comparisons; historical unemployment gain; recent results mixed; original forecasts unchanged |
 
-| [EXP-029](experiments/EXP-029-hat-sector-forecasts.md) | Incremental sector composition beyond WARN-hat change and level | Planned | Fixed existing sector signals; nested comparisons and unchanged controls |
+| [EXP-029](experiments/EXP-029-hat-sector-forecasts.md) | Incremental sector composition beyond WARN-hat change and level | Completed; exploratory | Recent four-group payroll gain; historical/unemployment nulls;3237comparisons verified |
