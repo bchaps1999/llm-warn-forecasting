@@ -190,3 +190,9 @@ For employment-normalized WARN state panels, require at least one reference-date
 - **Expected effect:** Conditional pseudo-real-time reconstruction, not historical-release replay.
 - **Evidence and checks:**202tests, future poisoning,918converged fits and1131comparisons pass. Early OLS VAR instability blocks historical claims. K&L window, exact separation estimator and macro vintages differ; authentic K&L factor inputs are not a full replication.
 - **Supersession:** New experiment required to restore faithful K&L benchmark and specify stable short-history extension before main-paper historical inference; no predictive specification adopted.
+
+## DEC-023 — Warn-live-only historical ragged extension
+
+**Date:**2026-10-07. **Status:** working. **Experiment:** EXP-026.
+
+Extend our own WARN notice signals to1996-07 using warn-live probabilities and verified state CES denominators; K&L is a historical-span/descriptive comparison only. Do not merge K&L or legacy records. Require24 eligible activity months per state over the full descriptive window; admit gaps as missing rather than requiring annual continuity. Quiet-month zeros are conditional on a state's reference-date span and reference-year activity, outside explicit coverage limits, with common complete workers/classification/scope/CES support. This is an exploratory archive-availability assumption, not a completeness certificate. Preserve frozen balanced2006/2015panels. Retain the existing intensity transformation to isolate panel changes; unidentified composition regressions remain missing with reasons. Full-sample state selection, seasonal estimates and factor smoothing do not identify a real-time information set.

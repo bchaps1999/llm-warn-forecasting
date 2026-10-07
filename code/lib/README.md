@@ -26,7 +26,7 @@ documented in `project.py`; modules in this folder import each other directly.
 | `probability_sensitivity.py` | library | Fixed uniform-mixture score sensitivity without fitting or adoption | explore/audit_probability_adjustments.py |
 | `notice_evidence.py` | library | Source-only rich notice facts with field provenance and code masking | classification_data.py, classification_validation.py |
 | `classification_validation.py` | library | Shared rich evidence, complete unlabelled warn-live production and matched full/labelled/paired benchmark preparation | build/classify/prepare_classification.py |
-| `warn_signals.py` | library | State archive support, conserved probability workers and matched CES intensity panels | build/build_warn_signals.py |
+| `warn_signals.py` | library | Balanced/ragged archive support, conserved probability workers and matched CES intensity panels | build/build_warn_signals.py |
 | `classification_retry.py` | library | Locked one-attempt credit-decline recovery with retained old caps, raw-response verification and new merged lineage | build/classify/recover_credit_declines.py |
 | `warn_composition.py` | library | Matched WARN shares, employment/intensity accounting and fixed geographic sensitivities | explore/analyze_warn_composition.py |
 | `vacancies.py` | library | Frozen FRED retrieval, exact four-group accounting and vacancy level aggregation | explore/plot_sector_vacancies.py |

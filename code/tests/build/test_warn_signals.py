@@ -95,4 +95,38 @@ class SignalTests(unittest.TestCase):
             d['employees_affected']=value
             self.assertFalse(w.select_states(d,dict(assertions=[]),2024,2024).selected.any())
 
+
+    def test_ragged_support_masks_entry_exit_and_missing_years(self):
+        d,p=self.data()
+        dates=['2023-03-01','2023-09-01','2025-04-01']
+        notices=pd.concat([d.assign(dedupe_key=str(i),notification_reference_date=date) for i,date in enumerate(dates)],ignore_index=True)
+        predictions=pd.concat([p.assign(id=str(i)) for i in range(3)],ignore_index=True)
+        frame,_=w.classify_workers(notices,predictions)
+        calendar=pd.date_range('2023-01-01','2025-12-01',freq='MS')
+        employment=pd.DataFrame([dict(state='AL',date=date,sector=sector,employment_thousands=1.) for date in calendar for sector in ['TotalWARN','Aggregate',*w.CES_CODES,'Tradable','Nontradable','excluded_mass']])
+        panel,_=w.monthly_panel(frame,employment,['AL'],dict(assertions=[]),calendar[0],calendar[-1],ragged=True)
+        aggregate=panel[panel.sector=='Aggregate'].set_index('date')
+        self.assertTrue(aggregate.loc['2024'].workers.isna().all())
+        self.assertTrue(aggregate.loc[:'2023-02-01'].workers.isna().all())
+        self.assertTrue(aggregate.loc['2025-05-01':].workers.isna().all())
+        self.assertEqual(aggregate.loc['2023-04-01','workers'],0.)
+        self.assertEqual(aggregate.loc['2023-03-01','workers'],80.)
+        self.assertTrue(aggregate.loc['2024'].reference_activity_year.eq(False).all())
+        self.assertTrue(aggregate.loc['2023-04-01','inside_reference_span'])
+        # A poisoned record after the endpoint must not extend the archive span.
+        future=frame.iloc[[0]].copy();future['date']=pd.Timestamp('2026-02-01')
+        short,_=w.monthly_panel(pd.concat([frame,future]),employment,['AL'],dict(assertions=[]),calendar[0],calendar[-1],ragged=True)
+        pd.testing.assert_frame_equal(panel,short)
+
+    def test_ragged_selection_is_source_only_and_requires_activity_months(self):
+        d,_=self.data();d['notice_date']=d.notification_reference_date;d['effective_date']=d.notification_reference_date
+        dates=['2023-03-01','2023-04-01','2025-04-01']
+        notices=pd.concat([d.assign(dedupe_key=str(i),notification_reference_date=date) for i,date in enumerate(dates)],ignore_index=True)
+        selected=w.select_ragged_states(notices,dict(assertions=[]),'2023-01-01','2025-12-01',3)
+        self.assertTrue(selected.selected.iloc[0])
+        limits=dict(assertions=[dict(state='AL',start_year=2025,end_year=2025)])
+        self.assertFalse(w.select_ragged_states(notices,limits,'2023-01-01','2025-12-01',3).selected.iloc[0])
+        notices['notification_reference_date_basis']='notice_date';notices['notice_date_precision']='year'
+        self.assertFalse(w.select_ragged_states(notices,dict(assertions=[]),'2023-01-01','2025-12-01',1).selected.iloc[0])
+
 if __name__=='__main__': unittest.main()

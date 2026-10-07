@@ -51,6 +51,35 @@ def select_states(notices, limits, start_year, end_year):
     return pd.DataFrame(records).sort_values('state')
 
 
+
+def select_ragged_states(notices, limits, start, end, minimum_activity_months=24):
+    """Retrospective source-only admission; absent years do not exclude a state.
+
+    Require24 distinct months with nonnegative known workers and no amendment
+    or unresolved multi-site scope. This guards tiny archives, not completeness.
+    Classification predictions and forecast outcomes never determine admission.
+    """
+    if minimum_activity_months < 1:
+        raise ValueError('Positive minimum activity-month count required')
+    from warn_history import prepare_notices
+    frame = prepare_notices(notices)
+    rows = []
+    for state, group in frame.groupby('state'):
+        eligible = group.notification_reference_date.between(pd.Timestamp(start), pd.Timestamp(end)) & group.workers.notna() & ~group.amendment & ~group.scope_issue
+        for assertion in limits['assertions']:
+            if assertion['state'] == state:
+                eligible &= ~group.notification_reference_date.dt.year.between(assertion['start_year'], assertion['end_year'])
+        dates = group.loc[eligible, 'notification_reference_date']
+        count = dates.nunique()
+        rows.append(dict(state=state, selected=count >= minimum_activity_months,
+            eligible_activity_months=int(count), minimum_activity_months=minimum_activity_months,
+            first_eligible_month=dates.min(), last_eligible_month=dates.max(),
+            kl_original=state in KL_STATE_ABBREVS,
+            selection_exclusion='' if count >= minimum_activity_months else 'insufficient_source_activity_months',
+            coverage_status='retrospective ragged archive support; completeness unknown'))
+    return pd.DataFrame(rows).sort_values('state')
+
+
 def employment_snapshot(history, recent):
     """Splice explicit vintages, preserving overlap revisions and full partitions."""
     keys=['state','sector','date']
@@ -126,7 +155,7 @@ def classify_workers(notices, predictions, date_field='notification_reference_da
     return frame,audit
 
 
-def monthly_panel(frame, employment, states, limits, start, end):
+def monthly_panel(frame, employment, states, limits, start, end, *, ragged=False):
     """Zero only admitted archive months; gaps/incomplete worker cells stay missing."""
     months=pd.date_range(start,end,freq='MS')
     grid=pd.MultiIndex.from_product([states,months],names=['state','date'])
@@ -149,6 +178,17 @@ def monthly_panel(frame, employment, states, limits, start, end):
     for a in limits['assertions']:
         mask=(grid.get_level_values('state')==a['state'])&(grid.get_level_values('date').year>=a['start_year'])&(grid.get_level_values('date').year<=a['end_year'])
         available.loc[mask]=False
+    inside_span=pd.Series(True,index=grid)
+    activity_year=pd.Series(True,index=grid)
+    if ragged:
+        inside_span[:]=False; activity_year[:]=False
+        history=frame[frame.state.isin(states)&frame.date.le(months[-1])]
+        dates=grid.get_level_values('date')
+        for state, rows in history.groupby('state'):
+            mask=grid.get_level_values('state')==state
+            inside_span.loc[mask & (dates>=rows.date.min()) & (dates<=rows.date.max())]=True
+            activity_year.loc[mask & dates.year.isin(rows.date.dt.year.unique())]=True
+        available &= inside_span & activity_year
     emp=employment[employment.sector.isin(CES_CODES)].pivot(index=['state','date'],columns='sector',values='employment_thousands').reindex(index=grid,columns=list(CES_CODES))
     common_employment=emp.notna().all(axis=1)&emp.gt(0).all(axis=1)
     workers.loc[~available|~common_employment]=np.nan
@@ -159,7 +199,7 @@ def monthly_panel(frame, employment, states, limits, start, end):
     long=long.merge(employment,on=['state','date','sector'],how='left',validate='many_to_one')
     long['rate_per_10000']=long.workers/(long.employment_thousands*1000)*10000
     long.loc[long.employment_thousands.le(0),'rate_per_10000']=np.nan
-    count_frame=pd.DataFrame(dict(notices=counts,incomplete_notice_rows=bad,unresolved_revision_scope_rows=unresolved,archive_available=available,complete_positive_employment=common_employment,date_role_missing_rows=unavailable_date)).reset_index()
+    count_frame=pd.DataFrame(dict(notices=counts,incomplete_notice_rows=bad,unresolved_revision_scope_rows=unresolved,archive_available=available,complete_positive_employment=common_employment,date_role_missing_rows=unavailable_date,inside_reference_span=inside_span,reference_activity_year=activity_year)).reset_index()
     long=long.merge(count_frame,on=['state','date'],validate='many_to_one')
     return long, use
 

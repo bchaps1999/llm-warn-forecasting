@@ -275,7 +275,8 @@ def fit_factor(rates, anchor=None, transform=True, *, tolerance=1e-6, max_iterat
         interpretation='Full-sample descriptive factor; missing-month factor estimates are smoothed, not observed; no pseudo-real-time claim')
     loadings = pd.DataFrame(dict(loading=loading[:, 0], R=np.diag(R),
         observed_mean=means[included], observed_std=scales[included], observed_n=observed.sum(axis=0)), index=frame[included].columns)
-    return dict(factor=pd.Series(factor, index=frame.index, name='factor'), loadings=loadings,
+    return dict(factor=pd.Series(factor, index=frame.index, name='factor'),
+                standard_error=pd.Series(np.sqrt(np.maximum(P[0, 0, 1:], 0)), index=frame.index, name='standard_error'), loadings=loadings,
                 transformed=transformed, diagnostics=diagnostics, calendar_effects=month_effects,
                 adjusted=processed, observation_mask=transformed.notna(),
                 source_observation_mask=frame.notna())
