@@ -179,3 +179,14 @@ DEC-019 provider-funding checkpoint: cumulativebudgetauthorization isdistinctfro
 ## DEC-021 — Required source worker-field support (2026-10-07; working)
 
 For employment-normalized WARN state panels, require at least one reference-dated notice in the selection window with a finite, nonnegative worker count. Zero counts qualify; there is no positive-layoff minimum or classification/industry criterion. Annual reference-date archive presence remains required and coverage limitations remain masked. All202Oklahomanotices have blank workers, so excludeOK fromworker-based28-state2015+/12-state2006+panels while retainingfullsourcecoverage/exclusiondiagnostics. The first29/13-stateextract ispreserved: intensitymodelsconverged butcompositionfailedonOK andpooledrateswere dilutedbyunmeasurable-state denominators. Source-only correction independentlyreviewed, discoveredafterfirstextract; exploratoryratherthanpre-registered. No compositionestimatorfallback. SeeEXP020.
+
+## DEC-022 — Rebuilt origin comparison protocol
+
+**Date:**2026-10-07. **Status:** working. **Related experiments:** EXP-025.
+
+- **Decision:** Origin-truncated unlogged intensity and residual-share factors; exact archived K&L signals separately. Mask unidentified origin-state share regressions using only count/rank; preserve source workers/state universe.
+- **Motivation:** Prevent full-sample factor leakage and redundant share coordinates; sparse state columns cannot necessarily identify historical composition regressions.
+- **Alternatives considered:** Strict descriptive state regression failure remains default; forecast-specific explicit masking retains minimum-two-informative-state factor requirement. No future state reselection.
+- **Expected effect:** Conditional pseudo-real-time reconstruction, not historical-release replay.
+- **Evidence and checks:**202tests, future poisoning,918converged fits and1131comparisons pass. Early OLS VAR instability blocks historical claims. K&L window, exact separation estimator and macro vintages differ; authentic K&L factor inputs are not a full replication.
+- **Supersession:** New experiment required to restore faithful K&L benchmark and specify stable short-history extension before main-paper historical inference; no predictive specification adopted.

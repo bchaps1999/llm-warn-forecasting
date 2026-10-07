@@ -1,0 +1,82 @@
+{
+  "baseline_checks": [
+    {
+      "origin": "2009-01-01",
+      "training_rows": 34,
+      "companion_spectral_radius": 1.168007588473009,
+      "ur_h24": 31347226582.66427,
+      "independent_forecast_reproduction_passed": true
+    },
+    {
+      "origin": "2012-01-01",
+      "training_rows": 70,
+      "companion_spectral_radius": 0.9777745959996165,
+      "ur_h24": 6.947330865998869,
+      "independent_forecast_reproduction_passed": true
+    },
+    {
+      "origin": "2022-04-01",
+      "training_rows": 166,
+      "companion_spectral_radius": 0.9877148555964327,
+      "ur_h24": 3.538516291906512,
+      "independent_forecast_reproduction_passed": true
+    }
+  ],
+  "historical_error_concentration": [
+    {
+      "outcome": "error_ur",
+      "horizon": 6,
+      "n": 108,
+      "top_three_origins_sse_share": 0.5055385583595878
+    },
+    {
+      "outcome": "error_ur",
+      "horizon": 12,
+      "n": 108,
+      "top_three_origins_sse_share": 0.7679701204916366
+    },
+    {
+      "outcome": "error_ur",
+      "horizon": 24,
+      "n": 108,
+      "top_three_origins_sse_share": 0.6964900178925524
+    },
+    {
+      "outcome": "error_ur_var",
+      "horizon": 6,
+      "n": 108,
+      "top_three_origins_sse_share": 0.6208708870141689
+    },
+    {
+      "outcome": "error_ur_var",
+      "horizon": 12,
+      "n": 108,
+      "top_three_origins_sse_share": 0.9267465659106598
+    },
+    {
+      "outcome": "error_ur_var",
+      "horizon": 24,
+      "n": 108,
+      "top_three_origins_sse_share": 0.9999999999986381
+    },
+    {
+      "outcome": "error_d_uspriv",
+      "horizon": 6,
+      "n": 108,
+      "top_three_origins_sse_share": 0.614774492073626
+    },
+    {
+      "outcome": "error_d_uspriv",
+      "horizon": 12,
+      "n": 108,
+      "top_three_origins_sse_share": 0.7696533600461151
+    },
+    {
+      "outcome": "error_d_uspriv",
+      "horizon": 24,
+      "n": 108,
+      "top_three_origins_sse_share": 0.9378784621781608
+    }
+  ],
+  "interpretation": "Short early-origin OLS VAR dynamics can be explosive; long-horizon historic RMSPE ratios cannot support signal improvement claims. Preserve originals; redesign stability/regularization before historical inference."
+}

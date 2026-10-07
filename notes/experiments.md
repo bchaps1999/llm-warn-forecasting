@@ -44,4 +44,4 @@ EXP-001 and EXP-002 were **backfilled from saved artifacts on 2026-10-02**. Back
 
 | [EXP-024](experiments/EXP-024-four-industry-groups.md) | Four fixed industry groups vs national JOLTS vacancies | Completed | Exact4groups;2351cells conserved;197tests; national geography explicit |
 
-| [EXP-025](experiments/EXP-025-rebuilt-forecast-comparison.md) | Rebuilt panels and per-origin factors vs macro and archived K&L | Planned | Small fixed model set; chronology/masks/paired evaluation checked before full run |
+| [EXP-025](experiments/EXP-025-rebuilt-forecast-comparison.md) | Rebuilt panels and per-origin factors vs macro and archived K&L | Completed with limitation |918fits/1131comparisons verified; early VAR instability blocks historical claims; K&L forecast-window/flow/vintage differences documented |

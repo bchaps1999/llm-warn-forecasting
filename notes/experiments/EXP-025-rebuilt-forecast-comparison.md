@@ -1,6 +1,6 @@
 # EXP-025 — Rebuilt forecasting comparison including K&L
 
-**Status:** planned. **Purpose:** exploratory. **Date:** 2026-10-07.
+**Status:** completed with material historical-model limitation. **Purpose:** exploratory. **Date:** 2026-10-07.
 
 ## Frozen design before performance
 
@@ -45,3 +45,13 @@ First plotting attempt aborted(exit134) when matplotlib initialized its macOS GU
 ## Material historical-model limitation
 
 Before reporting performance, range checks found extreme early-origin OLS VAR forecasts. Baseline Jan2009 direct UR h24=3.134723e10%; other models also explode; flow-method forecasts can reach100%. Therefore large historical direct-UR gains and pooled ratios are contaminated by unstable small-training-sample VAR dynamics and must not be interpreted as credible signal improvement. Historical ratios will be explicitly flagged in plots/report, with null/unfavorable recent results retained. This is a consequential forecasting-specification concern; preserve full run and recommend a prespecified regularized/stable VAR follow-up rather than silently clipping forecasts or selecting origins on performance. No claim of successful K&L replication.
+
+## Completed interpretation and K&L fidelity check
+
+Report `output/reports/exp025_results.md`; recent-horizon extract `output/tables/forecasts/exp025_full/recent_comparison.csv`.918fits/13065forecasts/1131comparisons verified. Checked plotting succeeded, source code2d1145b; recent/historical long PNGs visually inspected. Four groups improve2022+ unemployment over aggregate at h6/h12 by3.3%/4.2%, but remain0.9%/4.9% worse than macro baseline. T/NT worsens unemployment in both panels.
+
+Independent reconstruction identifies Jan2009 baseline root1.168 with34training rows; historical h12 direct-UR squared error92.7% concentrated in3origins, h24effectively100%. Thus historical gains are not interpretable. Stability checks: `output/reports/exp025_stability.json`.
+
+User asked fidelity to K&L. Direct replication-code inspection finds material inherited deviations: original nsample is FIXED (~137input months) and rolls through each vintage, whereas ours expands from2006; original separation rate is solved by bisection, whereas ours uses an approximation; original macro variables use ALFRED vintage levels, ours currentFRED plus derived unemployed counts. Archived K&L signals themselves and OLSVAR(2)/output mappings are genuine/matched, but KL_Archived models are not replicas of published forecast performance. Restore a faithful original-window/vintage/flow benchmark before using regularization as the primary explanation/fix. Record new specification in new experiment.
+
+Wrap-up report generation initially attempted system python with pandas and failed before writing; rerun data extract in .venv and text-only report generation without scientific imports. Final figures/table/source hashes preserved; no paid calls.

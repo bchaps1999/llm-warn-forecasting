@@ -11,7 +11,7 @@ K&L's DFM + VAR forecasting exercise.
 
 ## Status
 
-Audit fixes are in progress on branch `audit-fixes`. EXP-005 has test and
+Audit fixes are in progress on branch `audit-fixes`. EXP-025 completes rebuilt signal comparisons including archived K&L inputs; early VAR instability and forecast-specification differences prevent historical replication claims. Results and checks are in `output/reports/exp025_results.md`. EXP-005 has test and
 subsample outputs and a completed full forecast run; paper claims remain
 provisional. Project rules and
 open methodological risks are in `AGENTS.md`; the research record is in `notes/`.
