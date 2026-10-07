@@ -12,3 +12,5 @@ Reserve up to $0.01 per attempted request, charged conservatively even on timeou
 | Chat | openai/gpt-4.1-mini | 1.01 | 0 | 0 | 0 | preflight pending |
 
 Prices retrieved 2026-10-06: Jev input $0.042/million, output $0; GPT-4.1-mini input $0.40/million, output $1.60/million. Request size <=4,096 bytes; chat output <=1,200 tokens. Jev serves decisions with 32,000 context limit. $0.01 exceeds even Jev's entire advertised input-context charge and conservatively bounds these chat inputs/outputs. Public snapshots in data/raw/openrouter; no account secrets retained.
+
+2026-10-06 protocol correction: allocate an additional $0.01 chat preflight after the first HTTP400 (missing usage counted as $0.01). Total allocation $2.03; unallocated $2.97. No paid Jev replay: parse its retained responses offline.

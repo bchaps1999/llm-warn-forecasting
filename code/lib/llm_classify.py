@@ -46,8 +46,7 @@ def request(packet, backend, model, max_tokens=1200):
     else:
         properties = {
             'choice': {'type': 'string', 'enum': list(data.CHOICES)},
-            'evidence_ids': {'type': 'array', 'items': {'type': 'string', 'enum': list(evidence)},
-                             'uniqueItems': True},
+            'evidence_ids': {'type': 'array', 'items': {'type': 'string', 'enum': list(evidence)}},
             'confidence': {'type': ['number', 'null'], 'minimum': 0, 'maximum': 1},
             'probabilities': {'anyOf': [{'type': 'null'}, {'type': 'object',
                 'properties': {key: {'type': 'number', 'minimum': 0, 'maximum': 1}
@@ -74,14 +73,21 @@ def probability(value):
     return value
 
 
-def distribution(value, allowed, choice):
+def distribution(value, allowed, choice, *, rounded_hundredths=False):
     if value is None:
         return None
     if not isinstance(value, dict) or set(value) != set(allowed):
         raise ValueError('Probability distribution must cover exactly the available choices')
     values = {key: probability(v) for key, v in value.items()}
-    if abs(sum(values.values()) - 1) > 1e-6:
-        raise ValueError('Probabilities must sum to one without normalization')
+    # Jev returns probabilities quantized to hundredths. Independent rounding
+    # can change their sum; allow only its mathematical rounding-error bound,
+    # retain the original values, and never normalize them. Chat stays strict.
+    tolerance = 1e-6
+    if rounded_hundredths and all(abs(v * 100 - round(v * 100)) < 1e-8
+                                 for v in values.values()):
+        tolerance = max(tolerance, len(values) * .005 + 1e-10)
+    if abs(sum(values.values()) - 1) > tolerance:
+        raise ValueError('Probabilities must sum to one within response precision without normalization')
     if values[choice] + 1e-10 < max(values.values()):
         raise ValueError('Choice conflicts with probability distribution')
     return values
@@ -95,7 +101,8 @@ def typed_answer(answer, allowed):
     confidence = answer.get('confidence')
     if confidence is not None:
         probability(confidence)
-    probs = distribution(answer.get('probabilities'), allowed, answer['choice'])
+    probs = distribution(answer.get('probabilities'), allowed, answer['choice'],
+                         rounded_hundredths=True)
     return answer['choice'], confidence, probs
 
 

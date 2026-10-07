@@ -15,3 +15,11 @@ Planned checks: exact packet equality across backends, no reference fields sent;
 What happened: pending.
 
 Initial sampling attempt used names only (782 groups), then corrected before any paid calls to reuse the full frozen name/ID/family union (715 groups). The first exp010_sources/ attempt remains untracked and was never executed. Selected row numbers and both source hashes are frozen in the corrected sampling.json.
+
+## Live protocol corrections (before scoring)
+
+Jev preflight succeeded (cost0.000039228; served typesafe/jev-1.13-20260917). Chat preflight returned400: uniqueItems is unsupported in this provider's structured-output schema. Remove that request keyword; retain local duplicate validation. Failed attempt has no usage: reserve0.01 rather than claim zero cost. Allocate one additional preflight0.01; total2.03, unallocated2.97.
+
+Jev main100 completed, but some responses were rejected by the sum-to-one tolerance: provider probabilities are quantized to hundredths. Accept Jev's explicit hundredth-valued probabilities within the mathematical n*0.005 rounding bound, without changing any value; retain stricter1e-6 for other precision/chat. Bounds, exact choice keys and winning-choice consistency remain required. Reparse all paid Jev receipts through the corrected parser in a new offline replay run; preserve the original run and its failures. These are protocol fixes, not changes to task, labels or model selection.
+
+Precision range explicitly reviewed: 21 values rounded to0.01 permit sums0.895–1.105 (21*0.005). It is a protocol precision allowance, not a claim of exact normalization. Added1.01 and boundary acceptance/rejection tests; full suite45passed.

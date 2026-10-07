@@ -48,3 +48,9 @@ Compatibility export writes a new source-preserving table by `notice_id`/`dedupe
 after checking the frozen source and prediction packet hashes, and retains the run
 fingerprint with `predicted_naics_code` and `predicted_naics_label`. It does not overwrite historical
 `warn_clean_ind_enhanced.csv` or automatically switch the forecasting sample.
+
+Live protocol checks in EXP-010: chat schemas omit unsupported `uniqueItems` but
+local evidence duplicates are rejected. Jev hundredth-valued probability outputs
+are accepted within n*0.005 rounding error (21 choices: 0.895–1.105); other
+precision and chat retain 1e-6 tolerance. Raw values are never normalized or used
+as calibrated weights. Paid receipts remain local; offline replay is not spending.

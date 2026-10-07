@@ -160,6 +160,31 @@ class ClassificationPipelineTest(unittest.TestCase):
         self.execute(bundle, transport=lambda req, ident, attempt: calls.append(ident) or self.response())
         self.assertEqual(calls, ['n1', 'n2'])
 
+    def test_live_provider_schema_and_jev_rounding_precision(self):
+        packet = data.masked_packet({'company': 'Alpha'}, 'x')
+        schema = llm.request(packet, 'chat', 'm')['body']['response_format']['json_schema']['schema']
+        self.assertNotIn('uniqueItems', schema['properties']['evidence_ids'])
+        choices = {'a': 'A', 'b': 'B', 'c': 'C'}
+        rounded = {'a': .33, 'b': .33, 'c': .33}
+        self.assertEqual(llm.distribution(rounded, choices, 'a', rounded_hundredths=True), rounded)
+        above = {'a': .34, 'b': .34, 'c': .33}
+        self.assertEqual(llm.distribution(above, choices, 'a', rounded_hundredths=True), above)
+        many = {str(i): .05 for i in range(21)}
+        many['0'] = .10  # total1.10 within the21*0.005 bound
+        self.assertEqual(llm.distribution(many, many, '0', rounded_hundredths=True), many)
+        many['0'] = .11  # total1.11 outside the same bound
+        with self.assertRaises(ValueError):
+            llm.distribution(many, many, '0', rounded_hundredths=True)
+        for probs in ({'a': .2, 'b': .2, 'c': .2}, {'a': .3301, 'b': .3301, 'c': .3301}):
+            with self.assertRaises(ValueError):
+                llm.distribution(probs, choices, 'a', rounded_hundredths=True)
+        with self.assertRaises(ValueError):
+            llm.distribution(rounded, choices, 'a')
+        duplicate = {'choices': [{'message': {'content': json.dumps(
+            {'choice': '23', 'evidence_ids': ['notice', 'notice']})}}]}
+        with self.assertRaises(ValueError):
+            llm.parse_response(duplicate, packet, 'chat')
+
     def test_valid_jev_chat_unknown_no_invented_probabilities(self):
         packet = data.masked_packet(dict(company='Alpha', workers=4), 'x')
         for backend in ('jev', 'chat'):
