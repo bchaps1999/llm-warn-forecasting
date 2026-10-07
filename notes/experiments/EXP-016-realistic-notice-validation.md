@@ -63,3 +63,16 @@ Both dry runs completed with zero network calls: trial_rich to exp016_rich_dry a
 At code commit4d9e67c807a95f0111a909545aca8c82dd86318c both arms ran apply_model.py with --bundle exp016_validation/trial_{rich,sparse}, --output output/tables/classification/exp016_jev_{rich,sparse}, --split test --backend jev --model typesafe/jev-1.13 --execute --budget-usd .470 --max-call-usd .005 --max-requests94 --max-request-bytes24000 --max-tokens1600 --max-attempts1 (flags separate words in logs/config). Logs exp016_{rich,sparse}_live.log. evaluate_classification.py on each matching bundle/predictions.csv, --split test, saved output/reports/classification/exp016_{rich,sparse}_scores.json. Both94validprobabilityoutputs, nofailedrequests. Preliminary rich61/94 versus sparse59/94; Brier.489524vs.510479; exactlossinfiniteboth with9true-classzeros each. Clippedloss(1e-15)4.128131vs4.173904. Independent metric review pending. Do not infer broad improvement fromthissmall selectedsample.
 
 Full reference-cohort check: all1152validlabeledmatches are2019, across12states (CA642, NY206, TX88, VA60, IA40, IN27, MO24, LA23, CT16, AL15, CO9, MD2). The source labels determine2019coverage; this is not a year restriction introduced by the matching or pilot procedure.
+
+## Broader benchmark completed
+
+Sampling revision code commit `66dc9d8039d63471c310ad8a0e9cab48f9543866`;120fulltests pass and independentcode review has no blockers. Exact rebuild command:
+
+```sh
+.venv/bin/python code/build/classify/prepare_classification.py --matched-bundle data/derived/classification/exp016_matches --raw-evidence data/raw/warn_live/2026-10-07-notice-source-evidence.json.gz --exclude-bundle data/derived/classification/exp009_kl_sparse_aa0e4e5 --sampling-policy all-labelled --sample-size 100 --seed EXP-016 --output data/derived/classification/exp016_benchmark
+.venv/bin/python code/build/classify/apply_model.py --bundle data/derived/classification/exp016_benchmark/labelled --output output/tables/classification/exp016_benchmark_dry --split benchmark --backend jev --model typesafe/jev-1.13 --max-request-bytes 24000 --max-tokens 1600 --max-requests 1152
+```
+
+Full labeledbenchmark1152rows/831employergroups retained; deterministic100group pilot has44prior-exposed rows, flaggedoutsideevidence rather thanexcluded. All1152requestsdry-runpass; zero networkcalls. Original94pairedtrial preservedwithoutreinterpretationasbroadholdout. Saved-rowindependentreviewpassed: rich4corrected/2regressed; exactlossinfiniteboth; reportedcost$.009034788. Files/sourcehashes/recomputationverifier in exp016_live_reviewed.json. Broaderbuildverification exp016_sampling_reviewed.json follows.
+
+Final broader-benchmark independent review passed with no blockers: all1152references retained,831groups, label-independent100group sample across59dev/15calibration/26test original partitions;44exposureflags outside model inputs. Bundle hashes, reference masking and paired benchmark splits verified in `output/reports/classification/exp016_sampling_reviewed.json`. Full1152dryrun maximum4356bytes. No additional paidcalls.
