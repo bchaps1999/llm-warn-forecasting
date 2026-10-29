@@ -7,7 +7,7 @@ Clark-West statistic and of the RMSPE ratio among complete placebo draws scored
 on exactly the real contrast's target dates. Primary contrasts (historical period,
 ur_ssur and d_uspriv, h = 3 and 6) receive Holm-adjusted placebo p-values and the
 prespecified decision rules. Also reports Baseline, own-hat and persistence RMSPE.
-Inputs: output/tables/forecasts/<run_label>/forecast_errors.csv, configuration.json,
+Inputs: output/tables/forecasts/<run_label>/forecast_errors.csv, placebo_forecast_errors.csv.gz, configuration.json,
 placebo_accounting.csv (failing draws excluded) and the frozen FRED snapshot. Outputs (same folder): component_evaluation.csv,
 component_primary.csv, absolute_rmspe.csv, component_summary.json.
 No network access, API keys or paid calls.
@@ -40,20 +40,11 @@ def period_rows(df, period):
     return df
 
 
-def series(df, model, pred, act):
-    return df[df.model == model].set_index('target_date')[[pred, act]]
-
-
-def stats(bench, model, pred, act, h, dates=None):
-    """Ratio and Clark-West statistic on a common target set (or on the given dates)."""
-    j = bench.join(model[[pred]], rsuffix='_m', how='inner').dropna()
-    if dates is not None:
-        if not set(dates) <= set(j.index):
-            return None
-        j = j.loc[sorted(dates)]
-    e_b, e_m = (j[act] - j[pred]).to_numpy(), (j[act] - j[pred + '_m']).to_numpy()
-    cw, p = clark_west(e_b, e_m, j[pred].to_numpy(), j[pred + '_m'].to_numpy(), h, dates=j.index)
-    return dict(n=len(j), ratio=float(np.sqrt(np.mean(e_m ** 2) / np.mean(e_b ** 2))), cw_stat=cw, cw_p=p, dates=list(j.index))
+def pair_stats(pred_b, pred_m, actual, h, dates):
+    """Ratio and Clark-West statistic for aligned arrays on the given target dates."""
+    e_b, e_m = actual - pred_b, actual - pred_m
+    cw, p = clark_west(e_b, e_m, pred_b, pred_m, h, dates=dates)
+    return float(np.sqrt(np.mean(e_m ** 2) / np.mean(e_b ** 2))), cw, p
 
 
 def holm(pvalues):
@@ -65,32 +56,44 @@ def holm(pvalues):
 
 
 def evaluate(df, accounting=None):
-    """Placebo draws failing per-draw accounting (placebo_accounting.csv) are excluded."""
+    """Placebo draws failing per-draw accounting (placebo_accounting.csv) are excluded.
+
+    Each (period, horizon, outcome) is pivoted once to target dates x models; the
+    real contrast's complete dates define the set every placebo draw is scored on.
+    """
     rows = []
     passing = {'T': None, 'C': None} if accounting is None else {
         'T': set(accounting.draw[accounting.t_pass]), 'C': set(accounting.draw[accounting.c_pass])}
     placebo_models = {key: sorted(m for m in df.model.unique() if m.startswith(prefix) and m[len(prefix):].isdigit()
                                   and (passing[key] is None or int(m[len(prefix):]) in passing[key]))
                       for key, (_, _, prefix) in CONTRASTS.items()}
-    for component, (bench_name, model_name, _) in CONTRASTS.items():
-        for period in PERIODS:
-            d = period_rows(df, period)
-            for h, dh in d.groupby('horizon'):
-                for outcome, (pred, act) in OUTCOMES.items():
-                    bench = series(dh, bench_name, pred, act)
-                    real = stats(bench, series(dh, model_name, pred, act), pred, act, int(h))
-                    if real is None or real['n'] < 10:
+    for period in PERIODS:
+        d = period_rows(df, period)
+        for h, dh in d.groupby('horizon'):
+            for outcome, (pred, act) in OUTCOMES.items():
+                wide = dh.pivot_table(index='target_date', columns='model', values=pred, aggfunc='first')
+                actual = dh.groupby('target_date')[act].first().reindex(wide.index)
+                for component, (bench_name, model_name, _) in CONTRASTS.items():
+                    if bench_name not in wide or model_name not in wide:
                         continue
-                    draws = [stats(bench, series(dh, m, pred, act), pred, act, int(h), real['dates']) for m in placebo_models[component]]
-                    complete = [x for x in draws if x is not None and np.isfinite(x['cw_stat'])]
-                    cw_draws = np.array([x['cw_stat'] for x in complete]); ratio_draws = np.array([x['ratio'] for x in complete])
+                    base = pd.concat([wide[[bench_name, model_name]], actual.rename('actual')], axis=1).dropna().sort_index()
+                    if len(base) < 10:
+                        continue
+                    dates = base.index; a = base.actual.to_numpy(); b = base[bench_name].to_numpy()
+                    ratio, cw, p = pair_stats(b, base[model_name].to_numpy(), a, int(h), dates)
+                    draws = [m for m in placebo_models[component] if m in wide]
+                    block = wide.reindex(index=dates, columns=draws)
+                    complete = [m for m in draws if block[m].notna().all()]
+                    scored = [pair_stats(b, block[m].to_numpy(), a, int(h), dates) for m in complete]
+                    scored = [s for s in scored if np.isfinite(s[1])]
+                    cw_draws = np.array([s[1] for s in scored]); ratio_draws = np.array([s[0] for s in scored])
                     rows.append(dict(component=component, benchmark=bench_name, model=model_name, period=period, horizon=int(h),
-                                     outcome=outcome, n=real['n'], ratio=real['ratio'], cw_stat=real['cw_stat'], cw_p=real['cw_p'],
-                                     placebo_draws=len(placebo_models[component]), placebo_complete=len(complete),
-                                     placebo_p_cw=(1 + np.sum(cw_draws >= real['cw_stat'])) / (len(complete) + 1) if len(complete) else np.nan,
-                                     placebo_p_ratio=(1 + np.sum(ratio_draws <= real['ratio'])) / (len(complete) + 1) if len(complete) else np.nan,
-                                     placebo_ratio_p05=float(np.quantile(ratio_draws, .05)) if len(complete) else np.nan,
-                                     placebo_ratio_median=float(np.median(ratio_draws)) if len(complete) else np.nan))
+                                     outcome=outcome, n=len(base), ratio=ratio, cw_stat=cw, cw_p=p,
+                                     placebo_draws=len(placebo_models[component]), placebo_complete=len(scored),
+                                     placebo_p_cw=(1 + np.sum(cw_draws >= cw)) / (len(scored) + 1) if len(scored) else np.nan,
+                                     placebo_p_ratio=(1 + np.sum(ratio_draws <= ratio)) / (len(scored) + 1) if len(scored) else np.nan,
+                                     placebo_ratio_p05=float(np.quantile(ratio_draws, .05)) if len(scored) else np.nan,
+                                     placebo_ratio_median=float(np.median(ratio_draws)) if len(scored) else np.nan))
     return pd.DataFrame(rows)
 
 
@@ -136,6 +139,8 @@ def main():
     run = project.output('tables', 'forecasts', args.run_label)
     config = json.loads((run / 'configuration.json').read_text())
     df = pd.read_csv(run / 'forecast_errors.csv', parse_dates=['origin_date', 'target_date'])
+    if (run / 'placebo_forecast_errors.csv.gz').exists():
+        df = pd.concat([df, pd.read_csv(run / 'placebo_forecast_errors.csv.gz', parse_dates=['origin_date', 'target_date'])], ignore_index=True)
     macro = pd.read_csv(project.path(config['sources']['macro']['path']), index_col=0, parse_dates=True)
     accounting = pd.read_csv(run / 'placebo_accounting.csv') if (run / 'placebo_accounting.csv').exists() else None
     table = evaluate(df, accounting)

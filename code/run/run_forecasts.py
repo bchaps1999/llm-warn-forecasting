@@ -13,6 +13,7 @@ labelled-subpanel and closure hats; --placebo-draws adds fixed seeded placebo sp
 (assignments saved under origins/, hash in configuration.json). --origin-shard i/N
 computes only checkpoints of every N-th origin (Slurm arrays) and skips assembly; a
 final run without it (--resume) assembles the same outputs as a serial run.
+Placebo-model forecast errors go to placebo_forecast_errors.csv.gz (Git-ignored).
 Usage: .venv/bin/python code/run/run_forecasts.py --run_label LABEL [--test_mode | --subsample | --only_vintage YYYY-MM-DD] [--transform rate|log1p] [--resume] [--historical --signals FOLDER --fred_snapshot LABEL] [--with-hat] [--hat-sectors] [--kl-combination] [--source-manifest JSON --universe non_warn --component-hats --placebo-draws 100]
 """
 import sys, pathlib  # bootstrap: put code/lib on sys.path (see code/lib/project.py)
@@ -126,7 +127,7 @@ def main():
         if not args.resume:raise FileExistsError('Use new run label or --resume')
         if json.loads((out/'configuration.json').read_text())!=config:raise ValueError('Resume config/hash/code mismatch')
     else:out.mkdir(parents=True);(out/'configuration.json').write_text(json.dumps(config,indent=2)+'\n')
-    checkpoint=out/'origins';checkpoint.mkdir(exist_ok=True);all_rows=[];diagnostics=[]
+    checkpoint=out/'origins';checkpoint.mkdir(exist_ok=True);all_rows=[];diagnostics=[]  # all_rows holds one DataFrame per origin
     if placebo_hash and shard is None and not (checkpoint/'placebo_assignments.npz').exists():
         np.savez_compressed(checkpoint/'placebo_assignments.npz',pseudo_t=source_bundle[4]['pseudo_t'],pseudo_c=source_bundle[4]['pseudo_c'])
     if placebo_hash and shard is None:
@@ -149,12 +150,15 @@ def main():
                 except (ValueError,RuntimeError) as error:result=dict(rows=[],diagnostics=dict(panel=panel,origin_date=str(origin.date()),factor_failure=str(error)))
                 result['elapsed_seconds']=time.time()-start
                 temporary=record.with_suffix('.tmp');temporary.write_text(json.dumps(result,indent=2)+'\n');temporary.replace(record)
-            all_rows.extend(result['rows']);diagnostics.append(dict(panel=panel,origin_date=str(origin.date()),elapsed_seconds=result['elapsed_seconds'],failure=json.dumps(result['diagnostics'].get('model_failures',{})),factor_failure=result['diagnostics'].get('factor_failure','')))
+            if result['rows']:all_rows.append(pd.DataFrame(result['rows']))
+            diagnostics.append(dict(panel=panel,origin_date=str(origin.date()),elapsed_seconds=result['elapsed_seconds'],failure=json.dumps(result['diagnostics'].get('model_failures',{})),factor_failure=result['diagnostics'].get('factor_failure','')))
             print(f'{panel} {origin:%Y-%m}: {len(result["rows"])} forecasts, {result["elapsed_seconds"]:.1f}s, {diagnostics[-1]["factor_failure"]}',flush=True)
     if shard is not None:
         print(f'Shard {shard[0]}/{shard[1]} complete: {len(diagnostics)} origins',flush=True);return
     pd.DataFrame(diagnostics).to_csv(out/'run_diagnostics.csv',index=False)
-    forecasts=pipeline.evaluate_rows(all_rows,macro);forecasts.to_csv(out/'unmatched_forecasts.csv',index=False)
+    forecasts=pipeline.evaluate_rows(pd.concat(all_rows,ignore_index=True),macro)
+    placebo_rows=forecasts.model.map(pipeline.is_placebo)
+    forecasts[~placebo_rows].to_csv(out/'unmatched_forecasts.csv',index=False)
     kept=[];alignment=[]
     for panel,x in forecasts.groupby('panel'):
         draws=args.placebo_draws if args.component_hats else None
@@ -164,7 +168,10 @@ def main():
         placebo=x[x.model.map(pipeline.is_placebo)]
         alignment[-1]['placebo_models_with_rows']=int(placebo.model.nunique())
         kept.append(x[x.origin_date.isin(common)])
-    forecasts=pd.concat(kept,ignore_index=True);forecasts.to_csv(out/'forecast_errors.csv',index=False)
+    forecasts=pd.concat(kept,ignore_index=True);placebo_rows=forecasts.model.map(pipeline.is_placebo)
+    forecasts[~placebo_rows].to_csv(out/'forecast_errors.csv',index=False)
+    if placebo_rows.any():  # large; Git-ignored, hash recorded by the experiment note
+        forecasts[placebo_rows].to_csv(out/'placebo_forecast_errors.csv.gz',index=False)
     (out/'alignment.json').write_text(json.dumps(alignment,indent=2)+'\n')
     print(json.dumps(alignment,indent=2),flush=True)
 

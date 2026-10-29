@@ -72,6 +72,9 @@ repository root; commands below are root-relative.
 | `run/run_forecasts.py` | entry point | Rebuilt per-origin masked factors/VAR and archived K&L benchmarks; frozen sources and checkpoints | manual |
 | `run/evaluate_forecasts.py` | entry point | RMSPE ratios and Clark–West/DM tests by outcome, period and horizon for one run | manual |
 | `run/evaluate_component_forecasts.py` | entry point | Placebo-rank Clark–West evaluation of component WARN-hat contrasts (EXP-036) | manual |
+| `run/oscar/setup_python_env.sh` | shell script | Build the OSCAR `.venv` from pinned requirements (network: PyPI) | manual |
+| `run/oscar/forecast_shards.sbatch` | Slurm template | Array over `run_forecasts.py --origin-shard` | manual |
+| `run/oscar/forecast_assemble.sbatch` | Slurm template | Assemble checkpoints and run both evaluations | manual |
 | `build/build_forecast_sources.py` | entry point | Register-based coverage limits and hashed historical forecast source manifest | manual |
 | `tests/lib/test_warn_components.py` | test | Universe rules, placebo permutations, subpanel timing, no look-ahead and component accounting | unittest |
 | `tests/run/test_evaluate_component_forecasts.py` | test | Synthetic placebo ranks, accounting exclusion, Holm bound and EXP-036 decision rules | unittest |

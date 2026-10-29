@@ -60,3 +60,5 @@ output/tables/signals/**/*_rates.csv
 
 # Reproducible per-origin EM traces and feature checkpoints stay local
 output/tables/forecasts/**/origins/
+# EXP-036 placebo-model forecast errors are large; hashes are recorded in notes
+output/tables/forecasts/**/placebo_forecast_errors.csv.gz
