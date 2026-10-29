@@ -234,3 +234,14 @@ EXP-032 adds archived K&L WARN-hat differences to own count-hat changes (primary
 - **Expected effect:** Component hats are not additive; the gap is reported. The closure/layoff panel is small (6 states) and describes those states only. Full-sample calendar effects and parameters use future data; these series are never forecast inputs.
 - **Evidence and checks:** EXP-035 planned checks.
 - **Supersession:** none.
+
+## DEC-030 — Component-hat forecast evaluation design (2026-10-29; working)
+
+**Date:** 2026-10-29. **Status:** working. **Related experiments:** EXP-036, EXP-005, EXP-029, EXP-031, EXP-032, EXP-035.
+
+- **Decision:** Evaluate origin-fitted tradable and closure count-hats as additions to our own aggregate count-hat (closure also beyond a same-subpanel headline hat), with placebo-rank Clark–West p-values from 100 fixed permutation draws as the primary inference (Holm across 8 primary contrasts: T and C × flow-identity unemployment and payroll change × h = 3, 6), plus a 2011–17 non-reversal and a recent-period non-reversal rule. Forecast notice universe for all models: drop amendments, unresolved multi-site/region scope and agency `non_warn` filings; keep notices whose only labels are after-the-fact outcomes. Coverage limits from the register's known-source-gap flags. Labelled subpanel re-derived per origin from the three previous complete years (at least 12 notices and 90% type-labelled each year).
+- **Motivation:** The user asked how to evaluate the component series "properly" relative to the original WARN-hat predictions and approved the proposed design. EXP-003/EXP-005 showed a "sector" gain can come from adding any second WARN series; placebos and the Sub control target that. An architect simulation showed asymptotic Clark–West over-rejects (7–10% at 5%) in this rolling-window design. EXP-031 found historical gains concentrated in 2009–10.
+- **Alternatives considered:** K&L as primary benchmark (EXP-032: own hat at least as good; K&L kept for continuity); T and NT replacing Agg (non-nested, reintroduces the confound); Bernoulli employer-group placebos (distort zero-cell sparsity; rejected); asymptotic Clark–West as primary (oversized); amendment-only universe (admits 2,188 non-WARN filings concentrated in new archives); headline rule as primary (uses after-the-fact outcome labels).
+- **Expected effect:** Forecast inputs change versus EXP-027–EXP-032 (new snapshot, universe and coverage limits), so the aggregate benchmark is re-estimated; older results are not mixed in. The closure contrast covers 8–16 labelled states only and may be declared underpowered by the pre-run power check.
+- **Evidence and checks:** EXP-036 planned checks; architect review summary in the EXP-036 note.
+- **Supersession:** none.

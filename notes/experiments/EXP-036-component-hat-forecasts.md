@@ -1,0 +1,100 @@
+# EXP-036 — Do tradable and closure WARN-hats add forecast information beyond the aggregate WARN-hat?
+
+**Status:** planned (revised after architect review; implementation pending). **Purpose:** confirmatory for the primary contrasts named below; everything else exploratory. **Date:** 2026-10-29. **Owner/reviewer:** primary agent; architect design review before implementation; independent recomputation after the run.
+
+## Question and plan
+
+User request (2026-10-29): "so how do we properly evaluate the predictive ability of the series and their combinations relative to the original WARN hat predictions?", followed by approval of the proposed design ("yes go ahead"). Test, in pseudo-real time, whether origin-fitted tradable and closure count-hats improve unemployment and private payroll forecasts beyond our own aggregate count-hat on the same notices, and whether any improvement exceeds what an arbitrary split of the same notices delivers. K&L's archived real-time WARN_hat is reported for continuity, not as the primary benchmark (EXP-032 found our aggregate hat at least as good).
+
+Lesson carried from EXP-003/EXP-005: the original "sector" gain mostly came from adding a second aggregate WARN series. The design therefore (a) benchmarks against our own aggregate hat, (b) adds a same-size second-series control for the closure split, which comes from a different state subset, and (c) requires the real split to beat random placebo splits.
+
+### Architect review (2026-10-29, before any implementation)
+
+A read-only architect review of the first draft (ranked verdicts; one synthetic simulation, no real-data forecasts) found two defects and several improvements, all adopted below:
+- WRONG: a Bernoulli employer-group placebo for T makes pseudo-tradable cells exactly zero in about 15% of state-months (up to 35% in OR), against 2.7% for the real expected-T series; zeros are missing in the log-count fit, so that placebo is not the null for the real split. Replaced by permuting notice-level tradable probabilities.
+- WRONG: placebo draws must be one fixed notice-level assignment per draw used at every origin, and evaluated on exactly the real contrast's origin set.
+- In a synthetic replica of this design (5-variable VAR(2), 137-month rolling windows, 108 origins, pure-noise extra predictors) one-sided asymptotic Clark–West rejected 7–10% at nominal 5% for h = 6 and 12, and the 5th percentile of the null RMSPE ratio was 0.97–0.98. The placebo rank of the Clark–West statistic is therefore the primary inferential statistic.
+- `ur_var` and `ur_ssur` share a target; historical gains concentrate in 2009–10 (EXP-031); the closure panel is zero-heavy; label permutation must preserve worker mass; the amendment-only rule would admit 2,188 agency `non_warn` filings, almost all in the new MN, SC and MS archives (checked).
+
+### Data (all models share them)
+
+- Notices: EXP-033 snapshot `data/raw/warn_live/2026-10-29-7f7df8c/warn_notices.csv.gz`; classifications `data/derived/classification/exp034_combined/predictions.csv`. Macro and employment inputs unchanged from EXP-027 (FRED `2026-10-07-exp027`; the 2026-10-07 CES files), so only notices and classifications change; Agg(new) vs the EXP-028 aggregate hat is reported as a drift diagnostic, not a contrast. Known limitation kept: recent CES months 2025-09..2026-08 are missing for NJ, PA, GA, WV (and some non-panel states), so those cells are model-imputed at recent origins (pre-existing since EXP-027).
+- Notice universe (primary, all models; DEC-030): drop `is_amendment == 1`, unresolved scope (`workforce_region`, `multi_site`), and rows whose `headline_excluded` contains `amendment` or `non_warn` (the agency's contemporaneous status). Keep rows whose only labels are after-the-fact outcomes (rescinded, averted, suspended, successor_hired, no_layoff; about 115 rows). Sensitivity: the full headline rule.
+- Coverage limits: a recorded build step converts the register's `known_source_gap == true` rows on the notification-reference axis (75 state-years: CT, GA, LA, MO, OH, PA, TN, WV) into `warn-coverage-limits-v1` assertions (status `register_known_source_gap`, evidence path and SHA-256 of `coverage/state_year.csv`), and checks that the 8 old assertions are contained. Retrospective, like the old file.
+- State admission at each origin: EXP-027 ragged rule unchanged (at least 24 source-active months visible by T−1 outside asserted gaps).
+- Labelled subpanel at origin T (cutoff E = T−1): state s qualifies iff it is admitted at T and, for each complete calendar year Y in {year(E)−3, year(E)−2, year(E)−1}, it has at least 12 universe notices dated in Y of which at least 90% are labelled `closure` or `mass_layoff`. Cells with any unknown-type notice are missing. Membership is re-derived at each origin; hats are differenced within origin.
+
+### Features (fitted at every origin on data through T−1; COVID 2020–21 inputs masked as now)
+
+- `AggHat`: existing `CountHat` (CES-sector Aggregate expected workers, admitted states, aggregate rate sign anchor).
+- `TradHat`, `NTHat`: same construction on expected Tradable / Nontradable workers, same states and cells; sign anchor = the component's own pooled raw total.
+- `SubHat`: count-hat of all universe workers on the labelled subpanel (geographic second-series control).
+- `CloseHat`: count-hat of closure workers on the labelled subpanel. Prespecified sensitivity `CloseLog`: log of the subpanel-pooled positive closure total with origin-fitted calendar effects (no zero cells, no factor), paired with the analogous `SubLog`.
+- Placebos, R = 100 seeded draws (seeds 1..100 recorded), each one fixed notice-level assignment over the whole universe, stored with hashes, then origin-truncated:
+  - `PlaceboT_r`: permute notice-level expected tradable shares pT among employer keys within state × calendar year (all notices of a key in a state-year share the permuted value); pseudo-T mass = workers × permuted pT. Preserves the pT distribution, zero pattern and state-year mass in expectation. Within a partial current year the permutation uses the full year (placebo-only artefact, documented).
+  - `PlaceboC_r`: permute closure/mass-layoff labels among employer keys within state × year × worker-size tercile, labelled notices only.
+  - Per-draw accounting: placebo mass equals real mass per state-year (T); pseudo-closure mass within ±10% of real per state-year (C); zero-cell count within ±20% of the real series. Draws failing accounting are reported and excluded; at least 90% of draws must complete on the full origin set.
+- Primary input form: first differences of each hat; levels as a prespecified sensitivity.
+
+### Models (VAR(2), five macro variables, 137-month rolling window, horizons 0–9, 12, 18, 24)
+
+| Model | WARN inputs | Role |
+|---|---|---|
+| Baseline | none | floor |
+| Persistence | no-change forecast | sanity benchmark (EXP-031) |
+| KL | archived K&L WARN_hat (diff) | continuity; archive origins only |
+| Agg | AggHat | primary benchmark |
+| Agg+T | AggHat, TradHat | **primary T contrast** (nested in Agg) |
+| Agg+NT | AggHat, NTHat | exploratory symmetric check |
+| Agg+Sub | AggHat, SubHat | geographic control; measures the "second series" effect |
+| Agg+Sub+C | AggHat, SubHat, CloseHat | **primary closure contrast** (nested in Agg+Sub) |
+| Agg+T+Sub+C | all | exploratory combination |
+| Agg+PlaceboT_r; Agg+Sub+PlaceboC_r | placebo analogues | null distributions |
+
+T and NT replacing Agg is not tested (non-nested; reintroduces the EXP-005 confound).
+
+### Origins, outcomes, horizons
+
+Historical 2009-01..2017-12 and recent 2022-04..2026-09; identical origin sets across all non-K&L core models. Primary outcomes: unemployment via the flow identity (`ur`, SSUR) and private payroll change (`d_uspriv`); the direct VAR unemployment forecast is secondary. Primary horizons: 3 and 6 months; 12 secondary; all horizons reported. Primary period: historical; subperiods 2009–10, 2011–17 and 2022+ reported for every primary contrast.
+
+### Decision rules (fixed now)
+
+Primary contrasts: 2 components (T, C) × 2 outcomes × 2 horizons = 8. For each, the primary p-value is the placebo rank of the Clark–West statistic, p = (1 + #{draws with CW statistic ≥ real}) / (R_complete + 1), computed on the real contrast's origin set; Holm adjustment across the 8. A component is called **informative for an outcome** if, at some primary horizon, all hold:
+1. historical RMSPE ratio vs its nested benchmark below 1;
+2. Holm-adjusted placebo p < 0.05;
+3. ratio below 1 on 2011–17 origins (gain not confined to 2009–10);
+4. recent-period ratio not above 1.05.
+Passing 1, 3 and 4 with unadjusted placebo p < 0.05 only is labelled "suggestive". Asymptotic Clark–West p-values and placebo ranks of RMSPE ratios are reported as secondary. Everything else (secondary outcome and horizons, levels, recent-only results, Agg+NT, combination, KL comparisons, CloseLog) is exploratory. Nulls are reported as nulls.
+
+Power: before the run, estimate the minimum detectable RMSPE ratio at h = 3 and 6 by a block bootstrap of saved EXP-029 `CountHat_Change` errors (no new results involved). If it exceeds about 0.93 for the closure contrast, the closure test is declared underpowered in advance and a null is reported as uninformative rather than as evidence of no signal.
+
+### Planned checks
+
+1. No look-ahead: a unit test where a synthetic notice dated at or after T changes no feature, subpanel membership or placebo input at origin T; calendar effects, factor parameters and admission use only rows through T−1.
+2. Exact nesting and identical training rows per nested pair.
+3. Benchmarks unchanged: Baseline and Agg forecasts identical with and without component and placebo flags.
+4. Accounting: Tradable + Nontradable = Aggregate cell by cell; Closure ≤ Sub; per-draw placebo accounting above.
+5. Convergence and VAR stability (max companion root) per model and origin; failures kept and reported.
+6. EXP-031 diagnostics: persistence and Baseline absolute RMSPE per horizon; per-origin squared-error differences; results excluding 2009–10.
+7. Independent recomputation of the primary ratios, CW statistics and placebo ranks from saved errors by a separate script.
+8. Specification count: EXP-025–EXP-032 searches listed in the report; this experiment adds 2 primary components.
+
+### Compute
+
+About 2R + 10 extra factor fits per origin (≈ 0.2 s each), roughly 20–40 s per origin and 2–4 hours for about 160 origins, run in the background with per-origin checkpoints and a log under `output/reports/logs/`. Pilot: one origin, then 6 subsampled origins, recording time and memory (`memory_pressure` checked first). No paid model calls.
+
+### Limits stated in advance
+
+Pseudo-real-time only: current-vintage notices (archives added in 2026), retrospective source-gap flags and state availability, current classifications, current FRED/CES vintages except archived K&L, no release-lag replay. The closure test covers only states that label notice types (8–16 depending on origin).
+
+## Exact inputs and execution
+
+Pending implementation.
+
+## What happened
+
+Pending.
+
+## Verification and interpretation
+
+Pending.
