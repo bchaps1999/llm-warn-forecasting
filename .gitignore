@@ -48,6 +48,8 @@ output/tables/classification/.production_budget.json
 output/tables/classification/.production_budget.lock
 output/tables/classification/exp019_jev_full/predictions.csv
 output/tables/classification/exp019_jev_full/summary.json
+output/tables/classification/exp034_jev_refresh/predictions.csv
+output/tables/classification/exp034_jev_refresh/summary.json
 
 # One-shot manual credit recovery registration remains local
 output/tables/classification/.production_budget.credit_recovery.json
