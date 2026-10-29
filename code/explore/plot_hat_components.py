@@ -131,6 +131,7 @@ def plot(series, kl, panels, figure_dir, label):
         ax.axvspan(pd.Timestamp('2007-12-01'), pd.Timestamp('2009-06-01'), color='0.9', zorder=0)
         ax.axvspan(pd.Timestamp('2020-02-01'), pd.Timestamp('2020-04-01'), color='0.9', zorder=0)
         ax.legend(fontsize=7, loc='upper right'); ax.grid(alpha=0.3, lw=0.5)
+        ax.set_xlim(series.month.min(), series.month.max())
     fig.text(0.01, 0.005, 'WARN-hat: seasonally adjusted common component, sum over panel states of exp(mean + sd x loading x factor); '
              'full-sample fit, descriptive only. Shading: NBER recessions. ' + label, fontsize=7)
     fig.tight_layout(rect=(0, 0.015, 1, 1))
@@ -210,7 +211,7 @@ def main():
         used = set(params_frame.state[(params_frame.panel == name) & (params_frame.component == 'TotalWARN')])
         dropped = [s for s in panels[name] if s not in used]
         titles[name] = [s for s in panels[name] if s in used]
-        titles[name + '_note'] = f"; {', '.join(dropped)} selected but uninformative (no worker counts)" if dropped else ''
+        titles[name + '_note'] = f"\n{', '.join(dropped)} also selected but uninformative (no worker counts reported)" if dropped else ''
     plot(series, kl, titles, figure_dir, f'Window {args.start} to {args.end}.')
     print(json.dumps(dict(panels=panels, checks=checks,
                           fits={k: {f: v[f] for f in ('converged', 'iterations', 'ar', 'missing_cells', 'bad_notices')}
