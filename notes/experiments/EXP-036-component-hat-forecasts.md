@@ -99,9 +99,14 @@ Made during implementation on 2026-10-29, before any pilot or forecast output ex
 7. Placebo-model failures never drop origins: the shared origin set is defined by non-K&L, non-placebo core models.
 8. Persistence benchmark: unemployment rate and payroll change at T−1 carried forward to every horizon, from the same FRED snapshot.
 
+9. Amendment before any results (DEC-030 amendment 1): R = 999 placebo draws instead of 100, because with 8 Holm-adjusted contrasts R = 100 cannot produce an adjusted p below 8/101 = 0.079 (found by the synthetic evaluation test). The full run uses OSCAR origin shards; a local check showed a 2-shard run plus assembly reproduces a serial run exactly (1,300 forecast rows and placebo accounting identical; test-mode origins, 2 draws).
+
 ## Exact inputs and execution
 
-Pending pilot.
+- Source manifest: `data/derived/forecast_sources/exp036/sources.json` from `.venv/bin/python code/build/build_forecast_sources.py --snapshot data/raw/warn_live/2026-10-29-7f7df8c --predictions data/derived/classification/exp034_combined/predictions.csv --ces-early data/raw/ces/2026-10-07-historical-extension.csv --ces-history data/raw/ces/2026-10-07-existing-history.csv --ces-refresh data/raw/ces/2026-10-07-refresh.csv --ces-supplement data/derived/ces/exp026_ragged_refresh.csv --old-limits data/raw/warn_live/2026-10-07-coverage/coverage_limits.json --output data/derived/forecast_sources/exp036` at `56f5424`: 75 register gap assertions (CT, GA, LA, MO, OH, PA, TN, WV); all 8 earlier assertions covered.
+- Pilot 1 (`56f5424`, laptop, one thread): `run_forecasts.py --run_label exp036_pilot_one --historical --with-hat --source-manifest data/derived/forecast_sources/exp036/sources.json --fred_snapshot 2026-10-07-exp027 --universe non_warn --component-hats --placebo-draws 100 --only_vintage 2009-01-01`. 2,886 forecasts, 23.7 s for the origin, 42 s total, peak memory 1.1 GB. All component hats converged (19 admitted states; labelled subpanel AL, IL, MD, MI, OR, WA, WI), 0 of 200 placebo hat failures, no model failures, all 222 models with rows; placebo accounting: 100/100 T and 100/100 C draws pass (pseudo-closure mass 1.017–1.062 of real; pseudo-tradable 0.99–1.03). Seven VAR fits had a largest companion root above 1 (up to 1.0096): five placebo models and two exploratory level models (`CountHat_Level_T`, `CountHat_Level_T_Sub_C`); the primary change models stayed at 0.967–0.983.
+- Pilot 2 (`56f5424`): same with `--test_mode` (origins 2009-01, 2017-12, 2022-04, 2026-09) as `exp036_pilot_test`: 2,886/2,886/2,860/2,860 forecasts (the 26 missing after 2021 are the two K&L archive models), 23–80 s per origin, 3.9 min total, 1.6 GB peak. All fits converged at every origin; no placebo failures; labelled subpanel 7, 16, 11 and 16 states; primary change-model roots 0.958–0.995. `evaluate_component_forecasts.py` stopped on an empty table (too few origins); fixed before the full run, together with placebo models being counted in `evaluate_forecasts.py`'s model total. No accuracy statistic was read.
+- Full run: pending (OSCAR).
 
 ## What happened
 

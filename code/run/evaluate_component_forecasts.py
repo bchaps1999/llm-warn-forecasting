@@ -143,7 +143,7 @@ def main():
     absolute_rmspe(df, macro).to_csv(run / 'absolute_rmspe.csv', index=False)
     summary = dict(run_label=args.run_label, rows=len(table), placebo_draws=config.get('placebo_draws'),
                    primary=PRIMARY, contrasts={k: v[:2] for k, v in CONTRASTS.items()})
-    if set(PRIMARY['horizons']) <= set(table.horizon) and PRIMARY['period'] in set(table.period):
+    if len(table) and set(PRIMARY['horizons']) <= set(table.horizon) and PRIMARY['period'] in set(table.period):
         primary = primary_table(table)
         primary.to_csv(run / 'component_primary.csv', index=False)
         summary['informative'] = primary.loc[primary.informative, ['component', 'outcome', 'horizon']].to_dict('records')

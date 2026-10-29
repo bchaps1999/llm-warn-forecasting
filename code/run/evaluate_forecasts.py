@@ -113,13 +113,13 @@ def compare(df_h, bench, model, pred_col, act_col, h):
 
 
 def evaluate(df):
-    """Return the evaluation table for a forecast_errors DataFrame."""
+    """Return the evaluation table for a forecast_errors DataFrame (placebo-split models excluded)."""
+    df = df[~df['model'].str.contains('_PT|_PC')]
     if 'panel' in df.columns:
         parts=[]
         for panel,x in df.groupby('panel'):
             z=evaluate(x.drop(columns='panel'));z['panel']=panel;parts.append(z)
         out=pd.concat(parts,ignore_index=True);out.attrs['n_models']=df.model.nunique();return out
-    df = df[~df['model'].str.contains('_PT|_PC')]
     models = sorted(df['model'].unique())
     pairs = model_pairs(models)
     rows = []

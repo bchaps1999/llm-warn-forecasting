@@ -245,3 +245,10 @@ EXP-032 adds archived K&L WARN-hat differences to own count-hat changes (primary
 - **Expected effect:** Forecast inputs change versus EXP-027–EXP-032 (new snapshot, universe and coverage limits), so the aggregate benchmark is re-estimated; older results are not mixed in. The closure contrast covers 8–16 labelled states only and may be declared underpowered by the pre-run power check.
 - **Evidence and checks:** EXP-036 planned checks; architect review summary in the EXP-036 note.
 - **Supersession:** none.
+
+### DEC-030 amendment 1 — Placebo draws 999 and OSCAR execution (2026-10-29; before any results)
+
+- **Rule:** R = 999 placebo draws (seeds as before), so the smallest placebo p is 1/1000 and the smallest Holm-adjusted p over the 8 primary contrasts is 0.008. The full run executes on OSCAR as a Slurm array over origin shards (`run_forecasts.py --origin-shard i/N`), followed by one assembly pass; everything else in DEC-030 is unchanged.
+- **Motivation:** A synthetic test of the evaluation script showed that with R = 100 the smallest attainable Holm-adjusted placebo p is 8/101 = 0.079, so the prespecified rule (adjusted p < 0.05) could never be met; at least about 160 draws are needed. Ten times the placebo fits (about 4–13 minutes per origin locally) makes the laptop run roughly 20 hours; the user suggested OSCAR (2026-10-29: "it may be faster to run the full suite on oscar, like we do for analysis in warn_event_study").
+- **Alternatives considered:** R = 200 (minimum adjusted p 0.04, leaving almost no room); fewer primary contrasts (changes the registered question); unadjusted placebo p (ignores multiplicity).
+- **Effect on estimand or sample:** none; inference resolution only. No forecast results had been read; pilots reported only runtimes, counts and convergence.

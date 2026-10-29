@@ -10,7 +10,9 @@ all numerical transforms/fits use rows through T-1 only;137-month VAR window. On
 EXP-036: --source-manifest replaces the signals folder for historical sources;
 --universe filters notices (DEC-030); --component-hats adds tradable, nontradable,
 labelled-subpanel and closure hats; --placebo-draws adds fixed seeded placebo splits
-(assignments saved under origins/, hash in configuration.json).
+(assignments saved under origins/, hash in configuration.json). --origin-shard i/N
+computes only checkpoints of every N-th origin (Slurm arrays) and skips assembly; a
+final run without it (--resume) assembles the same outputs as a serial run.
 Usage: .venv/bin/python code/run/run_forecasts.py --run_label LABEL [--test_mode | --subsample | --only_vintage YYYY-MM-DD] [--transform rate|log1p] [--resume] [--historical --signals FOLDER --fred_snapshot LABEL] [--with-hat] [--hat-sectors] [--kl-combination] [--source-manifest JSON --universe non_warn --component-hats --placebo-draws 100]
 """
 import sys, pathlib  # bootstrap: put code/lib on sys.path (see code/lib/project.py)
@@ -48,6 +50,7 @@ def main():
     parser.add_argument('--universe',choices=['amendment','non_warn','headline'],default='amendment')
     parser.add_argument('--component-hats',action='store_true',help='EXP-036 tradable, nontradable, subpanel and closure count-hats')
     parser.add_argument('--placebo-draws',type=int,default=0);parser.add_argument('--placebo-seed',type=int,default=36)
+    parser.add_argument('--origin-shard',help='i/N: compute checkpoints for origins i, i+N, ... only (1-based); no assembly')
     parser.add_argument('--resume',action='store_true');args=parser.parse_args()
     if sum([args.test_mode,args.subsample,bool(args.only_vintage)])>1:parser.error('Choose at most one short-run mode')
     if args.hat_sectors and not args.with_hat:parser.error('--hat-sectors requires --with-hat')
@@ -110,16 +113,26 @@ def main():
         covid_mask='2020-01..2021-12 input NaNs, VAR current/3 prior calendar months excluded',
         limitations=['Origin-specific source admission/support' if args.historical else 'Fixed retrospective state selection','Current-vintage WARN/CES/macroeconomic reconstruction','No historical release lag replay','K&L archive ends2021Dec; no later vintage substitution','Four groups use aggregate common support; education/health reference'])
     out=project.output('tables','forecasts',args.run_label)
-    if out.exists():
+    shard=None
+    if args.origin_shard:
+        index,count=(int(x) for x in args.origin_shard.split('/'))
+        if not 1<=index<=count:parser.error('--origin-shard needs 1 <= i <= N')
+        shard=(index,count);out.mkdir(parents=True,exist_ok=True)
+        temporary=out/f'.configuration.{index}.tmp';temporary.write_text(json.dumps(config,indent=2)+'\n')
+        if not (out/'configuration.json').exists():temporary.replace(out/'configuration.json')
+        else:temporary.unlink()
+        if json.loads((out/'configuration.json').read_text())!=config:raise ValueError('Shard config/hash/code mismatch')
+    elif out.exists():
         if not args.resume:raise FileExistsError('Use new run label or --resume')
         if json.loads((out/'configuration.json').read_text())!=config:raise ValueError('Resume config/hash/code mismatch')
     else:out.mkdir(parents=True);(out/'configuration.json').write_text(json.dumps(config,indent=2)+'\n')
     checkpoint=out/'origins';checkpoint.mkdir(exist_ok=True);all_rows=[];diagnostics=[]
-    if placebo_hash and not (checkpoint/'placebo_assignments.npz').exists():
+    if placebo_hash and shard is None and not (checkpoint/'placebo_assignments.npz').exists():
         np.savez_compressed(checkpoint/'placebo_assignments.npz',pseudo_t=source_bundle[4]['pseudo_t'],pseudo_c=source_bundle[4]['pseudo_c'])
-    if placebo_hash:
+    if placebo_hash and shard is None:
         warn_components.placebo_accounting(source_bundle[1],source_bundle[4]['pseudo_t'],source_bundle[4]['pseudo_c']).to_csv(out/'placebo_accounting.csv',index=False)
     for panel,dates in origins.items():
+        if shard is not None:dates=dates[shard[0]-1::shard[1]]
         for origin in dates:
             name=f'{panel}_{origin:%Y%m}';record=checkpoint/(name+'.json')
             if record.exists():result=json.loads(record.read_text())
@@ -138,6 +151,8 @@ def main():
                 temporary=record.with_suffix('.tmp');temporary.write_text(json.dumps(result,indent=2)+'\n');temporary.replace(record)
             all_rows.extend(result['rows']);diagnostics.append(dict(panel=panel,origin_date=str(origin.date()),elapsed_seconds=result['elapsed_seconds'],failure=json.dumps(result['diagnostics'].get('model_failures',{})),factor_failure=result['diagnostics'].get('factor_failure','')))
             print(f'{panel} {origin:%Y-%m}: {len(result["rows"])} forecasts, {result["elapsed_seconds"]:.1f}s, {diagnostics[-1]["factor_failure"]}',flush=True)
+    if shard is not None:
+        print(f'Shard {shard[0]}/{shard[1]} complete: {len(diagnostics)} origins',flush=True);return
     pd.DataFrame(diagnostics).to_csv(out/'run_diagnostics.csv',index=False)
     forecasts=pipeline.evaluate_rows(all_rows,macro);forecasts.to_csv(out/'unmatched_forecasts.csv',index=False)
     kept=[];alignment=[]

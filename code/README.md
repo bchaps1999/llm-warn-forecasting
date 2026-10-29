@@ -21,6 +21,7 @@ repository root; commands below are root-relative.
 | `lib/warn_reconstruction.py` | library | Count-scale common component from fitted log state workers | lib/forecast_pipeline.py |
 | `build/get_macro_history.py` | entry point | Immutable pre2000 macro extension preserving later parent | manual |
 | `lib/forecast_sources.py` | library | Origin-specific source admission and four worker shares | run/run_forecasts.py |
+| `lib/warn_components.py` | library | Forecast-universe masks, placebo permutations, labelled subpanels and component cells (EXP-036) | lib/forecast_sources.py |
 | `lib/project.py` | library | Locate the repo root (folder holding AGENTS.md) and build data/output paths | every script |
 | `lib/geography.py` | library | `US_STATE_ABBREV`, K&L 28 states as names and abbreviations | build, explore, run scripts |
 | `lib/sectors.py` | library | NAICS label to CES sector map; goods/services and tradable/non-tradable lists | `build/aggregate_sector_data.py`, `explore/check_correlation.py`, `run/run_forecasts.py`, `run/make_paper_figures.py` |
@@ -60,6 +61,9 @@ repository root; commands below are root-relative.
 | `build/classify/prepare_classification.py` | entry point | Prepare frozen masked, matched benchmark or complete rich warn-live packets with separate references | manual |
 | `build/classify/apply_model.py` | entry point | Guarded notice-specific classification, dry run/replay and explicit export | manual |
 | `build/classify/evaluate_classification.py` | entry point | Evaluate by split and reference provenance | manual |
+| `explore/inventory_state_coverage.py` | entry point | Frozen-source state/date activity inventory and panel screens | manual |
+| `tests/explore/test_state_coverage_inventory.py` | test | Date roles, precision and month boundary fixtures | `.venv/bin/python -m unittest discover -s code/tests -v` |
+| `tests/explore/__init__.py` | test | Package marker for unittest discovery | unittest |
 | `explore/plot_industry_trends.py` | entry point | Top-3 sector and supersector SA layoff plots | `build/run_build.py` |
 | `explore/plot_data_quality.py` | entry point | Distribution of notices across predicted industries | `build/run_build.py` |
 | `explore/plot_classification_metrics.py` | entry point | Classification validation plots from test predictions | `build/run_build.py` |
@@ -73,6 +77,8 @@ repository root; commands below are root-relative.
 | `run/evaluate_component_forecasts.py` | entry point | Placebo-rank Clark–West evaluation of component WARN-hat contrasts (EXP-036) | manual |
 | `build/build_forecast_sources.py` | entry point | Register-based coverage limits and hashed historical forecast source manifest | manual |
 | `tests/lib/test_warn_components.py` | test | Universe rules, placebo permutations, subpanel timing, no look-ahead and component accounting | unittest |
+| `tests/run/test_evaluate_component_forecasts.py` | test | Synthetic placebo ranks, accounting exclusion, Holm bound and EXP-036 decision rules | unittest |
+| `tests/run/__init__.py` | test | Package marker for unittest discovery | unittest |
 | `run/make_paper_figures.py` | entry point | Paper figures and summary tables for one run | manual |
 | `run/estimate_warn_factor.py` | entry point | K&L DFM program on a state-month CSV (paths from arguments) | manual |
 | `tests/classify/__init__.py` | library | Enable unittest discovery | unittest |
