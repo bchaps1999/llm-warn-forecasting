@@ -257,6 +257,45 @@ class ClassificationJournalTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'rate-limit halt'):
             self.run_fake(bundle, workers=4, cooldown_seconds=0, reset_rate_limit=True, transport=send)
 
+    def test_closed_campaign_allows_one_successor_at_exact_cumulative_prior(self):
+        ledger = self.root / 'shared-project.json'
+        first_bundle = self.bundle(3, 'first-bundle')
+        first = self.run_fake(first_bundle, max_requests=3, project_ledger_path=ledger, budget_usd='1')
+        def successor(name, prior, budget='1', **kwargs):
+            return journal.run_production(self.bundle(2, name + '-bundle'), self.root / name, execute=True,
+                                          prior_spend_usd=prior, budget_usd=budget, project_ledger_path=ledger,
+                                          transport=lambda req, ident, attempt: response(), **kwargs)
+        with self.assertRaisesRegex(ValueError, 'registered allocation'):
+            successor('early', '.0003')
+        with self.assertRaisesRegex(ValueError, 'Closure evidence'):
+            journal.close_campaign(ledger, first['run_fingerprint'], '.0003', ' ')
+        with self.assertRaisesRegex(ValueError, 'between the campaign prior'):
+            journal.close_campaign(ledger, first['run_fingerprint'], '11', 'receipts')
+        journal.close_campaign(ledger, first['run_fingerprint'], '.0003', 'receipts reconciled')
+        with self.assertRaisesRegex(ValueError, 'open campaign'):
+            journal.close_campaign(ledger, first['run_fingerprint'], '.0003', 'again')
+        with self.assertRaisesRegex(ValueError, 'closed'):
+            self.run_fake(first_bundle, max_requests=3, project_ledger_path=ledger, budget_usd='1')
+        for i, prior in enumerate(('0', '.0002', '.0004')):
+            with self.assertRaisesRegex(ValueError, 'latest closed cumulative'):
+                successor(f'wrong-prior-{i}', prior)
+        with self.assertRaisesRegex(ValueError, 'exceeds the project ceiling'):
+            successor('too-big', '.0003', budget='9.9999999')
+        with self.assertRaisesRegex(ValueError, 'Destination already belongs'):
+            journal.run_production(self.bundle(2, 'reused-destination'), self.root / 'run', execute=True,
+                                   prior_spend_usd='.0003', budget_usd='1', project_ledger_path=ledger,
+                                   transport=lambda *args: self.fail('No sends'))
+        second = successor('second', '.0003')
+        self.assertEqual(second['attempts'], 2)
+        with self.assertRaisesRegex(ValueError, 'registered allocation'):
+            successor('third', '.0003')
+        saved = json.loads(ledger.read_text())
+        self.assertEqual(saved['schema'], journal.LEDGER_SCHEMA)
+        self.assertEqual([c['identity'] for c in saved['campaigns']], [first['run_fingerprint'], second['run_fingerprint']])
+        self.assertEqual(journal.open_campaign(saved, second['run_fingerprint'])['prior_nanos'], 300000)
+        with self.assertRaisesRegex(ValueError, 'closed'):
+            journal.open_campaign(saved, first['run_fingerprint'])
+
     def test_project_allocation_rejects_other_directory_and_live_override(self):
         bundle = self.bundle(3); ledger = self.root / 'shared-project.json'
         first = self.run_fake(bundle, max_requests=1, project_ledger_path=ledger)

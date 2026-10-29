@@ -18,6 +18,7 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from decimal import Decimal
 
+import classification_journal as journal
 import project
 
 
@@ -137,7 +138,11 @@ def clear_credit_halt(run, *, funding_restored=False, reason='', code_commit=Non
                 raise ValueError('Invalid frozen accounting config')
             expected = dict(schema='warn-production-project-allocation-v1', identity=identity,
                             destination=str(run), **{k: config[k] for k in budget_keys[:3]})
-            if registration != expected:
+            try:
+                registered = journal.open_campaign(registration, identity)
+            except ValueError as exc:
+                raise ValueError(f'Registered run path/identity/accounting mismatch: {exc}') from None
+            if registered != expected:
                 raise ValueError('Registered run path/identity/accounting mismatch')
             if _meta(db, 'halt') != 'consecutive_failure_threshold':
                 raise ValueError('Only a consecutive_failure_threshold credit halt may be cleared')

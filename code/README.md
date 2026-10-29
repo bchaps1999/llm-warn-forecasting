@@ -39,6 +39,9 @@ repository root; commands below are root-relative.
 | `tests/classify/test_classification_recovery.py` | test | Credit-only/funding/schema/lock guards and unchanged accounting | unittest |
 | `lib/classification_journal.py` | library | Locked SQLite production ledger, durable reservations/settlement and exact prior-run reuse | build/classify/apply_production.py |
 | `build/classify/apply_production.py` | entry point | Eight HTTP workers under local/global budgets with canary resume and periodic exports | manual |
+| `build/classify/close_production_campaign.py` | entry point | Close a finished campaign at its reconciled cumulative total | manual |
+| `build/classify/select_refresh_notices.py` | entry point | Select new or evidence-changed notices after a warn-live refresh | manual |
+| `build/classify/combine_predictions.py` | entry point | Merge earlier and refreshed predictions into one complete table | manual |
 | `tests/classify/test_classification_journal.py` | test | Concurrent 100-row replay, cap/crash/usage/halt guards and verified reuse | unittest |
 | `lib/classification_aggregation.py` | library | Hard and expected monthly worker totals with unallocated mass | build/classify/aggregate_classification.py |
 | `build/classify/aggregate_classification.py` | entry point | Allocate hard and expected workers by explicit date role with accounting | manual |

@@ -60,3 +60,4 @@ EXP-001 and EXP-002 were **backfilled from saved artifacts on 2026-10-02**. Back
 
 | [EXP-032](experiments/EXP-032-combined-warn-forecasts.md) | K&L and rebuilt WARN-hat complementarity, then sector augmentation | Completed; exploratory | Combination beats K&L but worsens own changes; sectors worse;3354comparisons checked |
 | [EXP-033](experiments/EXP-033-warn-live-refresh-coverage.md) | Freeze 2026-10-29 warn-live export and map state x year coverage and closure/layoff labels | Completed: 96,456 notices (8,151 new); ~20 states carry closure/layoff labels; 6–11 fully labelled every year depending on start | Hashes passed; 4,368 state-year cells match the register exactly |
+| [EXP-034](experiments/EXP-034-refresh-classification.md) | Classify new and evidence-changed notices after the 2026-10-29 refresh (DEC-028) | Planned: 10,544 notices, USD1 allocation | Packet identity, budget and combined-table checks planned |

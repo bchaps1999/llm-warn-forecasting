@@ -46,24 +46,97 @@ def usd_text(value):
     return str(Decimal(value) / NANOS)
 
 
+LEDGER_SCHEMA = 'warn-production-project-ledger-v2'
+
+
+def ledger_campaigns(ledger):
+    """Return (campaigns, closures) from a v1 single registration or a v2 ledger."""
+    if ledger.get('schema') == 'warn-production-project-allocation-v1':
+        return [ledger], []
+    if ledger.get('schema') != LEDGER_SCHEMA:
+        raise ValueError('Unknown project ledger schema')
+    return list(ledger['campaigns']), list(ledger['closures'])
+
+
+def open_campaign(ledger, identity):
+    """Return one open campaign's registration; closed campaigns cannot change accounting."""
+    campaigns, closures = ledger_campaigns(ledger)
+    matches = [c for c in campaigns if c['identity'] == identity]
+    if len(matches) != 1:
+        raise ValueError('Campaign identity is not registered exactly once in the project ledger')
+    if any(c['identity'] == identity for c in closures):
+        raise ValueError('Campaign is closed; its accounting cannot change')
+    return matches[0]
+
+
 @contextmanager
-def project_campaign(path, identity, destination, config):
-    """Hold one project allocation/lock for the whole campaign, including resume."""
+def project_lock(path):
+    """Hold the project-wide allocation lock without blocking."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.with_suffix('.lock').open('a') as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError as exc:
             raise ValueError('Another coordinator owns the project production allocation') from exc
+        yield
+
+
+@contextmanager
+def project_campaign(path, identity, destination, config):
+    """Hold one project allocation/lock for the whole campaign, including resume.
+
+    A new campaign may register only after every earlier campaign is closed, and
+    its prior spend must equal the latest closed cumulative accounted total.
+    """
+    with project_lock(path):
         registration = dict(schema='warn-production-project-allocation-v1', identity=identity,
                             destination=str(destination), project_budget_nanos=config['project_budget_nanos'],
                             prior_nanos=config['prior_nanos'], budget_nanos=config['budget_nanos'])
-        if path.exists():
-            if json.loads(path.read_text()) != registration:
-                raise ValueError('Project campaign identity/destination differ from registered allocation')
-        else:
+        if not path.exists():
             data.atomic_text(path, data.canonical(registration) + '\n')
+            yield
+            return
+        campaigns, closures = ledger_campaigns(json.loads(path.read_text()))
+        if registration in campaigns:
+            if any(c['identity'] == identity for c in closures):
+                raise ValueError('Campaign is closed; its allocation cannot resume')
+            yield
+            return
+        closed = {c['identity'] for c in closures}
+        if any(c['identity'] not in closed for c in campaigns):
+            raise ValueError('Project campaign identity/destination differ from registered allocation')
+        if any(c['destination'] == str(destination) for c in campaigns):
+            raise ValueError('Destination already belongs to a registered campaign')
+        if registration['prior_nanos'] != closures[-1]['cumulative_nanos']:
+            raise ValueError('New campaign prior spend must equal the latest closed cumulative total')
+        if registration['project_budget_nanos'] != closures[-1]['project_budget_nanos']:
+            raise ValueError('Project ceiling differs from the closed ledger; record an authorization change first')
+        if registration['prior_nanos'] + registration['budget_nanos'] > registration['project_budget_nanos']:
+            raise ValueError('New campaign allocation exceeds the project ceiling')
+        data.atomic_text(path, data.canonical(dict(schema=LEDGER_SCHEMA, campaigns=campaigns + [registration],
+                                                   closures=closures)) + '\n')
         yield
+
+
+def close_campaign(path, identity, cumulative_usd, evidence):
+    """Append an explicit closure with the reconciled cumulative project total."""
+    if not isinstance(evidence, str) or not evidence.strip():
+        raise ValueError('Closure evidence is required')
+    with project_lock(path):
+        campaigns, closures = ledger_campaigns(json.loads(path.read_text()))
+        campaign = [c for c in campaigns if c['identity'] == identity]
+        if len(campaign) != 1 or any(c['identity'] == identity for c in closures):
+            raise ValueError('Close exactly one registered, open campaign')
+        cumulative = usd_nanos(cumulative_usd)
+        if cumulative < campaign[0]['prior_nanos'] or cumulative > campaign[0]['project_budget_nanos']:
+            raise ValueError('Closed total must lie between the campaign prior and the project ceiling')
+        if closures and cumulative < closures[-1]['cumulative_nanos']:
+            raise ValueError('Cumulative project spend cannot decrease')
+        closure = dict(identity=identity, cumulative_nanos=cumulative,
+                       project_budget_nanos=campaign[0]['project_budget_nanos'], evidence=evidence.strip())
+        data.atomic_text(path, data.canonical(dict(schema=LEDGER_SCHEMA, campaigns=campaigns,
+                                                   closures=closures + [closure])) + '\n')
+        return closure
 
 
 def prediction(packet, identity, status, result=None):

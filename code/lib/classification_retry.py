@@ -17,6 +17,7 @@ from decimal import Decimal, ROUND_CEILING
 
 import project
 import classification_data as data
+import classification_journal as journal
 import classification_recovery as recovery
 import llm_classify as llm
 
@@ -105,7 +106,9 @@ def recover_declines(run, bundle, output, *, execute=False, expected_failures=18
                 raise ValueError('Production must finish before manual recovery')
             expected_registry = dict(schema='warn-production-project-allocation-v1',identity=identity,
                 destination=str(run), **{k:config[k] for k in ('project_budget_nanos','prior_nanos','budget_nanos')})
-            if json.loads(ledger.read_text()) != expected_registry: raise ValueError('Project registration mismatch')
+            try: registered = journal.open_campaign(json.loads(ledger.read_text()), identity)
+            except ValueError as exc: raise ValueError(f'Project registration mismatch: {exc}') from None
+            if registered != expected_registry: raise ValueError('Project registration mismatch')
             if (config['backend'],config['model'],config['prompt_profile'],config['contract'],config['max_tokens']) != (
                     'jev','typesafe/jev-1.13','labels','probability',1600):
                 raise ValueError('Unsupported frozen classifier configuration')

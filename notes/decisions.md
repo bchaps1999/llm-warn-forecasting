@@ -212,3 +212,14 @@ EXP-029 adds existing T/NT and three four-group share factors to CountHat_Change
 ## DEC-027 — Combined aggregate complementarity trial (2026-10-07; working)
 
 EXP-032 adds archived K&L WARN-hat differences to own count-hat changes (primary) and levels (sensitivity), then adds existing four-group composition. Historical2009–2017 exact archived origin intersection only. Test combined versus each single aggregate and sectors versus combined with CW; compare single aggregates nonnested with DM. Keep windows, features and sources fixed; no outcome-selected winner or default change.
+
+## DEC-028 — Incremental classification after a warn-live refresh (2026-10-29; working)
+
+**Date:** 2026-10-29. **Status:** working. **Related experiments:** EXP-033, EXP-034.
+
+- **Decision:** After a refreshed warn-live export, send to the classifier only (a) new notice keys and (b) retained keys whose rich evidence packet changed in any field other than the volatile register metadata `current_version`, `is_amended`, `is_temporary`, `timing_qc`, `source_status`, `notification_reference_date`, `notification_reference_date_basis`. Every other notice keeps its earlier prediction, packet hash and run fingerprint. Paid campaigns run in sequence: the earlier campaign is closed in the project ledger at its reviewed cumulative total, and the next registers with exactly that total as prior spend.
+- **Motivation:** The user asked to "re-run the industry classification as needed". Re-sending all 96,456 notices would cost about $5.5, more than the remaining $4.84 of the $10 authorization, and most packet changes are version counters and amendment/temporary flags that do not describe the establishment's activity. The fixed ledger allowed only one campaign.
+- **Alternatives considered:** Re-send every notice whose packet hash changed (57,424 notices, about $3.3, would leave little budget and mostly re-buys identical activity evidence); classify only new keys (ignores 2,393 notices whose agency industry, reason or layoff-type text changed); strip volatile fields from packets (changes the EXP-019 request contract and would force a full re-send).
+- **Expected effect:** The combined table mixes predictions made from EXP-019 packets and from current packets. For metadata-only rows the activity evidence is identical; the date-role fields that changed (notification reference) are used downstream for dating, not by the classifier's activity task. No accuracy or calibration claim changes.
+- **Evidence and checks:** EXP-034 field-change counts; subset packets equal full-bundle packets; combined table checks in `combine_predictions.py`. Ledger rules tested in `code/tests/classify/test_classification_journal.py`.
+- **Supersession:** none.
