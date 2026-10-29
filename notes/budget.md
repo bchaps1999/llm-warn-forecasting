@@ -96,3 +96,7 @@ Independent final receipt review passed all campaign/recovery counts, costs, ret
 ## EXP-034 refresh campaign (planned 2026-10-29)
 
 Close the EXP-019 campaign (identity `2d96fbd6…728f`) at its independently reviewed cumulative total USD5.162167566 (`output/reports/classification/exp019_independent_review.json`), then register the EXP-034 campaign with prior USD5.162167566, local allocation USD1.00, per-call cap USD0.0015, eight workers, ceiling USD10 (DEC-028). Maximum cumulative after EXP-034: USD6.162167566. Expected cost about USD0.55–0.60 for 10,544 requests at the unchanged public prompt price (2026-10-29 check). Within the user's standing $10 authorization; no subagent calls.
+
+## EXP-034 refresh campaign complete (2026-10-29)
+
+EXP-019 closed in the ledger at USD5.162167566. EXP-034: 10,544 attempts, all completed with known cost, 0 unknown usage, no retries. Known cost USD0.564186714 (independently summed from receipts). Cumulative accounted USD5.72635428; remaining USD4.27364572 of USD10. Report `output/reports/classification/exp034_refresh_summary.json`.

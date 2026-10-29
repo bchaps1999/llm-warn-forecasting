@@ -1,0 +1,54 @@
+{
+  "experiment": "EXP-034",
+  "code_commit_run": "a2be6545d3d971a5cb8c5eacf6f0b0d1afbc011f",
+  "combine_commit": "0469e1c",
+  "run_fingerprint": "17368dbd4f225fc5db9d7e4d17bff78298da2fa5a06e0518a1a45697041214be",
+  "attempts": 10544,
+  "counts": {
+    "completed": 10544
+  },
+  "unknown_usage_n": 0,
+  "local_accounted_usd": "0.564186714",
+  "project_accounted_usd": "5.72635428",
+  "receipt_cost_sum_usd": "0.564186714",
+  "served_models": {
+    "typesafe/jev-1.13-20260917": 10544
+  },
+  "invalid_probability_vectors": 0,
+  "selection": {
+    "metadata_changed": 46880,
+    "unchanged": 39032,
+    "new": 8151,
+    "evidence_changed": 2393
+  },
+  "combined": {
+    "rows": 96456,
+    "kept_from_base": 85912,
+    "from_refresh": 10544,
+    "status": {
+      "completed": 96456
+    },
+    "inputs": {
+      "base": "0084700aefe364522b5e21b14e6af2cd20a715ef749e9a5187ba50de723aee00",
+      "refresh": "5b728ffc624a8eaf24fbff30ecacda5f9551d80ec97bec08b0ba39b92b6e6a06",
+      "selection": "b02680dac89c259f70d2edc0d5ee7ad8ff3cb20f9fb64011e925bce0681c13af",
+      "bundle": "f1ef2a347dc09ff63298c3fe86b5dcf9cb78d34eb166bbc260a8f3eba0654f94"
+    },
+    "output_sha256": "9c932a4b147a4a74aa8bc4bd3755b11d7d7610bdfdd50762a23d96b4cd19fa35"
+  },
+  "retained_rows_identical_to_exp019": true,
+  "descriptive": {
+    "new_tradable_expected_worker_share": 0.534,
+    "exp019_tradable_expected_worker_share": 0.392,
+    "evidence_changed_hard_choice_changed_share": 0.178
+  },
+  "hashes": {
+    "data/raw/warn_live/2026-10-29-7f7df8c-notice-source-evidence.json.gz": "7f5aa80cc36e429ca44defa003e6f434c27f2a0a4c0f8d79b2b9462feb270d9e",
+    "data/derived/classification/exp034_refresh/packets.jsonl": "9a5cc9195be2085579786758dc11d63ae1fa71a7c99e64e032cd7c943f92ea1c",
+    "data/derived/classification/exp034_warn_live_full/packets.jsonl": "827429996e7042070703a865129bdaba44fd48b76dfb186d2cf313cbc29b560f",
+    "output/tables/classification/exp034_jev_refresh/predictions.csv": "5b728ffc624a8eaf24fbff30ecacda5f9551d80ec97bec08b0ba39b92b6e6a06",
+    "output/tables/classification/exp034_jev_refresh/receipts.jsonl": "1ce550a855c5fb1a170eb7f4893459eea6430ad901cbc207798366e4302e2441",
+    "data/raw/openrouter/2026-10-29-jev-availability.json": "dbfc5c2adb571a5af0bc7ba627683a4d6060683bf568a2e5784e36e332fcfaa5",
+    "output/tables/classification/.production_budget.json": "6aff5244bdcc337cf12bbc021ffbdd824a745059bfce9623ce1a9727577b26af"
+  }
+}

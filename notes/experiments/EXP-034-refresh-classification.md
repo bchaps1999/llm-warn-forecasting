@@ -1,6 +1,6 @@
 # EXP-034 — Classify new and evidence-changed notices in the 2026-10-29 snapshot
 
-**Status:** planned. **Purpose:** exploratory (production data refresh; no new accuracy claim). **Date:** 2026-10-29. **Owner/reviewer:** primary agent.
+**Status:** completed. **Purpose:** exploratory (production data refresh; no new accuracy claim). **Date:** 2026-10-29. **Owner/reviewer:** primary agent.
 
 ## Question and plan
 
@@ -32,12 +32,26 @@ Not run: re-sending metadata-only or unchanged notices; any model or prompt comp
   - `.venv/bin/python code/build/classify/close_production_campaign.py --identity 2d96fbd65d2162121d0d0323766a77280ce1f6158262c7707d7253c38266728f --cumulative-usd 5.162167566 --evidence output/reports/classification/exp019_independent_review.json`
   - `.venv/bin/python code/build/classify/apply_production.py --bundle data/derived/classification/exp034_refresh --output output/tables/classification/exp034_jev_refresh --model typesafe/jev-1.13 --served-model typesafe/jev-1.13-20260917 --prompt-profile labels --max-tokens 1600 --max-request-bytes 24000 --workers 8 --budget-usd 1 --project-budget-usd 10 --prior-spend-usd 5.162167566 --max-call-usd .0015 --max-requests 100 --execute` (canary), then the same with `--max-requests 10544`.
   - `.venv/bin/python code/build/classify/combine_predictions.py --base data/derived/classification/exp019_credit_recovery/predictions.csv --refresh output/tables/classification/exp034_jev_refresh/predictions.csv --selection data/derived/classification/exp034_selection --bundle data/derived/classification/exp034_warn_live_full --output data/derived/classification/exp034_combined`
-- Code revision: to be recorded.
+- Code revision: classification at `a2be654` (clean); combination at `0469e1c` (column-order fix to `combine_predictions.py` only, committed before its successful run; the first combine attempt at `a2be654` stopped on the schema check because the two tables list the same columns in different orders).
 
 ## What happened
 
-Pending.
+- Selection and refresh bundle as planned: 10,544 notices (8,151 new, 2,393 evidence changed); refresh packets byte-identical to the scratch preparation and equal to the full bundle's packets.
+- Ledger: EXP-019 closed at USD5.162167566 (evidence `output/reports/classification/exp019_independent_review.json`); EXP-034 registered with prior USD5.162167566 and local USD1.00 (ledger now schema v2; pre-closure copy kept only in scratch).
+- Canary (log `output/reports/logs/exp034_canary.log`): 100/100 completed, USD0.006048714, all served by `typesafe/jev-1.13-20260917`, all vectors valid.
+- Full run (log `output/reports/logs/exp034_full.log`): 10,544 attempts, 10,544 completed, 0 failures, 0 unknown usage, no halts. Local cost USD0.564186714; cumulative project USD5.72635428 of USD10. Run fingerprint `17368dbd…14be`.
+- Combined table `data/derived/classification/exp034_combined/predictions.csv` (SHA-256 `9c932a4b…fa35`): 96,456 rows, all `completed`; 85,912 from EXP-019, 10,544 from this run.
+- Descriptive (no accuracy claim): expected tradable worker share 53.4% for new notices vs 39.2% for all EXP-019 notices (new notices are mostly 1999–2012 archives); for the 2,393 evidence-changed notices the argmax sector changed for 17.8% and the tradable worker share moved from 46.2% to 45.1%.
+
+Summary, hashes and counts: `output/reports/classification/exp034_refresh_summary.json`. Run journal, predictions and receipts stay local in `output/tables/classification/exp034_jev_refresh/` as for EXP-019.
 
 ## Verification and interpretation
 
-Pending.
+- Check 1 (packet identity): passed.
+- Check 2 (canary): passed.
+- Check 3 (counts and cost): passed. An independent sum of the 10,544 receipt `reported_cost_usd` values gives USD0.564186714, equal to the journal; all served-model fields match the pinned version; 0 invalid probability vectors.
+- Check 4 (combined table): passed inside `combine_predictions.py` (coverage and packet hashes) and separately: all 85,912 retained rows equal the EXP-019 rows exactly.
+- Check 5 (descriptive shares): recorded above.
+- Limits: the combined table mixes predictions from EXP-019 packets (metadata-only differences) and current packets (DEC-028). No new accuracy evidence: the EXP-018 benchmark still describes classifier accuracy, and the new archive notices differ in era and source fields from that benchmark.
+
+Next: EXP-035 series.
