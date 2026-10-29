@@ -10,6 +10,7 @@ Diagnostics and descriptive plots. Not part of the adopted forecasting results.
 | `plot_state_factor.py` | entry point | DFM factor and WARN_hat, all K&L states vs goods industries (`output/figures/dfm/`, `output/tables/explore/`) | `code/build/run_build.py` |
 | `check_correlation.py` | entry point | Print 2022+ correlations of aggregate, goods and services WARN changes | manual |
 | `estimate_sector_factor.py` | entry point | DFM factor from the state x tradable-sector panel (`output/figures/explore/`, `output/tables/explore/`) | manual |
+| `map_warn_coverage.py` | entry point | Frozen warn-live state x year coverage and closure/layoff label heatmaps (`output/tables/coverage/`, `output/figures/coverage/`) | manual |
 | `audit_probability_adjustments.py` | entry point | Compare predeclared probability mixtures on frozen score reports | manual |
 | `analyze_warn_composition.py` | entry point | Diagnose tradable-share changes, employment mix, source support and large-event sensitivities | manual |
 | `plot_sector_vacancies.py` | entry point | Compare selected-state sector WARN rates with explicitly national JOLTS vacancies | manual |

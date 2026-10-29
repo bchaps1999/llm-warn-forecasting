@@ -59,3 +59,4 @@ EXP-001 and EXP-002 were **backfilled from saved artifacts on 2026-10-02**. Back
 | [EXP-031](experiments/EXP-031-historical-gain-audit.md) | Diagnose large historical baseline-relative gains | Completed; exploratory |27ratios verified; weak long-horizon baseline and recession concentration |
 
 | [EXP-032](experiments/EXP-032-combined-warn-forecasts.md) | K&L and rebuilt WARN-hat complementarity, then sector augmentation | Completed; exploratory | Combination beats K&L but worsens own changes; sectors worse;3354comparisons checked |
+| [EXP-033](experiments/EXP-033-warn-live-refresh-coverage.md) | Freeze 2026-10-29 warn-live export and map state x year coverage and closure/layoff labels | Planned | Ingest checks and independent register recount planned |
