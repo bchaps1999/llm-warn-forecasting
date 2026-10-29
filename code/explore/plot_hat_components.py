@@ -105,14 +105,15 @@ def load_kl(path, months):
 
 
 def plot(series, kl, panels, figure_dir, label):
-    """Three log-scale panels: headline, tradable split, closure split."""
+    """Three log-scale panels: headline, tradable split, closure split; titles list informative states."""
     get = lambda panel, comp, col='hat': series[(series.panel == panel) & (series.component == comp)].set_index('month')[col]
     fig, axes = plt.subplots(3, 1, figsize=(11, 12), sharex=True)
     ax = axes[0]
     ax.plot(get('long', 'TotalWARN', 'raw_total'), color='0.75', lw=0.8, label='Raw panel total (NSA)')
     ax.plot(get('long', 'TotalWARN'), color='black', lw=1.6, label='Headline WARN-hat (this panel)')
     ax.plot(kl, color='tab:red', lw=1.1, ls='--', label="K&L published WARN_hat (28 states, 2025-11 vintage)")
-    ax.set_title(f"Headline WARN layoffs: {len(panels['long'])}-state panel ({', '.join(panels['long'])})", fontsize=10)
+    ax.set_title(f"Headline WARN layoffs: {len(panels['long'])}-state panel ({', '.join(panels['long'])})"
+                 + panels['long_note'], fontsize=10)
     ax = axes[1]
     ax.plot(get('long', 'Aggregate'), color='black', lw=1.4, label='CES-sector aggregate hat')
     ax.plot(get('long', 'Tradable'), color='tab:blue', lw=1.4, label='Tradable hat')
@@ -123,7 +124,8 @@ def plot(series, kl, panels, figure_dir, label):
     ax.plot(get('labelled', 'TotalWARN'), color='black', lw=1.4, label='Headline hat, labelled panel')
     ax.plot(get('labelled', 'Closure'), color='tab:purple', lw=1.4, label='Closure hat')
     ax.plot(get('labelled', 'MassLayoff'), color='tab:green', lw=1.4, label='Mass-layoff hat')
-    ax.set_title(f"Closure / mass-layoff split: {len(panels['labelled'])}-state labelled panel ({', '.join(panels['labelled'])})", fontsize=10)
+    ax.set_title(f"Closure / mass-layoff split: {len(panels['labelled'])}-state labelled panel ({', '.join(panels['labelled'])})"
+                 + panels['labelled_note'], fontsize=10)
     for ax in axes:
         ax.set_yscale('log'); ax.set_ylabel('workers per month (log scale)', fontsize=8)
         ax.axvspan(pd.Timestamp('2007-12-01'), pd.Timestamp('2009-06-01'), color='0.9', zorder=0)
@@ -197,12 +199,19 @@ def main():
         kl_change_corr=change_correlation(head.loc[overlap.index], kl.loc[overlap.index]))
     table_dir.mkdir(parents=True); figure_dir.mkdir(parents=True)
     series.to_csv(table_dir / 'series.csv', index=False)
-    pd.concat(params, ignore_index=True).to_csv(table_dir / 'parameters.csv', index=False)
+    params_frame = pd.concat(params, ignore_index=True)
+    params_frame.to_csv(table_dir / 'parameters.csv', index=False)
     pd.concat(cell_panels, ignore_index=True).to_csv(table_dir / 'panels.csv', index=False)
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=project.root(), text=True).strip()
     out = dict(code_commit=commit, args=vars(args), panels=panels, audit=audit, fits=diags, checks=checks)
     (table_dir / 'diagnostics.json').write_text(json.dumps(out, indent=2, default=float) + '\n')
-    plot(series, kl, panels, figure_dir, f'Window {args.start} to {args.end}.')
+    titles = {}
+    for name in ('long', 'labelled'):
+        used = set(params_frame.state[(params_frame.panel == name) & (params_frame.component == 'TotalWARN')])
+        dropped = [s for s in panels[name] if s not in used]
+        titles[name] = [s for s in panels[name] if s in used]
+        titles[name + '_note'] = f"; {', '.join(dropped)} selected but uninformative (no worker counts)" if dropped else ''
+    plot(series, kl, titles, figure_dir, f'Window {args.start} to {args.end}.')
     print(json.dumps(dict(panels=panels, checks=checks,
                           fits={k: {f: v[f] for f in ('converged', 'iterations', 'ar', 'missing_cells', 'bad_notices')}
                                 for k, v in diags.items()}), indent=2, default=float))
