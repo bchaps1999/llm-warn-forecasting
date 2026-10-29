@@ -1,0 +1,79 @@
+{
+  "snapshot": "2026-10-29-7f7df8c",
+  "files": {
+    "2026-10-22-v1.9.1-release-manifest.json": {
+      "expected": "d937b8237b09dcee7838bb908aab497ecb40d68360ca36c7d1c7305464ffdccc",
+      "matches": true
+    },
+    "README.md": {
+      "expected": "4a368eeb647b1c9419b82c139b3e2db6d67e3717d556227ade52d4dcfa29cf22",
+      "matches": true
+    },
+    "admission.md": {
+      "expected": "baae0e2b30f872ac4c05fb9e9de5c4c426a5157c4560cd2544d9546fb0c05c96",
+      "matches": true
+    },
+    "notice_links.csv": {
+      "expected": "d8cffcbc9cb397108d49fea2d0e935d213a2f17a79ba92864474274b2d6a57f4",
+      "matches": true
+    },
+    "release-v1.9.1-2026-10-22.md": {
+      "expected": "864546531c40153130bf9bad5913ff3cd146d6941bb2bc81410d54338e26cbc4",
+      "matches": true
+    },
+    "source_observations.csv": {
+      "expected": "b675752f87650b564164aaf162005736cec1e8bb5420ffecd4816d1e58e78b7d",
+      "matches": true
+    },
+    "states.yaml": {
+      "expected": "6a78203b73fdb1f045afa2a1d1e7eb101b29b92c4bfaf672b0d0be9d25cf68ce",
+      "matches": true
+    },
+    "warn_notices.csv.gz": {
+      "expected": "e64c1a18c568201e0cc7e70c9d89a2fcc180327f8567c4315369c9cbb0a2db12",
+      "matches": true
+    },
+    "coverage/assessments.json": {
+      "expected": "fc02b32f50710eb838182d71fff7132f1a7c1ca9181d7bcac6cf057ad3d56db5",
+      "matches": true
+    },
+    "coverage/manifest.json": {
+      "expected": "e2f7507d766aaf68f65ae7cedb68aec32c790a924f8e47d0243563356ddf8f64",
+      "matches": true
+    },
+    "coverage/source_year.csv": {
+      "expected": "1228205b44ce75cda7f544cbd85ff25d5e9adbfc1c5d7891b2d3a24ec73e6b89",
+      "matches": true
+    },
+    "coverage/state_year.csv": {
+      "expected": "8e21dc8a01f449e4b2a1595edf039893501de599978be8ecb38a58b54f8e1b1d",
+      "matches": true
+    },
+    "coverage/summary.md": {
+      "expected": "db13b54864df2be71910ba374a6c22cc6e1fc8d88279114f59b39feaf270f0ae",
+      "matches": true
+    },
+    "warn.sql.gz": {
+      "expected": "ed1898febbd32566ddd0b61150dfb3d9bef6b22cc1cd9f0f53523a653543af1d",
+      "matches": true
+    }
+  },
+  "rows": 96456,
+  "columns": 97,
+  "duplicate_keys": 0,
+  "headline_rows": 92678,
+  "undated": {
+    "notification_reference": 16361,
+    "effective": 10775
+  },
+  "headline_missing_workers": 1855,
+  "layoff_type_counts": {
+    "unknown": 44963,
+    "mass_layoff": 26280,
+    "closure": 25213
+  },
+  "register_cells": 4368,
+  "register_notice_mismatches": 0,
+  "register_headline_mismatches": 0,
+  "known_gap_state_years": 75
+}
