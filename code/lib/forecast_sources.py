@@ -2,7 +2,9 @@
 
 Python extends the existing WARN probability/CES build. Inputs: frozen notices,
 probabilities, employment and coverage assertions. Outputs: origin-specific rates,
-four worker-share cells and admission/support audit. No network or paid calls.
+four worker-share cells and admission/support audit; optionally (EXP-036) a
+forecast-universe filter, fixed placebo draws and component worker panels for a
+per-origin labelled subpanel. No network or paid calls.
 """
 import json
 import numpy as np
@@ -10,11 +12,16 @@ import pandas as pd
 import warn_signals as signals
 from warn_history import prepare_notices
 from vacancies import GROUPS
+import warn_components as components
 
 
-def prepare_sources(paths):
-    notices=prepare_notices(pd.read_csv(paths['notices'],low_memory=False,dtype={'dedupe_key':str}))
+def prepare_sources(paths,universe='amendment',placebo_draws=0,seed=36):
+    """Return (notices, frame, employment, limits[, extras]); extras only for a non-default universe or placebos."""
+    raw=pd.read_csv(paths['notices'],low_memory=False,dtype={'dedupe_key':str})
+    keep=components.universe_mask(raw,universe)
+    notices=prepare_notices(raw[keep])
     predictions=pd.read_csv(paths['predictions'],dtype=str,keep_default_na=False)
+    predictions=predictions[predictions.id.isin(set(notices.dedupe_key))]
     frame,_=signals.classify_workers(notices,predictions)
     probabilities=frame.probabilities.map(json.loads)
     for group,codes in GROUPS.items():
@@ -22,12 +29,18 @@ def prepare_sources(paths):
     history=pd.concat([pd.read_csv(paths[k]) for k in ('ces_early','ces_history')],ignore_index=True)
     recent=pd.concat([pd.read_csv(paths[k]) for k in ('ces_refresh','ces_supplement')],ignore_index=True)
     employment,_,_=signals.employment_snapshot(history,recent)
-    return notices,frame,employment,json.loads(paths['coverage_limits'].read_text())
+    limits=json.loads(paths['coverage_limits'].read_text())
+    if universe=='amendment' and not placebo_draws:
+        return notices,frame,employment,limits
+    pseudo_t,pseudo_c=components.placebo_assignments(frame,placebo_draws,seed) if placebo_draws else (None,None)
+    extras=dict(universe=universe,dropped_rows=int((~keep).sum()),placebo_draws=placebo_draws,seed=seed,pseudo_t=pseudo_t,pseudo_c=pseudo_c)
+    return notices,frame,employment,limits,extras
 
 
-def rebuild_origin(sources,origin,start='1996-07-01',minimum_activity_months=24):
+def rebuild_origin(sources,origin,start='1996-07-01',minimum_activity_months=24,with_components=False):
     """Recompute admission/quiet zeros without future activity or employment."""
-    notices,frame,employment,limits=sources
+    notices,frame,employment,limits=sources[:4]
+    extras=sources[4] if len(sources)>4 else {}
     end=pd.Timestamp(origin)-pd.offsets.MonthBegin(1)
     visible=notices[notices.notification_reference_date.le(end)]
     admission=signals.select_ragged_states(visible,limits,start,end,minimum_activity_months)
@@ -46,4 +59,9 @@ def rebuild_origin(sources,origin,start='1996-07-01',minimum_activity_months=24)
         last_eligible_month=admission.last_eligible_month.astype(str)).to_dict('records'),
         observed_state_months=int(aggregate.notna().sum()),last_month_active_states=int(aggregate.xs(end,level='date').notna().sum()),
         latest_source_month=str(available.date.max().date()),cutoff=str(end.date()),groups_conserved=True)
-    return rates,cells,audit
+    if not with_components:
+        return rates,cells,audit
+    subpanel,labels=components.labelled_states(visible,states,end)
+    panels,grid=components.component_cells(rates,use,frame,subpanel,extras.get('pseudo_t'),extras.get('pseudo_c'))
+    audit['labelled_subpanel']=dict(states=subpanel,decisions=labels)
+    return rates,cells,audit,dict(panels=panels,grid=grid,subpanel=subpanel)

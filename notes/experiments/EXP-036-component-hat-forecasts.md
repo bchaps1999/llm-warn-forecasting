@@ -87,9 +87,21 @@ About 2R + 10 extra factor fits per origin (≈ 0.2 s each), roughly 20–40 s p
 
 Pseudo-real-time only: current-vintage notices (archives added in 2026), retrospective source-gap flags and state availability, current classifications, current FRED/CES vintages except archived K&L, no release-lag replay. The closure test covers only states that label notice types (8–16 depending on origin).
 
+### Operational choices recorded before any results
+
+Made during implementation on 2026-10-29, before any pilot or forecast output existed:
+1. Amendments: the existing EXP-027 treatment is kept: amendment rows do not enter cells, and any state-month containing one is masked (`monthly_panel`). `non_warn` rows are removed from the notice set before admission and panels (`--universe non_warn`); the headline sensitivity removes rows with any label other than `amendment`.
+2. Placebo T permutes each employer unit's tradable share of its CES-sector mass (Aggregate-weighted mean of Tradable/Aggregate within the unit and state-year), not its share of all workers, so pseudo-tradable mass never exceeds a notice's CES-sector mass. Notices with no CES-sector mass or no date keep their real tradable mass (zero for the former).
+3. Placebo C permutes each unit's worker-weighted closure share among typed units within state × year × unit-worker tercile (terciles of unit totals within state-year). Unknown-type notices are not permuted and still mask their cells.
+4. Per-draw accounting (replaces the draft's "placebo mass equals real mass per state-year", which permutation between units of different sizes cannot satisfy exactly): T passes if the full-universe count of state-months with positive CES-sector mass but zero pseudo-tradable mass is within 20% (at least 5 cells) of the real count; total pseudo-tradable mass relative to real is reported. C passes if total pseudo-closure workers over all typed notices are within 10% of the real total (a per-state-year 10% rule would fail by chance in small cells). Failing draws are excluded by `evaluate_component_forecasts.py`; the ≥90% completion rule applies to passing draws.
+5. Power check direction corrected: a test is underpowered when its minimum detectable RMSPE ratio is below about 0.93 (only gains above about 7% detectable); the draft wording ("exceeds 0.93") had the direction reversed. Pre-run estimate (moving blocks of 12 origins, 4,000 bootstrap draws, saved EXP-029 historical errors of `CountHat_Change` vs `CountHat_Change_TNT`, one added series): minimum detectable ratio at 5% one-sided and 80% power 0.965 (h = 3) and 0.962 (h = 6) for both `ur_ssur` and `d_uspriv` (0.953–0.958 at h = 12). Neither contrast is declared underpowered in advance; the proxy is a T/NT composition series, and the closure series may be noisier.
+6. Placebo hats are fitted in changes only (the primary form); level-form component models have no placebo distribution and are exploratory.
+7. Placebo-model failures never drop origins: the shared origin set is defined by non-K&L, non-placebo core models.
+8. Persistence benchmark: unemployment rate and payroll change at T−1 carried forward to every horizon, from the same FRED snapshot.
+
 ## Exact inputs and execution
 
-Pending implementation.
+Pending pilot.
 
 ## What happened
 

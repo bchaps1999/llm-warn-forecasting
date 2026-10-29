@@ -70,6 +70,9 @@ repository root; commands below are root-relative.
 | `explore/plot_hat_components.py` | entry point | Descriptive full-sample WARN-hat series for headline, T/NT and closure/layoff components | manual |
 | `run/run_forecasts.py` | entry point | Rebuilt per-origin masked factors/VAR and archived K&L benchmarks; frozen sources and checkpoints | manual |
 | `run/evaluate_forecasts.py` | entry point | RMSPE ratios and Clark–West/DM tests by outcome, period and horizon for one run | manual |
+| `run/evaluate_component_forecasts.py` | entry point | Placebo-rank Clark–West evaluation of component WARN-hat contrasts (EXP-036) | manual |
+| `build/build_forecast_sources.py` | entry point | Register-based coverage limits and hashed historical forecast source manifest | manual |
+| `tests/lib/test_warn_components.py` | test | Universe rules, placebo permutations, subpanel timing, no look-ahead and component accounting | unittest |
 | `run/make_paper_figures.py` | entry point | Paper figures and summary tables for one run | manual |
 | `run/estimate_warn_factor.py` | entry point | K&L DFM program on a state-month CSV (paths from arguments) | manual |
 | `tests/classify/__init__.py` | library | Enable unittest discovery | unittest |

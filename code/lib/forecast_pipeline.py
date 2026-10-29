@@ -4,7 +4,9 @@ Python extends masked AR1/VAR helpers. Inputs: frozen state rates/group cells,
 macro levels and exact K&L vintage columns. Exact flows and optional rolling
 VAR window extend the existing implementation. Optional hat-sector models reuse
 origin-fitted share factors and retain exact benchmark columns. Optional combined
-models add exact archived K&L WARN-hat differences to own hats. Outputs: features, fit diagnostics,
+models add exact archived K&L WARN-hat differences to own hats. Optional EXP-036
+component models add origin-fitted tradable, nontradable, labelled-subpanel and
+closure count-hats and placebo-split hats to the own-hat change benchmark. Outputs: features, fit diagnostics,
 point forecasts and actuals. No network, paid calls or API keys. Current source
 vintages and archive assumptions imply conditional pseudo-real-time. Source
 admission/support are rebuilt by forecast_sources for historical inputs.
@@ -67,7 +69,48 @@ def origin_inputs(rates,cells,origin,panel):
     return inputs
 
 
-def fit_features(rates,cells,origin,panel,transform='rate',with_hat=False):
+def _component_frame(values,grid,index):
+    """State-month vector or one placebo column -> months x states frame on the origin calendar, COVID masked."""
+    frame=pd.Series(values,index=grid).unstack('state').reindex(index)
+    frame.loc[(frame.index>=COVID_START)&(frame.index<=COVID_END)]=np.nan
+    return frame
+
+
+def _pooled_log(panel):
+    """Log pooled positive total with centred calendar-month effects (no zeros, no factor)."""
+    total=panel.sum(axis=1,min_count=1);logged=np.log(total.where(total>0))
+    return logged-logged.groupby(logged.index.month).transform('mean')
+
+
+def component_features(components,index):
+    """Fit each component and placebo count-hat at one origin; failures leave the column absent."""
+    features=pd.DataFrame(index=index);diagnostics={};grid=components['grid']
+    named={name:components['panels'][name] for name in ('Trad','NT','Sub','Close')}
+    for name,values in named.items():
+        panel=_component_frame(values,grid,index)
+        try:
+            _,hat,details=warn_reconstruction.fit_count_index(panel,panel.sum(axis=1,min_count=1))
+            features[name+'Hat']=hat.mask(index.to_series().between(COVID_START,COVID_END).to_numpy());diagnostics[name]=dict(converged=details['converged'],
+                iterations=details['iterations'],ar=details['ar'],informative_states=details['informative_state_count'],states=list(panel.columns))
+        except (ValueError,RuntimeError) as error:diagnostics[name]=dict(failure=str(error))
+        if name in ('Sub','Close'):features[name+'Log']=_pooled_log(panel)
+    for key,label in (('PT','PT'),('PC','PC')):
+        draws=components['panels'].get(key)
+        if draws is None:continue
+        failures=0
+        for r in range(draws.shape[1]):
+            panel=_component_frame(draws[:,r],grid,index)
+            try:
+                _,hat,_=warn_reconstruction.fit_count_index(panel,panel.sum(axis=1,min_count=1))
+                features[f'{label}{r+1:03d}Hat']=hat.mask(index.to_series().between(COVID_START,COVID_END).to_numpy())
+            except (ValueError,RuntimeError):failures+=1
+        diagnostics[key]=dict(draws=int(draws.shape[1]),failures=failures)
+    for column in list(features):features[column+'Change']=features[column].diff()
+    diagnostics['subpanel']=components['subpanel']
+    return features,diagnostics
+
+
+def fit_features(rates,cells,origin,panel,transform='rate',with_hat=False,components=None):
     inputs=origin_inputs(rates,cells,origin,panel);diagnostics={};features=pd.DataFrame(index=inputs['aggregate_rate'].index)
     if transform=='log1p':fit=warn_factors.fit_factor(inputs['aggregate_rate'],inputs['anchor'],transform=True)
     elif transform=='rate':
@@ -85,7 +128,14 @@ def fit_features(rates,cells,origin,panel,transform='rate',with_hat=False):
         features['CountFactor']=factor.mask(excluded);features['CountHat']=hat.mask(excluded)
         features['CountFactorChange']=features.CountFactor.diff();features['CountHatChange']=features.CountHat.diff()
         diagnostics['CountFactor']=details
+    if components is not None:
+        extra,details=component_features(components,features.index)
+        features=features.join(extra);diagnostics['Components']=details
     return features,diagnostics
+
+
+def is_placebo(model):
+    return '_PT' in model or '_PC' in model
 
 
 def kl_series(archive,origin,index):
@@ -98,7 +148,7 @@ def kl_series(archive,origin,index):
     return values.reindex(index)
 
 
-def model_columns(panel,with_hat=False,hat_sectors=False,kl_combination=False):
+def model_columns(panel,with_hat=False,hat_sectors=False,kl_combination=False,component_draws=None):
     if hat_sectors and not with_hat:raise ValueError("Hat sectors require count-hat features")
     if kl_combination and not with_hat:raise ValueError("KL combination requires count-hat features")
     models={'Baseline':BASE,'Aggregate':BASE+['Aggregate'],'Aggregate_TNT':BASE+['Aggregate','Composition']}
@@ -119,12 +169,24 @@ def model_columns(panel,with_hat=False,hat_sectors=False,kl_combination=False):
             models[benchmark+'_KL']=models[benchmark]+['KL_ArchivedWARN']
             if panel in ('long','ragged'):
                 models[benchmark+'_KL_Four']=models[benchmark+'_KL']+['Group_0','Group_1','Group_2']
+    if component_draws is not None:
+        if not with_hat:raise ValueError('Component hats require count-hat features')
+        for mode,suffix in (('Change','Change'),('Level','')):
+            b='CountHat_'+mode;c=lambda name:name+'Hat'+suffix
+            models[b+'_T']=models[b]+[c('Trad')];models[b+'_NT']=models[b]+[c('NT')]
+            models[b+'_Sub']=models[b]+[c('Sub')];models[b+'_Sub_C']=models[b+'_Sub']+[c('Close')]
+            models[b+'_T_Sub_C']=models[b]+[c('Trad'),c('Sub'),c('Close')]
+        models['CountHat_Change_SubLog']=models['CountHat_Change']+['SubLogChange']
+        models['CountHat_Change_SubLog_CLog']=models['CountHat_Change_SubLog']+['CloseLogChange']
+        for r in range(1,component_draws+1):
+            models[f'CountHat_Change_PT{r:03d}']=models['CountHat_Change']+[f'PT{r:03d}HatChange']
+            models[f'CountHat_Change_Sub_PC{r:03d}']=models['CountHat_Change_Sub']+[f'PC{r:03d}HatChange']
     return models
 
 
-def run_origin(rates,cells,macro,archives,origin,panel,horizons,transform='rate',window_months=None,with_hat=False,hat_sectors=False,kl_combination=False):
+def run_origin(rates,cells,macro,archives,origin,panel,horizons,transform='rate',window_months=None,with_hat=False,hat_sectors=False,kl_combination=False,components=None):
     origin=pd.Timestamp(origin);end=origin-pd.offsets.MonthBegin(1)
-    features,diagnostics=fit_features(rates,cells,origin,panel,transform,with_hat)
+    features,diagnostics=fit_features(rates,cells,origin,panel,transform,with_hat,components)
     current=macro.loc[:end];base=macro_features(current).reindex(features.index);data=base.join(features)
     for name,archive in archives.items():
         series=kl_series(archive,origin,data.index)
@@ -133,7 +195,8 @@ def run_origin(rates,cells,macro,archives,origin,panel,horizons,transform='rate'
         if window_months<24:raise ValueError('At least24 training months required')
         data=data.loc[end-pd.DateOffset(months=window_months-1):end]
         if len(data)!=window_months:raise ValueError('Insufficient calendar history for rolling window')
-    models=model_columns(panel,with_hat,hat_sectors,kl_combination);rows=[];failures={};fit_rows={};fit_condition={};roots={}
+    draws=None if components is None else max([0,*[components['panels'][k].shape[1] for k in ('PT','PC') if components['panels'].get(k) is not None]])
+    models=model_columns(panel,with_hat,hat_sectors,kl_combination,draws);rows=[];failures={};fit_rows={};fit_condition={};roots={}
     ok=excluded_row_mask(data.index,COVID_START,COVID_END,3)
     for model,cols in models.items():
         if not set(cols)<=set(data):failures[model]='No archived K&L vintage';continue

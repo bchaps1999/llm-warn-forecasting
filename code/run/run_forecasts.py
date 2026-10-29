@@ -7,20 +7,27 @@ Outputs: durable per-origin checkpoints, fitted features/diagnostics, forecast
 errors, matched origin audit and hash/config provenance under NEW run label.
 No network/API keys/paid calls. Source vintages and state choices retrospective;
 all numerical transforms/fits use rows through T-1 only;137-month VAR window. One numeric job at once.
-Usage: .venv/bin/python code/run/run_forecasts.py --run_label LABEL [--test_mode | --subsample | --only_vintage YYYY-MM-DD] [--transform rate|log1p] [--resume] [--historical --signals FOLDER --fred_snapshot LABEL] [--with-hat] [--hat-sectors] [--kl-combination]
+EXP-036: --source-manifest replaces the signals folder for historical sources;
+--universe filters notices (DEC-030); --component-hats adds tradable, nontradable,
+labelled-subpanel and closure hats; --placebo-draws adds fixed seeded placebo splits
+(assignments saved under origins/, hash in configuration.json).
+Usage: .venv/bin/python code/run/run_forecasts.py --run_label LABEL [--test_mode | --subsample | --only_vintage YYYY-MM-DD] [--transform rate|log1p] [--resume] [--historical --signals FOLDER --fred_snapshot LABEL] [--with-hat] [--hat-sectors] [--kl-combination] [--source-manifest JSON --universe non_warn --component-hats --placebo-draws 100]
 """
 import sys, pathlib  # bootstrap: put code/lib on sys.path (see code/lib/project.py)
 sys.path.insert(0, str(next(p / 'code' / 'lib' for p in pathlib.Path(__file__).resolve().parents
                             if (p / 'code' / 'lib' / 'project.py').is_file())))
 import argparse
+import hashlib
 import json
 import subprocess
 import time
+import numpy as np
 import pandas as pd
 import project
 import warn_signals
 import forecast_pipeline as pipeline
 import forecast_sources
+import warn_components
 
 
 def main():
@@ -37,16 +44,37 @@ def main():
     parser.add_argument('--kl-combination',action='store_true',help='Historical exact archived origins: combine K&L and own hat, then four-group composition')
     parser.add_argument('--historical',action='store_true',help='Reconstruct ragged source support at every origin')
     parser.add_argument('--window-months',type=int,default=137)
+    parser.add_argument('--source-manifest',help='Historical sources JSON from build_forecast_sources.py (replaces --signals)')
+    parser.add_argument('--universe',choices=['amendment','non_warn','headline'],default='amendment')
+    parser.add_argument('--component-hats',action='store_true',help='EXP-036 tradable, nontradable, subpanel and closure count-hats')
+    parser.add_argument('--placebo-draws',type=int,default=0);parser.add_argument('--placebo-seed',type=int,default=36)
     parser.add_argument('--resume',action='store_true');args=parser.parse_args()
     if sum([args.test_mode,args.subsample,bool(args.only_vintage)])>1:parser.error('Choose at most one short-run mode')
     if args.hat_sectors and not args.with_hat:parser.error('--hat-sectors requires --with-hat')
     if args.kl_combination and not (args.with_hat and args.historical):parser.error('--kl-combination requires --historical --with-hat')
-    folder=project.path(args.signals);summary=json.loads((folder/'summary.json').read_text())
-    paths={'rates':folder/'monthly_rates.csv','signal_summary':folder/'summary.json','groups':project.path(args.group_cells),
-        'macro':project.data_raw('fred',args.fred_snapshot,'fred_monthly.csv'),'kl':project.path(args.kl_archive)}
-    if warn_signals.digest(paths['rates'])!=summary['files']['monthly_rates.csv']:raise ValueError('WARN snapshot hash mismatch')
-    source_bundle=None
-    if args.historical:
+    if (args.component_hats or args.placebo_draws or args.universe!='amendment' or args.source_manifest) and not (args.historical and args.with_hat and args.source_manifest):
+        parser.error('EXP-036 options require --historical --with-hat --source-manifest')
+    if args.placebo_draws and not args.component_hats:parser.error('--placebo-draws requires --component-hats')
+    if args.source_manifest:
+        manifest_path=project.path(args.source_manifest);summary=json.loads(manifest_path.read_text())
+        paths={'source_manifest':manifest_path,'macro':project.data_raw('fred',args.fred_snapshot,'fred_monthly.csv'),'kl':project.path(args.kl_archive)}
+    else:
+        folder=project.path(args.signals);summary=json.loads((folder/'summary.json').read_text())
+        paths={'rates':folder/'monthly_rates.csv','signal_summary':folder/'summary.json','groups':project.path(args.group_cells),
+            'macro':project.data_raw('fred',args.fred_snapshot,'fred_monthly.csv'),'kl':project.path(args.kl_archive)}
+        if warn_signals.digest(paths['rates'])!=summary['files']['monthly_rates.csv']:raise ValueError('WARN snapshot hash mismatch')
+    source_bundle=None;placebo_hash=None
+    if args.source_manifest:
+        for key in ('notices','predictions','ces_early','ces_history','ces_refresh','ces_supplement','coverage_limits'):
+            paths[key]=project.path(summary['sources'][key]['path'])
+            if warn_signals.digest(paths[key])!=summary['sources'][key]['sha256']:raise ValueError('Source hash mismatch: '+key)
+        source_bundle=forecast_sources.prepare_sources(paths,args.universe,args.placebo_draws,args.placebo_seed)
+        rates=None;cells=pd.DataFrame()
+        if args.placebo_draws:
+            extras=source_bundle[4];digest=hashlib.sha256()
+            for key in ('pseudo_t','pseudo_c'):digest.update(np.ascontiguousarray(extras[key]).tobytes())
+            placebo_hash=digest.hexdigest()
+    elif args.historical:
         paths.pop('groups')
         for key in ('notices','predictions','ces_early','ces_history','ces_refresh','ces_supplement','coverage_limits'):
             paths[key]=project.path(summary['sources'][key]['path'])
@@ -63,7 +91,8 @@ def main():
     for archive in archives.values():
         archive.index=pd.to_datetime(archive.index);archive.columns=pd.to_datetime(archive.columns)
         if archive.index.has_duplicates or archive.columns.has_duplicates:raise ValueError('Duplicate K&L archive dates')
-    long_origins=pd.date_range('2009-01-01','2017-12-01',freq='MS').union(pd.date_range('2022-04-01',min(rates.date.max()+pd.offsets.MonthBegin(1),macro.index.max()),freq='MS'))
+    last_origin=macro.index.max() if rates is None else min(rates.date.max()+pd.offsets.MonthBegin(1),macro.index.max())
+    long_origins=pd.date_range('2009-01-01','2017-12-01',freq='MS').union(pd.date_range('2022-04-01',last_origin,freq='MS'))
     if args.test_mode:long_origins=pd.DatetimeIndex(['2009-01-01','2017-12-01','2022-04-01','2026-09-01'])
     if args.subsample:long_origins=long_origins[::6]
     if args.only_vintage:long_origins=pd.DatetimeIndex([pd.Timestamp(args.only_vintage)])
@@ -75,6 +104,7 @@ def main():
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=project.root(),text=True).strip()
     config=dict(code_commit=commit,sources={k:dict(path=str(p.relative_to(project.root())),sha256=warn_signals.digest(p)) for k,p in paths.items()},
         origins={k:[str(x.date()) for x in v] for k,v in origins.items()},horizons=horizons,transform=args.transform,window_months=args.window_months,historical=args.historical,with_hat=args.with_hat,hat_sectors=args.hat_sectors,kl_combination=args.kl_combination,
+        universe=args.universe,component_hats=args.component_hats,placebo_draws=args.placebo_draws,placebo_seed=args.placebo_seed,placebo_assignment_sha256=placebo_hash,
         factor_inputs='Stationary level aggregate + residual share factors; archived KL first differences',
         hat_design='Positive log worker counts; centered log calendar effects; fixed origin-state common-component sum exp(mean+std*loading*factor); factor/hat level and change controls' if args.with_hat else None,
         covid_mask='2020-01..2021-12 input NaNs, VAR current/3 prior calendar months excluded',
@@ -85,6 +115,10 @@ def main():
         if json.loads((out/'configuration.json').read_text())!=config:raise ValueError('Resume config/hash/code mismatch')
     else:out.mkdir(parents=True);(out/'configuration.json').write_text(json.dumps(config,indent=2)+'\n')
     checkpoint=out/'origins';checkpoint.mkdir(exist_ok=True);all_rows=[];diagnostics=[]
+    if placebo_hash and not (checkpoint/'placebo_assignments.npz').exists():
+        np.savez_compressed(checkpoint/'placebo_assignments.npz',pseudo_t=source_bundle[4]['pseudo_t'],pseudo_c=source_bundle[4]['pseudo_c'])
+    if placebo_hash:
+        warn_components.placebo_accounting(source_bundle[1],source_bundle[4]['pseudo_t'],source_bundle[4]['pseudo_c']).to_csv(out/'placebo_accounting.csv',index=False)
     for panel,dates in origins.items():
         for origin in dates:
             name=f'{panel}_{origin:%Y%m}';record=checkpoint/(name+'.json')
@@ -92,11 +126,12 @@ def main():
             else:
                 start=time.time()
                 try:
-                    audit=None;origin_rates,origin_cells=rates,cells
-                    if source_bundle is not None:origin_rates,origin_cells,audit=forecast_sources.rebuild_origin(source_bundle,origin)
-                    rows,diag,features=pipeline.run_origin(origin_rates,origin_cells,macro,archives,origin,panel,horizons,args.transform,args.window_months,args.with_hat,args.hat_sectors,args.kl_combination)
+                    audit=None;origin_rates,origin_cells=rates,cells;extra=None
+                    if source_bundle is not None and args.component_hats:origin_rates,origin_cells,audit,extra=forecast_sources.rebuild_origin(source_bundle,origin,with_components=True)
+                    elif source_bundle is not None:origin_rates,origin_cells,audit=forecast_sources.rebuild_origin(source_bundle,origin)
+                    rows,diag,features=pipeline.run_origin(origin_rates,origin_cells,macro,archives,origin,panel,horizons,args.transform,args.window_months,args.with_hat,args.hat_sectors,args.kl_combination,extra)
                     if audit is not None:diag['source_support']=audit
-                    features.to_csv(checkpoint/(name+'_features.csv'),index=False)
+                    features.drop(columns=[c for c in features if c[:2] in ('PT','PC')]).to_csv(checkpoint/(name+'_features.csv'),index=False)
                     result=dict(rows=rows,diagnostics=diag)
                 except (ValueError,RuntimeError) as error:result=dict(rows=[],diagnostics=dict(panel=panel,origin_date=str(origin.date()),factor_failure=str(error)))
                 result['elapsed_seconds']=time.time()-start
@@ -107,9 +142,12 @@ def main():
     forecasts=pipeline.evaluate_rows(all_rows,macro);forecasts.to_csv(out/'unmatched_forecasts.csv',index=False)
     kept=[];alignment=[]
     for panel,x in forecasts.groupby('panel'):
-        core=[m for m in pipeline.model_columns(panel,args.with_hat,args.hat_sectors,args.kl_combination) if not m.startswith('KL_')]
+        draws=args.placebo_draws if args.component_hats else None
+        core=[m for m in pipeline.model_columns(panel,args.with_hat,args.hat_sectors,args.kl_combination,draws) if not m.startswith('KL_') and not pipeline.is_placebo(m)]
         sets=[set(x[x.model==m].origin_date) for m in core];common=set.intersection(*sets)
         alignment.append(dict(panel=panel,requested=len(origins[panel]),common=len(common),core_models=core))
+        placebo=x[x.model.map(pipeline.is_placebo)]
+        alignment[-1]['placebo_models_with_rows']=int(placebo.model.nunique())
         kept.append(x[x.origin_date.isin(common)])
     forecasts=pd.concat(kept,ignore_index=True);forecasts.to_csv(out/'forecast_errors.csv',index=False)
     (out/'alignment.json').write_text(json.dumps(alignment,indent=2)+'\n')

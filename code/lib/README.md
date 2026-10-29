@@ -8,6 +8,7 @@ documented in `project.py`; modules in this folder import each other directly.
 |---|---|---|---|
 | `warn_reconstruction.py` | library | Positive-log count factors and fixed-universe count-scale common components | forecast_pipeline.py |
 | `forecast_sources.py` | library | Origin-specific source admission, matched rates and conserved four worker shares | run/run_forecasts.py |
+| `warn_components.py` | library | Forecast-universe masks, fixed placebo permutations, past-only labelled subpanels and component worker cells (EXP-036) | `forecast_sources.py` |
 | `warn_factors.py` | library | Unit-variance AR(1) factors and conditional posterior errors with globally constrained transition M-step, bounded PCA initialization, likelihood guard, state exclusions and composition residuals | build/build_warn_signals.py |
 | `project.py` | library | Repository root (folder holding AGENTS.md) and `path`, `data_raw`, `data_derived`, `output` helpers | every script |
 | `geography.py` | library | `US_STATE_ABBREV`, `KL_STATE_NAMES`, `KL_STATE_ABBREVS` (K&L 28 states) | build, explore and run scripts |

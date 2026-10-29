@@ -18,6 +18,8 @@ Aggregate vs archived K&L is nonnested and has DM only. Panels evaluated
 separately; hat sector augmentations and combined-aggregate additions are nested
 against their matching single/combined benchmarks. Single aggregate alternatives
 are nonnested. HAC uses actual monthly calendar gaps. No network access. EXP-025.
+EXP-036 component hats are nested in their own-hat benchmarks; placebo-split
+models are left to evaluate_component_forecasts.py.
 
 Usage: .venv/bin/python code/run/evaluate_forecasts.py --run_label <run_label>
 """
@@ -62,6 +64,7 @@ def model_pairs(models):
             ('CountFactor_Level','CountFactor_Change'),('CountHat_Level','CountHat_Change')] if b in models and m in models]
         pairs += [(b,b+'_'+suffix) for b in ('CountHat_Level','CountHat_Change')
                   for suffix in ('TNT','Four') if b in models and b+'_'+suffix in models]
+        pairs += component_pairs(models)
         for mode in ('Change','Level'):
             own='CountHat_'+mode;combined=own+'_KL'
             if combined in models:
@@ -73,6 +76,17 @@ def model_pairs(models):
     pairs += [('KL_WARN_hat', m) for m in kl_models]
     if 'KL_Agg' in models:
         pairs += [('KL_Agg', m) for m in KL_SPLIT_MODELS if m in models]
+    return pairs
+
+
+def component_pairs(models):
+    """EXP-036 nested pairs among own-hat component models (placebos excluded)."""
+    pairs=[]
+    for mode in ('Change','Level'):
+        b='CountHat_'+mode
+        pairs += [(b,b+s) for s in ('_T','_NT','_Sub') if b+s in models]
+        pairs += [(x,y) for x,y in ((b+'_Sub',b+'_Sub_C'),(b+'_T',b+'_T_Sub_C'),(b+'_Sub_C',b+'_T_Sub_C')) if x in models and y in models]
+    pairs += [(x,y) for x,y in (('CountHat_Change','CountHat_Change_SubLog'),('CountHat_Change_SubLog','CountHat_Change_SubLog_CLog')) if x in models and y in models]
     return pairs
 
 
@@ -91,6 +105,7 @@ def compare(df_h, bench, model, pred_col, act_col, h):
     if model in ('CountHat_Change_KL','CountHat_Level_KL') and bench in ('KL_ArchivedWARN',model[:-3]):nested=True
     if bench in ('CountHat_Change_KL','CountHat_Level_KL') and model==bench+'_Four':nested=True
     if bench=='KL_ArchivedWARN' and model in ('CountHat_Change_KL_Four','CountHat_Level_KL_Four'):nested=True
+    if (bench,model) in component_pairs([bench,model]):nested=True
     cw_s,cw_p=(clark_west(e_b,e_m,j[pred_col].to_numpy(),j[pred_col+'_m'].to_numpy(),h,dates=j.index) if nested else (np.nan,np.nan))
     dm_s, dm_p = dm_hln(e_b, e_m, h, dates=j.index)
     return dict(n=len(j),nested=nested, rmspe_bench=rmspe_b, rmspe_model=rmspe_m, ratio=rmspe_m / rmspe_b,
@@ -104,6 +119,7 @@ def evaluate(df):
         for panel,x in df.groupby('panel'):
             z=evaluate(x.drop(columns='panel'));z['panel']=panel;parts.append(z)
         out=pd.concat(parts,ignore_index=True);out.attrs['n_models']=df.model.nunique();return out
+    df = df[~df['model'].str.contains('_PT|_PC')]
     models = sorted(df['model'].unique())
     pairs = model_pairs(models)
     rows = []

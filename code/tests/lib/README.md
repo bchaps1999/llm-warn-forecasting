@@ -12,4 +12,5 @@ Unit tests for the shared libraries in `code/lib/`.
 | `test_warn_composition.py` | test | Growth invariance, exact decomposition, genuine zeros, masks and fixed-geography guards | unittest |
 | `test_vacancies.py` | test | Conserved retail transfer, missing denominators and exact group code partition | unittest |
 | `test_forecast_pipeline.py` | test | Future source support poisoning, exact flows, rolling window, roots, K&L timing and calendar HAC | unittest |
+| `test_warn_components.py` | test | EXP-036 universe rules, placebo permutations, past-only subpanels, component no-look-ahead and accounting | unittest discovery |
 | `test_warn_history.py` | test | Count/date masks, quiet-month support and benchmark-mass arithmetic | unittest |
