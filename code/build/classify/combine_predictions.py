@@ -39,8 +39,9 @@ def main():
     chosen = set(selection.id[selection.decision.isin(['new', 'evidence_changed'])])
     if set(selection.id) != set(current) or set(refresh.id) != chosen:
         raise ValueError('Refresh predictions must cover exactly the selected current notices')
-    if list(base.columns) != list(refresh.columns) or base.id.duplicated().any() or refresh.id.duplicated().any():
+    if set(base.columns) != set(refresh.columns) or base.id.duplicated().any() or refresh.id.duplicated().any():
         raise ValueError('Prediction tables differ in schema or repeat IDs')
+    refresh = refresh[base.columns]
     kept = base[base.id.isin(set(current) - chosen)]
     if set(kept.id) != set(current) - chosen:
         raise ValueError('Earlier predictions do not cover every retained notice')
