@@ -61,9 +61,6 @@ repository root; commands below are root-relative.
 | `build/classify/prepare_classification.py` | entry point | Prepare frozen masked, matched benchmark or complete rich warn-live packets with separate references | manual |
 | `build/classify/apply_model.py` | entry point | Guarded notice-specific classification, dry run/replay and explicit export | manual |
 | `build/classify/evaluate_classification.py` | entry point | Evaluate by split and reference provenance | manual |
-| `explore/inventory_state_coverage.py` | entry point | Frozen-source state/date activity inventory and panel screens | manual |
-| `tests/explore/test_state_coverage_inventory.py` | test | Date roles, precision and month boundary fixtures | `.venv/bin/python -m unittest discover -s code/tests -v` |
-| `tests/explore/__init__.py` | test | Package marker for unittest discovery | unittest |
 | `explore/plot_industry_trends.py` | entry point | Top-3 sector and supersector SA layoff plots | `build/run_build.py` |
 | `explore/plot_data_quality.py` | entry point | Distribution of notices across predicted industries | `build/run_build.py` |
 | `explore/plot_classification_metrics.py` | entry point | Classification validation plots from test predictions | `build/run_build.py` |
