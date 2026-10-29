@@ -67,6 +67,7 @@ repository root; commands below are root-relative.
 | `explore/check_correlation.py` | entry point | Print correlations of aggregate, goods and services WARN changes | manual |
 | `explore/estimate_sector_factor.py` | entry point | DFM factor from the state x tradable-sector panel | manual |
 | `explore/map_warn_coverage.py` | entry point | Frozen warn-live state x year coverage and closure/layoff label heatmaps | manual |
+| `explore/plot_hat_components.py` | entry point | Descriptive full-sample WARN-hat series for headline, T/NT and closure/layoff components | manual |
 | `run/run_forecasts.py` | entry point | Rebuilt per-origin masked factors/VAR and archived K&L benchmarks; frozen sources and checkpoints | manual |
 | `run/evaluate_forecasts.py` | entry point | RMSPE ratios and Clark–West/DM tests by outcome, period and horizon for one run | manual |
 | `run/make_paper_figures.py` | entry point | Paper figures and summary tables for one run | manual |

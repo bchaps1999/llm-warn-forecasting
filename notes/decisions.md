@@ -223,3 +223,14 @@ EXP-032 adds archived K&L WARN-hat differences to own count-hat changes (primary
 - **Expected effect:** The combined table mixes predictions made from EXP-019 packets and from current packets. For metadata-only rows the activity evidence is identical; the date-role fields that changed (notification reference) are used downstream for dating, not by the classifier's activity task. No accuracy or calibration claim changes.
 - **Evidence and checks:** EXP-034 field-change counts; subset packets equal full-bundle packets; combined table checks in `combine_predictions.py`. Ledger rules tested in `code/tests/classify/test_classification_journal.py`.
 - **Supersession:** none.
+
+## DEC-029 — Descriptive component hats from the refreshed register (2026-10-29; working)
+
+**Date:** 2026-10-29. **Status:** working. **Related experiments:** EXP-033, EXP-035, EXP-028.
+
+- **Decision:** For descriptive charts only, build each component (headline TotalWARN, CES Aggregate, Tradable, Nontradable, Closure, MassLayoff) as its own count-scale hat with the EXP-028 construction on a fixed state panel. Headline notices follow the register's headline rule (blank `headline_excluded`). Long panel: states with headline notices in every year 2006–2026 and no register known-source gap. Closure/layoff panel: the long-panel states with at least 90% of headline notices type-labelled every year; cells with any unknown-type notice are missing. Sensitivities: 2010 start; hard-argmax tradable split.
+- **Motivation:** The user asked for headline, T/NT and closure/layoff series "preferably in warn hat units". Separate hats keep each component in K&L's units. The type labels exist only in about 20 states and fully only in 6 over 2006–2026 (EXP-033).
+- **Alternatives considered:** Split the aggregate hat by raw component shares (adds up by construction but is not a common component of the component); rate factors per CES employment (not hat units); allocating unknown-type notices to closure/layoff (no basis); the EXP-020 amendment-only exclusion (keeps notices the register marks non-WARN, rescinded or averted).
+- **Expected effect:** Component hats are not additive; the gap is reported. The closure/layoff panel is small (6 states) and describes those states only. Full-sample calendar effects and parameters use future data; these series are never forecast inputs.
+- **Evidence and checks:** EXP-035 planned checks.
+- **Supersession:** none.
