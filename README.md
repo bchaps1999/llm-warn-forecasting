@@ -130,3 +130,14 @@ Count-scale reconstruction trial completed: [EXP-028 results](output/reports/exp
 Sector augmentation of count-hat benchmarks: add `--hat-sectors --with-hat` to the historical forecasting command. EXP-029 compares T/NT and four-group composition against matching hat changes (primary) and levels (sensitivity), keeping prior controls.
 
 Historical aggregate complementarity: add `--kl-combination --historical --with-hat` to compare exact archived K&L and own count-hat separately, together, and with four-group composition over2009–2017 (EXP-032).
+
+## Refreshed register and component hats (2026-10-29)
+
+EXP-033 freezes the 2026-10-29 warn-live export (96,456 notices) in `data/raw/warn_live/2026-10-29-7f7df8c/`; EXP-034 classifies its 10,544 new or evidence-changed notices and combines them with EXP-019 into `data/derived/classification/exp034_combined/predictions.csv` (DEC-028); EXP-035 charts headline, tradable/nontradable and closure/mass-layoff series as separate descriptive WARN-hats (DEC-029; not forecast inputs). Commands, run from the repository root (none make paid calls except the marked one):
+
+- Coverage map: `.venv/bin/python code/explore/map_warn_coverage.py --snapshot 2026-10-29-7f7df8c --table-output output/tables/coverage/NEW --figure-output output/figures/coverage/NEW`
+- Select notices to classify after a refresh: `.venv/bin/python code/build/classify/select_refresh_notices.py --old-bundle OLD --new-bundle NEW --notices EXPORT.csv.gz --output NEW_DIR`
+- Close a finished paid campaign before registering the next: `.venv/bin/python code/build/classify/close_production_campaign.py --identity ID --cumulative-usd TOTAL --evidence PATH`
+- Classify (PAID OpenRouter calls with `--execute`): see `code/build/classify/README.md` and the EXP-034 note for the exact command.
+- Combine predictions: `.venv/bin/python code/build/classify/combine_predictions.py --base PRED.csv --refresh PRED.csv --selection DIR --bundle BUNDLE --output NEW_DIR`
+- Component hats and chart: `.venv/bin/python code/explore/plot_hat_components.py --notices data/raw/warn_live/2026-10-29-7f7df8c/warn_notices.csv.gz --predictions data/derived/classification/exp034_combined/predictions.csv --coverage output/tables/coverage/exp033 --kl-factor data/raw/kl_factor/WARNFactors_20251114.csv --start 2006-01 --end 2026-09 --table-output output/tables/signals/NEW --figure-output output/figures/signals/NEW`

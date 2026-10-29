@@ -1,0 +1,354 @@
+{
+  "code_commit": "c490db090b8b1ab454ba34e02b610dde0aff9e11",
+  "args": {
+    "notices": "data/raw/warn_live/2026-10-29-7f7df8c/warn_notices.csv.gz",
+    "predictions": "data/derived/classification/exp034_combined/predictions.csv",
+    "coverage": "output/tables/coverage/exp033",
+    "kl_factor": "data/raw/kl_factor/WARNFactors_20251114.csv",
+    "table_output": "output/tables/signals/exp035_hat_components",
+    "figure_output": "output/figures/signals/exp035_hat_components",
+    "start": "2006-01",
+    "end": "2026-09",
+    "label_threshold": 0.9
+  },
+  "panels": {
+    "long": [
+      "AL",
+      "FL",
+      "IA",
+      "IL",
+      "IN",
+      "KS",
+      "KY",
+      "MD",
+      "NJ",
+      "NY",
+      "OK",
+      "OR",
+      "TX",
+      "VA",
+      "WA",
+      "WI"
+    ],
+    "labelled": [
+      "AL",
+      "IA",
+      "IL",
+      "MD",
+      "WA",
+      "WI"
+    ]
+  },
+  "audit": {
+    "rows": 96456,
+    "source_known_worker_mass": 10165620.0,
+    "predictions": 96456,
+    "classified": 96456,
+    "missing_workers": 2086,
+    "missing_date": 16361,
+    "amendments": 1476,
+    "pending_or_failed": 0,
+    "classified_worker_mass": 10165620.0,
+    "included_worker_mass": 9964370.638,
+    "excluded_sector_mass": 201249.36200000002,
+    "date_basis": {
+      "notice_date": 54515,
+      "absent": 16361,
+      "agency_received_date": 11536,
+      "agency_notification_date": 8590,
+      "agency_posted_date": 5162,
+      "agency_submitted_date": 287,
+      "letter_date": 5
+    },
+    "worker_scope": {
+      "unknown": 94163,
+      "site": 957,
+      "workforce_region": 753,
+      "multi_site": 362,
+      "statewide": 187,
+      "itemized_sites": 34
+    },
+    "unresolved_scope_rows": 1115,
+    "headline_rows": 92678,
+    "kept_rows": 76370,
+    "dropped_unresolved_scope": 1113,
+    "dropped_undated": 15195
+  },
+  "fits": {
+    "long:TotalWARN": {
+      "states": [
+        "AL",
+        "FL",
+        "IA",
+        "IL",
+        "IN",
+        "KS",
+        "KY",
+        "MD",
+        "NJ",
+        "NY",
+        "OK",
+        "OR",
+        "TX",
+        "VA",
+        "WA",
+        "WI"
+      ],
+      "bad_notices": 706,
+      "positive_cells": 3059,
+      "zero_cells": 560,
+      "missing_cells": 365,
+      "converged": true,
+      "iterations": 33,
+      "ar": 0.89330884287925,
+      "informative_states": 15,
+      "anchor_correlation": 0.7708446892854981,
+      "hat_change_vs_raw_change": 0.7045651910533697
+    },
+    "long:Aggregate": {
+      "states": [
+        "AL",
+        "FL",
+        "IA",
+        "IL",
+        "IN",
+        "KS",
+        "KY",
+        "MD",
+        "NJ",
+        "NY",
+        "OK",
+        "OR",
+        "TX",
+        "VA",
+        "WA",
+        "WI"
+      ],
+      "bad_notices": 706,
+      "positive_cells": 3058,
+      "zero_cells": 561,
+      "missing_cells": 365,
+      "converged": true,
+      "iterations": 33,
+      "ar": 0.8954149224169173,
+      "informative_states": 15,
+      "anchor_correlation": 0.7712280811341542,
+      "hat_change_vs_raw_change": 0.7082174866951146
+    },
+    "long:Tradable": {
+      "states": [
+        "AL",
+        "FL",
+        "IA",
+        "IL",
+        "IN",
+        "KS",
+        "KY",
+        "MD",
+        "NJ",
+        "NY",
+        "OK",
+        "OR",
+        "TX",
+        "VA",
+        "WA",
+        "WI"
+      ],
+      "bad_notices": 706,
+      "positive_cells": 2981,
+      "zero_cells": 638,
+      "missing_cells": 365,
+      "converged": true,
+      "iterations": 54,
+      "ar": 0.9234520472494502,
+      "informative_states": 15,
+      "anchor_correlation": 0.7089457491398206,
+      "hat_change_vs_raw_change": 0.570307774848577
+    },
+    "long:Nontradable": {
+      "states": [
+        "AL",
+        "FL",
+        "IA",
+        "IL",
+        "IN",
+        "KS",
+        "KY",
+        "MD",
+        "NJ",
+        "NY",
+        "OK",
+        "OR",
+        "TX",
+        "VA",
+        "WA",
+        "WI"
+      ],
+      "bad_notices": 706,
+      "positive_cells": 3037,
+      "zero_cells": 582,
+      "missing_cells": 365,
+      "converged": true,
+      "iterations": 39,
+      "ar": 0.9008355113599931,
+      "informative_states": 15,
+      "anchor_correlation": 0.7712232820733699,
+      "hat_change_vs_raw_change": 0.6189123826050159
+    },
+    "long:Tradable_hard": {
+      "states": [
+        "AL",
+        "FL",
+        "IA",
+        "IL",
+        "IN",
+        "KS",
+        "KY",
+        "MD",
+        "NJ",
+        "NY",
+        "OK",
+        "OR",
+        "TX",
+        "VA",
+        "WA",
+        "WI"
+      ],
+      "bad_notices": 706,
+      "positive_cells": 2667,
+      "zero_cells": 952,
+      "missing_cells": 365,
+      "converged": true,
+      "iterations": 54,
+      "ar": 0.9133579855063684,
+      "informative_states": 15,
+      "anchor_correlation": 0.7327774228191037,
+      "hat_change_vs_raw_change": 0.5696233255196126
+    },
+    "long:Nontradable_hard": {
+      "states": [
+        "AL",
+        "FL",
+        "IA",
+        "IL",
+        "IN",
+        "KS",
+        "KY",
+        "MD",
+        "NJ",
+        "NY",
+        "OK",
+        "OR",
+        "TX",
+        "VA",
+        "WA",
+        "WI"
+      ],
+      "bad_notices": 706,
+      "positive_cells": 2631,
+      "zero_cells": 988,
+      "missing_cells": 365,
+      "converged": true,
+      "iterations": 38,
+      "ar": 0.8899435653698381,
+      "informative_states": 15,
+      "anchor_correlation": 0.7939529736065757,
+      "hat_change_vs_raw_change": 0.6554046691104457
+    },
+    "labelled:TotalWARN": {
+      "states": [
+        "AL",
+        "IA",
+        "IL",
+        "MD",
+        "WA",
+        "WI"
+      ],
+      "bad_notices": 65,
+      "positive_cells": 1348,
+      "zero_cells": 96,
+      "missing_cells": 50,
+      "converged": true,
+      "iterations": 43,
+      "ar": 0.8720715073942147,
+      "informative_states": 6,
+      "anchor_correlation": 0.6801889790690687,
+      "hat_change_vs_raw_change": 0.5730471720919271
+    },
+    "labelled:Closure": {
+      "states": [
+        "AL",
+        "IA",
+        "IL",
+        "MD",
+        "WA",
+        "WI"
+      ],
+      "bad_notices": 82,
+      "positive_cells": 1175,
+      "zero_cells": 257,
+      "missing_cells": 62,
+      "converged": true,
+      "iterations": 95,
+      "ar": 0.9219076159397848,
+      "informative_states": 6,
+      "anchor_correlation": 0.509779562379778,
+      "hat_change_vs_raw_change": 0.38865552374238166
+    },
+    "labelled:MassLayoff": {
+      "states": [
+        "AL",
+        "IA",
+        "IL",
+        "MD",
+        "WA",
+        "WI"
+      ],
+      "bad_notices": 82,
+      "positive_cells": 1062,
+      "zero_cells": 370,
+      "missing_cells": 62,
+      "converged": true,
+      "iterations": 53,
+      "ar": 0.841031179568074,
+      "informative_states": 6,
+      "anchor_correlation": 0.68555323270604,
+      "hat_change_vs_raw_change": 0.5638375049374968
+    }
+  },
+  "checks": {
+    "accounting": {
+      "tnt_expected": {
+        "cells": 3619,
+        "max_abs_gap": 3.637978807091713e-12
+      },
+      "tnt_hard": {
+        "cells": 3619,
+        "max_abs_gap": 648.3029999999999
+      },
+      "closure_layoff": {
+        "cells": 1432,
+        "max_abs_gap": 0.0
+      }
+    },
+    "additivity_tnt_expected": {
+      "median": 0.8531111793254292,
+      "p05": 0.7547761354786968,
+      "p95": 0.9501603094583421
+    },
+    "additivity_tnt_hard": {
+      "median": 1.0058952372109655,
+      "p05": 0.9021421692146754,
+      "p95": 1.1587559240493814
+    },
+    "additivity_closure": {
+      "median": 1.0411829555696717,
+      "p05": 0.8466947387531898,
+      "p95": 1.2631573938561391
+    },
+    "tradable_expected_vs_hard_change_corr": 0.9229114435283866,
+    "kl_overlap_months": 238,
+    "kl_level_corr": 0.9586353761182297,
+    "kl_change_corr": 0.8860590027612084
+  }
+}
