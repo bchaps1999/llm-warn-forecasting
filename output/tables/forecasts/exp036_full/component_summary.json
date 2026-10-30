@@ -1,0 +1,28 @@
+{
+  "run_label": "exp036_full",
+  "rows": 312,
+  "placebo_draws": 999,
+  "primary": {
+    "period": "historical",
+    "outcomes": [
+      "ur_ssur",
+      "d_uspriv"
+    ],
+    "horizons": [
+      3,
+      6
+    ]
+  },
+  "contrasts": {
+    "T": [
+      "CountHat_Change",
+      "CountHat_Change_T"
+    ],
+    "C": [
+      "CountHat_Change_Sub",
+      "CountHat_Change_Sub_C"
+    ]
+  },
+  "informative": [],
+  "suggestive": []
+}

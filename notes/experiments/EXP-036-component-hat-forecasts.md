@@ -1,6 +1,6 @@
 # EXP-036 — Do tradable and closure WARN-hats add forecast information beyond the aggregate WARN-hat?
 
-**Status:** planned (revised after architect review; implementation pending). **Purpose:** confirmatory for the primary contrasts named below; everything else exploratory. **Date:** 2026-10-29. **Owner/reviewer:** primary agent; architect design review before implementation; independent recomputation after the run.
+**Status:** completed (primary result null). **Purpose:** confirmatory for the primary contrasts named below; everything else exploratory. **Date:** 2026-10-29. **Owner/reviewer:** primary agent; architect design review before implementation; independent recomputation after the run.
 
 ## Question and plan
 
@@ -112,8 +112,33 @@ Made during implementation on 2026-10-29, before any pilot or forecast output ex
 
 ## What happened
 
-Pending.
+Full run: OSCAR jobs 8108906 (54 shards, all COMPLETED, 48–73 min each; 5.5–39 min per origin) and 8108907 (assembly and both evaluations, COMPLETED in 34 min, 7.4 GB peak). The OSCAR clone stayed at `715b277` throughout; `git diff 715b277 HEAD -- code/` is empty. Pulled back without `origins/` (checkpoints and placebo assignments remain in `~/warn/output/tables/forecasts/exp036_full/origins/` on OSCAR). `placebo_forecast_errors.csv.gz` (Git-ignored) SHA-256 `a20b5e6801aeb16f…`; `forecast_errors.csv` `2ca2655d704dfd55…`; `component_primary.csv` `ad5f88a5e901ce92…`.
+
+Sample: 162 origins requested; 159 shared by all 20 non-placebo, non-K&L models (108 historical, 51 recent). Three origins (2025-11, 2025-12, 2026-01) failed for every model including Baseline because the FRED snapshot lacks UNRATE, UEMPLT5 and CLF16OV for 2025-10 (federal shutdown), which falls in the VAR's start window; EXP-029 lost the same three. No factor fit failed at any origin. All 1,998 placebo models have forecasts at every shared origin. Placebo accounting: 999/999 T and 999/999 C draws pass (zero-cell counts 335–430 vs real 379; pseudo-tradable mass 0.987–1.043 of real; pseudo-closure mass 1.009–1.074 of real, every C draw above real: a systematic upward shift from permuting worker-weighted shares within size terciles, inside the ±10% rule).
+
+Primary contrasts (historical origins, n = 108 each; placebo p = rank of the Clark–West statistic among 999 complete draws; Holm across the 8):
+
+| Component | Outcome | h | RMSPE ratio | CW stat | asymptotic CW p | placebo p | Holm p | ratio 2011–17 | ratio 2022+ |
+|---|---|---|---|---|---|---|---|---|---|
+| Tradable | unemployment | 3 | 0.977 | 2.57 | 0.005 | 0.164 | 1.0 | 0.955 | 1.003 |
+| Tradable | unemployment | 6 | 0.974 | 2.02 | 0.022 | 0.342 | 1.0 | 0.957 | 0.997 |
+| Tradable | payroll change | 3 | 1.007 | 0.28 | 0.390 | 0.614 | 1.0 | 0.979 | 1.001 |
+| Tradable | payroll change | 6 | 1.008 | 0.46 | 0.322 | 0.453 | 1.0 | 0.988 | 1.002 |
+| Closure | unemployment | 3 | 0.990 | 1.48 | 0.069 | 0.249 | 1.0 | 1.003 | 1.027 |
+| Closure | unemployment | 6 | 0.977 | 1.72 | 0.042 | 0.220 | 1.0 | 1.000 | 1.000 |
+| Closure | payroll change | 3 | 0.987 | 1.16 | 0.123 | 0.209 | 1.0 | 0.984 | 0.988 |
+| Closure | payroll change | 6 | 0.996 | 0.67 | 0.250 | 0.265 | 1.0 | 0.994 | 0.994 |
+
+Decision rules applied as written: no contrast is informative or suggestive (no unadjusted placebo p below 0.05). The 5th percentile of placebo RMSPE ratios is 0.93–0.97 at the primary cells: an arbitrary split of the same notices often improves forecasts by 3–7%.
+
+Secondary and exploratory (no claims): at h = 12 the tradable unemployment ratio is 0.963 (placebo p 0.33) and closure 0.972 (0.42); the direct-VAR unemployment forecast tells the same story. The tradable unemployment gain sits in 2011–17 (0.955–0.962) and is absent after 2022; the closure unemployment gain sits in 2009–10 (0.95–0.97) with 2011–17 ratios of 1.00. The geographic control alone (`CountHat_Change_Sub` vs `CountHat_Change`) slightly worsens forecasts (ratios 1.00–1.02). Agg+NT (no placebo) improves ratios by 1–2%. The pooled-log closure sensitivity changes ratios by under 1%. The aggregate hat improves on the macro Baseline by 11–29% historically and not at all after 2022; at h = 12 the Baseline (1.20 pp unemployment RMSPE) is worse than persistence (0.88), while the aggregate hat (0.86) roughly matches persistence (EXP-031 pattern).
+
+Computed after the run because `evaluate_forecasts.py`'s pair list omitted them (`output/reports/exp036_supplementary_comparisons.csv`, using its unchanged `compare` function): own aggregate hat vs K&L's archived real-time WARN_hat on the 108 historical origins, unemployment ratios 0.955, 0.915, 0.871 at h = 3, 6, 12 (DM p 0.034, 0.024, 0.097), payroll 1.015, 0.983, 0.929 (DM p 0.59, 0.41, 0.22), consistent with EXP-032 on the new snapshot; combination model vs aggregate hat, unemployment 0.969–0.975 historically and 1.00–1.04 after 2022 (exploratory, no placebo).
 
 ## Verification and interpretation
 
-Pending.
+- Independent recomputation (reviewer agent, own implementation of ratios, Clark–West with calendar-gap Bartlett HAC, placebo ranks, accounting exclusion, Holm and the decision rules; no project evaluation code imported; script in the session scratchpad): all 8 primary rows reproduced, maximum differences 1e-14 (CW statistic) and 0 for counts, placebo p and Holm p; decisions identical. Provenance: all 10 source SHA-256 match `configuration.json`; code commit 715b277 with no later code change. Alignment: 159 shared origins for all non-placebo, non-K&L models and every placebo model.
+- Automated tests: 233 pass at `af3fb5e` (including no-look-ahead, permutation, subpanel timing, accounting, nesting, placebo-rank and Holm-bound tests). Cross-platform pilot matched the laptop to 3e-9.
+- Interpretation: with our own aggregate WARN-hat as the benchmark, neither the tradable nor the closure count-hat improves unemployment or payroll forecasts by more than a random split of the same notices does. The naive Clark–West tests would have reported tradable gains for unemployment at p = 0.005 and 0.02; the placebo distribution shows that is what adding any second WARN series built from these notices achieves in this design, which is the EXP-005 confound measured directly. The aggregate WARN-hat itself remains useful historically (and beats K&L's archive for unemployment), with no gain after 2022.
+- Limits: pseudo-real-time only (current-vintage notices including 2026 archives, retrospective gap flags and state availability, current classifications and macro data); the closure panel covers 7–16 type-labelling states; placebo C draws carry 1–7% more closure mass than real; 108 historical origins give limited power (pre-run minimum detectable ratio about 0.96), so effects smaller than about 4% cannot be ruled out.
+- Next: none required for this question. If pursued, a different question (for example sector-specific outcomes rather than aggregate unemployment) would need its own plan.

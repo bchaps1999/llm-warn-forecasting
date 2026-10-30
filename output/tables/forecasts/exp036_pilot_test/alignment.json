@@ -1,0 +1,30 @@
+[
+  {
+    "panel": "ragged",
+    "requested": 4,
+    "common": 4,
+    "core_models": [
+      "Baseline",
+      "Aggregate",
+      "Aggregate_TNT",
+      "Aggregate_Four",
+      "CountFactor_Level",
+      "CountFactor_Change",
+      "CountHat_Level",
+      "CountHat_Change",
+      "CountHat_Change_T",
+      "CountHat_Change_NT",
+      "CountHat_Change_Sub",
+      "CountHat_Change_Sub_C",
+      "CountHat_Change_T_Sub_C",
+      "CountHat_Level_T",
+      "CountHat_Level_NT",
+      "CountHat_Level_Sub",
+      "CountHat_Level_Sub_C",
+      "CountHat_Level_T_Sub_C",
+      "CountHat_Change_SubLog",
+      "CountHat_Change_SubLog_CLog"
+    ],
+    "placebo_models_with_rows": 200
+  }
+]
