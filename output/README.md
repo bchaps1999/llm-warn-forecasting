@@ -6,13 +6,13 @@ immutable run artifacts; older paper outputs remain provisional.
 | Path | Contents | Written by |
 |---|---|---|
 | `figures/paper/` | Paper figures plus `best_model_summary_table.{csv,tex}` and `performance_summary.csv` (the `.tex` table is not written by current code) | `code/run/make_paper_figures.py` |
-| `figures/explore/` | Exploratory and classification-validation figures (some from retired scripts) | `code/explore/*.py`, `code/build/build_national_aggregate.py` |
-| `figures/dfm/` | K&L-style state and goods factor figures | `code/explore/plot_state_factor.py` (some from retired scripts) |
+| `figures/explore/` | Frozen exploratory and Gemini-era classification figures (retired scripts) | retired scripts (see `notes/code_retirement.md`) |
+| `figures/dfm/` | Frozen K&L-style state and goods factor figures | retired scripts (see `notes/code_retirement.md`) |
 | `figures/archive/` | Frozen figures and tables from superseded analyses | retired scripts (see notes) |
 | `tables/forecasts/<run_label>/` | One folder per forecast run: forecast errors, RMSPE metrics, Table 4 replication, run diagnostics, `evaluation.csv`. `2025-12-12_full/` is EXP-002 (its `*_dfm_sectors.csv` came from a retired script) | `code/run/run_forecasts.py`, `code/run/evaluate_forecasts.py` |
 | `tables/classification/` | Historical predictions/metrics and new dry-run summaries (request packets stay local) | `code/build/classify/*.py` |
 | `tables/explore/` | CSV outputs of exploratory scripts | `code/explore/*.py` (some from retired scripts) |
-| `tables/dfm/` | `warn_dfm_results.csv` from the K&L factor program | `code/run/estimate_warn_factor.py` |
+| `tables/dfm/` | Frozen `warn_dfm_results.csv` from the K&L factor program | retired `run/estimate_warn_factor.py` |
 | `reports/` | Classification audits and historical scoring | `code/build/classify/evaluate_classification.py`; recorded offline checks |
 
 EXP-009 offline audit and historical scoring reports are in `reports/classification/`; EXP-010 adds the exploratory live pilot.

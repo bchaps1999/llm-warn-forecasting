@@ -5,26 +5,30 @@
 Do industry-level WARN layoff notices, classified into NAICS sectors by an LLM,
 improve pseudo-real-time forecasts of the unemployment rate and private payroll
 growth beyond the aggregate WARN factor of Krolikowski & Lunsford (2024, JAE;
-"K&L")? WARN notices are classified with an LLM, aggregated to CES-weighted
-sector series, seasonally adjusted with the K&L state-space model, and added to
-K&L's DFM + VAR forecasting exercise.
+"K&L")? Notices come from frozen warn-live snapshots and are classified with a
+20-sector probability model; K&L-style count-scale WARN-hats (aggregate and
+tradable/nontradable) are rebuilt at each forecast origin and added to a
+rolling VAR forecasting exercise.
 
 ## Status
 
-Audit fixes are in progress on branch `audit-fixes`. EXP-025 completes rebuilt signal comparisons including archived K&L inputs; early VAR instability and forecast-specification differences prevent historical replication claims. Results and checks are in `output/reports/exp025_results.md`. EXP-005 has test and
-subsample outputs and a completed full forecast run; paper claims remain
-provisional. Project rules and
-open methodological risks are in `AGENTS.md`; the research record is in `notes/`.
+Work is on branch `audit-fixes`. EXP-036 (2026-10-29 snapshot, 999 placebo
+draws on OSCAR) found that our aggregate WARN-hat improves historical
+unemployment forecasts, while tradable and closure WARN-hats add no more than
+random splits of the same notices. EXP-037 revises the paper around the
+tradable WARN-hat (DEC-031) and retires the legacy LayoffData/Gemini code.
+Project rules and open methodological risks are in `AGENTS.md`; the research
+record is in `notes/`.
 
 ## Layout
 
 | Path | Contents |
 |---|---|
 | `code/` | All code; `code/README.md` lists every file. `lib/` shared libraries, `build/` data build and LLM classification, `explore/` diagnostics, `run/` adopted analysis, `tests/` checks |
-| `data/raw/` | Source copies: `warn_raw.csv`, `warn_raw_2025.csv` (LayoffData.com extracts), `ces_monthly_interpolated.csv` (not read by current code), `kl_factor/` (K&L published factor and input data, 2025-11-14), `kl_replication/` (K&L replication package) |
-| `data/derived/` | `clean/` (cleaned notices with LLM NAICS predictions, CES employment), `aggregate/` (state, sector and SA series), `explore/` (frozen outputs of retired exploratory scripts) |
-| `output/` | `figures/{explore,paper,dfm,archive}`, `tables/{forecasts,classification,explore,dfm}`, `reports/`; see `output/README.md` |
-| `paper/` | `final-paper.tex`, `presentation.tex`, `references.bib`, `draft.tex`, `template.tex`; figures come from `output/figures/` via `\graphicspath` |
+| `data/raw/` | Source copies: `warn_live/` (dated warn-live snapshots; current 2026-10-29), `ces/` and `fred/` (dated CES and FRED snapshots), `kl_factor/` and `kl_replication/` (K&L factor, archived real-time series and replication package), `openrouter/` (model metadata), and the legacy LayoffData extracts `warn_raw*.csv` used only by EXP-001/002 |
+| `data/derived/` | `classification/` (packets and complete prediction tables), `forecast_sources/` (hashed source manifests and coverage limits), `ces/`; `clean/`, `aggregate/` and `explore/` hold frozen outputs of the retired LayoffData pipeline |
+| `output/` | `figures/` and `tables/` by topic (`forecasts`, `signals`, `coverage`, `classification`, `paper`, …), `reports/`; see `output/README.md` |
+| `paper/` | `final-paper.tex` (revised in EXP-037), `presentation.tex` (original version), `references.bib`, `llm_warn_forecasting.pdf` (original version); figures come from `output/figures/` via `\graphicspath` |
 | `literature/` | Reference papers (git-ignored) |
 | `notes/` | Research record (Markdown only) |
 
@@ -47,19 +51,13 @@ which lists each raw file with origin, date and SHA-256; see `notes/data_invento
 
 Run from the repository root.
 
-- Data build (no network, no paid calls; about 10 minutes, mostly seasonal adjustment):
-  `.venv/bin/python code/build/run_build.py`
-  (classification is run separately with explicit packets, model and budget)
 - CES employment download (BLS API): `.venv/bin/python code/build/get_ces_data.py --start-year 2025 --end-year 2026 --states AL NY --include-totals --output data/raw/ces/NEW.csv --raw-dir data/raw/ces/NEW-responses`
-- National aggregate series and plot: `.venv/bin/python code/build/build_national_aggregate.py`
 - Rebuilt forecasting comparisons (offline frozen FRED snapshot; sequential origin fits; writes `output/tables/forecasts/<run_label>/`):
   `.venv/bin/python code/run/run_forecasts.py --run_label NAME [--test_mode | --subsample] [--resume]`
   Models compare the macro baseline, rebuilt aggregate, aggregate plus T/NT or four-group composition, and both archived K&L series. K&L comparisons end with the archive; reconstructed inputs and fixed state selection imply conditional pseudo-real-time evaluation.
 - Forecast evaluation (Clark–West/DM tables): `.venv/bin/python code/run/evaluate_forecasts.py --run_label <label>`
 - Forecast comparison figures and tables (rebuilt runs write NEW `output/figures/forecasts/<run_label>/`; legacy runs use `output/figures/paper/`):
   `.venv/bin/python code/run/make_paper_figures.py --run_label <label>`
-- K&L factor program on the state panel:
-  `.venv/bin/python code/run/estimate_warn_factor.py --input data/derived/aggregate/warn_state_month.csv --output-dir output/tables/dfm`
 - Historical WARN reconstruction audit (offline, no paid calls): `.venv/bin/python code/explore/audit_warn_history.py --output output/tables/history/NEW --figure-output output/figures/history/NEW`
 - Tests: `.venv/bin/python -m unittest discover -s code/tests -v`
 

@@ -19,10 +19,10 @@ Do industry-level WARN layoff notices, classified into NAICS sectors by an LLM, 
 ## Code organization
 
 - `code/` holds only `README.md` and these folders:
-  - `lib/`: shared helpers. `project.py` is the single way to locate the repo root and data/output paths; scripts load it with the bootstrap block in its header. `geography.py`, `sectors.py` hold state and sector definitions; `dfm_em.py`, `seasonal.py`, `fcast_eval.py` are the K&L Kalman/EM modules.
-  - `build/`: cleaning, CES, aggregation, seasonal adjustment; `build/run_build.py` runs the build. `build/classify/` holds the LLM classification (paid calls).
+  - `lib/`: shared helpers. `project.py` is the single way to locate the repo root and data/output paths; scripts load it with the bootstrap block in its header. `geography.py`, `sectors.py` hold state and sector definitions; `dfm_em.py` is the K&L Kalman/EM module (ported), used by `warn_factors.py`.
+  - `build/`: source retrieval (CES, macro history), WARN signal panels and forecast source manifests; `build/classify/` holds the LLM classification (paid calls). There is no single build runner; each entry point is run with recorded arguments.
   - `explore/`: diagnostics and descriptive plots.
-  - `run/`: adopted main analysis: `run_forecasts.py`, `make_paper_figures.py`, `estimate_warn_factor.py`.
+  - `run/`: adopted main analysis: `run_forecasts.py`, `evaluate_forecasts.py`, `evaluate_component_forecasts.py`, `make_paper_figures.py`, and `oscar/` Slurm templates.
   - `tests/`: `tests/repo/` for repository hygiene; other test folders mirror the code areas.
   Dependencies point one way: `lib` ← `build` ← `run`/`explore`.
 - **Folder index.** Every folder under `code/` has a `README.md` with a one-sentence purpose and a table of every file: name, kind (entry point, library, test, fixture), purpose, called by. Update it in the same commit that adds, removes, renames or repurposes a file.

@@ -9,14 +9,12 @@ Adopted main analysis. A forecast run writes to `output/tables/forecasts/<run_la
 | `evaluate_component_forecasts.py` | entry point | EXP-036 component contrasts: ratios, Clark–West, placebo ranks, Holm and decision rules; writes `component_*.csv` | manual |
 | `oscar/` | folder | Slurm templates and environment setup for OSCAR forecast runs | manual |
 | `make_paper_figures.py` | entry point | Legacy paper figures or rebuilt panel comparisons in NEW `output/figures/forecasts/<run_label>/` | manual |
-| `estimate_warn_factor.py` | entry point | K&L DFM program on a state-month CSV; `--input` and `--output-dir` required | manual |
 
 Commands:
 
 - `.venv/bin/python code/run/run_forecasts.py --run_label CHECK_NAME --test_mode` (quick check; `--subsample` every 6 months; full run omits both)
 - `.venv/bin/python code/run/evaluate_forecasts.py --run_label 2025-12-12_full`
 - `.venv/bin/python code/run/make_paper_figures.py --run_label 2025-12-12_full`
-- `.venv/bin/python code/run/estimate_warn_factor.py --input data/derived/aggregate/warn_state_month.csv --output-dir output/tables/dfm`
 
 Current runs use frozen EXP-020 inputs, EXP-024 long-group cells and FRED2026-10-02 macro data; no network. `--resume` requires identical config, source hashes and code commit. `--transform rate` is the default unlogged rate, `log1p` an explicit sensitivity. No parallel heavy jobs.
 

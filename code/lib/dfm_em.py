@@ -2,8 +2,7 @@
 """
 Kalman/EM dynamic factor model used to build the WARN factor (K&L port).
 
-Imported by code/run/run_forecasts.py, code/run/estimate_warn_factor.py,
-code/explore/plot_state_factor.py and code/explore/estimate_sector_factor.py.
+Imported by code/lib/warn_factors.py.
 Inputs/outputs: none (numerical functions only; no files, no network).
 Ported unchanged from the K&L replication package (data/raw/kl_replication/).
 

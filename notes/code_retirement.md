@@ -50,3 +50,17 @@ Last committed old code: `8148c46`. Retire `code/build/classify/{tune_model,try_
 ## 2026-10-07 rebuilt forecast pathway (EXP-025)
 
 `code/run/run_forecasts.py` prior38-model implementation replaced in-place by rebuilt frozen-panel workflow. Last commit containing old implementation:535d2d0. Used EXP-002/005 historical runs; frozen results remain. Restore with `git show 535d2d0:code/run/run_forecasts.py > code/run/run_forecasts.py`. Existing AR1/VAR helpers retained; no duplicate active forecast entrypoint.
+
+## 2026-11-01 — legacy LayoffData/Gemini pipeline and old paper sources (EXP-037)
+
+Last commit containing the retired files: `123a9b9`. Restore any path with `git show 123a9b9:<path> > <path>`. No copy is kept active; frozen outputs they wrote stay in `output/figures/{explore,dfm,paper,archive}/`, `output/tables/{explore,dfm}/` and `data/derived/{clean,aggregate,explore}/`.
+
+| Path | Used by | Why retired |
+|---|---|---|
+| `code/build/run_build.py`, `clean_warn_data.py`, `aggregate_state_data.py`, `aggregate_sector_data.py`, `seasonal_adjust_series.py`, `build_national_aggregate.py` | EXP-001, EXP-002, EXP-005 (LayoffData build, CES-weighted sector series, K&L seasonal adjustment) | Superseded by warn-live signal and forecast-source builds (EXP-020, EXP-026, EXP-033/036); no live caller |
+| `code/explore/plot_industry_trends.py`, `plot_data_quality.py`, `plot_classification_metrics.py`, `plot_state_factor.py`, `check_correlation.py`, `estimate_sector_factor.py` | EXP-001/002 figures and diagnostics | Read only retired LayoffData/Gemini outputs |
+| `code/run/estimate_warn_factor.py` | K&L DFM program on the legacy state panel | Superseded by origin-fitted factors in `lib/warn_factors.py` and `lib/warn_reconstruction.py` |
+| `code/lib/seasonal.py` | the retired scripts above | No remaining importer |
+| `code/lib/fcast_eval.py` | none (reference port) | Never imported |
+| `paper/draft.tex` | earlier referee report and proposal | Not part of the revised paper (DEC-031) |
+| `paper/template.tex` | unrelated slide template | Not part of this project's paper |

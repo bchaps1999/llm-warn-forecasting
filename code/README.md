@@ -7,10 +7,10 @@ repository root; commands below are root-relative.
 
 | Folder | Role |
 |---|---|
-| `lib/` | Shared libraries: paths, constants, K&L DFM and seasonal-adjustment ports, LLM helpers |
-| `build/` | Data cleaning, classification, aggregation and seasonal adjustment (writes `data/derived/`) |
-| `explore/` | Diagnostics and descriptive plots (writes `output/figures/explore`, `output/figures/dfm`, `output/tables/explore`) |
-| `run/` | Adopted analysis: forecasting exercise, paper figures, K&L factor program |
+| `lib/` | Shared libraries: paths, constants, K&L DFM port, WARN signal and forecast pipelines, LLM classification helpers |
+| `build/` | Source retrieval, WARN signal panels, forecast source manifests and LLM classification (writes `data/derived/`) |
+| `explore/` | Diagnostics, audits and descriptive plots (writes new folders under `output/`) |
+| `run/` | Adopted analysis: forecasting exercise, evaluation, paper figures, OSCAR templates |
 | `tests/` | Automated checks (`.venv/bin/python -m unittest discover -s code/tests -v`) |
 
 ## Files
@@ -24,10 +24,8 @@ repository root; commands below are root-relative.
 | `lib/warn_components.py` | library | Forecast-universe masks, placebo permutations, labelled subpanels and component cells (EXP-036) | lib/forecast_sources.py |
 | `lib/project.py` | library | Locate the repo root (folder holding AGENTS.md) and build data/output paths | every script |
 | `lib/geography.py` | library | `US_STATE_ABBREV`, K&L 28 states as names and abbreviations | build, explore, run scripts |
-| `lib/sectors.py` | library | NAICS label to CES sector map; goods/services and tradable/non-tradable lists | `build/aggregate_sector_data.py`, `explore/check_correlation.py`, `run/run_forecasts.py`, `run/make_paper_figures.py` |
-| `lib/dfm_em.py` | library | K&L Kalman filter/smoother and EM estimation of the one-factor DFM | `run/run_forecasts.py`, `run/estimate_warn_factor.py`, `explore/plot_state_factor.py`, `explore/estimate_sector_factor.py` |
-| `lib/seasonal.py` | library | K&L state-space seasonal adjustment (`sa_func`) | `build/seasonal_adjust_series.py`, `run/run_forecasts.py`, `run/estimate_warn_factor.py`, `explore/plot_state_factor.py` |
-| `lib/fcast_eval.py` | library | K&L forecast/evaluation helpers (reference port) | not imported |
+| `lib/sectors.py` | library | NAICS label to CES sector map; goods/services and tradable/non-tradable lists | `lib/classification_data.py`, `run/make_paper_figures.py` |
+| `lib/dfm_em.py` | library | K&L Kalman filter/smoother and EM estimation of the one-factor DFM | `lib/warn_factors.py` |
 | `lib/var_model.py` | library | Masked OLS VAR fit and forecasts | `run/run_forecasts.py` |
 | `lib/forecast_tests.py` | library | Clark–West and DM/HLN forecast-comparison tests | `run/evaluate_forecasts.py` |
 | `lib/classification_data.py` | library | Masked notice packets, separated references, grouped splits, exports and metrics | `build/classify/*.py` |
@@ -51,22 +49,10 @@ repository root; commands below are root-relative.
 | `tests/classify/test_probability_contract.py` | test | Forced contracts, rounded Jev projection and monthly mass conservation | unittest |
 | `build/classify/build_match_candidates.py` | entry point | Build an immutable offline K&L/LayoffData candidate bundle | manual |
 | `tests/classify/test_notice_matching.py` | test | Candidate matching, ambiguity, leakage and provenance regressions | unittest |
-| `build/run_build.py` | entry point | Run the build and exploratory plots without model calls | manual |
-| `build/clean_warn_data.py` | entry point | Clean raw WARN notices with deterministic legacy IDs; no prediction feedback | `build/run_build.py` |
 | `build/get_ces_data.py` | entry point | Download CES employment by state and supersector (BLS API) | manual |
-| `build/aggregate_state_data.py` | entry point | State-month and state-sector-month layoff counts for K&L states | `build/run_build.py` |
-| `build/aggregate_sector_data.py` | entry point | CES-weighted national sector and supersector series | `build/run_build.py` |
-| `build/seasonal_adjust_series.py` | entry point | Seasonally adjust state, sector and supersector series | `build/run_build.py` |
-| `build/build_national_aggregate.py` | entry point | National WARN series from sector SA series, with plot | manual |
 | `build/classify/prepare_classification.py` | entry point | Prepare frozen masked, matched benchmark or complete rich warn-live packets with separate references | manual |
 | `build/classify/apply_model.py` | entry point | Guarded notice-specific classification, dry run/replay and explicit export | manual |
 | `build/classify/evaluate_classification.py` | entry point | Evaluate by split and reference provenance | manual |
-| `explore/plot_industry_trends.py` | entry point | Top-3 sector and supersector SA layoff plots | `build/run_build.py` |
-| `explore/plot_data_quality.py` | entry point | Distribution of notices across predicted industries | `build/run_build.py` |
-| `explore/plot_classification_metrics.py` | entry point | Classification validation plots from test predictions | `build/run_build.py` |
-| `explore/plot_state_factor.py` | entry point | DFM factors for all K&L states vs goods industries | `build/run_build.py` |
-| `explore/check_correlation.py` | entry point | Print correlations of aggregate, goods and services WARN changes | manual |
-| `explore/estimate_sector_factor.py` | entry point | DFM factor from the state x tradable-sector panel | manual |
 | `explore/map_warn_coverage.py` | entry point | Frozen warn-live state x year coverage and closure/layoff label heatmaps | manual |
 | `explore/plot_hat_components.py` | entry point | Descriptive full-sample WARN-hat series for headline, T/NT and closure/layoff components | manual |
 | `run/run_forecasts.py` | entry point | Rebuilt per-origin masked factors/VAR and archived K&L benchmarks; frozen sources and checkpoints | manual |
@@ -80,7 +66,6 @@ repository root; commands below are root-relative.
 | `tests/run/test_evaluate_component_forecasts.py` | test | Synthetic placebo ranks, accounting exclusion, Holm bound and EXP-036 decision rules | unittest |
 | `tests/run/__init__.py` | test | Package marker for unittest discovery | unittest |
 | `run/make_paper_figures.py` | entry point | Paper figures and summary tables for one run | manual |
-| `run/estimate_warn_factor.py` | entry point | K&L DFM program on a state-month CSV (paths from arguments) | manual |
 | `tests/classify/__init__.py` | library | Enable unittest discovery | unittest |
 | `tests/classify/classification_replay.json` | fixture | Offline classified and abstained Jev replies | classification integration test |
 | `tests/classify/test_classification_pipeline.py` | test | Packets, leakage, splits, transport, resume, export and scoring | unittest |
