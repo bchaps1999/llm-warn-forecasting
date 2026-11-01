@@ -56,8 +56,8 @@ Run from the repository root.
   `.venv/bin/python code/run/run_forecasts.py --run_label NAME [--test_mode | --subsample] [--resume]`
   Models compare the macro baseline, rebuilt aggregate, aggregate plus T/NT or four-group composition, and both archived K&L series. K&L comparisons end with the archive; reconstructed inputs and fixed state selection imply conditional pseudo-real-time evaluation.
 - Forecast evaluation (Clark–West/DM tables): `.venv/bin/python code/run/evaluate_forecasts.py --run_label <label>`
-- Forecast comparison figures and tables (rebuilt runs write NEW `output/figures/forecasts/<run_label>/`; legacy runs use `output/figures/paper/`):
-  `.venv/bin/python code/run/make_paper_figures.py --run_label <label>`
+- Paper figures, LaTeX tables and self-checked cited numbers from saved outputs only (writes NEW `output/figures/paper/<label>/` and `output/tables/paper/<label>/`):
+  `.venv/bin/python code/run/make_paper_figures.py --forecast-run exp036_full --scores output/reports/classification/exp018_full_scores.json --hat-series output/tables/signals/exp035_hat_components/series.csv --supplementary output/reports/exp036_supplementary_comparisons.csv --label exp037`
 - Historical WARN reconstruction audit (offline, no paid calls): `.venv/bin/python code/explore/audit_warn_history.py --output output/tables/history/NEW --figure-output output/figures/history/NEW`
 - Tests: `.venv/bin/python -m unittest discover -s code/tests -v`
 

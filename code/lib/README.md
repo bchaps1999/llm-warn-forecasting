@@ -8,11 +8,11 @@ documented in `project.py`; modules in this folder import each other directly.
 |---|---|---|---|
 | `warn_reconstruction.py` | library | Positive-log count factors and fixed-universe count-scale common components | forecast_pipeline.py |
 | `forecast_sources.py` | library | Origin-specific source admission, matched rates and conserved four worker shares | run/run_forecasts.py |
-| `warn_components.py` | library | Forecast-universe masks, fixed placebo permutations, past-only labelled subpanels and component worker cells (EXP-036) | `forecast_sources.py` |
+| `warn_components.py` | library | Forecast-universe masks, fixed placebo permutations, past-only labelled subpanels and component worker cells (EXP-036) | `forecast_sources.py`, `run/make_paper_figures.py` |
 | `warn_factors.py` | library | Unit-variance AR(1) factors and conditional posterior errors with globally constrained transition M-step, bounded PCA initialization, likelihood guard, state exclusions and composition residuals | build/build_warn_signals.py |
 | `project.py` | library | Repository root (folder holding AGENTS.md) and `path`, `data_raw`, `data_derived`, `output` helpers | every script |
 | `geography.py` | library | `US_STATE_ABBREV`, `KL_STATE_NAMES`, `KL_STATE_ABBREVS` (K&L 28 states) | build, explore and run scripts |
-| `sectors.py` | library | `get_ces_sector_from_label`, `get_supersector`, goods/services and tradable/non-tradable CES sector lists | `classification_data.py`, `run/make_paper_figures.py` |
+| `sectors.py` | library | `get_ces_sector_from_label`, `get_supersector`, goods/services and tradable/non-tradable CES sector lists | `classification_data.py` |
 | `dfm_em.py` | library | K&L one-factor DFM: autocovariances, initial guess, Kalman smoother, EM | `warn_factors.py` |
 | `var_model.py` | library | VAR(p) with constant by OLS on an explicit row mask, so excluded months (2020–21) never enter estimation | `run/run_forecasts.py` |
 | `forecast_tests.py` | library | One-sided Clark–West and DM/HLN tests with horizon-matched HAC lags | `run/evaluate_forecasts.py` |
@@ -32,7 +32,6 @@ documented in `project.py`; modules in this folder import each other directly.
 | `warn_composition.py` | library | Matched WARN shares, employment/intensity accounting and fixed geographic sensitivities | explore/analyze_warn_composition.py |
 | `vacancies.py` | library | Frozen FRED retrieval with optional request pacing, exact four-group accounting and vacancy level aggregation | explore/plot_sector_vacancies.py |
 | `forecast_pipeline.py` | library | Exact flows, origin-truncated factors, rolling VAR, hat-sector and combined-aggregate models with archived K&L forecasts | run/run_forecasts.py |
-| `warn_history.py` | library | Historical state-month count support and K&L overlap diagnostics | explore/audit_warn_history.py, warn_signals.py, build/build_warn_signals.py |
-| `forecast_plots.py` | library | Full enabled-model baseline, composition, hat-sector and aggregate-complementarity RMSPE plots by panel/period | run/make_paper_figures.py |
+| `warn_history.py` | library | Historical state-month count support and K&L overlap diagnostics | explore/audit_warn_history.py, warn_signals.py, build/build_warn_signals.py, run/make_paper_figures.py |
 
 `dfm_em.py` is a port of the K&L replication package (`data/raw/kl_replication/`).

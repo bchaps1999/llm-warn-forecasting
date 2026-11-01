@@ -9,4 +9,4 @@ Automated checks. Run all of them with
 | `classify/` | folder | Offline classification and leakage checks | unittest discovery |
 | `lib/` | folder | Unit tests for `code/lib/` | unittest discovery |
 | `repo/` | folder | Repository layout and documentation hygiene tests | unittest discovery |
-| `run/` | folder | Evaluation logic of adopted analyses on synthetic errors | unittest discovery |
+| `run/` | folder | Evaluation and paper-table logic of adopted analyses on synthetic inputs | unittest discovery |

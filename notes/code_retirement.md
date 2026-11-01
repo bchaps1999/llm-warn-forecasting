@@ -64,3 +64,7 @@ Last commit containing the retired files: `123a9b9`. Restore any path with `git 
 | `code/lib/fcast_eval.py` | none (reference port) | Never imported |
 | `paper/draft.tex` | earlier referee report and proposal | Not part of the revised paper (DEC-031) |
 | `paper/template.tex` | unrelated slide template | Not part of this project's paper |
+
+## 2026-11-01 — legacy forecast plotting library (EXP-037)
+
+`code/lib/forecast_plots.py` (introduced `03aca1a`; last commit containing it `65546e6`) drew the EXP-025–EXP-032 rebuilt-run RMSPE panels for the old `make_paper_figures.py`, which EXP-037 rewrote in place to build the revised paper's figures, tables and checked numbers from saved outputs. No other importer. Restore with `git show 65546e6:code/lib/forecast_plots.py > code/lib/forecast_plots.py` (and the old entry point with `git show 65546e6:code/run/make_paper_figures.py`). Frozen figures it wrote stay under `output/figures/forecasts/`.

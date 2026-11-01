@@ -1,6 +1,6 @@
 # code/run/
 
-Adopted main analysis. A forecast run writes to `output/tables/forecasts/<run_label>/`; evaluation and paper figures take that label.
+Adopted main analysis. A forecast run writes to `output/tables/forecasts/<run_label>/`; evaluation takes that label and the paper builder takes it as `--forecast-run`.
 
 | File | Kind | Purpose | Called by |
 |---|---|---|---|
@@ -8,13 +8,13 @@ Adopted main analysis. A forecast run writes to `output/tables/forecasts/<run_la
 | `evaluate_forecasts.py` | entry point | RMSPE ratios and one-sided Clark–West/DM tests by outcome, period, horizon and nested pair; writes `evaluation.csv` in the run folder | manual |
 | `evaluate_component_forecasts.py` | entry point | EXP-036 component contrasts: ratios, Clark–West, placebo ranks, Holm and decision rules; writes `component_*.csv` | manual |
 | `oscar/` | folder | Slurm templates and environment setup for OSCAR forecast runs | manual |
-| `make_paper_figures.py` | entry point | Legacy paper figures or rebuilt panel comparisons in NEW `output/figures/forecasts/<run_label>/` | manual |
+| `make_paper_figures.py` | entry point | Paper figures, LaTeX table fragments and self-checked `paper_numbers.json` from saved outputs only (classification scores, descriptive hat series, one forecast run); NEW `output/{figures,tables}/paper/<label>/` | manual |
 
 Commands:
 
 - `.venv/bin/python code/run/run_forecasts.py --run_label CHECK_NAME --test_mode` (quick check; `--subsample` every 6 months; full run omits both)
 - `.venv/bin/python code/run/evaluate_forecasts.py --run_label 2025-12-12_full`
-- `.venv/bin/python code/run/make_paper_figures.py --run_label 2025-12-12_full`
+- `.venv/bin/python code/run/make_paper_figures.py --forecast-run exp036_full --scores output/reports/classification/exp018_full_scores.json --hat-series output/tables/signals/exp035_hat_components/series.csv --supplementary output/reports/exp036_supplementary_comparisons.csv --label exp037` (reads saved outputs only; refuses to overwrite)
 
 Current runs use frozen EXP-020 inputs, EXP-024 long-group cells and FRED2026-10-02 macro data; no network. `--resume` requires identical config, source hashes and code commit. `--transform rate` is the default unlogged rate, `log1p` an explicit sensitivity. No parallel heavy jobs.
 

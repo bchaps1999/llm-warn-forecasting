@@ -21,10 +21,10 @@ repository root; commands below are root-relative.
 | `lib/warn_reconstruction.py` | library | Count-scale common component from fitted log state workers | lib/forecast_pipeline.py |
 | `build/get_macro_history.py` | entry point | Immutable pre2000 macro extension preserving later parent | manual |
 | `lib/forecast_sources.py` | library | Origin-specific source admission and four worker shares | run/run_forecasts.py |
-| `lib/warn_components.py` | library | Forecast-universe masks, placebo permutations, labelled subpanels and component cells (EXP-036) | lib/forecast_sources.py |
+| `lib/warn_components.py` | library | Forecast-universe masks, placebo permutations, labelled subpanels and component cells (EXP-036) | lib/forecast_sources.py, run/make_paper_figures.py |
 | `lib/project.py` | library | Locate the repo root (folder holding AGENTS.md) and build data/output paths | every script |
 | `lib/geography.py` | library | `US_STATE_ABBREV`, K&L 28 states as names and abbreviations | build, explore, run scripts |
-| `lib/sectors.py` | library | NAICS label to CES sector map; goods/services and tradable/non-tradable lists | `lib/classification_data.py`, `run/make_paper_figures.py` |
+| `lib/sectors.py` | library | NAICS label to CES sector map; goods/services and tradable/non-tradable lists | `lib/classification_data.py` |
 | `lib/dfm_em.py` | library | K&L Kalman filter/smoother and EM estimation of the one-factor DFM | `lib/warn_factors.py` |
 | `lib/var_model.py` | library | Masked OLS VAR fit and forecasts | `run/run_forecasts.py` |
 | `lib/forecast_tests.py` | library | Clark–West and DM/HLN forecast-comparison tests | `run/evaluate_forecasts.py` |
@@ -65,7 +65,8 @@ repository root; commands below are root-relative.
 | `tests/lib/test_warn_components.py` | test | Universe rules, placebo permutations, subpanel timing, no look-ahead and component accounting | unittest |
 | `tests/run/test_evaluate_component_forecasts.py` | test | Synthetic placebo ranks, accounting exclusion, Holm bound and EXP-036 decision rules | unittest |
 | `tests/run/__init__.py` | test | Package marker for unittest discovery | unittest |
-| `run/make_paper_figures.py` | entry point | Paper figures and summary tables for one run | manual |
+| `run/make_paper_figures.py` | entry point | Paper figures, LaTeX tables and self-checked `paper_numbers.json` from saved classification, hat-series and forecast outputs (no fits, no network) | manual |
+| `tests/run/test_make_paper_figures.py` | test | Synthetic table building, n/agreement checks, LaTeX writer and cited-number self-check | unittest |
 | `tests/classify/__init__.py` | library | Enable unittest discovery | unittest |
 | `tests/classify/classification_replay.json` | fixture | Offline classified and abstained Jev replies | classification integration test |
 | `tests/classify/test_classification_pipeline.py` | test | Packets, leakage, splits, transport, resume, export and scoring | unittest |
@@ -114,7 +115,6 @@ repository root; commands below are root-relative.
 | `lib/vacancies.py` | library | Shared FRED retrieval and conserved four-group WARN/vacancy comparisons | explore/plot_sector_vacancies.py |
 | `tests/lib/test_vacancies.py` | test | Exact four-group conservation and missing retail checks | unittest |
 | `lib/forecast_pipeline.py` | library | Rebuilt vintage inputs, factors, macro transformations and VAR output | run/run_forecasts.py |
-| `lib/warn_history.py` | library | Historical state-month count support and K&L overlap | explore/audit_warn_history.py |
-| `lib/forecast_plots.py` | library | Saved rebuilt forecast ratios by panel/period | run/make_paper_figures.py |
+| `lib/warn_history.py` | library | Historical state-month count support and K&L overlap | explore/audit_warn_history.py, run/make_paper_figures.py |
 | `tests/lib/test_forecast_pipeline.py` | test | Origin cutoff, archived K&L timing, missing calendar and model nesting checks | unittest |
 | `tests/lib/test_warn_history.py` | test | Historical date/count/missing masks and overlap arithmetic | unittest |

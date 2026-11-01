@@ -5,7 +5,9 @@ immutable run artifacts; older paper outputs remain provisional.
 
 | Path | Contents | Written by |
 |---|---|---|
-| `figures/paper/` | Paper figures plus `best_model_summary_table.{csv,tex}` and `performance_summary.csv` (the `.tex` table is not written by current code) | `code/run/make_paper_figures.py` |
+| `figures/paper/` | Frozen legacy paper figures and tables at the folder top level (retired code; see `notes/code_retirement.md`) | retired `code/run/make_paper_figures.py` version |
+| `figures/paper/<label>/` | Paper figures (PDF and PNG) for one paper revision: classification accuracy, descriptive hat series, forecast ratios vs the macro-only VAR and vs our WARN-hat, admitted states | `code/run/make_paper_figures.py` |
+| `tables/paper/<label>/` | Paper tables as CSV and booktabs `.tex` fragments, `admitted_states.csv`, `sample_counts.csv`, `persistence_check.csv` and `paper_numbers.json` (every cited number with source, selector and rounding; self-checked) | `code/run/make_paper_figures.py` |
 | `figures/explore/` | Frozen exploratory and Gemini-era classification figures (retired scripts) | retired scripts (see `notes/code_retirement.md`) |
 | `figures/dfm/` | Frozen K&L-style state and goods factor figures | retired scripts (see `notes/code_retirement.md`) |
 | `figures/archive/` | Frozen figures and tables from superseded analyses | retired scripts (see notes) |
