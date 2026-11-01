@@ -15,7 +15,7 @@ rolling VAR forecasting exercise.
 Work is on branch `audit-fixes`. EXP-036 (2026-10-29 snapshot, 999 placebo
 draws on OSCAR) found that our aggregate WARN-hat improves historical
 unemployment forecasts, while tradable and closure WARN-hats add no more than
-random splits of the same notices. EXP-037 revises the paper around the
+random splits of the same notices. EXP-037 revised the paper around the
 tradable WARN-hat (DEC-031) and retires the legacy LayoffData/Gemini code.
 Project rules and open methodological risks are in `AGENTS.md`; the research
 record is in `notes/`.

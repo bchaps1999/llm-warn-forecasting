@@ -1,6 +1,6 @@
 # EXP-037 — Revise the paper around the tradable WARN-hat and clean up the codebase
 
-**Status:** planned. **Purpose:** reporting (no new inference; every number comes from saved outputs of EXP-018, EXP-033, EXP-035 and EXP-036). **Date:** 2026-11-01. **Owner/reviewer:** primary agent; architect design memo before implementation; independent reviewer recomputation before the paper is reported.
+**Status:** completed. **Purpose:** reporting (no new inference; every number comes from saved outputs of EXP-018, EXP-033, EXP-035 and EXP-036). **Date:** 2026-11-01. **Owner/reviewer:** primary agent; architect design memo before implementation; independent reviewer recomputation before the paper is reported.
 
 ## Question and plan
 
@@ -48,12 +48,22 @@ F. **Review**: an independent reviewer checks every number in the paper against 
 
 ## Exact inputs and execution
 
-To be filled in.
+- Inputs (saved outputs only; hashes in `output/tables/paper/exp037/paper_numbers.json`): `output/tables/forecasts/exp036_full/` (forecast code commit `715b277`), `output/reports/exp036_supplementary_comparisons.csv`, `output/reports/classification/exp018_full_scores.json`, `output/tables/signals/exp035_hat_components/`, the EXP-033 coverage figure, and the 162 per-origin JSON summaries pulled from OSCAR (`~/warn/output/tables/forecasts/exp036_full/origins/*.json`, 16 MB; Git-ignored; the 1.3 GB feature checkpoints were not pulled).
+- Figure/table code: `code/run/make_paper_figures.py` at `a11be84` (rewritten in place by an implementer subagent; table headings revised by the primary agent). Command: `.venv/bin/python code/run/make_paper_figures.py --forecast-run exp036_full --scores output/reports/classification/exp018_full_scores.json --hat-series output/tables/signals/exp035_hat_components/series.csv --supplementary output/reports/exp036_supplementary_comparisons.csv --label exp037` (laptop, 16 s). A first run from the uncommitted script was moved aside; the rerun from `a11be84` produced byte-identical tables.
+- Paper: `paper/final-paper.tex` built with `latexmk -pdf` (pdfLaTeX, biblatex with BibTeX backend); 14 pages, no errors, warnings, undefined references or overfull boxes. Two references added (Clark and West 2007; the WARN Notice Register).
 
 ## What happened
 
-To be filled in.
+- Housekeeping (`123a9b9`): EXP-008 closed as abandoned with its uncommitted code preserved on branch `exp008-leftovers` (`af0c579`); recorded EXP-026 audit outputs committed; superseded large intermediates and pilot error files Git-ignored.
+- Code retirement (`65546e6`, `a11be84`): legacy LayoffData/Gemini build and explore scripts, `run/estimate_warn_factor.py`, `lib/seasonal.py`, `lib/fcast_eval.py`, `lib/forecast_plots.py`, `paper/draft.tex`, `paper/template.tex`; logged in `notes/code_retirement.md`. Full suite 240 tests OK after the rewrite.
+- Outputs: `output/figures/paper/exp037/` (classification accuracy, hat series, forecasts vs macro-only VAR for 2009–2017 and 2022+, own-hat comparison with placebo band, admitted states) and `output/tables/paper/exp037/` (8 LaTeX tables, CSVs, `sample_counts.csv`, `persistence_check.csv`, `paper_numbers.json` with 377 self-checked numbers).
+- The implementer found that the `n` column of `exp036_full/absolute_rmspe.csv` counts forecast rows including unobserved targets (51 at every 2022+ horizon); its RMSPE values are correct on the matched target set. The paper cites `n` from `evaluation.csv`. Period labels differ between files (`2008-2017` vs `historical`) with identical contents.
+- Paper revised per DEC-031: abstract, introduction, data and classification (T/NT accuracy 83.9% notices, 86.4% workers; confusion 377/98/88/589; predicted tradable share 40.4% vs 41.2%), WARN-hat construction, forecasting framework with pseudo-real-time limits and evaluation (Clark–West, Diebold–Mariano/HLN, 999-draw placebo rank, Holm), results against both benchmarks, 2022+ results, robustness (direct VAR, levels), conclusion and a new appendix replacing the Gemini tuning appendix. Superseded claims (76.4% Gemini, ~80,000 LayoffData notices, 28 states, 4.7 pp T/NT gain, DFM sector results, prompt priors) removed.
 
 ## Verification and interpretation
 
-To be filled in.
+- Primary agent checked rendered pages and corrected four sentences before review (persistence horizon, tradable low point, and two descriptive statements).
+- Independent reviewer (read-only) verified every number in the text and tables against `paper_numbers.json` and saved outputs, and recomputed from saved rows: RMSPE ratios (own hat/VAR, own+T/own, own/K&L at h 3, 6, 12; differences < 5e-5), T/NT accuracy and confusion from `per_row_scores` (exact), and the four primary placebo p-values from `placebo_forecast_errors.csv.gz` (0.164, 0.342, 0.614, 0.453; exact). No superseded claim survives.
+- Reviewer findings fixed before commit: (W1) 2022+ persistence beats every model for unemployment only, not payrolls; (W2) at 18–24 months persistence is about as accurate as the best WARN-hat models rather than better than all; (W3) the tradable hat exceeded the nontradable hat in nearly every month through 2009 and never after 2009 except one month in 2013, not "briefly"; (W4) K&L hand-coded 2,954 notices (2019), not about 2,500; (M1) prespecification stated as DEC-030 dating with the earlier exploratory EXP-029 null disclosed; (M2) footnote on scoring NAICS 11/92 at CES and T/NT level (11 K&L labels of 11, none of 92; 12 predictions of 11 or 92), not rescored; (M3) tradable gain located in 2010–2015 origins with subperiod ratios; (M4) hat-figure caption 16 selected / 15 with worker counts, headline universe; (M5) rank-based placebo p formula; (M6) unresolved-scope exclusion (1,113 notices) stated; (M7) evidence-field list and allowlist behaviour corrected; cost stated as $5.73; credit-decline recovery described.
+- Interpretation unchanged from EXP-036: the aggregate WARN-hat improves historical unemployment forecasts; the tradable WARN-hat adds no more than random splits; no material WARN gain after 2022.
+- Open: `paper/presentation.tex` still describes the original results; optional leakage checks (dates-masked benchmark reclassification, real-time macro vintages) not run.

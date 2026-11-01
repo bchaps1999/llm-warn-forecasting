@@ -1,0 +1,7371 @@
+{
+ "label": "exp037",
+ "forecast_run": "exp036_full",
+ "forecast_code_commit": "715b2776f3b79b819ba1ef463c5b090fe84529b5",
+ "generated_by": "code/run/make_paper_figures.py",
+ "inputs": {
+  "output/tables/forecasts/exp036_full/evaluation.csv": "470c3d5d4ba8d90a29643df4e19ad17edafdb49687b0b23076a4364eb140b2b1",
+  "output/tables/forecasts/exp036_full/absolute_rmspe.csv": "ce0df9b6bdcc28e71a652ac79597f1e62a342197fa8e87ad5b9768d282265c3e",
+  "output/tables/forecasts/exp036_full/component_evaluation.csv": "b204f75d05dbe352923dde1df86e687b18ca997aab6cd0f508b88792af9ebc37",
+  "output/tables/forecasts/exp036_full/component_primary.csv": "ad5f88a5e901ce92c26d98b2441c689dd05fbbac57b0b40c3747b2a5f13ca045",
+  "output/tables/forecasts/exp036_full/forecast_errors.csv": "2ca2655d704dfd559feb83fd5a81633404e5ab86412c92c34c72076c6bef0f35",
+  "output/tables/forecasts/exp036_full/configuration.json": "54d43489ccae77bea43d2c5e4b5a50d993a3aa5b7a0562f6a59dd3dd5ec19ce2",
+  "output/reports/exp036_supplementary_comparisons.csv": "312955785090a4ee28b156235a0e1fee4c0e01b8b03ac2c745c04053c4b3aaac",
+  "output/reports/classification/exp018_full_scores.json": "641b0fcf2b7a2130f2f3da2cd6025c69fdf8553421634526ceac320c6d595f8e",
+  "output/tables/signals/exp035_hat_components/series.csv": "1cdb4ac380fdcdeeecafe0655353d293363ddb10e43bd0ba91b4aac1138b8beb",
+  "output/tables/signals/exp035_hat_components/parameters.csv": "3df46e3eb7535ff78642de37d443081b9510fb640a57d9dd35fcd0e536b8da32",
+  "output/tables/signals/exp035_hat_components/diagnostics.json": "8a671d933d4dcd611371d7181771e41cc0d7bc7a042134991ed4f20df7b1cada",
+  "data/raw/warn_live/2026-10-29-7f7df8c/warn_notices.csv.gz": "e64c1a18c568201e0cc7e70c9d89a2fcc180327f8567c4315369c9cbb0a2db12",
+  "data/raw/fred/2026-10-07-exp027/fred_monthly.csv": "6b74f34b3777bc91ed16f97e92038e7ca82b097e8b228baf10b4f197e11b95bb"
+ },
+ "captions": {
+  "classification_accuracy": "Classifier accuracy on 1,152 K&L-labelled notices matched to warn-live (exposed benchmark, not a clean holdout). Intervals: employer-group bootstrap (831 groups, 2,000 replicates), descriptive sampling stability only.",
+  "hat_series": "Aggregate, tradable and nontradable WARN-hats on the long panel: full-sample descriptive fit, not forecast inputs.",
+  "forecast_vs_baseline_historical": "RMSPE relative to the macro-only VAR, 108 origins 2009-01 to 2017-12; no significance marks (p-values in tables).",
+  "forecast_vs_baseline_recent": "RMSPE relative to the macro-only VAR, 2022+ origins; K&L archive ends 2021-12; n falls with horizon.",
+  "forecast_vs_own_hat": "Own hat + tradable relative to own hat, historical origins; band: 999 random employer-level tradable reassignments.",
+  "tradable_primary": "Holm adjustment is over the 8 prespecified primary contrasts (tradable and closure); only the 4 tradable rows are shown.",
+  "own_vs_kl": "Non-nested Diebold-Mariano comparison of our hat with K&L archived WARN-hat (historical origins); partly a data-vintage effect."
+ },
+ "numbers": {
+  "classification.NAICS.n": {
+   "value": 1152,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "metrics",
+     {
+      "match": {
+       "level": "NAICS"
+      }
+     },
+     "n"
+    ]
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "classification.NAICS.notice_accuracy": {
+   "value": 0.6935763888888888,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "metrics",
+     {
+      "match": {
+       "level": "NAICS"
+      }
+     },
+     "accuracy"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.NAICS.notice_accuracy_lo": {
+   "value": 0.6547842401500938,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "NAICS"
+      }
+     },
+     "bootstrap",
+     "intervals",
+     "notice_accuracy",
+     "lower"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.NAICS.notice_accuracy_hi": {
+   "value": 0.7290867229470452,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "NAICS"
+      }
+     },
+     "bootstrap",
+     "intervals",
+     "notice_accuracy",
+     "upper"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.NAICS.worker_accuracy": {
+   "value": 0.7100718154537937,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "metrics",
+     {
+      "match": {
+       "level": "NAICS"
+      }
+     },
+     "worker_accuracy"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.NAICS.worker_accuracy_lo": {
+   "value": 0.6670316792499952,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "NAICS"
+      }
+     },
+     "bootstrap",
+     "intervals",
+     "worker_accuracy",
+     "lower"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.NAICS.worker_accuracy_hi": {
+   "value": 0.7505081757838499,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "NAICS"
+      }
+     },
+     "bootstrap",
+     "intervals",
+     "worker_accuracy",
+     "upper"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.NAICS.macro_f1": {
+   "value": 0.5448175938374956,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "metrics",
+     {
+      "match": {
+       "level": "NAICS"
+      }
+     },
+     "macro_f1"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.NAICS.workers": {
+   "value": 107637.0,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "metrics",
+     {
+      "match": {
+       "level": "NAICS"
+      }
+     },
+     "workers"
+    ]
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "classification.NAICS.bootstrap_groups": {
+   "value": 831,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "NAICS"
+      }
+     },
+     "bootstrap",
+     "groups"
+    ]
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "classification.NAICS.bootstrap_replicates": {
+   "value": 2000,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "NAICS"
+      }
+     },
+     "bootstrap",
+     "replicates"
+    ]
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "classification.CES.n": {
+   "value": 1152,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "metrics",
+     {
+      "match": {
+       "level": "CES"
+      }
+     },
+     "n"
+    ]
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "classification.CES.notice_accuracy": {
+   "value": 0.7213541666666666,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "metrics",
+     {
+      "match": {
+       "level": "CES"
+      }
+     },
+     "accuracy"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.CES.notice_accuracy_lo": {
+   "value": 0.6820119352088662,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "CES"
+      }
+     },
+     "bootstrap",
+     "intervals",
+     "notice_accuracy",
+     "lower"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.CES.notice_accuracy_hi": {
+   "value": 0.756872852233677,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "CES"
+      }
+     },
+     "bootstrap",
+     "intervals",
+     "notice_accuracy",
+     "upper"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.CES.worker_accuracy": {
+   "value": 0.7417802428532939,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "metrics",
+     {
+      "match": {
+       "level": "CES"
+      }
+     },
+     "worker_accuracy"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.CES.worker_accuracy_lo": {
+   "value": 0.6972725974582322,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "CES"
+      }
+     },
+     "bootstrap",
+     "intervals",
+     "worker_accuracy",
+     "lower"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.CES.worker_accuracy_hi": {
+   "value": 0.7807540592606182,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "CES"
+      }
+     },
+     "bootstrap",
+     "intervals",
+     "worker_accuracy",
+     "upper"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.CES.macro_f1": {
+   "value": 0.58879609315863,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "metrics",
+     {
+      "match": {
+       "level": "CES"
+      }
+     },
+     "macro_f1"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.CES.workers": {
+   "value": 107637.0,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "metrics",
+     {
+      "match": {
+       "level": "CES"
+      }
+     },
+     "workers"
+    ]
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "classification.CES.bootstrap_groups": {
+   "value": 831,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "CES"
+      }
+     },
+     "bootstrap",
+     "groups"
+    ]
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "classification.CES.bootstrap_replicates": {
+   "value": 2000,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "CES"
+      }
+     },
+     "bootstrap",
+     "replicates"
+    ]
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "classification.TNT.n": {
+   "value": 1152,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "metrics",
+     {
+      "match": {
+       "level": "TNT"
+      }
+     },
+     "n"
+    ]
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "classification.TNT.notice_accuracy": {
+   "value": 0.8385416666666666,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "metrics",
+     {
+      "match": {
+       "level": "TNT"
+      }
+     },
+     "accuracy"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.TNT.notice_accuracy_lo": {
+   "value": 0.8090990187332738,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "TNT"
+      }
+     },
+     "bootstrap",
+     "intervals",
+     "notice_accuracy",
+     "lower"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.TNT.notice_accuracy_hi": {
+   "value": 0.8657777777777778,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "TNT"
+      }
+     },
+     "bootstrap",
+     "intervals",
+     "notice_accuracy",
+     "upper"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.TNT.worker_accuracy": {
+   "value": 0.863857223817089,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "metrics",
+     {
+      "match": {
+       "level": "TNT"
+      }
+     },
+     "worker_accuracy"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.TNT.worker_accuracy_lo": {
+   "value": 0.8335232248283915,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "TNT"
+      }
+     },
+     "bootstrap",
+     "intervals",
+     "worker_accuracy",
+     "lower"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.TNT.worker_accuracy_hi": {
+   "value": 0.8912116665446828,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "TNT"
+      }
+     },
+     "bootstrap",
+     "intervals",
+     "worker_accuracy",
+     "upper"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.TNT.macro_f1": {
+   "value": 0.8328820116054159,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "metrics",
+     {
+      "match": {
+       "level": "TNT"
+      }
+     },
+     "macro_f1"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.TNT.workers": {
+   "value": 107637.0,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "metrics",
+     {
+      "match": {
+       "level": "TNT"
+      }
+     },
+     "workers"
+    ]
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "classification.TNT.bootstrap_groups": {
+   "value": 831,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "TNT"
+      }
+     },
+     "bootstrap",
+     "groups"
+    ]
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "classification.TNT.bootstrap_replicates": {
+   "value": 2000,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "TNT"
+      }
+     },
+     "bootstrap",
+     "replicates"
+    ]
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "classification.TNT.confusion.T_T.n": {
+   "value": 377,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "TNT"
+      }
+     },
+     "confusion",
+     {
+      "match": {
+       "actual": "T",
+       "predicted": "T"
+      }
+     },
+     "n"
+    ]
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "classification.TNT.confusion.T_T.row_share": {
+   "value": 0.7936842105263158,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/reports/classification/exp018_full_scores.json",
+     "selector": {
+      "kind": "json",
+      "path": [
+       "benchmark_diagnostics",
+       "diagnostics",
+       {
+        "match": {
+         "level": "TNT"
+        }
+       },
+       "confusion",
+       {
+        "match": {
+         "actual": "T",
+         "predicted": "T"
+        }
+       },
+       "n"
+      ]
+     }
+    },
+    "den": {
+     "source": "output/reports/classification/exp018_full_scores.json",
+     "selector": {
+      "kind": "json",
+      "path": [
+       "benchmark_diagnostics",
+       "diagnostics",
+       {
+        "match": {
+         "level": "TNT"
+        }
+       },
+       "class_balance",
+       {
+        "match": {
+         "category": "T"
+        }
+       },
+       "actual_n"
+      ]
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.TNT.confusion.T_T.workers": {
+   "value": 34029.0,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "TNT"
+      }
+     },
+     "confusion",
+     {
+      "match": {
+       "actual": "T",
+       "predicted": "T"
+      }
+     },
+     "workers"
+    ]
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "classification.TNT.confusion.T_NT.n": {
+   "value": 98,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "TNT"
+      }
+     },
+     "confusion",
+     {
+      "match": {
+       "actual": "T",
+       "predicted": "NT"
+      }
+     },
+     "n"
+    ]
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "classification.TNT.confusion.T_NT.row_share": {
+   "value": 0.2063157894736842,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/reports/classification/exp018_full_scores.json",
+     "selector": {
+      "kind": "json",
+      "path": [
+       "benchmark_diagnostics",
+       "diagnostics",
+       {
+        "match": {
+         "level": "TNT"
+        }
+       },
+       "confusion",
+       {
+        "match": {
+         "actual": "T",
+         "predicted": "NT"
+        }
+       },
+       "n"
+      ]
+     }
+    },
+    "den": {
+     "source": "output/reports/classification/exp018_full_scores.json",
+     "selector": {
+      "kind": "json",
+      "path": [
+       "benchmark_diagnostics",
+       "diagnostics",
+       {
+        "match": {
+         "level": "TNT"
+        }
+       },
+       "class_balance",
+       {
+        "match": {
+         "category": "T"
+        }
+       },
+       "actual_n"
+      ]
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.TNT.confusion.T_NT.workers": {
+   "value": 7355.0,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "TNT"
+      }
+     },
+     "confusion",
+     {
+      "match": {
+       "actual": "T",
+       "predicted": "NT"
+      }
+     },
+     "workers"
+    ]
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "classification.TNT.T.recall": {
+   "value": 0.7936842105263158,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/reports/classification/exp018_full_scores.json",
+     "selector": {
+      "kind": "json",
+      "path": [
+       "benchmark_diagnostics",
+       "diagnostics",
+       {
+        "match": {
+         "level": "TNT"
+        }
+       },
+       "confusion",
+       {
+        "match": {
+         "actual": "T",
+         "predicted": "T"
+        }
+       },
+       "n"
+      ]
+     }
+    },
+    "den": {
+     "source": "output/reports/classification/exp018_full_scores.json",
+     "selector": {
+      "kind": "json",
+      "path": [
+       "benchmark_diagnostics",
+       "diagnostics",
+       {
+        "match": {
+         "level": "TNT"
+        }
+       },
+       "class_balance",
+       {
+        "match": {
+         "category": "T"
+        }
+       },
+       "actual_n"
+      ]
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.TNT.T.worker_recall": {
+   "value": 0.8222743089116566,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/reports/classification/exp018_full_scores.json",
+     "selector": {
+      "kind": "json",
+      "path": [
+       "benchmark_diagnostics",
+       "diagnostics",
+       {
+        "match": {
+         "level": "TNT"
+        }
+       },
+       "confusion",
+       {
+        "match": {
+         "actual": "T",
+         "predicted": "T"
+        }
+       },
+       "workers"
+      ]
+     }
+    },
+    "den": {
+     "source": "output/reports/classification/exp018_full_scores.json",
+     "selector": {
+      "kind": "json",
+      "path": [
+       "benchmark_diagnostics",
+       "diagnostics",
+       {
+        "match": {
+         "level": "TNT"
+        }
+       },
+       "class_balance",
+       {
+        "match": {
+         "category": "T"
+        }
+       },
+       "actual_workers"
+      ]
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.TNT.T.precision": {
+   "value": 0.810752688172043,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/reports/classification/exp018_full_scores.json",
+     "selector": {
+      "kind": "json",
+      "path": [
+       "benchmark_diagnostics",
+       "diagnostics",
+       {
+        "match": {
+         "level": "TNT"
+        }
+       },
+       "confusion",
+       {
+        "match": {
+         "actual": "T",
+         "predicted": "T"
+        }
+       },
+       "n"
+      ]
+     }
+    },
+    "den": {
+     "source": "output/reports/classification/exp018_full_scores.json",
+     "selector": {
+      "kind": "json",
+      "path": [
+       "benchmark_diagnostics",
+       "diagnostics",
+       {
+        "match": {
+         "level": "TNT"
+        }
+       },
+       "class_balance",
+       {
+        "match": {
+         "category": "T"
+        }
+       },
+       "predicted_n"
+      ]
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.TNT.T.actual_share": {
+   "value": 0.4123263888888889,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "TNT"
+      }
+     },
+     "class_balance",
+     {
+      "match": {
+       "category": "T"
+      }
+     },
+     "actual_share"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.TNT.T.predicted_share": {
+   "value": 0.4036458333333333,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "TNT"
+      }
+     },
+     "class_balance",
+     {
+      "match": {
+       "category": "T"
+      }
+     },
+     "predicted_share"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.TNT.T.actual_worker_share": {
+   "value": 0.3844774566366584,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "TNT"
+      }
+     },
+     "class_balance",
+     {
+      "match": {
+       "category": "T"
+      }
+     },
+     "actual_worker_share"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.TNT.T.predicted_worker_share": {
+   "value": 0.3839571894422921,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "TNT"
+      }
+     },
+     "class_balance",
+     {
+      "match": {
+       "category": "T"
+      }
+     },
+     "predicted_worker_share"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.TNT.confusion.NT_T.n": {
+   "value": 88,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "TNT"
+      }
+     },
+     "confusion",
+     {
+      "match": {
+       "actual": "NT",
+       "predicted": "T"
+      }
+     },
+     "n"
+    ]
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "classification.TNT.confusion.NT_T.row_share": {
+   "value": 0.12998522895125553,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/reports/classification/exp018_full_scores.json",
+     "selector": {
+      "kind": "json",
+      "path": [
+       "benchmark_diagnostics",
+       "diagnostics",
+       {
+        "match": {
+         "level": "TNT"
+        }
+       },
+       "confusion",
+       {
+        "match": {
+         "actual": "NT",
+         "predicted": "T"
+        }
+       },
+       "n"
+      ]
+     }
+    },
+    "den": {
+     "source": "output/reports/classification/exp018_full_scores.json",
+     "selector": {
+      "kind": "json",
+      "path": [
+       "benchmark_diagnostics",
+       "diagnostics",
+       {
+        "match": {
+         "level": "TNT"
+        }
+       },
+       "class_balance",
+       {
+        "match": {
+         "category": "NT"
+        }
+       },
+       "actual_n"
+      ]
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.TNT.confusion.NT_T.workers": {
+   "value": 7299.0,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "TNT"
+      }
+     },
+     "confusion",
+     {
+      "match": {
+       "actual": "NT",
+       "predicted": "T"
+      }
+     },
+     "workers"
+    ]
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "classification.TNT.confusion.NT_NT.n": {
+   "value": 589,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "TNT"
+      }
+     },
+     "confusion",
+     {
+      "match": {
+       "actual": "NT",
+       "predicted": "NT"
+      }
+     },
+     "n"
+    ]
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "classification.TNT.confusion.NT_NT.row_share": {
+   "value": 0.8700147710487445,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/reports/classification/exp018_full_scores.json",
+     "selector": {
+      "kind": "json",
+      "path": [
+       "benchmark_diagnostics",
+       "diagnostics",
+       {
+        "match": {
+         "level": "TNT"
+        }
+       },
+       "confusion",
+       {
+        "match": {
+         "actual": "NT",
+         "predicted": "NT"
+        }
+       },
+       "n"
+      ]
+     }
+    },
+    "den": {
+     "source": "output/reports/classification/exp018_full_scores.json",
+     "selector": {
+      "kind": "json",
+      "path": [
+       "benchmark_diagnostics",
+       "diagnostics",
+       {
+        "match": {
+         "level": "TNT"
+        }
+       },
+       "class_balance",
+       {
+        "match": {
+         "category": "NT"
+        }
+       },
+       "actual_n"
+      ]
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.TNT.confusion.NT_NT.workers": {
+   "value": 58954.0,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "TNT"
+      }
+     },
+     "confusion",
+     {
+      "match": {
+       "actual": "NT",
+       "predicted": "NT"
+      }
+     },
+     "workers"
+    ]
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "classification.TNT.NT.recall": {
+   "value": 0.8700147710487445,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/reports/classification/exp018_full_scores.json",
+     "selector": {
+      "kind": "json",
+      "path": [
+       "benchmark_diagnostics",
+       "diagnostics",
+       {
+        "match": {
+         "level": "TNT"
+        }
+       },
+       "confusion",
+       {
+        "match": {
+         "actual": "NT",
+         "predicted": "NT"
+        }
+       },
+       "n"
+      ]
+     }
+    },
+    "den": {
+     "source": "output/reports/classification/exp018_full_scores.json",
+     "selector": {
+      "kind": "json",
+      "path": [
+       "benchmark_diagnostics",
+       "diagnostics",
+       {
+        "match": {
+         "level": "TNT"
+        }
+       },
+       "class_balance",
+       {
+        "match": {
+         "category": "NT"
+        }
+       },
+       "actual_n"
+      ]
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.TNT.NT.worker_recall": {
+   "value": 0.8898314038609573,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/reports/classification/exp018_full_scores.json",
+     "selector": {
+      "kind": "json",
+      "path": [
+       "benchmark_diagnostics",
+       "diagnostics",
+       {
+        "match": {
+         "level": "TNT"
+        }
+       },
+       "confusion",
+       {
+        "match": {
+         "actual": "NT",
+         "predicted": "NT"
+        }
+       },
+       "workers"
+      ]
+     }
+    },
+    "den": {
+     "source": "output/reports/classification/exp018_full_scores.json",
+     "selector": {
+      "kind": "json",
+      "path": [
+       "benchmark_diagnostics",
+       "diagnostics",
+       {
+        "match": {
+         "level": "TNT"
+        }
+       },
+       "class_balance",
+       {
+        "match": {
+         "category": "NT"
+        }
+       },
+       "actual_workers"
+      ]
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.TNT.NT.precision": {
+   "value": 0.8573508005822417,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/reports/classification/exp018_full_scores.json",
+     "selector": {
+      "kind": "json",
+      "path": [
+       "benchmark_diagnostics",
+       "diagnostics",
+       {
+        "match": {
+         "level": "TNT"
+        }
+       },
+       "confusion",
+       {
+        "match": {
+         "actual": "NT",
+         "predicted": "NT"
+        }
+       },
+       "n"
+      ]
+     }
+    },
+    "den": {
+     "source": "output/reports/classification/exp018_full_scores.json",
+     "selector": {
+      "kind": "json",
+      "path": [
+       "benchmark_diagnostics",
+       "diagnostics",
+       {
+        "match": {
+         "level": "TNT"
+        }
+       },
+       "class_balance",
+       {
+        "match": {
+         "category": "NT"
+        }
+       },
+       "predicted_n"
+      ]
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.TNT.NT.actual_share": {
+   "value": 0.5876736111111112,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "TNT"
+      }
+     },
+     "class_balance",
+     {
+      "match": {
+       "category": "NT"
+      }
+     },
+     "actual_share"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.TNT.NT.predicted_share": {
+   "value": 0.5963541666666666,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "TNT"
+      }
+     },
+     "class_balance",
+     {
+      "match": {
+       "category": "NT"
+      }
+     },
+     "predicted_share"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.TNT.NT.actual_worker_share": {
+   "value": 0.6155225433633416,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "TNT"
+      }
+     },
+     "class_balance",
+     {
+      "match": {
+       "category": "NT"
+      }
+     },
+     "actual_worker_share"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "classification.TNT.NT.predicted_worker_share": {
+   "value": 0.6160428105577078,
+   "source": "output/reports/classification/exp018_full_scores.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "benchmark_diagnostics",
+     "diagnostics",
+     {
+      "match": {
+       "level": "TNT"
+      }
+     },
+     "class_balance",
+     {
+      "match": {
+       "category": "NT"
+      }
+     },
+     "predicted_worker_share"
+    ]
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "hat_series.fitted_states": {
+   "value": 15,
+   "source": "output/tables/signals/exp035_hat_components/parameters.csv",
+   "selector": {
+    "kind": "csv_agg",
+    "where": {
+     "panel": "long",
+     "component": "Aggregate"
+    },
+    "column": "state",
+    "agg": "count"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "hat_series.selected_states": {
+   "value": 16,
+   "source": "output/tables/signals/exp035_hat_components/diagnostics.json",
+   "selector": {
+    "kind": "json_len",
+    "path": [
+     "panels",
+     "long"
+    ]
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "hat_series.states_observed_min": {
+   "value": 10,
+   "source": "output/tables/signals/exp035_hat_components/series.csv",
+   "selector": {
+    "kind": "csv_agg",
+    "where": {
+     "panel": "long",
+     "component": "Aggregate"
+    },
+    "column": "states_observed",
+    "agg": "min"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "hat_series.states_observed_max": {
+   "value": 16,
+   "source": "output/tables/signals/exp035_hat_components/series.csv",
+   "selector": {
+    "kind": "csv_agg",
+    "where": {
+     "panel": "long",
+     "component": "Aggregate"
+    },
+    "column": "states_observed",
+    "agg": "max"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "hat_series.first_month": {
+   "value": "2006-01-01",
+   "source": "output/tables/signals/exp035_hat_components/series.csv",
+   "selector": {
+    "kind": "csv_agg",
+    "where": {
+     "panel": "long",
+     "component": "Aggregate"
+    },
+    "column": "month",
+    "agg": "min"
+   },
+   "rounding": {
+    "text": true
+   }
+  },
+  "hat_series.last_month": {
+   "value": "2026-09-01",
+   "source": "output/tables/signals/exp035_hat_components/series.csv",
+   "selector": {
+    "kind": "csv_agg",
+    "where": {
+     "panel": "long",
+     "component": "Aggregate"
+    },
+    "column": "month",
+    "agg": "max"
+   },
+   "rounding": {
+    "text": true
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h1.KL_ArchivedWARN.ratio": {
+   "value": 0.9660657153035612,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 1,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "KL_ArchivedWARN"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h1.KL_ArchivedWARN.cw_p": {
+   "value": 0.0012284242458249,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 1,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "KL_ArchivedWARN"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h1.CountHat_Change.ratio": {
+   "value": 0.9479169415580624,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 1,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h1.CountHat_Change.cw_p": {
+   "value": 0.0001363342549097,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 1,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h1.CountHat_Change_T.ratio": {
+   "value": 0.9428029129144686,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 1,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h1.CountHat_Change_T.cw_p": {
+   "value": 0.0001161619451699,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 1,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h1.persistence.ratio": {
+   "value": 1.261471181931324,
+   "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 1,
+       "outcome": "ur_ssur"
+      },
+      "column": "rmspe_persistence"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 1,
+       "outcome": "ur_ssur"
+      },
+      "column": "rmspe_Baseline"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h1.n": {
+   "value": 108,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 1,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h3.KL_ArchivedWARN.ratio": {
+   "value": 0.926408501526088,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 3,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "KL_ArchivedWARN"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h3.KL_ArchivedWARN.cw_p": {
+   "value": 0.0004206425051834,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 3,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "KL_ArchivedWARN"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h3.CountHat_Change.ratio": {
+   "value": 0.8849058504625311,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 3,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h3.CountHat_Change.cw_p": {
+   "value": 0.000917331566112,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 3,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h3.CountHat_Change_T.ratio": {
+   "value": 0.864572875109177,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 3,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h3.CountHat_Change_T.cw_p": {
+   "value": 0.0002671168834532,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 3,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h3.persistence.ratio": {
+   "value": 1.1470278637210765,
+   "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 3,
+       "outcome": "ur_ssur"
+      },
+      "column": "rmspe_persistence"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 3,
+       "outcome": "ur_ssur"
+      },
+      "column": "rmspe_Baseline"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h3.n": {
+   "value": 108,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 3,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h6.KL_ArchivedWARN.ratio": {
+   "value": 0.8658262894138068,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 6,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "KL_ArchivedWARN"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h6.KL_ArchivedWARN.cw_p": {
+   "value": 0.0004444683264386,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 6,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "KL_ArchivedWARN"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h6.CountHat_Change.ratio": {
+   "value": 0.7922302554248241,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 6,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h6.CountHat_Change.cw_p": {
+   "value": 0.0016114496348774,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 6,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h6.CountHat_Change_T.ratio": {
+   "value": 0.7716075295182744,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 6,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h6.CountHat_Change_T.cw_p": {
+   "value": 0.0009457796122169,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 6,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h6.persistence.ratio": {
+   "value": 0.9920099395096348,
+   "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 6,
+       "outcome": "ur_ssur"
+      },
+      "column": "rmspe_persistence"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 6,
+       "outcome": "ur_ssur"
+      },
+      "column": "rmspe_Baseline"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h6.n": {
+   "value": 108,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 6,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h12.KL_ArchivedWARN.ratio": {
+   "value": 0.8175956298084464,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 12,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "KL_ArchivedWARN"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h12.KL_ArchivedWARN.cw_p": {
+   "value": 0.003567162484424,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 12,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "KL_ArchivedWARN"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h12.CountHat_Change.ratio": {
+   "value": 0.712357258340402,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 12,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h12.CountHat_Change.cw_p": {
+   "value": 0.0108726394920044,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 12,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h12.CountHat_Change_T.ratio": {
+   "value": 0.6862005163135876,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 12,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h12.CountHat_Change_T.cw_p": {
+   "value": 0.0107671160971986,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 12,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h12.persistence.ratio": {
+   "value": 0.729133119573053,
+   "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 12,
+       "outcome": "ur_ssur"
+      },
+      "column": "rmspe_persistence"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 12,
+       "outcome": "ur_ssur"
+      },
+      "column": "rmspe_Baseline"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.ur_ssur.h12.n": {
+   "value": 108,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 12,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h1.KL_ArchivedWARN.ratio": {
+   "value": 0.992162225122598,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 1,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "KL_ArchivedWARN"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h1.KL_ArchivedWARN.cw_p": {
+   "value": 0.0395705157867768,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 1,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "KL_ArchivedWARN"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h1.CountHat_Change.ratio": {
+   "value": 1.000211862774227,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 1,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h1.CountHat_Change.cw_p": {
+   "value": 0.0593591583293167,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 1,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h1.CountHat_Change_T.ratio": {
+   "value": 0.9892997886207424,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 1,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h1.CountHat_Change_T.cw_p": {
+   "value": 0.0369673889226874,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 1,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h1.persistence.ratio": {
+   "value": 1.1653053075091022,
+   "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 1,
+       "outcome": "d_uspriv"
+      },
+      "column": "rmspe_persistence"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 1,
+       "outcome": "d_uspriv"
+      },
+      "column": "rmspe_Baseline"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h1.n": {
+   "value": 108,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 1,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h3.KL_ArchivedWARN.ratio": {
+   "value": 0.897296804723816,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 3,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "KL_ArchivedWARN"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h3.KL_ArchivedWARN.cw_p": {
+   "value": 0.006308314773846,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 3,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "KL_ArchivedWARN"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h3.CountHat_Change.ratio": {
+   "value": 0.9108462802805029,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 3,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h3.CountHat_Change.cw_p": {
+   "value": 0.0241969537233428,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 3,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h3.CountHat_Change_T.ratio": {
+   "value": 0.9168252240226132,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 3,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h3.CountHat_Change_T.cw_p": {
+   "value": 0.0211548683790313,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 3,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h3.persistence.ratio": {
+   "value": 1.1980363788319852,
+   "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 3,
+       "outcome": "d_uspriv"
+      },
+      "column": "rmspe_persistence"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 3,
+       "outcome": "d_uspriv"
+      },
+      "column": "rmspe_Baseline"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h3.n": {
+   "value": 108,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 3,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h6.KL_ArchivedWARN.ratio": {
+   "value": 0.8680543278401218,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 6,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "KL_ArchivedWARN"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h6.KL_ArchivedWARN.cw_p": {
+   "value": 0.002522618185589,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 6,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "KL_ArchivedWARN"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h6.CountHat_Change.ratio": {
+   "value": 0.8532904790532849,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 6,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h6.CountHat_Change.cw_p": {
+   "value": 0.0189542095399369,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 6,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h6.CountHat_Change_T.ratio": {
+   "value": 0.860430362927665,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 6,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h6.CountHat_Change_T.cw_p": {
+   "value": 0.0169892047899921,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 6,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h6.persistence.ratio": {
+   "value": 1.185799686287385,
+   "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 6,
+       "outcome": "d_uspriv"
+      },
+      "column": "rmspe_persistence"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 6,
+       "outcome": "d_uspriv"
+      },
+      "column": "rmspe_Baseline"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h6.n": {
+   "value": 108,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 6,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h12.KL_ArchivedWARN.ratio": {
+   "value": 0.7921661394865314,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 12,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "KL_ArchivedWARN"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h12.KL_ArchivedWARN.cw_p": {
+   "value": 0.0008456923235113,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 12,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "KL_ArchivedWARN"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h12.CountHat_Change.ratio": {
+   "value": 0.7356169790452708,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 12,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h12.CountHat_Change.cw_p": {
+   "value": 0.0098649426661453,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 12,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h12.CountHat_Change_T.ratio": {
+   "value": 0.7364204507143967,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 12,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h12.CountHat_Change_T.cw_p": {
+   "value": 0.0127853155238193,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 12,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h12.persistence.ratio": {
+   "value": 1.2182945966026681,
+   "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 12,
+       "outcome": "d_uspriv"
+      },
+      "column": "rmspe_persistence"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 12,
+       "outcome": "d_uspriv"
+      },
+      "column": "rmspe_Baseline"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.historical.d_uspriv.h12.n": {
+   "value": 108,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2008-2017",
+     "horizon": 12,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_baseline.2022+.ur_ssur.h1.CountHat_Change.ratio": {
+   "value": 1.0123021135450585,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 1,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.ur_ssur.h1.CountHat_Change.cw_p": {
+   "value": 0.8682543969275219,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 1,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.ur_ssur.h1.CountHat_Change_T.ratio": {
+   "value": 1.023147893013813,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 1,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.ur_ssur.h1.CountHat_Change_T.cw_p": {
+   "value": 0.88700811798678,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 1,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.ur_ssur.h1.persistence.ratio": {
+   "value": 1.0452895919737903,
+   "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "2022+",
+       "horizon": 1,
+       "outcome": "ur_ssur"
+      },
+      "column": "rmspe_persistence"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "2022+",
+       "horizon": 1,
+       "outcome": "ur_ssur"
+      },
+      "column": "rmspe_Baseline"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.ur_ssur.h1.n": {
+   "value": 49,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 1,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_baseline.2022+.ur_ssur.h3.CountHat_Change.ratio": {
+   "value": 0.9950491819094126,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 3,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.ur_ssur.h3.CountHat_Change.cw_p": {
+   "value": 0.0912668945821749,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 3,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.ur_ssur.h3.CountHat_Change_T.ratio": {
+   "value": 0.9975833285358576,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 3,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.ur_ssur.h3.CountHat_Change_T.cw_p": {
+   "value": 0.193229371425027,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 3,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.ur_ssur.h3.persistence.ratio": {
+   "value": 0.8914735977529152,
+   "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "2022+",
+       "horizon": 3,
+       "outcome": "ur_ssur"
+      },
+      "column": "rmspe_persistence"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "2022+",
+       "horizon": 3,
+       "outcome": "ur_ssur"
+      },
+      "column": "rmspe_Baseline"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.ur_ssur.h3.n": {
+   "value": 47,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 3,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_baseline.2022+.ur_ssur.h6.CountHat_Change.ratio": {
+   "value": 0.9988320029420632,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 6,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.ur_ssur.h6.CountHat_Change.cw_p": {
+   "value": 0.2771144383076196,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 6,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.ur_ssur.h6.CountHat_Change_T.ratio": {
+   "value": 0.9961641758284124,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 6,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.ur_ssur.h6.CountHat_Change_T.cw_p": {
+   "value": 0.2447659270793885,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 6,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.ur_ssur.h6.persistence.ratio": {
+   "value": 0.866738523868117,
+   "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "2022+",
+       "horizon": 6,
+       "outcome": "ur_ssur"
+      },
+      "column": "rmspe_persistence"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "2022+",
+       "horizon": 6,
+       "outcome": "ur_ssur"
+      },
+      "column": "rmspe_Baseline"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.ur_ssur.h6.n": {
+   "value": 44,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 6,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_baseline.2022+.ur_ssur.h12.CountHat_Change.ratio": {
+   "value": 0.9958636474916424,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 12,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.ur_ssur.h12.CountHat_Change.cw_p": {
+   "value": 0.126443562789827,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 12,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.ur_ssur.h12.CountHat_Change_T.ratio": {
+   "value": 1.0022919320813617,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 12,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.ur_ssur.h12.CountHat_Change_T.cw_p": {
+   "value": 0.5688454769958139,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 12,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.ur_ssur.h12.persistence.ratio": {
+   "value": 0.7706978806375271,
+   "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "2022+",
+       "horizon": 12,
+       "outcome": "ur_ssur"
+      },
+      "column": "rmspe_persistence"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "2022+",
+       "horizon": 12,
+       "outcome": "ur_ssur"
+      },
+      "column": "rmspe_Baseline"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.ur_ssur.h12.n": {
+   "value": 41,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 12,
+     "outcome": "ur_ssur",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_baseline.2022+.d_uspriv.h1.CountHat_Change.ratio": {
+   "value": 1.0128386794513236,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 1,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.d_uspriv.h1.CountHat_Change.cw_p": {
+   "value": 0.8516410441400382,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 1,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.d_uspriv.h1.CountHat_Change_T.ratio": {
+   "value": 1.00958507679496,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 1,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.d_uspriv.h1.CountHat_Change_T.cw_p": {
+   "value": 0.6358994072696156,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 1,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.d_uspriv.h1.persistence.ratio": {
+   "value": 1.2191520952292985,
+   "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "2022+",
+       "horizon": 1,
+       "outcome": "d_uspriv"
+      },
+      "column": "rmspe_persistence"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "2022+",
+       "horizon": 1,
+       "outcome": "d_uspriv"
+      },
+      "column": "rmspe_Baseline"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.d_uspriv.h1.n": {
+   "value": 50,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 1,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_baseline.2022+.d_uspriv.h3.CountHat_Change.ratio": {
+   "value": 0.9966316307574647,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 3,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.d_uspriv.h3.CountHat_Change.cw_p": {
+   "value": 0.0651601991002168,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 3,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.d_uspriv.h3.CountHat_Change_T.ratio": {
+   "value": 0.9972813012856426,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 3,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.d_uspriv.h3.CountHat_Change_T.cw_p": {
+   "value": 0.2330917157082765,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 3,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.d_uspriv.h3.persistence.ratio": {
+   "value": 0.9732243074878622,
+   "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "2022+",
+       "horizon": 3,
+       "outcome": "d_uspriv"
+      },
+      "column": "rmspe_persistence"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "2022+",
+       "horizon": 3,
+       "outcome": "d_uspriv"
+      },
+      "column": "rmspe_Baseline"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.d_uspriv.h3.n": {
+   "value": 48,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 3,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_baseline.2022+.d_uspriv.h6.CountHat_Change.ratio": {
+   "value": 0.9940879184452256,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 6,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.d_uspriv.h6.CountHat_Change.cw_p": {
+   "value": 0.0124234726600921,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 6,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.d_uspriv.h6.CountHat_Change_T.ratio": {
+   "value": 0.9955353561828416,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 6,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.d_uspriv.h6.CountHat_Change_T.cw_p": {
+   "value": 0.1277814656318312,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 6,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.d_uspriv.h6.persistence.ratio": {
+   "value": 1.05506153726173,
+   "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "2022+",
+       "horizon": 6,
+       "outcome": "d_uspriv"
+      },
+      "column": "rmspe_persistence"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "2022+",
+       "horizon": 6,
+       "outcome": "d_uspriv"
+      },
+      "column": "rmspe_Baseline"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.d_uspriv.h6.n": {
+   "value": 45,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 6,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_baseline.2022+.d_uspriv.h12.CountHat_Change.ratio": {
+   "value": 0.9964964784590242,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 12,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.d_uspriv.h12.CountHat_Change.cw_p": {
+   "value": 0.0127498118661596,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 12,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.d_uspriv.h12.CountHat_Change_T.ratio": {
+   "value": 0.9940100536317048,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 12,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.d_uspriv.h12.CountHat_Change_T.cw_p": {
+   "value": 0.0042075480025588,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 12,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change_T"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.d_uspriv.h12.persistence.ratio": {
+   "value": 1.1056073429730535,
+   "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "2022+",
+       "horizon": 12,
+       "outcome": "d_uspriv"
+      },
+      "column": "rmspe_persistence"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "2022+",
+       "horizon": 12,
+       "outcome": "d_uspriv"
+      },
+      "column": "rmspe_Baseline"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_baseline.2022+.d_uspriv.h12.n": {
+   "value": 42,
+   "source": "output/tables/forecasts/exp036_full/evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 12,
+     "outcome": "d_uspriv",
+     "benchmark": "Baseline",
+     "model": "CountHat_Change"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_own_hat.historical.ur_ssur.h1.n": {
+   "value": 108,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 1,
+     "outcome": "ur_ssur"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_own_hat.historical.ur_ssur.h1.ratio": {
+   "value": 0.9946049823361232,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 1,
+     "outcome": "ur_ssur"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.ur_ssur.h1.cw_p": {
+   "value": 0.1187836683718708,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 1,
+     "outcome": "ur_ssur"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.ur_ssur.h1.placebo_p_cw": {
+   "value": 0.399,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 1,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_p_cw"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.ur_ssur.h1.placebo_ratio_p05": {
+   "value": 0.972453725657322,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 1,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_ratio_p05"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.ur_ssur.h1.placebo_ratio_median": {
+   "value": 0.9972952929800336,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 1,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_ratio_median"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.ur_ssur.h3.n": {
+   "value": 108,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "ur_ssur"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_own_hat.historical.ur_ssur.h3.ratio": {
+   "value": 0.977022442169722,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "ur_ssur"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.ur_ssur.h3.cw_p": {
+   "value": 0.0050907276815717,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "ur_ssur"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.ur_ssur.h3.placebo_p_cw": {
+   "value": 0.164,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_p_cw"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.ur_ssur.h3.placebo_ratio_p05": {
+   "value": 0.951681223369404,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_ratio_p05"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.ur_ssur.h3.placebo_ratio_median": {
+   "value": 0.9891664852574356,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_ratio_median"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.ur_ssur.h6.n": {
+   "value": 108,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "ur_ssur"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_own_hat.historical.ur_ssur.h6.ratio": {
+   "value": 0.973968772632281,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "ur_ssur"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.ur_ssur.h6.cw_p": {
+   "value": 0.0214994937627528,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "ur_ssur"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.ur_ssur.h6.placebo_p_cw": {
+   "value": 0.342,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_p_cw"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.ur_ssur.h6.placebo_ratio_p05": {
+   "value": 0.9265974524900936,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_ratio_p05"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.ur_ssur.h6.placebo_ratio_median": {
+   "value": 0.9863480255118156,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_ratio_median"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.ur_ssur.h12.n": {
+   "value": 108,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 12,
+     "outcome": "ur_ssur"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_own_hat.historical.ur_ssur.h12.ratio": {
+   "value": 0.9632814269517624,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 12,
+     "outcome": "ur_ssur"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.ur_ssur.h12.cw_p": {
+   "value": 0.0581092564688129,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 12,
+     "outcome": "ur_ssur"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.ur_ssur.h12.placebo_p_cw": {
+   "value": 0.332,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 12,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_p_cw"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.ur_ssur.h12.placebo_ratio_p05": {
+   "value": 0.9097698380211344,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 12,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_ratio_p05"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.ur_ssur.h12.placebo_ratio_median": {
+   "value": 0.990211302379292,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 12,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_ratio_median"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.d_uspriv.h1.n": {
+   "value": 108,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 1,
+     "outcome": "d_uspriv"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_own_hat.historical.d_uspriv.h1.ratio": {
+   "value": 0.9890902372191244,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 1,
+     "outcome": "d_uspriv"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.d_uspriv.h1.cw_p": {
+   "value": 0.0213756940498049,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 1,
+     "outcome": "d_uspriv"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.d_uspriv.h1.placebo_p_cw": {
+   "value": 0.143,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 1,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_p_cw"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.d_uspriv.h1.placebo_ratio_p05": {
+   "value": 0.969036074846028,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 1,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_ratio_p05"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.d_uspriv.h1.placebo_ratio_median": {
+   "value": 0.999814566669461,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 1,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_ratio_median"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.d_uspriv.h3.n": {
+   "value": 108,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "d_uspriv"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_own_hat.historical.d_uspriv.h3.ratio": {
+   "value": 1.0065641633188307,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "d_uspriv"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.d_uspriv.h3.cw_p": {
+   "value": 0.3900160079064342,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "d_uspriv"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.d_uspriv.h3.placebo_p_cw": {
+   "value": 0.614,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_p_cw"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.d_uspriv.h3.placebo_ratio_p05": {
+   "value": 0.9672986866632656,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_ratio_p05"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.d_uspriv.h3.placebo_ratio_median": {
+   "value": 1.00303208283211,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_ratio_median"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.d_uspriv.h6.n": {
+   "value": 108,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "d_uspriv"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_own_hat.historical.d_uspriv.h6.ratio": {
+   "value": 1.008367471628538,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "d_uspriv"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.d_uspriv.h6.cw_p": {
+   "value": 0.3217888465337647,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "d_uspriv"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.d_uspriv.h6.placebo_p_cw": {
+   "value": 0.453,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_p_cw"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.d_uspriv.h6.placebo_ratio_p05": {
+   "value": 0.9699559279762944,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_ratio_p05"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.d_uspriv.h6.placebo_ratio_median": {
+   "value": 1.0104941251353483,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_ratio_median"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.d_uspriv.h12.n": {
+   "value": 108,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 12,
+     "outcome": "d_uspriv"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_own_hat.historical.d_uspriv.h12.ratio": {
+   "value": 1.001092241875886,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 12,
+     "outcome": "d_uspriv"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.d_uspriv.h12.cw_p": {
+   "value": 0.2041623669551426,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 12,
+     "outcome": "d_uspriv"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.d_uspriv.h12.placebo_p_cw": {
+   "value": 0.233,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 12,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_p_cw"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.d_uspriv.h12.placebo_ratio_p05": {
+   "value": 0.9702025515629992,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 12,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_ratio_p05"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.historical.d_uspriv.h12.placebo_ratio_median": {
+   "value": 1.0203428899508724,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 12,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_ratio_median"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.ur_ssur.h1.n": {
+   "value": 49,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 1,
+     "outcome": "ur_ssur"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_own_hat.2022+.ur_ssur.h1.ratio": {
+   "value": 1.0107139749326144,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 1,
+     "outcome": "ur_ssur"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.ur_ssur.h1.cw_p": {
+   "value": 0.775306945681141,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 1,
+     "outcome": "ur_ssur"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.ur_ssur.h1.placebo_p_cw": {
+   "value": 0.84,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 1,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_p_cw"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.ur_ssur.h1.placebo_ratio_p05": {
+   "value": 0.9802893350956,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 1,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_ratio_p05"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.ur_ssur.h1.placebo_ratio_median": {
+   "value": 1.0047605877282717,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 1,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_ratio_median"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.ur_ssur.h3.n": {
+   "value": 47,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 3,
+     "outcome": "ur_ssur"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_own_hat.2022+.ur_ssur.h3.ratio": {
+   "value": 1.0025467551479037,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 3,
+     "outcome": "ur_ssur"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.ur_ssur.h3.cw_p": {
+   "value": 0.4918495574842443,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 3,
+     "outcome": "ur_ssur"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.ur_ssur.h3.placebo_p_cw": {
+   "value": 0.602,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 3,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_p_cw"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.ur_ssur.h3.placebo_ratio_p05": {
+   "value": 0.9801482890331678,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 3,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_ratio_p05"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.ur_ssur.h3.placebo_ratio_median": {
+   "value": 1.0006140771642302,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 3,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_ratio_median"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.ur_ssur.h6.n": {
+   "value": 44,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 6,
+     "outcome": "ur_ssur"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_own_hat.2022+.ur_ssur.h6.ratio": {
+   "value": 0.997329053228378,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 6,
+     "outcome": "ur_ssur"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.ur_ssur.h6.cw_p": {
+   "value": 0.2912594299429191,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 6,
+     "outcome": "ur_ssur"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.ur_ssur.h6.placebo_p_cw": {
+   "value": 0.426,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 6,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_p_cw"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.ur_ssur.h6.placebo_ratio_p05": {
+   "value": 0.9801895806781036,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 6,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_ratio_p05"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.ur_ssur.h6.placebo_ratio_median": {
+   "value": 0.9994182079401835,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 6,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_ratio_median"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.ur_ssur.h12.n": {
+   "value": 41,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 12,
+     "outcome": "ur_ssur"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_own_hat.2022+.ur_ssur.h12.ratio": {
+   "value": 1.0064549846817992,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 12,
+     "outcome": "ur_ssur"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.ur_ssur.h12.cw_p": {
+   "value": 0.8491896243592558,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 12,
+     "outcome": "ur_ssur"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.ur_ssur.h12.placebo_p_cw": {
+   "value": 0.68,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 12,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_p_cw"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.ur_ssur.h12.placebo_ratio_p05": {
+   "value": 0.9817773552709796,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 12,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_ratio_p05"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.ur_ssur.h12.placebo_ratio_median": {
+   "value": 1.0014979167926168,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 12,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_ratio_median"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.d_uspriv.h1.n": {
+   "value": 50,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 1,
+     "outcome": "d_uspriv"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_own_hat.2022+.d_uspriv.h1.ratio": {
+   "value": 0.9967876398064436,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 1,
+     "outcome": "d_uspriv"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.d_uspriv.h1.cw_p": {
+   "value": 0.2695989020362024,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 1,
+     "outcome": "d_uspriv"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.d_uspriv.h1.placebo_p_cw": {
+   "value": 0.168,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 1,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_p_cw"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.d_uspriv.h1.placebo_ratio_p05": {
+   "value": 0.991622159400848,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 1,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_ratio_p05"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.d_uspriv.h1.placebo_ratio_median": {
+   "value": 1.0042291509744223,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 1,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_ratio_median"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.d_uspriv.h3.n": {
+   "value": 48,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 3,
+     "outcome": "d_uspriv"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_own_hat.2022+.d_uspriv.h3.ratio": {
+   "value": 1.0006518662544197,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 3,
+     "outcome": "d_uspriv"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.d_uspriv.h3.cw_p": {
+   "value": 0.4816636372334797,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 3,
+     "outcome": "d_uspriv"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.d_uspriv.h3.placebo_p_cw": {
+   "value": 0.434,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 3,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_p_cw"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.d_uspriv.h3.placebo_ratio_p05": {
+   "value": 0.9895562057864078,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 3,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_ratio_p05"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.d_uspriv.h3.placebo_ratio_median": {
+   "value": 1.0019636284454678,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 3,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_ratio_median"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.d_uspriv.h6.n": {
+   "value": 45,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 6,
+     "outcome": "d_uspriv"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_own_hat.2022+.d_uspriv.h6.ratio": {
+   "value": 1.0014560460003177,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 6,
+     "outcome": "d_uspriv"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.d_uspriv.h6.cw_p": {
+   "value": 0.7179919091696619,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 6,
+     "outcome": "d_uspriv"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.d_uspriv.h6.placebo_p_cw": {
+   "value": 0.687,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 6,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_p_cw"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.d_uspriv.h6.placebo_ratio_p05": {
+   "value": 0.9902672151785858,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 6,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_ratio_p05"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.d_uspriv.h6.placebo_ratio_median": {
+   "value": 0.999435029596136,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 6,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_ratio_median"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.d_uspriv.h12.n": {
+   "value": 42,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 12,
+     "outcome": "d_uspriv"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.vs_own_hat.2022+.d_uspriv.h12.ratio": {
+   "value": 0.9975048333024076,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 12,
+     "outcome": "d_uspriv"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.d_uspriv.h12.cw_p": {
+   "value": 0.115693102831872,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 12,
+     "outcome": "d_uspriv"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.d_uspriv.h12.placebo_p_cw": {
+   "value": 0.384,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 12,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_p_cw"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.d_uspriv.h12.placebo_ratio_p05": {
+   "value": 0.9926712433458728,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 12,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_ratio_p05"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.vs_own_hat.2022+.d_uspriv.h12.placebo_ratio_median": {
+   "value": 0.9995907543881812,
+   "source": "output/tables/forecasts/exp036_full/component_evaluation.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "2022+",
+     "horizon": 12,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_ratio_median"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.primary.T.ur_ssur.h3.n": {
+   "value": 108,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "ur_ssur"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.primary.T.ur_ssur.h3.ratio": {
+   "value": 0.977022442169722,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "ur_ssur"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.primary.T.ur_ssur.h3.cw_p": {
+   "value": 0.0050907276815717,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "ur_ssur"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.primary.T.ur_ssur.h3.placebo_p_cw": {
+   "value": 0.164,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_p_cw"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.primary.T.ur_ssur.h3.holm_placebo_p_cw": {
+   "value": 1.0,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "ur_ssur"
+    },
+    "column": "holm_placebo_p_cw"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.primary.T.ur_ssur.h3.placebo_ratio_p05": {
+   "value": 0.951681223369404,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_ratio_p05"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.primary.T.ur_ssur.h3.placebo_ratio_median": {
+   "value": 0.9891664852574356,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_ratio_median"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.primary.T.ur_ssur.h3.informative": {
+   "value": false,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "ur_ssur"
+    },
+    "column": "informative"
+   },
+   "rounding": {
+    "boolean": true
+   }
+  },
+  "forecast.primary.T.ur_ssur.h3.suggestive": {
+   "value": false,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "ur_ssur"
+    },
+    "column": "suggestive"
+   },
+   "rounding": {
+    "boolean": true
+   }
+  },
+  "forecast.primary.T.ur_ssur.h6.n": {
+   "value": 108,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "ur_ssur"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.primary.T.ur_ssur.h6.ratio": {
+   "value": 0.973968772632281,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "ur_ssur"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.primary.T.ur_ssur.h6.cw_p": {
+   "value": 0.0214994937627528,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "ur_ssur"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.primary.T.ur_ssur.h6.placebo_p_cw": {
+   "value": 0.342,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_p_cw"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.primary.T.ur_ssur.h6.holm_placebo_p_cw": {
+   "value": 1.0,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "ur_ssur"
+    },
+    "column": "holm_placebo_p_cw"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.primary.T.ur_ssur.h6.placebo_ratio_p05": {
+   "value": 0.9265974524900936,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_ratio_p05"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.primary.T.ur_ssur.h6.placebo_ratio_median": {
+   "value": 0.9863480255118156,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "ur_ssur"
+    },
+    "column": "placebo_ratio_median"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.primary.T.ur_ssur.h6.informative": {
+   "value": false,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "ur_ssur"
+    },
+    "column": "informative"
+   },
+   "rounding": {
+    "boolean": true
+   }
+  },
+  "forecast.primary.T.ur_ssur.h6.suggestive": {
+   "value": false,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "ur_ssur"
+    },
+    "column": "suggestive"
+   },
+   "rounding": {
+    "boolean": true
+   }
+  },
+  "forecast.primary.T.d_uspriv.h3.n": {
+   "value": 108,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "d_uspriv"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.primary.T.d_uspriv.h3.ratio": {
+   "value": 1.0065641633188307,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "d_uspriv"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.primary.T.d_uspriv.h3.cw_p": {
+   "value": 0.3900160079064342,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "d_uspriv"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.primary.T.d_uspriv.h3.placebo_p_cw": {
+   "value": 0.614,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_p_cw"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.primary.T.d_uspriv.h3.holm_placebo_p_cw": {
+   "value": 1.0,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "d_uspriv"
+    },
+    "column": "holm_placebo_p_cw"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.primary.T.d_uspriv.h3.placebo_ratio_p05": {
+   "value": 0.9672986866632656,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_ratio_p05"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.primary.T.d_uspriv.h3.placebo_ratio_median": {
+   "value": 1.00303208283211,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_ratio_median"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.primary.T.d_uspriv.h3.informative": {
+   "value": false,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "d_uspriv"
+    },
+    "column": "informative"
+   },
+   "rounding": {
+    "boolean": true
+   }
+  },
+  "forecast.primary.T.d_uspriv.h3.suggestive": {
+   "value": false,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "d_uspriv"
+    },
+    "column": "suggestive"
+   },
+   "rounding": {
+    "boolean": true
+   }
+  },
+  "forecast.primary.T.d_uspriv.h6.n": {
+   "value": 108,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "d_uspriv"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.primary.T.d_uspriv.h6.ratio": {
+   "value": 1.008367471628538,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "d_uspriv"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.primary.T.d_uspriv.h6.cw_p": {
+   "value": 0.3217888465337647,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "d_uspriv"
+    },
+    "column": "cw_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.primary.T.d_uspriv.h6.placebo_p_cw": {
+   "value": 0.453,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_p_cw"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.primary.T.d_uspriv.h6.holm_placebo_p_cw": {
+   "value": 1.0,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "d_uspriv"
+    },
+    "column": "holm_placebo_p_cw"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.primary.T.d_uspriv.h6.placebo_ratio_p05": {
+   "value": 0.9699559279762944,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_ratio_p05"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.primary.T.d_uspriv.h6.placebo_ratio_median": {
+   "value": 1.0104941251353483,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "d_uspriv"
+    },
+    "column": "placebo_ratio_median"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.primary.T.d_uspriv.h6.informative": {
+   "value": false,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "d_uspriv"
+    },
+    "column": "informative"
+   },
+   "rounding": {
+    "boolean": true
+   }
+  },
+  "forecast.primary.T.d_uspriv.h6.suggestive": {
+   "value": false,
+   "source": "output/tables/forecasts/exp036_full/component_primary.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "component": "T",
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "d_uspriv"
+    },
+    "column": "suggestive"
+   },
+   "rounding": {
+    "boolean": true
+   }
+  },
+  "forecast.own_vs_kl.historical.ur_ssur.h3.n": {
+   "value": 108,
+   "source": "output/reports/exp036_supplementary_comparisons.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "ur_ssur",
+     "benchmark": "KL_ArchivedWARN",
+     "model": "CountHat_Change"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.own_vs_kl.historical.ur_ssur.h3.ratio": {
+   "value": 0.9552004855361445,
+   "source": "output/reports/exp036_supplementary_comparisons.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "ur_ssur",
+     "benchmark": "KL_ArchivedWARN",
+     "model": "CountHat_Change"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.own_vs_kl.historical.ur_ssur.h3.dm_p": {
+   "value": 0.0340099231730884,
+   "source": "output/reports/exp036_supplementary_comparisons.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "ur_ssur",
+     "benchmark": "KL_ArchivedWARN",
+     "model": "CountHat_Change"
+    },
+    "column": "dm_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.own_vs_kl.historical.ur_ssur.h6.n": {
+   "value": 108,
+   "source": "output/reports/exp036_supplementary_comparisons.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "ur_ssur",
+     "benchmark": "KL_ArchivedWARN",
+     "model": "CountHat_Change"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.own_vs_kl.historical.ur_ssur.h6.ratio": {
+   "value": 0.9149990767330364,
+   "source": "output/reports/exp036_supplementary_comparisons.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "ur_ssur",
+     "benchmark": "KL_ArchivedWARN",
+     "model": "CountHat_Change"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.own_vs_kl.historical.ur_ssur.h6.dm_p": {
+   "value": 0.0239363876938769,
+   "source": "output/reports/exp036_supplementary_comparisons.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "ur_ssur",
+     "benchmark": "KL_ArchivedWARN",
+     "model": "CountHat_Change"
+    },
+    "column": "dm_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.own_vs_kl.historical.ur_ssur.h12.n": {
+   "value": 108,
+   "source": "output/reports/exp036_supplementary_comparisons.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "historical",
+     "horizon": 12,
+     "outcome": "ur_ssur",
+     "benchmark": "KL_ArchivedWARN",
+     "model": "CountHat_Change"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.own_vs_kl.historical.ur_ssur.h12.ratio": {
+   "value": 0.8712831042251281,
+   "source": "output/reports/exp036_supplementary_comparisons.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "historical",
+     "horizon": 12,
+     "outcome": "ur_ssur",
+     "benchmark": "KL_ArchivedWARN",
+     "model": "CountHat_Change"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.own_vs_kl.historical.ur_ssur.h12.dm_p": {
+   "value": 0.0966360345679874,
+   "source": "output/reports/exp036_supplementary_comparisons.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "historical",
+     "horizon": 12,
+     "outcome": "ur_ssur",
+     "benchmark": "KL_ArchivedWARN",
+     "model": "CountHat_Change"
+    },
+    "column": "dm_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.own_vs_kl.historical.d_uspriv.h3.n": {
+   "value": 108,
+   "source": "output/reports/exp036_supplementary_comparisons.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "d_uspriv",
+     "benchmark": "KL_ArchivedWARN",
+     "model": "CountHat_Change"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.own_vs_kl.historical.d_uspriv.h3.ratio": {
+   "value": 1.0151003274338608,
+   "source": "output/reports/exp036_supplementary_comparisons.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "d_uspriv",
+     "benchmark": "KL_ArchivedWARN",
+     "model": "CountHat_Change"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.own_vs_kl.historical.d_uspriv.h3.dm_p": {
+   "value": 0.5938024435875506,
+   "source": "output/reports/exp036_supplementary_comparisons.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "historical",
+     "horizon": 3,
+     "outcome": "d_uspriv",
+     "benchmark": "KL_ArchivedWARN",
+     "model": "CountHat_Change"
+    },
+    "column": "dm_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.own_vs_kl.historical.d_uspriv.h6.n": {
+   "value": 108,
+   "source": "output/reports/exp036_supplementary_comparisons.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "d_uspriv",
+     "benchmark": "KL_ArchivedWARN",
+     "model": "CountHat_Change"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.own_vs_kl.historical.d_uspriv.h6.ratio": {
+   "value": 0.9829920221427016,
+   "source": "output/reports/exp036_supplementary_comparisons.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "d_uspriv",
+     "benchmark": "KL_ArchivedWARN",
+     "model": "CountHat_Change"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.own_vs_kl.historical.d_uspriv.h6.dm_p": {
+   "value": 0.4093568414240448,
+   "source": "output/reports/exp036_supplementary_comparisons.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "historical",
+     "horizon": 6,
+     "outcome": "d_uspriv",
+     "benchmark": "KL_ArchivedWARN",
+     "model": "CountHat_Change"
+    },
+    "column": "dm_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.own_vs_kl.historical.d_uspriv.h12.n": {
+   "value": 108,
+   "source": "output/reports/exp036_supplementary_comparisons.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "historical",
+     "horizon": 12,
+     "outcome": "d_uspriv",
+     "benchmark": "KL_ArchivedWARN",
+     "model": "CountHat_Change"
+    },
+    "column": "n"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "forecast.own_vs_kl.historical.d_uspriv.h12.ratio": {
+   "value": 0.9286145195780336,
+   "source": "output/reports/exp036_supplementary_comparisons.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "historical",
+     "horizon": 12,
+     "outcome": "d_uspriv",
+     "benchmark": "KL_ArchivedWARN",
+     "model": "CountHat_Change"
+    },
+    "column": "ratio"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.own_vs_kl.historical.d_uspriv.h12.dm_p": {
+   "value": 0.2198310777830209,
+   "source": "output/reports/exp036_supplementary_comparisons.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "historical",
+     "horizon": 12,
+     "outcome": "d_uspriv",
+     "benchmark": "KL_ArchivedWARN",
+     "model": "CountHat_Change"
+    },
+    "column": "dm_p"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.absolute.historical.ur_ssur.h12.rmspe_Baseline": {
+   "value": 1.2015237682657298,
+   "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "historical",
+     "horizon": 12,
+     "outcome": "ur_ssur"
+    },
+    "column": "rmspe_Baseline"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.absolute.historical.ur_ssur.h12.rmspe_CountHat_Change": {
+   "value": 0.8559141773926038,
+   "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "historical",
+     "horizon": 12,
+     "outcome": "ur_ssur"
+    },
+    "column": "rmspe_CountHat_Change"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.absolute.historical.ur_ssur.h12.rmspe_persistence": {
+   "value": 0.8760707733967616,
+   "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "historical",
+     "horizon": 12,
+     "outcome": "ur_ssur"
+    },
+    "column": "rmspe_persistence"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.absolute.historical.d_uspriv.h12.rmspe_Baseline": {
+   "value": 186.22991846576025,
+   "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "historical",
+     "horizon": 12,
+     "outcome": "d_uspriv"
+    },
+    "column": "rmspe_Baseline"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.absolute.historical.d_uspriv.h12.rmspe_CountHat_Change": {
+   "value": 136.99389002962965,
+   "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "historical",
+     "horizon": 12,
+     "outcome": "d_uspriv"
+    },
+    "column": "rmspe_CountHat_Change"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.absolute.historical.d_uspriv.h12.rmspe_persistence": {
+   "value": 226.88290339259115,
+   "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "historical",
+     "horizon": 12,
+     "outcome": "d_uspriv"
+    },
+    "column": "rmspe_persistence"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.absolute.2022+.ur_ssur.h12.rmspe_Baseline": {
+   "value": 0.4047718994470703,
+   "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 12,
+     "outcome": "ur_ssur"
+    },
+    "column": "rmspe_Baseline"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.absolute.2022+.ur_ssur.h12.rmspe_CountHat_Change": {
+   "value": 0.4030976201854798,
+   "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 12,
+     "outcome": "ur_ssur"
+    },
+    "column": "rmspe_CountHat_Change"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.absolute.2022+.ur_ssur.h12.rmspe_persistence": {
+   "value": 0.3119568450454833,
+   "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 12,
+     "outcome": "ur_ssur"
+    },
+    "column": "rmspe_persistence"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.absolute.2022+.d_uspriv.h12.rmspe_Baseline": {
+   "value": 124.90571055088512,
+   "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 12,
+     "outcome": "d_uspriv"
+    },
+    "column": "rmspe_Baseline"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.absolute.2022+.d_uspriv.h12.rmspe_CountHat_Change": {
+   "value": 124.46810070337922,
+   "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 12,
+     "outcome": "d_uspriv"
+    },
+    "column": "rmspe_CountHat_Change"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "forecast.absolute.2022+.d_uspriv.h12.rmspe_persistence": {
+   "value": 138.09667076432538,
+   "source": "output/tables/forecasts/exp036_full/absolute_rmspe.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "period": "2022+",
+     "horizon": 12,
+     "outcome": "d_uspriv"
+    },
+    "column": "rmspe_persistence"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "states.historical.origins": {
+   "value": 108,
+   "source": "output/tables/paper/exp037/admitted_states.csv",
+   "selector": {
+    "kind": "csv_agg",
+    "where": {
+     "period": "historical"
+    },
+    "column": "origin",
+    "agg": "count"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "states.historical.admitted_states.min": {
+   "value": 19,
+   "source": "output/tables/paper/exp037/admitted_states.csv",
+   "selector": {
+    "kind": "csv_agg",
+    "where": {
+     "period": "historical"
+    },
+    "column": "admitted_states",
+    "agg": "min"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "states.historical.admitted_states.median": {
+   "value": 25.0,
+   "source": "output/tables/paper/exp037/admitted_states.csv",
+   "selector": {
+    "kind": "csv_agg",
+    "where": {
+     "period": "historical"
+    },
+    "column": "admitted_states",
+    "agg": "median"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "states.historical.admitted_states.max": {
+   "value": 36,
+   "source": "output/tables/paper/exp037/admitted_states.csv",
+   "selector": {
+    "kind": "csv_agg",
+    "where": {
+     "period": "historical"
+    },
+    "column": "admitted_states",
+    "agg": "max"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "states.historical.hat_informative_states.min": {
+   "value": 19,
+   "source": "output/tables/paper/exp037/admitted_states.csv",
+   "selector": {
+    "kind": "csv_agg",
+    "where": {
+     "period": "historical"
+    },
+    "column": "hat_informative_states",
+    "agg": "min"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "states.historical.hat_informative_states.median": {
+   "value": 25.0,
+   "source": "output/tables/paper/exp037/admitted_states.csv",
+   "selector": {
+    "kind": "csv_agg",
+    "where": {
+     "period": "historical"
+    },
+    "column": "hat_informative_states",
+    "agg": "median"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "states.historical.hat_informative_states.max": {
+   "value": 35,
+   "source": "output/tables/paper/exp037/admitted_states.csv",
+   "selector": {
+    "kind": "csv_agg",
+    "where": {
+     "period": "historical"
+    },
+    "column": "hat_informative_states",
+    "agg": "max"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "states.historical.tradable_informative_states.min": {
+   "value": 19,
+   "source": "output/tables/paper/exp037/admitted_states.csv",
+   "selector": {
+    "kind": "csv_agg",
+    "where": {
+     "period": "historical"
+    },
+    "column": "tradable_informative_states",
+    "agg": "min"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "states.historical.tradable_informative_states.median": {
+   "value": 25.0,
+   "source": "output/tables/paper/exp037/admitted_states.csv",
+   "selector": {
+    "kind": "csv_agg",
+    "where": {
+     "period": "historical"
+    },
+    "column": "tradable_informative_states",
+    "agg": "median"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "states.historical.tradable_informative_states.max": {
+   "value": 35,
+   "source": "output/tables/paper/exp037/admitted_states.csv",
+   "selector": {
+    "kind": "csv_agg",
+    "where": {
+     "period": "historical"
+    },
+    "column": "tradable_informative_states",
+    "agg": "max"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "states.2022+.origins": {
+   "value": 54,
+   "source": "output/tables/paper/exp037/admitted_states.csv",
+   "selector": {
+    "kind": "csv_agg",
+    "where": {
+     "period": "2022+"
+    },
+    "column": "origin",
+    "agg": "count"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "states.2022+.admitted_states.min": {
+   "value": 41,
+   "source": "output/tables/paper/exp037/admitted_states.csv",
+   "selector": {
+    "kind": "csv_agg",
+    "where": {
+     "period": "2022+"
+    },
+    "column": "admitted_states",
+    "agg": "min"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "states.2022+.admitted_states.median": {
+   "value": 44.0,
+   "source": "output/tables/paper/exp037/admitted_states.csv",
+   "selector": {
+    "kind": "csv_agg",
+    "where": {
+     "period": "2022+"
+    },
+    "column": "admitted_states",
+    "agg": "median"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "states.2022+.admitted_states.max": {
+   "value": 46,
+   "source": "output/tables/paper/exp037/admitted_states.csv",
+   "selector": {
+    "kind": "csv_agg",
+    "where": {
+     "period": "2022+"
+    },
+    "column": "admitted_states",
+    "agg": "max"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "states.2022+.hat_informative_states.min": {
+   "value": 40,
+   "source": "output/tables/paper/exp037/admitted_states.csv",
+   "selector": {
+    "kind": "csv_agg",
+    "where": {
+     "period": "2022+"
+    },
+    "column": "hat_informative_states",
+    "agg": "min"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "states.2022+.hat_informative_states.median": {
+   "value": 42.0,
+   "source": "output/tables/paper/exp037/admitted_states.csv",
+   "selector": {
+    "kind": "csv_agg",
+    "where": {
+     "period": "2022+"
+    },
+    "column": "hat_informative_states",
+    "agg": "median"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "states.2022+.hat_informative_states.max": {
+   "value": 44,
+   "source": "output/tables/paper/exp037/admitted_states.csv",
+   "selector": {
+    "kind": "csv_agg",
+    "where": {
+     "period": "2022+"
+    },
+    "column": "hat_informative_states",
+    "agg": "max"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "states.2022+.tradable_informative_states.min": {
+   "value": 39,
+   "source": "output/tables/paper/exp037/admitted_states.csv",
+   "selector": {
+    "kind": "csv_agg",
+    "where": {
+     "period": "2022+"
+    },
+    "column": "tradable_informative_states",
+    "agg": "min"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "states.2022+.tradable_informative_states.median": {
+   "value": 42.0,
+   "source": "output/tables/paper/exp037/admitted_states.csv",
+   "selector": {
+    "kind": "csv_agg",
+    "where": {
+     "period": "2022+"
+    },
+    "column": "tradable_informative_states",
+    "agg": "median"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "states.2022+.tradable_informative_states.max": {
+   "value": 44,
+   "source": "output/tables/paper/exp037/admitted_states.csv",
+   "selector": {
+    "kind": "csv_agg",
+    "where": {
+     "period": "2022+"
+    },
+    "column": "tradable_informative_states",
+    "agg": "max"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "sample.snapshot_rows": {
+   "value": 96456,
+   "source": "output/tables/paper/exp037/sample_counts.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "count": "snapshot_rows"
+    },
+    "column": "value"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "sample.headline_rows": {
+   "value": 92678,
+   "source": "output/tables/paper/exp037/sample_counts.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "count": "headline_rows"
+    },
+    "column": "value"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "sample.universe_rows": {
+   "value": 94268,
+   "source": "output/tables/paper/exp037/sample_counts.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "count": "universe_rows"
+    },
+    "column": "value"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "sample.universe_dropped_rows": {
+   "value": 2188,
+   "source": "output/tables/paper/exp037/sample_counts.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "count": "universe_dropped_rows"
+    },
+    "column": "value"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "sample.universe_amendments": {
+   "value": 1476,
+   "source": "output/tables/paper/exp037/sample_counts.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "count": "universe_amendments"
+    },
+    "column": "value"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "sample.universe_unresolved_scope": {
+   "value": 1113,
+   "source": "output/tables/paper/exp037/sample_counts.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "count": "universe_unresolved_scope"
+    },
+    "column": "value"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "sample.eligible_notices": {
+   "value": 91679,
+   "source": "output/tables/paper/exp037/sample_counts.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "count": "eligible_notices"
+    },
+    "column": "value"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "sample.eligible_dated": {
+   "value": 76416,
+   "source": "output/tables/paper/exp037/sample_counts.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "count": "eligible_dated"
+    },
+    "column": "value"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "sample.eligible_dated_with_workers": {
+   "value": 75047,
+   "source": "output/tables/paper/exp037/sample_counts.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "count": "eligible_dated_with_workers"
+    },
+    "column": "value"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "sample.panel_any_origin": {
+   "value": 74664,
+   "source": "output/tables/paper/exp037/sample_counts.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "count": "panel_any_origin"
+    },
+    "column": "value"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "sample.panel_final_origin": {
+   "value": 74664,
+   "source": "output/tables/paper/exp037/sample_counts.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "count": "panel_final_origin"
+    },
+    "column": "value"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "sample.panel_historical_origins": {
+   "value": 35177,
+   "source": "output/tables/paper/exp037/sample_counts.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "count": "panel_historical_origins"
+    },
+    "column": "value"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "sample.admitted_states_any_origin": {
+   "value": 46,
+   "source": "output/tables/paper/exp037/sample_counts.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "count": "admitted_states_any_origin"
+    },
+    "column": "value"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "sample.admitted_states_historical": {
+   "value": 36,
+   "source": "output/tables/paper/exp037/sample_counts.csv",
+   "selector": {
+    "kind": "csv",
+    "where": {
+     "count": "admitted_states_historical"
+    },
+    "column": "value"
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "sample.descriptive_audit.rows": {
+   "value": 96456,
+   "source": "output/tables/signals/exp035_hat_components/diagnostics.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "audit",
+     "rows"
+    ]
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "sample.descriptive_audit.headline_rows": {
+   "value": 92678,
+   "source": "output/tables/signals/exp035_hat_components/diagnostics.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "audit",
+     "headline_rows"
+    ]
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "sample.descriptive_audit.missing_date": {
+   "value": 16361,
+   "source": "output/tables/signals/exp035_hat_components/diagnostics.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "audit",
+     "missing_date"
+    ]
+   },
+   "rounding": {
+    "digits": 0
+   }
+  },
+  "sample.descriptive_audit.kept_rows": {
+   "value": 76370,
+   "source": "output/tables/signals/exp035_hat_components/diagnostics.json",
+   "selector": {
+    "kind": "json",
+    "path": [
+     "audit",
+     "kept_rows"
+    ]
+   },
+   "rounding": {
+    "digits": 0
+   }
+  }
+ }
+}
