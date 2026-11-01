@@ -62,3 +62,10 @@ output/tables/signals/**/*_rates.csv
 output/tables/forecasts/**/origins/
 # EXP-036 placebo-model forecast errors are large; hashes are recorded in notes
 output/tables/forecasts/**/placebo_forecast_errors.csv.gz
+# Superseded EXP-026 intermediate signal tables (exp026_historical_final is the recorded output)
+output/tables/signals/exp026_historical_verified/
+# EXP-036 pilot forecast errors and evaluations stay local; pilot configurations are tracked
+output/tables/forecasts/exp036_pilot_*/forecast_errors.csv
+output/tables/forecasts/exp036_pilot_*/unmatched_forecasts.csv
+output/tables/forecasts/exp036_pilot_*/*evaluation.csv
+output/tables/forecasts/exp036_pilot_*/absolute_rmspe.csv

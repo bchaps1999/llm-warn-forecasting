@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "raw_keys": 88305,
+  "original_july1996_states": {
+    "MI": 351.0,
+    "NC": 853.0,
+    "OH": 340.0,
+    "VA": 698.0,
+    "WI": 969.0
+  },
+  "live_wisconsin_july1996": 969.0,
+  "periods": [
+    {
+      "period": "1996-2005",
+      "scenario": "conservative",
+      "kl_workers": 1919403.0,
+      "shared_cells": 629,
+      "supported_mass_fraction": 0.4513653464124001,
+      "live_over_kl_shared": 1.0187591186954033
+    },
+    {
+      "period": "1996-2005",
+      "scenario": "reported_counts",
+      "kl_workers": 1919403.0,
+      "shared_cells": 801,
+      "supported_mass_fraction": 0.5266814733539543,
+      "live_over_kl_shared": 1.0258815289925751
+    },
+    {
+      "period": "2006-2014",
+      "scenario": "conservative",
+      "kl_workers": 2753826.0,
+      "shared_cells": 1479,
+      "supported_mass_fraction": 0.4546823219767698,
+      "live_over_kl_shared": 0.9451504493193922
+    },
+    {
+      "period": "2006-2014",
+      "scenario": "reported_counts",
+      "kl_workers": 2753826.0,
+      "shared_cells": 1823,
+      "supported_mass_fraction": 0.5858147900412009,
+      "live_over_kl_shared": 0.9714920110684638
+    },
+    {
+      "period": "2015-2021",
+      "scenario": "conservative",
+      "kl_workers": 3664399.0,
+      "shared_cells": 1517,
+      "supported_mass_fraction": 0.6470269749555111,
+      "live_over_kl_shared": 0.9093786707100273
+    },
+    {
+      "period": "2015-2021",
+      "scenario": "reported_counts",
+      "kl_workers": 3664399.0,
+      "shared_cells": 1757,
+      "supported_mass_fraction": 0.8693788531216169,
+      "live_over_kl_shared": 0.9050440539765977
+    }
+  ],
+  "source_and_output_hashes_checked": true,
+  "raw_known_worker_sums_checked": true,
+  "mask_checks_passed": true,
+  "separate_agent_review": "unavailable: session thread limit"
+}

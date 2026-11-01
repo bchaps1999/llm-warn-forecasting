@@ -1,6 +1,6 @@
 # EXP-008 — State coverage inventory and sample options
 
-**Status:** planned. **Purpose:** exploratory diagnostic. **Date:** 2026-10-02. **Owner/reviewer:** primary agent; independent review of saved inventory.
+**Status:** abandoned (2026-11-01; superseded by EXP-023 and EXP-033). **Purpose:** exploratory diagnostic. **Date:** 2026-10-02. **Owner/reviewer:** primary agent; independent review of saved inventory.
 
 ## Question and plan
 
@@ -19,3 +19,7 @@ The scout inspected obsolete v10 summaries but they are excluded from inputs. Re
 - Initial test run while implementation was pending: `.venv/bin/python -m unittest discover -s code/tests -v` ran 20 tests, 19 passed; the README command check failed because the newly documented inventory entry point had not yet been written. Recheck after implementation.
 
 ## Verification and interpretation
+
+## Abandonment (2026-11-01, EXP-037)
+
+The inventory entry point was never completed or committed and no inventory was run. State coverage was later assessed from warn-live directly (EXP-023 historical options, EXP-033 register coverage map), which superseded this plan. The uncommitted work (`code/explore/inventory_state_coverage.py`, its fixtures and README rows) is preserved on branch `exp008-leftovers` (commit `af0c579`) and removed from `audit-fixes`. The `data/raw/warn_live/2026-10-02/` source rows stay in `data/source_manifest.csv` because those files exist locally (hashes rechecked 2026-11-01).
