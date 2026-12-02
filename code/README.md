@@ -126,3 +126,7 @@ repository root; commands below are root-relative.
 | `tests/lib/test_state_panel.py` | test | Two-way FE OLS vs statsmodels and COVID-gap Driscoll–Kraay lag isolation | unittest |
 | `run/evaluate_breadth_forecasts.py` | entry point | EXP-039 national breadth-vs-scale evaluation (DM/HLN, bootstrap CW, Holm, encompassing, flows, LOYO) | manual |
 | `tests/lib/test_breadth_forecasts.py` | test | EXP-039 no-look-ahead (T and T-2), cell-mask parity, Baseline/Agg invariance and flow outputs | unittest |
+| `build/get_sector_ces.py` | entry point | Immutable national SA CES sector payroll levels (Goods/Services and four groups) from FRED (network) | manual |
+| `lib/sector_payroll.py` | library | Origin-truncated sector WARN-hats, rolling sector CES payroll VAR(2) forecasts and Gate 1 evaluation | run/run_sector_forecasts.py |
+| `run/run_sector_forecasts.py` | entry point | EXP-040 Gate 1 sector-specific CES payroll forecasts with Goods/Services and four-group WARN-hats | manual |
+| `tests/lib/test_sector_payroll.py` | test | EXP-040 Goods/Services conservation, no-look-ahead poisoning, future-panel guard and Holm adjustment | unittest |

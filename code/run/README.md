@@ -11,6 +11,7 @@ Adopted main analysis. A forecast run writes to `output/tables/forecasts/<run_la
 | `make_paper_figures.py` | entry point | Paper figures, LaTeX table fragments and self-checked `paper_numbers.json` from saved outputs only (classification scores, descriptive hat series, one forecast run); NEW `output/{figures,tables}/paper/<label>/` | manual |
 | `run_state_panel.py` | entry point | EXP-038 state-panel mechanism regressions (SA state CES & LAUS, full admissible panel including zeros, Driscoll–Kraay and two-way SEs) | manual |
 | `evaluate_breadth_forecasts.py` | entry point | EXP-039 national breadth-vs-scale evaluation: DM/HLN, moving-block bootstrap CW, Holm, encompassing, flow outcomes and LOYO | manual |
+| `run_sector_forecasts.py` | entry point | EXP-040 Gate 1 sector-specific CES payroll forecasts with origin-fitted Goods/Services and four-group WARN-hats | manual |
 
 Commands:
 
