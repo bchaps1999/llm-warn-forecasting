@@ -43,9 +43,9 @@ def macro_features(macro):
         ln_uic=np.log(x.ICSA),d_uspriv=x.USPRIV.diff()),index=x.index).replace([np.inf,-np.inf],np.nan)
 
 
-def origin_inputs(rates,cells,origin,panel):
+def origin_inputs(rates,cells,origin,panel,warn_lag=0):
     """Truncate all source rows BEFORE transforms; preserve full monthly calendar."""
-    end=pd.Timestamp(origin)-pd.offsets.MonthBegin(1)
+    end=pd.Timestamp(origin)-pd.DateOffset(months=1+warn_lag)
     r=rates[(rates.panel==panel)&(rates.date<=end)].copy()
     if r.empty:raise ValueError('No WARN history before origin')
     grid=pd.date_range(r.date.min(),end,freq='MS')
@@ -110,8 +110,26 @@ def component_features(components,index):
     return features,diagnostics
 
 
-def fit_features(rates,cells,origin,panel,transform='rate',with_hat=False,components=None):
-    inputs=origin_inputs(rates,cells,origin,panel);diagnostics={};features=pd.DataFrame(index=inputs['aggregate_rate'].index)
+def breadth_features(breadth_panels,index):
+    """Fit each breadth/scale count-hat at one origin; failures leave the column absent."""
+    features=pd.DataFrame(index=index);diagnostics={}
+    excluded=index.to_series().between(COVID_START,COVID_END).to_numpy()
+    for name,raw_panel in breadth_panels.items():
+        panel=raw_panel.reindex(index).copy()
+        panel.loc[excluded]=np.nan
+        try:
+            _,hat,details=warn_reconstruction.fit_count_index(panel,panel.sum(axis=1,min_count=1))
+            features[name+'Hat']=hat.mask(excluded)
+            features[name+'HatChange']=features[name+'Hat'].diff()
+            diagnostics[name]=dict(converged=details['converged'],iterations=details['iterations'],
+                ar=details['ar'],informative_states=details['informative_state_count'],states=list(panel.columns))
+        except (ValueError,RuntimeError) as error:
+            diagnostics[name]=dict(failure=str(error))
+    return features,diagnostics
+
+
+def fit_features(rates,cells,origin,panel,transform='rate',with_hat=False,components=None,warn_lag=0):
+    inputs=origin_inputs(rates,cells,origin,panel,warn_lag=warn_lag);diagnostics={};features=pd.DataFrame(index=inputs['aggregate_rate'].index)
     if transform=='log1p':fit=warn_factors.fit_factor(inputs['aggregate_rate'],inputs['anchor'],transform=True)
     elif transform=='rate':
         raw=inputs['aggregate_rate'];centered=raw-raw.groupby(raw.index.month).transform('mean')
@@ -128,9 +146,12 @@ def fit_features(rates,cells,origin,panel,transform='rate',with_hat=False,compon
         features['CountFactor']=factor.mask(excluded);features['CountHat']=hat.mask(excluded)
         features['CountFactorChange']=features.CountFactor.diff();features['CountHatChange']=features.CountHat.diff()
         diagnostics['CountFactor']=details
-    if components is not None:
+    if components is not None and 'panels' in components:
         extra,details=component_features(components,features.index)
         features=features.join(extra);diagnostics['Components']=details
+    if components is not None and 'breadth' in components:
+        extra_b,details_b=breadth_features(components['breadth'],features.index)
+        features=features.join(extra_b);diagnostics['Breadth']=details_b
     return features,diagnostics
 
 
@@ -148,9 +169,10 @@ def kl_series(archive,origin,index):
     return values.reindex(index)
 
 
-def model_columns(panel,with_hat=False,hat_sectors=False,kl_combination=False,component_draws=None):
+def model_columns(panel,with_hat=False,hat_sectors=False,kl_combination=False,component_draws=None,breadth_hats=False):
     if hat_sectors and not with_hat:raise ValueError("Hat sectors require count-hat features")
     if kl_combination and not with_hat:raise ValueError("KL combination requires count-hat features")
+    if breadth_hats and not with_hat:raise ValueError("Breadth hats require count-hat features")
     models={'Baseline':BASE,'Aggregate':BASE+['Aggregate'],'Aggregate_TNT':BASE+['Aggregate','Composition']}
     if panel in ('long','ragged'):models['Aggregate_Four']=BASE+['Aggregate','Group_0','Group_1','Group_2']
     models.update(KL_ArchivedWARN=BASE+['KL_ArchivedWARN'],KL_ArchivedFactor=BASE+['KL_ArchivedFactor'])
@@ -181,12 +203,20 @@ def model_columns(panel,with_hat=False,hat_sectors=False,kl_combination=False,co
         for r in range(1,component_draws+1):
             models[f'CountHat_Change_PT{r:03d}']=models['CountHat_Change']+[f'PT{r:03d}HatChange']
             models[f'CountHat_Change_Sub_PC{r:03d}']=models['CountHat_Change_Sub']+[f'PC{r:03d}HatChange']
+    if breadth_hats:
+        models['FirmHat_Change']=BASE+['FirmHatChange']
+        models['CountHat_Change_Firm']=models['CountHat_Change']+['FirmHatChange']
+        for name in ('EffFirm','County','SectorBreadth','AvgSize'):
+            models[name+'Hat_Change']=BASE+[name+'HatChange']
     return models
 
 
-def run_origin(rates,cells,macro,archives,origin,panel,horizons,transform='rate',window_months=None,with_hat=False,hat_sectors=False,kl_combination=False,components=None):
+def run_origin(rates,cells,macro,archives,origin,panel,horizons,transform='rate',window_months=None,with_hat=False,hat_sectors=False,kl_combination=False,components=None,warn_lag=0):
     origin=pd.Timestamp(origin);end=origin-pd.offsets.MonthBegin(1)
-    features,diagnostics=fit_features(rates,cells,origin,panel,transform,with_hat,components)
+    features,diagnostics=fit_features(rates,cells,origin,panel,transform,with_hat,components,warn_lag=warn_lag)
+    if warn_lag>0:
+        features=features.copy()
+        features.index=features.index+pd.DateOffset(months=warn_lag)
     current=macro.loc[:end];base=macro_features(current).reindex(features.index);data=base.join(features)
     for name,archive in archives.items():
         series=kl_series(archive,origin,data.index)
@@ -195,11 +225,13 @@ def run_origin(rates,cells,macro,archives,origin,panel,horizons,transform='rate'
         if window_months<24:raise ValueError('At least24 training months required')
         data=data.loc[end-pd.DateOffset(months=window_months-1):end]
         if len(data)!=window_months:raise ValueError('Insufficient calendar history for rolling window')
-    draws=None if components is None else max([0,*[components['panels'][k].shape[1] for k in ('PT','PC') if components['panels'].get(k) is not None]])
-    models=model_columns(panel,with_hat,hat_sectors,kl_combination,draws);rows=[];failures={};fit_rows={};fit_condition={};roots={}
+    has_comp=components is not None and 'panels' in components
+    has_breadth=components is not None and 'breadth' in components
+    draws=None if not has_comp else max([0,*[components['panels'][k].shape[1] for k in ('PT','PC') if components['panels'].get(k) is not None]])
+    models=model_columns(panel,with_hat,hat_sectors,kl_combination,draws,breadth_hats=has_breadth);rows=[];failures={};fit_rows={};fit_condition={};roots={}
     ok=excluded_row_mask(data.index,COVID_START,COVID_END,3)
     for model,cols in models.items():
-        if not set(cols)<=set(data):failures[model]='No archived K&L vintage';continue
+        if not set(cols)<=set(data):failures[model]='No archived K&L vintage' if model.startswith('KL_') else 'Missing feature column';continue
         x=data[cols];y=x.to_numpy();usable=[];design=[]
         for t in range(2,len(y)):
             if ok[t] and np.isfinite(y[t-2:t+1]).all():
@@ -222,17 +254,20 @@ def run_origin(rates,cells,macro,archives,origin,panel,horizons,transform='rate'
                 if not np.isfinite([f,s]).all() or f+s<=0:raise ValueError('Invalid predicted flows')
                 previous=(1-np.exp(-(f+s)))*s/(f+s)+np.exp(-(f+s))*previous;ur.append(100*previous)
             if not np.isfinite(ur_var).all():raise ValueError('Nonfinite unemployment forecast')
-            for h in horizons:rows.append(dict(panel=panel,origin_date=str(origin.date()),target_date=str((origin+pd.DateOffset(months=h)).date()),horizon=h,model=model,pred_ur=ur[h],pred_ur_var=ur_var[h],pred_d_uspriv=float(z.d_uspriv.iloc[h])))
+            for h in horizons:rows.append(dict(panel=panel,origin_date=str(origin.date()),target_date=str((origin+pd.DateOffset(months=h)).date()),horizon=h,model=model,pred_ur=ur[h],pred_ur_var=ur_var[h],pred_d_uspriv=float(z.d_uspriv.iloc[h]),pred_ln_find=float(z.ln_find.iloc[h]),pred_ln_sep=float(z.ln_sep.iloc[h])))
         except (ValueError,np.linalg.LinAlgError) as error:failures[model]=str(error)
     features=features.reset_index(names='date')
-    return rows,dict(panel=panel,origin_date=str(origin.date()),cutoff=str(end.date()),factor_fits=diagnostics,model_failures=failures,var_rows=fit_rows,var_scaled_condition=fit_condition,var_spectral_radius=roots,training_start=str(data.index.min().date()),training_end=str(data.index.max().date()),training_calendar_months=len(data)),features
+    return rows,dict(panel=panel,origin_date=str(origin.date()),cutoff=str(end.date()),warn_lag=int(warn_lag),factor_fits=diagnostics,model_failures=failures,var_rows=fit_rows,var_scaled_condition=fit_condition,var_spectral_radius=roots,training_start=str(data.index.min().date()),training_end=str(data.index.max().date()),training_calendar_months=len(data)),features
 
 
 def evaluate_rows(rows,macro):
     predictions=pd.DataFrame(rows)
     if predictions.empty:raise ValueError('No forecast rows')
     for col in ('origin_date','target_date'):predictions[col]=pd.to_datetime(predictions[col])
-    actual=pd.DataFrame({'act_ur':macro.UNRATE,'act_d_uspriv':macro.USPRIV.diff()}).rename_axis('target_date').reset_index()
+    flows=macro_features(macro)
+    actual=pd.DataFrame({'act_ur':macro.UNRATE,'act_d_uspriv':macro.USPRIV.diff(),'act_ln_find':flows.ln_find,'act_ln_sep':flows.ln_sep}).rename_axis('target_date').reset_index()
     predictions=predictions.merge(actual,on='target_date',how='left',validate='many_to_one')
-    for error,prediction,observed in [('error_ur','pred_ur','act_ur'),('error_ur_var','pred_ur_var','act_ur'),('error_d_uspriv','pred_d_uspriv','act_d_uspriv')]:predictions[error]=predictions[observed]-predictions[prediction]
+    for error,prediction,observed in [('error_ur','pred_ur','act_ur'),('error_ur_var','pred_ur_var','act_ur'),('error_d_uspriv','pred_d_uspriv','act_d_uspriv'),('error_ln_find','pred_ln_find','act_ln_find'),('error_ln_sep','pred_ln_sep','act_ln_sep')]:
+        if prediction in predictions.columns:
+            predictions[error]=predictions[observed]-predictions[prediction]
     return predictions

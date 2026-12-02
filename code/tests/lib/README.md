@@ -16,3 +16,4 @@ Unit tests for the shared libraries in `code/lib/`.
 | `test_warn_history.py` | test | Count/date masks, quiet-month support and benchmark-mass arithmetic | unittest |
 | `test_warn_breadth.py` | test | Real-notice false-split/false-merge fixtures for `firm_id_clean`, firm-level HHI, workplace counties and sector breadth | unittest |
 | `test_state_panel.py` | test | Two-way FE OLS slopes/cluster SEs vs statsmodels and COVID-gap Driscoll–Kraay lag isolation | unittest |
+| `test_breadth_forecasts.py` | test | EXP-039 no-look-ahead (T and T-2), cell-mask parity, Baseline/Agg invariance and direct flow outputs | unittest |

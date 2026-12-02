@@ -50,14 +50,18 @@ def main():
     parser.add_argument('--source-manifest',help='Historical sources JSON from build_forecast_sources.py (replaces --signals)')
     parser.add_argument('--universe',choices=['amendment','non_warn','headline'],default='amendment')
     parser.add_argument('--component-hats',action='store_true',help='EXP-036 tradable, nontradable, subpanel and closure count-hats')
+    parser.add_argument('--breadth-hats',action='store_true',help='EXP-039 firm, effective-firm, county, sector-breadth and avg-size count-hats')
+    parser.add_argument('--warn-lag',type=int,default=0,help='Publication lag in months for WARN cutoff (0=T-1 default, 1=T-2)')
+    parser.add_argument('--firm-col',choices=['firm_id_clean','employer_key','normalized_name'],default='firm_id_clean')
     parser.add_argument('--placebo-draws',type=int,default=0);parser.add_argument('--placebo-seed',type=int,default=36)
     parser.add_argument('--origin-shard',help='i/N: compute checkpoints for origins i, i+N, ... only (1-based); no assembly')
     parser.add_argument('--resume',action='store_true');args=parser.parse_args()
     if sum([args.test_mode,args.subsample,bool(args.only_vintage)])>1:parser.error('Choose at most one short-run mode')
     if args.hat_sectors and not args.with_hat:parser.error('--hat-sectors requires --with-hat')
     if args.kl_combination and not (args.with_hat and args.historical):parser.error('--kl-combination requires --historical --with-hat')
-    if (args.component_hats or args.placebo_draws or args.universe!='amendment' or args.source_manifest) and not (args.historical and args.with_hat and args.source_manifest):
-        parser.error('EXP-036 options require --historical --with-hat --source-manifest')
+    if (args.component_hats or args.breadth_hats or args.placebo_draws or args.universe!='amendment' or args.source_manifest) and not (args.historical and args.with_hat and args.source_manifest):
+        parser.error('EXP-036/039 options require --historical --with-hat --source-manifest')
+    if args.warn_lag<0:parser.error('--warn-lag must be nonnegative')
     if args.placebo_draws and not args.component_hats:parser.error('--placebo-draws requires --component-hats')
     if args.source_manifest:
         manifest_path=project.path(args.source_manifest);summary=json.loads(manifest_path.read_text())
@@ -108,7 +112,7 @@ def main():
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=project.root(),text=True).strip()
     config=dict(code_commit=commit,sources={k:dict(path=str(p.relative_to(project.root())),sha256=warn_signals.digest(p)) for k,p in paths.items()},
         origins={k:[str(x.date()) for x in v] for k,v in origins.items()},horizons=horizons,transform=args.transform,window_months=args.window_months,historical=args.historical,with_hat=args.with_hat,hat_sectors=args.hat_sectors,kl_combination=args.kl_combination,
-        universe=args.universe,component_hats=args.component_hats,placebo_draws=args.placebo_draws,placebo_seed=args.placebo_seed,placebo_assignment_sha256=placebo_hash,
+        universe=args.universe,component_hats=args.component_hats,breadth_hats=args.breadth_hats,warn_lag=args.warn_lag,firm_col=args.firm_col,placebo_draws=args.placebo_draws,placebo_seed=args.placebo_seed,placebo_assignment_sha256=placebo_hash,
         factor_inputs='Stationary level aggregate + residual share factors; archived KL first differences',
         hat_design='Positive log worker counts; centered log calendar effects; fixed origin-state common-component sum exp(mean+std*loading*factor); factor/hat level and change controls' if args.with_hat else None,
         covid_mask='2020-01..2021-12 input NaNs, VAR current/3 prior calendar months excluded',
@@ -141,9 +145,9 @@ def main():
                 start=time.time()
                 try:
                     audit=None;origin_rates,origin_cells=rates,cells;extra=None
-                    if source_bundle is not None and args.component_hats:origin_rates,origin_cells,audit,extra=forecast_sources.rebuild_origin(source_bundle,origin,with_components=True)
-                    elif source_bundle is not None:origin_rates,origin_cells,audit=forecast_sources.rebuild_origin(source_bundle,origin)
-                    rows,diag,features=pipeline.run_origin(origin_rates,origin_cells,macro,archives,origin,panel,horizons,args.transform,args.window_months,args.with_hat,args.hat_sectors,args.kl_combination,extra)
+                    if source_bundle is not None and (args.component_hats or args.breadth_hats):origin_rates,origin_cells,audit,extra=forecast_sources.rebuild_origin(source_bundle,origin,with_components=args.component_hats,with_breadth=args.breadth_hats,warn_lag=args.warn_lag,firm_col=args.firm_col)
+                    elif source_bundle is not None:origin_rates,origin_cells,audit=forecast_sources.rebuild_origin(source_bundle,origin,warn_lag=args.warn_lag)
+                    rows,diag,features=pipeline.run_origin(origin_rates,origin_cells,macro,archives,origin,panel,horizons,args.transform,args.window_months,args.with_hat,args.hat_sectors,args.kl_combination,extra,warn_lag=args.warn_lag)
                     if audit is not None:diag['source_support']=audit
                     features.drop(columns=[c for c in features if c[:2] in ('PT','PC')]).to_csv(checkpoint/(name+'_features.csv'),index=False)
                     result=dict(rows=rows,diagnostics=diag)
@@ -162,7 +166,7 @@ def main():
     kept=[];alignment=[]
     for panel,x in forecasts.groupby('panel'):
         draws=args.placebo_draws if args.component_hats else None
-        core=[m for m in pipeline.model_columns(panel,args.with_hat,args.hat_sectors,args.kl_combination,draws) if not m.startswith('KL_') and not pipeline.is_placebo(m)]
+        core=[m for m in pipeline.model_columns(panel,args.with_hat,args.hat_sectors,args.kl_combination,draws,breadth_hats=args.breadth_hats) if not m.startswith('KL_') and not pipeline.is_placebo(m)]
         sets=[set(x[x.model==m].origin_date) for m in core];common=set.intersection(*sets)
         alignment.append(dict(panel=panel,requested=len(origins[panel]),common=len(common),core_models=core))
         placebo=x[x.model.map(pipeline.is_placebo)]

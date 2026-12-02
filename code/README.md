@@ -124,3 +124,5 @@ repository root; commands below are root-relative.
 | `run/run_state_panel.py` | entry point | EXP-038 state-panel mechanism regressions (SA CES & LAUS, full admissible panel including zeros) | manual |
 | `tests/lib/test_warn_breadth.py` | test | Real-notice false-split/false-merge fixtures for `firm_id_clean` and breadth accounting | unittest |
 | `tests/lib/test_state_panel.py` | test | Two-way FE OLS vs statsmodels and COVID-gap Driscoll–Kraay lag isolation | unittest |
+| `run/evaluate_breadth_forecasts.py` | entry point | EXP-039 national breadth-vs-scale evaluation (DM/HLN, bootstrap CW, Holm, encompassing, flows, LOYO) | manual |
+| `tests/lib/test_breadth_forecasts.py` | test | EXP-039 no-look-ahead (T and T-2), cell-mask parity, Baseline/Agg invariance and flow outputs | unittest |
