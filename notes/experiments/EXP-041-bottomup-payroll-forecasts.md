@@ -1,6 +1,6 @@
 # EXP-041 — Bottom-up `Own`-only industry payroll forecasting across 2-, 4-, and 10-sector splits
 
-**Status:** Stage 1 completed (PASS — ready for Stage 2 OSCAR placebos). **Purpose:** confirmatory for primary Stage 1/Stage 2 bottom-up contrasts; exploratory for finer granularity comparisons. **Date:** 2026-12-01. **Owner/reviewer:** primary agent; independent recomputation after the run.
+**Status:** completed (Stage 1, Stage 2A, and Stage 2B PASS — real Goods/Services beats random splits in both OLS and Minnesota BVAR). **Purpose:** confirmatory for primary Stage 1/Stage 2 bottom-up contrasts; exploratory for finer granularity comparisons. **Date:** 2026-12-01 (closed 2026-12-02). **Owner/reviewer:** primary agent; independent recomputation after each stage.
 
 ## Question and plan
 
@@ -130,3 +130,26 @@ Head-to-head DM tests ($h = 3, 6$):
 - `two_way_BVAR_Own` vs `direct_BVAR_Agg`: hist `0.984` / `0.985`; 2011–17 `0.947` ($p=0.027$) / `0.941` ($p=0.024$); 2022+ `0.997` / `1.000`.
 
 Reading: `two_way_Own` (OLS flows VAR) achieves the lowest RMSPE of all 19 models in 2009–17 at every horizon $h = 3, 6, 12$ and beats `direct_Agg`, `direct_BVAR_Agg`, and `direct_ARUIC_Agg` in both 2009–17 and 2022–26 (borderline $p = 0.051$ vs `direct_BVAR_Agg` at $h=3$; within Minnesota BVAR, `two_way_BVAR_Own` also beats `direct_BVAR_Agg`, significantly in 2011–17). Ready for Stage 2B OSCAR random-split placebos.
+
+### Stage 2B results — OSCAR random-split placebos (`exp041_stage2b_placebo`, commit `48c549c`)
+
+- **Execution (OSCAR):** Synced `48c549c` via incremental git bundle and `data/raw/fred/2026-12-01-sector-ces/` (SHA-256 `dc046e10…02` identical on both sides). Submitted 54-shard array `9955307_[1-54]` (`sector_placebo_shards.sbatch`, 1 CPU, 12 GB, ~40 min wall time) and dependent assembly `9955308` (`sector_placebo_assemble.sbatch`, COMPLETED `0:0` in 4 min 6 s). `placebo_assignment_sha256 = 1c90c4f5…3887`; pseudo-Goods total mass ratio `0.971–1.024` across all 499 draws.
+- **Completion & provenance:** 356 of 499 draws completed across all 108 historical origins (351/499 across all 51 recent origins; 143 draws had a `fit_count_index` failure at ≥1 origin out of 162, reported transparently). Cross-platform parity: all 10,494 real forecast rows from Linux OSCAR match Mac `exp041_stage2a_bench` (`max_abs_diff = 1.32e-08`). Independent recomputation of the 4 primary historical ($h = 3, 6$, OLS & BVAR) placebo-rank $p$-values directly from `placebo_preds.npz` + `real_forecasts.csv` matched to `4.51e-17`.
+
+| Kind | Benchmark | Period | $h$ | $n$ | $R_{\text{comp}}$ | Real ratio | Placebo p05 | Placebo p50 | Placebo $p$ (ratio) | Placebo $p$ (DM) |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **OLS** | `direct_Agg` | **2009–17** | **3** | 108 | 356 | **0.9196** | 0.9488 | 0.9889 | **0.0056** | **0.0140** |
+| **OLS** | `direct_Agg` | **2009–17** | **6** | 108 | 356 | **0.9082** | 0.9109 | 0.9511 | **0.0392** | 0.0812 |
+| **OLS** | `direct_Agg` | 2011–17 | 3 | 84 | 356 | **0.8788** | 0.9055 | 0.9520 | **0.0056** | **0.0448** |
+| **OLS** | `direct_Agg` | 2011–17 | 6 | 84 | 356 | 0.8752 | 0.8638 | 0.9042 | 0.1261 | 0.5210 |
+| **OLS** | `direct_Agg` | 2022+ | 3 | 49 | 351 | 0.9872 | 0.9735 | 0.9864 | 0.5426 | 0.7699 |
+| **OLS** | `two_way_Agg` | **2009–17** | **3** | 108 | 356 | **0.9147** | 0.9437 | 0.9836 | **0.0056** | **0.0168** |
+| **OLS** | `two_way_Agg` | **2009–17** | **6** | 108 | 356 | **0.9361** | 0.9389 | 0.9803 | **0.0392** | 0.0616 |
+| **BVAR** | `direct_Agg` | **2009–17** | **3** | 108 | 356 | **0.9836** | 1.0125 | 1.0400 | **0.0056** | **0.0028** |
+| **BVAR** | `direct_Agg` | **2009–17** | **6** | 108 | 356 | **0.9847** | 0.9917 | 1.0208 | **0.0252** | **0.0056** |
+| **BVAR** | `direct_Agg` | **2011–17** | **3** | 84 | 356 | **0.9468** | 0.9791 | 1.0191 | **0.0028** | **0.0056** |
+| **BVAR** | `direct_Agg` | **2011–17** | **6** | 84 | 356 | **0.9409** | 0.9455 | 0.9813 | **0.0308** | **0.0392** |
+| **BVAR** | `direct_Agg` | 2022+ | 3 | 49 | 351 | 0.9978 | 0.9932 | 0.9989 | 0.3693 | 0.4830 |
+
+- **Final verdict:** **PASS.** Real Goods/Services identity decisively beats employer-block random splits of the same WARN notices at both $h = 3$ and $h = 6$ in 2009–17 under **both OLS** ($p = 0.0056$ / $0.0392$) and **Minnesota BVAR** ($p = 0.0056$ / $0.0252$; DM placebo $p = 0.0028$ / $0.0056$), holds in the 2011–17 expansion ($p = 0.0056$ OLS $h=3$; $p = 0.0028$ / $0.0308$ BVAR $h=3,6$), and does not degrade in 2022+ (`0.987–0.998`). In BVAR, random 2-way splits actually *worsen* forecasts (median `1.040`), while real Goods/Services improves them (`0.984`).
+- **Remaining limits for paper submission:** Conditional pseudo-real-time (current FRED SA CES levels and current `warn-live`/LLM classifications); adding an ALFRED real-time CES vintage sensitivity and a $T-2$ WARN publication-lag check is recommended before journal submission.

@@ -1,0 +1,8 @@
+{
+  "draws": 499,
+  "seed": 41,
+  "placebo_assignment_sha256": "1c90c4f522594b34920087b0021fe5f8e1fa742c2a51152198b4c00e500d3887",
+  "real_goods_total": 3217776.389,
+  "pseudo_goods_ratio_min": 0.9714823060834611,
+  "pseudo_goods_ratio_max": 1.0244339055287577
+}
