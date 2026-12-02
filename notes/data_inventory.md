@@ -97,6 +97,10 @@ EXP-027 macro extension: `data/raw/fred/2026-10-07-exp027/` includes FRED metada
 
 `data/raw/fred/2026-12-01-sector-ces/sector_ces_monthly.csv` (SHA-256 `dc046e1093a1fa90f8139540ec1907df8f10b19bfe432c42c1512ea2b7656902`, 442 monthly rows, `1990-01`..`2026-10`) freezes 14 national seasonally adjusted monthly CES payroll employment series (`USPRIV`, `USGOOD`, `CES0800000001`, `USMINE`, `USCONS`, `MANEMP`, `USTPU`, `USTRADE`, `USINFO`, `USFIRE`, `USPBS`, `USEHS`, `USLAH`, `USSERV`, Thousands of Persons) fetched via `code/build/get_sector_ces.py` from FRED, with exact additivity verified (`max_abs_gap_2way_thousands = 0.0`, `max_abs_gap_4way_thousands = 0.0`). Immutable raw JSON responses and manifest live in `data/raw/fred/2026-12-01-sector-ces/responses/`.
 
+### ALFRED real-time CES revision histories (2026-12-02; EXP-042, DEC-035)
+
+`data/raw/fred/2026-12-02-alfred-sector-ces/` freezes full ALFRED revision histories (`realtime_start=1990-01-01..9999-12-31`) for `USPRIV` (446 vintages, SHA-256 `5304dbcc…6990`), `USGOOD` (444 vintages, SHA-256 `3d43a4ee…ad1a`), and `CES0800000001` (189 vintages starting `2011-03-04`, SHA-256 `fc41f8b8…eab1`), fetched via `code/build/get_alfred_sector_ces.py`. Exact additivity (`max_abs_gap_thousands = 0.0`) holds across all 189 vintages where `CES0800000001` exists; prior to `2011-03-04`, `Services = USPRIV - USGOOD` reconstructs real-time Services payrolls identically.
+
 ### Current active derived data (`data/derived/`)
 
 - `classification/exp016_benchmark/labelled/`: 1,152 K&L-matched benchmark notices (831 employer groups; EXP-018).

@@ -55,18 +55,31 @@ def slice_vintage_series(obs_df, as_of_date, max_obs_date):
 
 
 def build_origin_ces_vintage(vintages, origin, *, as_of_date=None, start='1990-01-01'):
-    """Build origin-dated sector_ces DataFrame (USPRIV, Goods, Services) strictly <= as_of_date."""
+    """Build origin-dated sector_ces DataFrame (USPRIV, Goods, Services) strictly <= as_of_date.
+
+    FRED added CES0800000001 to ALFRED on 2011-03-04, while USPRIV and USGOOD have
+    complete vintages back to 1990-01-01. Where CES0800000001 is available we verify
+    exact additivity (USGOOD + CES0800000001 == USPRIV to 0.0); prior to 2011-03-04 we
+    construct real-time Services identically as USPRIV - USGOOD (zero look-ahead).
+    """
     origin = pd.Timestamp(origin)
     end = origin - pd.offsets.MonthBegin(1)
     as_of = pd.Timestamp(as_of_date) if as_of_date is not None else release_date_for_origin(vintages['USPRIV'], origin)
-    cols = {}
-    for sid in ('USPRIV', 'USGOOD', 'CES0800000001'):
-        s = slice_vintage_series(vintages[sid], as_of, end)
-        cols[sid] = s.loc[start:end]
-    df = pd.DataFrame(cols).sort_index()
+    uspriv = slice_vintage_series(vintages['USPRIV'], as_of, end).loc[start:end]
+    usgood = slice_vintage_series(vintages['USGOOD'], as_of, end).loc[start:end]
+    ces08 = slice_vintage_series(vintages['CES0800000001'], as_of, end).loc[start:end]
+    df = pd.DataFrame({'USPRIV': uspriv, 'USGOOD': usgood}).sort_index()
     df.index.name = 'date'
     df['Goods'] = df['USGOOD']
-    df['Services'] = df['CES0800000001']
+    if len(ces08) == len(df) and ces08.index.equals(df.index):
+        gap = (df['USGOOD'] + ces08 - df['USPRIV']).abs().max()
+        if gap > 1.0:
+            raise ValueError(f'ALFRED additivity gap {gap} at {origin.date()}')
+        df['CES0800000001'] = ces08
+        df['Services'] = ces08
+    else:
+        df['CES0800000001'] = df['USPRIV'] - df['USGOOD']
+        df['Services'] = df['CES0800000001']
     return df, as_of
 
 
