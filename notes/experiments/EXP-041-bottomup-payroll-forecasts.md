@@ -1,6 +1,6 @@
 # EXP-041 — Bottom-up `Own`-only industry payroll forecasting across 2-, 4-, and 10-sector splits
 
-**Status:** planned (Stage 1). **Purpose:** confirmatory for primary Stage 1/Stage 2 bottom-up contrasts; exploratory for finer granularity comparisons. **Date:** 2026-12-01. **Owner/reviewer:** primary agent; independent recomputation after the run.
+**Status:** Stage 1 completed (PASS — ready for Stage 2 OSCAR placebos). **Purpose:** confirmatory for primary Stage 1/Stage 2 bottom-up contrasts; exploratory for finer granularity comparisons. **Date:** 2026-12-01. **Owner/reviewer:** primary agent; independent recomputation after the run.
 
 ## Question and plan
 
@@ -58,12 +58,37 @@ Linked decision: `DEC-034`.
 
 ## Exact inputs and execution
 
-Pending.
+- **WARN, macro & CES sources:** Frozen `data/derived/forecast_sources/exp036/sources.json`, `data/raw/fred/2026-10-07-exp027/fred_monthly.csv`, and `data/raw/fred/2026-12-01-sector-ces/sector_ces_monthly.csv` (SHA-256 `dc046e10…02`).
+- **Code commit:** `362ab50` (10/10 repo hygiene + 4/4 unit tests pass).
+- **Pilot (`exp041_pilot_test`):** 4 origins, 42.6 s, 2,200 rows, 68/68 converged, 0 failures.
+- **Full Stage 1 run (`exp041_stage1`):**
+  ```sh
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python code/run/run_sector_forecasts.py --run_label exp041_stage1 --source-manifest data/derived/forecast_sources/exp036/sources.json --fred_snapshot 2026-10-07-exp027 --sector-ces-snapshot 2026-12-01-sector-ces --partitions two_way,four_group,ten_way --target d_emp --include-direct --no-agg-own --universe non_warn
+  ```
+  Log: `output/reports/logs/exp041_stage1.log` (1,357.1 s / 22.6 min for 162 origins, 87,450 rows).
+- **Outputs:** `output/tables/forecasts/exp041_stage1/{configuration.json,bottomup_summary.csv,bottomup_errors.csv,run_diagnostics.csv,sector_forecast_errors.csv}`.
 
 ## What happened
 
-Pending.
+- **Sample & diagnostics:** 159 shared origins (108 historical 2009–17, 51 recent 2022–26; the 3 shutdown-missing 2025-11..2026-01 origins fail all models, giving 51 target-origin failure rows). All 2,754 target-origin factor fits converged (0 factor failures). 17 of 2,754 VARs had max companion root > 1.0 (max 1.035), concentrated in sparse 10-way supersectors.
+- **Bottom-up RMSPE ratios vs. in-run `direct_Agg` (< 1 beats `direct_Agg`):**
+
+| Period | $h$ | `direct_Macro` | `two_way_Macro` | `two_way_Agg` | **`two_way_Own`** ($p$) | `four_group_Agg` | **`four_group_Own`** ($p$) | `ten_way_Own` ($p$) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2009–17 ($n=108$) | 3 | 1.0979 | 1.0455 | 1.0053 | **0.9196** (0.0001) | 1.0027 | **0.9173** (<0.0001) | 0.9549 (0.173) |
+| 2009–17 ($n=108$) | 6 | 1.1719 | 1.0822 | 0.9702 | **0.9082** (0.0030) | 0.9502 | **0.9054** (<0.0001) | 0.9180 (0.068) |
+| 2009–17 ($n=108$) | 12 | 1.3594 | 1.2697 | 0.9755 | 0.9568 (0.099) | 0.9607 | 0.9538 (0.096) | 0.9642 (0.425) |
+| 2011–17 ($n=84$) | 3 | 0.9248 | 0.8749 | 1.0243 | **0.8788** (0.0003) | 1.0216 | **0.8836** (<0.0001) | 0.9205 (0.117) |
+| 2011–17 ($n=84$) | 6 | 1.0130 | 0.8963 | 0.9814 | **0.8752** (0.0130) | 0.9609 | **0.8656** (<0.0001) | 0.8571 (<0.0001) |
+| 2022+ ($n=49/46$) | 3 | 1.0037 | 0.9900 | 0.9864 | **0.9871** (0.278) | 0.9808 | **0.9934** (0.683) | 679.2 (blow-up) |
+| 2022+ ($n=49/46$) | 6 | 1.0041 | 0.9960 | 0.9924 | **0.9918** (0.097) | 0.9877 | **0.9950** (0.697) | 141.3 (blow-up) |
+
+- **Pre-set Stage 1 → Stage 2 gate rule applied as written:** **PASS** for both `two_way_Own` (primary) and `four_group_Own` (secondary). At both $h = 3$ and $h = 6$: (1) beats `direct_Agg` by 8.0–9.5% ($p \le 0.003$); (2) beats apples-to-apples `BottomUp_Agg` and `BottomUp_Macro`; (3) 2011–17 ratio < 1 (`0.866–0.884`); (4) 2022+ ratio ≤ 1.03 (`0.987–0.995`, completely eliminating the log-growth extrapolation lag from EXP-040).
+- **10-way supersector split:** Worse historically than 2-way/4-way (`0.955`/`0.918`) and unstable in 2022+ due to sparse supersector cells, pinpointing 2-way and 4-way as the granularity sweet spot.
 
 ## Verification and interpretation
 
-Pending.
+- **Automated tests:** 10/10 repo hygiene + 4/4 sector payroll unit tests pass at `362ab50`.
+- **Independent recomputation:** Standalone inline script (no project imports) recomputed all 6 primary/secondary historical cells (`two_way_Own`, `four_group_Own`, `ten_way_Own` × $h = 3, 6$) directly from `sector_forecast_errors.csv`: `max_ratio_diff = 1.11e-16`, `max_stat_diff = 1.78e-15`, `max_p_diff = 2.22e-16`.
+- **Interpretation:** Forecasting sector job changes in thousands (`d_emp_j`) fixes the 2022+ log-growth lag completely and delivers an 8.0–9.5% historical payroll RMSPE gain for `two_way_Own` and `four_group_Own` over `direct_Agg` (with `2022+` ratios of `0.987–0.995`). Note that in 2011–17 `two_way_Own` (`0.879`/`0.875`) is close to `two_way_Macro` (`0.875`/`0.896`), while in 2009–17 overall `two_way_Own` beats `two_way_Macro` by 12–16% and `two_way_Agg` by 6–8.5%.
+- **Next:** Proceed to **Stage 2** (OSCAR employer-block random-split placebos for `two_way_Own` and `four_group_Own`) to test whether real industry identity beats random splits of the same notices.
