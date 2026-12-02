@@ -272,7 +272,8 @@ def _pair_metrics(df, bench, model, h, *, nested=True):
     if nested:
         stat, pval = forecast_tests.clark_west(eb, em, fb, fm, h, dates=dates)
     else:
-        stat, pval = forecast_tests.diebold_mariano(eb, em, h, dates=dates)
+        stat, p_one = forecast_tests.dm_hln(eb, em, h, dates=dates)
+        pval = float(2.0 * min(p_one, 1.0 - p_one)) if np.isfinite(p_one) else np.nan
     return dict(n=n, rmspe_bench=rb, rmspe_model=rm, ratio=ratio, stat=float(stat), p_value=float(pval))
 
 
