@@ -14,3 +14,5 @@ Unit tests for the shared libraries in `code/lib/`.
 | `test_forecast_pipeline.py` | test | Future source support poisoning, exact flows, rolling window, roots, K&L timing and calendar HAC | unittest |
 | `test_warn_components.py` | test | EXP-036 universe rules, placebo permutations, past-only subpanels, component no-look-ahead and accounting | unittest discovery |
 | `test_warn_history.py` | test | Count/date masks, quiet-month support and benchmark-mass arithmetic | unittest |
+| `test_warn_breadth.py` | test | Real-notice false-split/false-merge fixtures for `firm_id_clean`, firm-level HHI, workplace counties and sector breadth | unittest |
+| `test_state_panel.py` | test | Two-way FE OLS slopes/cluster SEs vs statsmodels and COVID-gap Driscoll–Kraay lag isolation | unittest |

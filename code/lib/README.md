@@ -33,5 +33,7 @@ documented in `project.py`; modules in this folder import each other directly.
 | `vacancies.py` | library | Frozen FRED retrieval with optional request pacing, exact four-group accounting and vacancy level aggregation | explore/plot_sector_vacancies.py |
 | `forecast_pipeline.py` | library | Exact flows, origin-truncated factors, rolling VAR, hat-sector and combined-aggregate models with archived K&L forecasts | run/run_forecasts.py |
 | `warn_history.py` | library | Historical state-month count support and K&L overlap diagnostics | explore/audit_warn_history.py, warn_signals.py, build/build_warn_signals.py, run/make_paper_figures.py |
+| `warn_breadth.py` | library | Deterministic real-time `firm_id_clean` and state-month breadth/scale aggregators (firms, 1/HHI, workplace counties, sector breadth) | `run/run_state_panel.py` |
+| `state_panel.py` | library | Two-way FE OLS with Driscoll–Kraay, two-way clustered, and state-clustered SEs | `run/run_state_panel.py` |
 
 `dfm_em.py` is a port of the K&L replication package (`data/raw/kl_replication/`).

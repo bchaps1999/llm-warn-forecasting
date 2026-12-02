@@ -9,6 +9,7 @@ Adopted main analysis. A forecast run writes to `output/tables/forecasts/<run_la
 | `evaluate_component_forecasts.py` | entry point | EXP-036 component contrasts: ratios, Clark–West, placebo ranks, Holm and decision rules; writes `component_*.csv` | manual |
 | `oscar/` | folder | Slurm templates and environment setup for OSCAR forecast runs | manual |
 | `make_paper_figures.py` | entry point | Paper figures, LaTeX table fragments and self-checked `paper_numbers.json` from saved outputs only (classification scores, descriptive hat series, one forecast run); NEW `output/{figures,tables}/paper/<label>/` | manual |
+| `run_state_panel.py` | entry point | EXP-038 state-panel mechanism regressions (SA state CES & LAUS, full admissible panel including zeros, Driscoll–Kraay and two-way SEs) | manual |
 
 Commands:
 

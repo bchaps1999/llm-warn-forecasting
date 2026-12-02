@@ -118,3 +118,9 @@ repository root; commands below are root-relative.
 | `lib/warn_history.py` | library | Historical state-month count support and K&L overlap | explore/audit_warn_history.py, run/make_paper_figures.py |
 | `tests/lib/test_forecast_pipeline.py` | test | Origin cutoff, archived K&L timing, missing calendar and model nesting checks | unittest |
 | `tests/lib/test_warn_history.py` | test | Historical date/count/missing masks and overlap arithmetic | unittest |
+| `build/get_state_macro.py` | entry point | Immutable SA state CES Total Private and SA state LAUS unemployment FRED pull (network) | manual |
+| `lib/warn_breadth.py` | library | Deterministic real-time `firm_id_clean` and state-month breadth/scale aggregators | run/run_state_panel.py |
+| `lib/state_panel.py` | library | Two-way FE OLS with Driscoll–Kraay, two-way clustered and state-clustered SEs | run/run_state_panel.py |
+| `run/run_state_panel.py` | entry point | EXP-038 state-panel mechanism regressions (SA CES & LAUS, full admissible panel including zeros) | manual |
+| `tests/lib/test_warn_breadth.py` | test | Real-notice false-split/false-merge fixtures for `firm_id_clean` and breadth accounting | unittest |
+| `tests/lib/test_state_panel.py` | test | Two-way FE OLS vs statsmodels and COVID-gap Driscoll–Kraay lag isolation | unittest |
