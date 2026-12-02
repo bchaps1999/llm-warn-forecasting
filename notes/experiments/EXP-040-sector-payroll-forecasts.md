@@ -99,3 +99,23 @@ Linked decision: `DEC-033`.
 - **Interpretation:** Under the pre-registered Gate 1 rule (`Agg+Own` nested in `Agg`), adding own-sector WARN-hat on top of the aggregate WARN-hat does not improve Goods or Services payroll forecasts. However, the non-nested `Own_vs_Agg` diagnostic reveals an asymmetric mechanism: Goods WARN and Aggregate WARN are nearly interchangeable (both driven by the 2009–10 goods shock), while Services payrolls are hurt by `AggHat` in 2011–17 and better served by `ServicesHat` *instead of* `AggHat`.
 - **Limits:** Conditional pseudo-real-time (current FRED SA CES levels, current WARN archives/classifications, no ALFRED vintage replay); no placebo distribution run (stopped at Gate 1).
 - **Next:** Gate 2 is not run automatically per DEC-033. If pursued later, a revised design would test *pure* `Own_j`-only bottom-up aggregation (without `AggHat` inside the Services equation) against direct `Agg` with random-split placebos.
+
+## Exploratory addendum — Zero-refit bottom-up aggregation check (2026-12-01)
+
+User asked ("any reason to think that bottom up could still work" → "yes") to check the implied bottom-up aggregate payroll forecasts (`sum_j pred_d_emp`) already saved in `exp040_gate1/sector_forecast_errors.csv` against `exp036_full`'s direct `Baseline` and `CountHat_Change` (`Direct_Agg`), all evaluated against the exact same realized `2026-12-01` `USPRIV.diff()` (0.0 vintage difference in 2009–17; up to 53k in 2022–26). **Exploratory, no refits, no placebos.**
+
+RMSPE ratios relative to `Direct_Agg` (`CountHat_Change` from `exp036_full`):
+
+| Period | $h$ | $n$ | `Direct_Baseline` | `two_way_Macro` | `two_way_Agg` | `two_way_Own` | `four_group_Own` | `two_way_Own` DM $p$ (2-sided) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2009–17 | 3 | 108 | 1.0979 | 1.0517 | 1.0351 | **0.9346** | **0.9481** | 0.0007 |
+| 2009–17 | 6 | 108 | 1.1719 | 1.0772 | 0.9934 | **0.9157** | **0.9202** | 0.0210 |
+| 2009–17 | 12 | 108 | 1.3594 | 1.2454 | 0.9637 | **0.9413** | **0.9336** | 0.0862 |
+| 2011–17 | 3 | 84 | 0.9248 | 0.8917 | 1.0680 | 0.9000 | 0.9275 | 0.0013 |
+| 2011–17 | 6 | 84 | 1.0130 | 0.9042 | 1.0280 | 0.8928 | 0.8986 | 0.0252 |
+| 2022+ | 3 | 49 | 1.0036 | 1.0244 | 1.0207 | 1.0209 | 1.0312 | 0.2037 |
+| 2022+ | 6 | 46 | 1.0057 | 1.0457 | 1.0395 | 1.0407 | 1.0573 | 0.0202 (worse) |
+
+Reading:
+1. **Historically (2009–17), `two_way_Own` beats `Direct_Agg` by 6.5% at $h=3$ ($p=0.0007$) and 8.4% at $h=6$ ($p=0.021$), AND beats `two_way_Agg` by 8–10% and `two_way_Macro` by 11–15%** (`four_group_Own` is very similar). That confirms the Services `AggHat`-contamination mechanism directly in aggregate payrolls.
+2. **Two key caveats:** (a) in `2011–17`, `two_way_Own` (`0.900` / `0.893`) beats `Direct_Agg` by ~10%, but it is essentially **tied with `two_way_Macro`** (`0.892` / `0.904`)—the gain in 2011–17 comes from avoiding `AggHat`'s drag on Services plus log-growth scaling, while the WARN-vs-Macro gain sits in 2009–10; (b) in `2022+`, **all** bottom-up log-growth models (`Macro`, `Agg`, `Own`) are 2–6% *worse* than `Direct_Agg` (with `two_way_Own` ≈ `two_way_Macro`), so the gain does not carry into the post-2022 period.
