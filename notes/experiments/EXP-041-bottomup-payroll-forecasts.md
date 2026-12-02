@@ -92,3 +92,17 @@ Linked decision: `DEC-034`.
 - **Independent recomputation:** Standalone inline script (no project imports) recomputed all 6 primary/secondary historical cells (`two_way_Own`, `four_group_Own`, `ten_way_Own` × $h = 3, 6$) directly from `sector_forecast_errors.csv`: `max_ratio_diff = 1.11e-16`, `max_stat_diff = 1.78e-15`, `max_p_diff = 2.22e-16`.
 - **Interpretation:** Forecasting sector job changes in thousands (`d_emp_j`) fixes the 2022+ log-growth lag completely and delivers an 8.0–9.5% historical payroll RMSPE gain for `two_way_Own` and `four_group_Own` over `direct_Agg` (with `2022+` ratios of `0.987–0.995`). Note that in 2011–17 `two_way_Own` (`0.879`/`0.875`) is close to `two_way_Macro` (`0.875`/`0.896`), while in 2009–17 overall `two_way_Own` beats `two_way_Macro` by 12–16% and `two_way_Agg` by 6–8.5%.
 - **Next:** Proceed to **Stage 2** (OSCAR employer-block random-split placebos for `two_way_Own` and `four_group_Own`) to test whether real industry identity beats random splits of the same notices.
+
+## Stage 2 plan — Tough payroll benchmarks and random-split placebos (2026-12-02)
+
+User approved ("ok go ahead") adding best-in-class payroll benchmarks alongside the Stage 2 random-split placebo test (DEC-034 amendment 1):
+
+1. **Stage 2A (local, all 159 origins, `two_way` + `four_group` + `direct`, `d_emp` target):**
+   - **Minnesota-prior BVAR(2)** (closed-form Banbura–Giannone–Reichlin dummy-observation / Ridge-weighted shrinkage, $\lambda = 0.2$, shrinking own/cross lags of stationary `d_emp` and `HatChange` toward 0, and persistent `ln_find`/`ln_sep`/`ln_uic` toward 1 on lag 1, with unpenalized intercept): run for `direct_Macro`, `direct_Agg`, `two_way_{Macro,Agg,Own}`, and `four_group_{Macro,Agg,Own}`.
+   - **AR(2) + `ln_uic` (UI claims)** direct and bottom-up (`Macro`, `Agg`, `Own`) — a lean, low-variance payroll benchmark without the 3 unemployment-flow equations.
+   - **Trailing 12-month mean** of `d_uspriv` (no-model persistence/local-mean floor).
+   - **Gate 2A rule (before launching OSCAR placebos):** Proceed to OSCAR Stage 2B placebos if `two_way_Own` (in BVAR or OLS) beats the best direct payroll benchmark (`direct_Agg_BVAR` and `direct_Agg_AR_UIC` and `direct_Agg_OLS`) at $h = 3$ or $h = 6$ in 2009–17 (ratio < 1, DM $p < 0.05$) with 2011–17 ratio < 1 and 2022+ ratio ≤ 1.03.
+2. **Stage 2B (OSCAR random-split placebos, conditional on Gate 2A):**
+   - Permute notice-level `Goods`/`Services` shares among employer units within `state × year` (exact EXP-036 block permutation, $R = 499$ draws), fit placebo `Goods`/`Services` count-hats at every origin, run `two_way_Own` (OLS and BVAR), and compute placebo-rank $p$-values for `two_way_Own` vs. `direct_Agg` and vs. `two_way_Agg`.
+
+Planned checks before reading Stage 2A accuracy: unit tests verifying Minnesota BVAR converges to OLS as $\lambda \to \infty$ and shrinks slopes toward prior as $\lambda \to 0$, exact no-look-ahead poisoning for BVAR and AR+ICSA, and placebo mass conservation.

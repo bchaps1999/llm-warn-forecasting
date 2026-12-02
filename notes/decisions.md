@@ -299,3 +299,10 @@ EXP-032 adds archived K&L WARN-hat differences to own count-hat changes (primary
 - **Expected effect:** New Stage 1 bottom-up payroll estimand in EXP-041; frozen EXP-036–EXP-040 outputs unchanged.
 - **Evidence and checks:** EXP-041 Stage 1 completed (2026-12-01): PASS for `two_way_Own` (`0.920`/`0.908` hist, $p \le 0.003$; `0.987`/`0.992` 2022+) and `four_group_Own` (`0.917`/`0.905` hist, $p < 0.0001$; `0.993`/`0.995` 2022+); `ten_way_Own` unstable in 2022+. Ready for Stage 2 OSCAR placebos.
 - **Supersession:** Supersedes DEC-033's `Agg+Own` Gate 1 direction for bottom-up payroll testing.
+
+### DEC-034 amendment 1 — Tough payroll benchmarks before OSCAR placebos (2026-12-02; before Stage 2 results)
+
+- **Rule:** Split EXP-041 Stage 2 into Stage 2A (local tough-benchmark check: Minnesota-prior BVAR(2) with $\lambda = 0.2$, lean AR(2)+`ln_uic` VAR, and trailing 12-month mean for `direct`, `two_way`, and `four_group` in `d_emp`) and Stage 2B (OSCAR employer-block random-split placebos, $R = 499$, conditional on `two_way_Own` beating the tough direct benchmarks in Stage 2A).
+- **Motivation:** Unregularized OLS VARs overfit payrolls in expansions; a payroll-headline claim requires beating standard shrinkage (Minnesota BVAR) and lean `AR + ICSA` benchmarks before investing in OSCAR placebos. User (2026-12-02): "So the flows model is thought of as best in calss for UR forecasts, but what's the equivalent for payrolls?" → "ok go ahead".
+- **Alternatives considered:** Going straight to OSCAR placebos against the OLS flows VAR only (leaves open whether shrinkage alone explains the gain).
+- **Effect on estimand or sample:** Same 159 origins, same `d_emp` target; adds regularized and lean benchmarks as a gate before Stage 2B.
