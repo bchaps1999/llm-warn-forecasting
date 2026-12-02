@@ -1,6 +1,6 @@
 # EXP-039 — National pseudo-real-time forecasts: firm breadth versus worker-count WARN-hat
 
-**Status:** planned (gated on EXP-038 Gate 1). **Purpose:** confirmatory for the primary Family A and Family B contrasts below; secondary breadth measures, flow outcomes, and sensitivity runs exploratory/robustness. **Date:** 2026-12-01. **Owner/reviewer:** primary agent; architect design review completed before pre-registration; independent reviewer recomputation after completion.
+**Status:** completed (Gate 2 stop — clean falsification: `AggHat` strictly dominates and encompasses `FirmHat` nationally). **Purpose:** confirmatory for the primary Family A and Family B contrasts below; secondary breadth measures, flow outcomes, and sensitivity runs exploratory/robustness. **Date:** 2026-12-01. **Owner/reviewer:** primary agent; architect design review completed before pre-registration.
 
 ## Question and plan
 
@@ -41,12 +41,42 @@ Primary sample: historical origins `2009-01..2017-12` ($n = 108$). Primary outco
 
 ## Exact inputs and execution
 
-*Pending Gate 1 (EXP-038) and Phase 2 implementation.*
+- Source manifest: `data/derived/forecast_sources/exp036/sources.json` (identical hashes to EXP-036); FRED snapshot `2026-10-07-exp027`.
+- Code revision: `36ca05a` (clean committed tree; `.venv` Python 3.13.2; `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1`; 43% memory free).
+- Pre-run power check (block bootstrap, 4,000 draws on saved `exp036_full` `CountHat_Change` errors, $n=108$): 80%-power MDE ratio 0.940 ($h=3$) and 0.881 ($h=6$) for non-nested DM on `ur_ssur` (0.886 / 0.851 on `d_uspriv`); 0.975 / 0.950 for nested CW on `ur_ssur` (0.957 / 0.970 on `d_uspriv`).
+- Pilot (`exp039_pilot_test`, `--test_mode`, 4 origins): 208/208/182/182 forecasts, zero failures, 5.7–18.5s per origin; exact reproduction of `exp036_full` `Baseline` and `CountHat_Change` (`max_abs_diff <= 8.9e-9`).
+- Full core run: `.venv/bin/python code/run/run_forecasts.py --run_label exp039_core --historical --with-hat --source-manifest data/derived/forecast_sources/exp036/sources.json --fred_snapshot 2026-10-07-exp027 --universe non_warn --breadth-hats` followed by `.venv/bin/python code/run/evaluate_breadth_forecasts.py --run_label exp039_core` (log: `output/reports/logs/exp039_core.log`, ~17 min total).
+- Outputs: `output/tables/forecasts/exp039_core/{breadth_primary.csv, breadth_all_models.csv, breadth_flows.csv, breadth_loyo.csv, alignment.json, configuration.json, run_diagnostics.csv}`.
 
 ## What happened
 
-*Pending.*
+Sample: 162 origins requested; **159 shared** by all 14 non-K&L core models (108 historical `2009–2017`, 51 recent `2022–2026`; same 3 federal-shutdown origins lost as EXP-036). Zero factor or VAR failures on shared origins.
+
+Primary contrasts (`2009–2017`, $n = 108$; ratios $< 1$ favor the second-named model):
+
+| Family | Outcome | $h$ | Ratio (hist) | Stat | Asym $p$ | Boot $p$ | Holm $p$ (4) | 2009–10 | 2011–17 | 2022+ |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Family A: `Firm` vs `Agg` (DM 2-sided) | `ur_ssur` | 3 | **1.044** | −1.81 | 0.073 | — | 0.244 | 1.079 | 1.011 | 1.014 |
+| Family A: `Firm` vs `Agg` (DM 2-sided) | `ur_ssur` | 6 | **1.112** | −1.89 | 0.061 | — | 0.244 | 1.158 | 1.057 | 1.006 |
+| Family A: `Firm` vs `Agg` (DM 2-sided) | `d_uspriv` | 3 | **1.025** | −0.33 | 0.741 | — | 1.000 | 1.104 | 0.965 | 1.019 |
+| Family A: `Firm` vs `Agg` (DM 2-sided) | `d_uspriv` | 6 | **1.027** | −0.48 | 0.635 | — | 1.000 | 1.091 | 0.958 | 1.007 |
+| Family B: `Agg+Firm` vs `Agg` (CW 1-sided) | `ur_ssur` | 3 | **1.010** | −1.04 | 0.852 | 0.931 | 0.954 | 1.015 | 1.005 | 1.004 |
+| Family B: `Agg+Firm` vs `Agg` (CW 1-sided) | `ur_ssur` | 6 | **1.008** | −0.41 | 0.658 | 0.477 | 0.954 | 1.012 | 1.005 | 0.995 |
+| Family B: `Agg+Firm` vs `Agg` (CW 1-sided) | `d_uspriv` | 3 | **1.000** | +0.57 | 0.284 | 0.191 | 0.766 | 1.009 | 0.994 | 1.025 |
+| Family B: `Agg+Firm` vs `Agg` (CW 1-sided) | `d_uspriv` | 6 | **1.010** | +0.02 | 0.490 | 0.305 | 0.916 | 1.006 | 1.014 | 1.001 |
+| Encompassing: `Agg+Firm` vs `Firm` (CW) | `ur_ssur` | 3 | **0.968** | +2.29 | 0.011 | **0.001** | — | 0.941 | 0.994 | 0.991 |
+| Encompassing: `Agg+Firm` vs `Firm` (CW) | `ur_ssur` | 6 | **0.907** | +2.68 | 0.004 | **<0.001** | — | 0.874 | 0.951 | 0.989 |
+| Encompassing: `Agg+Firm` vs `Firm` (CW) | `d_uspriv` | 3 | **0.976** | +1.64 | 0.051 | **0.001** | — | 0.914 | 1.030 | 1.006 |
+| Encompassing: `Agg+Firm` vs `Firm` (CW) | `d_uspriv` | 6 | **0.983** | +1.45 | 0.073 | **0.005** | — | 0.923 | 1.058 | 0.994 |
+
+Secondary models and direct flow forecasts (`2009–2017`):
+- `FirmHat` beats the macro-only `Baseline` substantially (`0.924` at $h=3$, `0.881` at $h=6$ on `ur_ssur`; `0.933` / `0.877` on `d_uspriv`), but `CountHat_Change` (`Agg`) beats `Baseline` by more (`0.885` / `0.792` on `ur_ssur`; `0.911` / `0.853` on `d_uspriv`).
+- All secondary breadth hats (`EffFirmHat`, `CountyHat`, `SectorBreadthHat`, `AvgSizeHat`) also underperform `Agg` at every primary horizon (`ratio_vs_agg` 1.05–1.27).
+- Direct flows (`ln_sep`, `ln_find`): `Agg` works primarily through separations (`ln_sep` vs Baseline: `0.919` at $h=3$, `0.896` at $h=6$) and significantly beats `Firm` on `ln_sep` (`ratio_vs_agg = 1.024`, $p_2=0.012$ at $h=3$; `1.040`, $p_2=0.001$ at $h=6$). Neither materially improves `ln_find` at $h=3$ (`0.997` / `1.001`), and `Agg` edges `Firm` at $h=6$ (`0.960` vs. `0.979`).
+- LOYO stability (`Firm` vs `Agg`, `ur_ssur`): `Firm` is worse than `Agg` in every dropped year (min 1.027 at $h=3$, min 1.087 at $h=6$).
 
 ## Verification and interpretation
 
-*Pending.*
+- Automated checks: `test_breadth_forecasts.py` (2/2 no-look-ahead at $T$ and $T-2$, cell-mask parity, `Baseline`/`Agg` invariance, flow outputs), `test_forecast_pipeline.py` (10/10), `test_warn_components.py` (7/7), `test_warn_reconstruction.py` (5/5), `test_forecast_tests.py` (6/6), `test_repo_hygiene.py` (10/10); pilot matched `exp036_full` to `8.9e-9`.
+- **Gate 2 decision rule applied as written:** **STOP (clean falsification).** `Agg` decisively beats and encompasses `Firm` (`Agg+Firm` improves `Firm` by 3.2–9.3%, bootstrap CW $p \le 0.001$, while `Firm` adds nothing to `Agg`, ratios 1.000–1.010). Per DEC-032, stop before Phase 3 OSCAR permutation runs and Phase 4 paper rewrite, and report the full Gate 2 finding to the user.
+- **Economic interpretation of EXP-038 vs. EXP-039:** Within states (EXP-038, year-month FEs absorbing the national cycle), idiosyncratic mega-layoffs make `AvgSize` pure noise so employer/county breadth dominates. At the national DFM level (EXP-039), cross-state factor averaging already strips out idiosyncratic single-state mega-layoffs, so total worker counts (`AggHat`) preserve the true *national amplitude* of recessionary layoff waves (especially separations `ln_sep`), whereas pure firm counts discard scale information and underperform.

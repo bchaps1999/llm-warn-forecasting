@@ -1,0 +1,24 @@
+[
+  {
+    "panel": "ragged",
+    "requested": 162,
+    "common": 159,
+    "core_models": [
+      "Baseline",
+      "Aggregate",
+      "Aggregate_TNT",
+      "Aggregate_Four",
+      "CountFactor_Level",
+      "CountFactor_Change",
+      "CountHat_Level",
+      "CountHat_Change",
+      "FirmHat_Change",
+      "CountHat_Change_Firm",
+      "EffFirmHat_Change",
+      "CountyHat_Change",
+      "SectorBreadthHat_Change",
+      "AvgSizeHat_Change"
+    ],
+    "placebo_models_with_rows": 0
+  }
+]
