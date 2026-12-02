@@ -288,3 +288,14 @@ EXP-032 adds archived K&L WARN-hat differences to own count-hat changes (primary
 - **Expected effect:** New sector-payroll forecast estimand in EXP-040; does not alter frozen EXP-036–EXP-039 outputs.
 - **Evidence and checks:** EXP-040 Gate 1 completed (2026-12-01): all 4 primary `Agg+Own` vs `Agg` cells null (Holm $p \ge 0.417$), stopping at Gate 1. Exploratory `Own_vs_Agg` shows `ServicesHat` alone beats `AggHat` on Services payrolls (2011–17 ratio 0.857, DM $p = 0.030$).
 - **Supersession:** Stopped at Gate 1; any future bottom-up test using `Own_j` without `AggHat` needs a new decision.
+
+## DEC-034 — Two-stage test of `Own`-only bottom-up payroll forecasting in level differences across 2-, 4-, and 10-sector splits (2026-12-01; proposed)
+
+**Date:** 2026-12-01. **Status:** proposed. **Related experiments:** EXP-041, EXP-040, EXP-036.
+
+- **Decision:** Test pure `Own`-only bottom-up payroll aggregation (sector-$j$ WARN-hat forecasting sector-$j$ monthly job change `d_emp_j` in thousands, summed across sectors) across three exact CES partitions: 2-way (Goods/Services, primary), 4-way (EXP-024 groups), and 10-way (all 10 BLS CES private supersectors), benchmarked against in-run `Direct_Agg` (same Dec-1 `USPRIV.diff()` vintage) and `BottomUp_Agg` / `BottomUp_Macro`. Run Stage 1 locally without placebos first; proceed to Stage 2 (OSCAR employer-block permutation placebos) only if Stage 1 meets the pre-set pass rule (beats `Direct_Agg`, `BottomUp_Agg`, and `BottomUp_Macro` historically at $h=3$ or $6$, 2011–17 ratio < 1, and 2022+ ratio ≤ 1.03).
+- **Motivation:** EXP-040's exploratory addendum showed `two_way_Own` beat `Direct_Agg` by 6.5–8.4% historically ($p = 0.0007\text{–}0.021$) by keeping Goods layoff noise out of the Services VAR, while all log-growth bottom-up models lagged 2–5% in 2022+. Using `d_emp_j` (thousands) ensures exact linear additivity and apples-to-apples units with `Direct_Agg`, and adding the 10-way supersector split tests whether finer industry granularity improves or degrades accuracy before investing in OSCAR placebos. User (2026-12-01): "2, and potentially trying a further split", "yes".
+- **Alternatives considered:** Keeping log-growth `g_sector` as primary (introduces exponential extrapolation mismatch vs `Direct_Agg` in 2022+); hand-picked 6-way split (arbitrary; 10-way tests the exact BLS supersectors); running OSCAR placebos immediately before checking `d_emp_j` and 10-way locally (wasteful if 2022+ lag persists or 10-way fails).
+- **Expected effect:** New Stage 1 bottom-up payroll estimand in EXP-041; frozen EXP-036–EXP-040 outputs unchanged.
+- **Evidence and checks:** EXP-041 planned checks (3-partition conservation, no-look-ahead, pilot, independent recomputation).
+- **Supersession:** Supersedes DEC-033's `Agg+Own` Gate 1 direction for bottom-up payroll testing.
