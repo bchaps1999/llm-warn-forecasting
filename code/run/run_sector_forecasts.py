@@ -1,13 +1,16 @@
-"""Run Gate 1 origin-truncated sector WARN-hat and sector CES payroll forecasts.
+"""Run origin-truncated sector WARN-hat and sector/bottom-up CES payroll forecasts.
 
 Python extends the EXP-036 historical forecast pipeline (code/run/run_forecasts.py).
 Inputs: frozen EXP-036 source manifest (warn-live snapshot, classifications,
 state CES, coverage limits), frozen FRED macro snapshot, and dated national SA
-sector CES payroll snapshot. Outputs: per-origin checkpoints, forecast errors,
-diagnostics, Gate 1 primary contrast table, full contrast table, and hashed
-configuration under output/tables/forecasts/<run_label>/.
+sector CES payroll snapshot. Supports 2-way (Goods/Services), 4-way (EXP-024
+groups), and 10-way (BLS CES supersectors) partitions, log-growth (g_sector) or
+level-change (d_emp, thousands) targets, and in-run direct USPRIV benchmarks.
+Outputs: per-origin checkpoints, forecast errors, diagnostics, Gate 1 and/or
+bottom-up aggregate comparison tables, and hashed configuration under
+output/tables/forecasts/<run_label>/.
 No network, API keys, or paid calls. One numeric job at once.
-Usage: .venv/bin/python code/run/run_sector_forecasts.py --run_label LABEL --source-manifest JSON --fred_snapshot LABEL --sector-ces-snapshot LABEL [--universe non_warn] [--test_mode | --only_vintage YYYY-MM-DD] [--resume]
+Usage: .venv/bin/python code/run/run_sector_forecasts.py --run_label LABEL --source-manifest JSON --fred_snapshot LABEL --sector-ces-snapshot LABEL [--partitions two_way,four_group,ten_way] [--target g_sector|d_emp] [--include-direct] [--no-agg-own] [--universe non_warn] [--test_mode | --only_vintage YYYY-MM-DD] [--resume]
 """
 import sys, pathlib  # bootstrap: put code/lib on sys.path (see code/lib/project.py)
 sys.path.insert(0, str(next(p / 'code' / 'lib' for p in pathlib.Path(__file__).resolve().parents
@@ -29,6 +32,10 @@ def main():
     parser.add_argument('--source-manifest', required=True)
     parser.add_argument('--fred_snapshot', default='2026-10-07-exp027')
     parser.add_argument('--sector-ces-snapshot', default='2026-12-01-sector-ces')
+    parser.add_argument('--partitions', default='two_way,four_group')
+    parser.add_argument('--target', choices=['g_sector', 'd_emp'], default='g_sector')
+    parser.add_argument('--include-direct', action='store_true')
+    parser.add_argument('--no-agg-own', action='store_true')
     parser.add_argument('--universe', choices=['amendment', 'non_warn', 'headline'], default='non_warn')
     parser.add_argument('--window-months', type=int, default=137)
     parser.add_argument('--test_mode', action='store_true')
@@ -37,6 +44,7 @@ def main():
     args = parser.parse_args()
     if args.test_mode and args.only_vintage:
         parser.error('Choose at most one short-run mode')
+    partitions = tuple(p.strip() for p in args.partitions.split(',') if p.strip())
 
     manifest_path = project.path(args.source_manifest)
     summary = json.loads(manifest_path.read_text())
@@ -52,8 +60,7 @@ def main():
 
     sources = forecast_sources.prepare_sources(paths, universe=args.universe)
     notices, frame, employment, limits = sources[:4]
-    frame = sector_payroll.attach_sector_workers(frame)
-    sources = (notices, frame, employment, limits) + sources[4:]
+    frame = sector_payroll.attach_sector_workers(frame, partitions=partitions)
 
     macro = pd.read_csv(paths['macro'], index_col=0, parse_dates=True)
     sector_ces = pd.read_csv(paths['sector_ces'], index_col=0, parse_dates=True)
@@ -83,10 +90,12 @@ def main():
         sources={k: dict(path=str(p.relative_to(project.root())), sha256=signals.digest(p)) for k, p in paths.items()},
         origins=[str(x.date()) for x in origins],
         horizons=horizons,
+        partitions=list(partitions),
+        target=args.target,
+        include_direct=args.include_direct,
+        include_agg_own=not args.no_agg_own,
         universe=args.universe,
         window_months=args.window_months,
-        primary_sectors=list(sector_payroll.PRIMARY_SECTORS),
-        exploratory_sectors=list(sector_payroll.EXPLORATORY_SECTORS),
     )
     (out / 'configuration.json').write_text(json.dumps(config, indent=2) + '\n')
 
@@ -107,20 +116,31 @@ def main():
             if len(states) < 2:
                 raise ValueError(f'Fewer than two admitted states at {label}')
             available = frame[frame['reference_date'].le(end)].copy()
-            rates, use = signals.monthly_panel(available, employment[employment['date'].le(end)], states, limits, '1996-07-01', end, ragged=True)
-            panels = sector_payroll.sector_worker_panels(rates, use, states, '1996-07-01', end)
+            rates, use = signals.monthly_panel(
+                available, employment[employment['date'].le(end)], states, limits, '1996-07-01', end, ragged=True
+            )
+            panels = sector_payroll.sector_worker_panels(
+                rates, use, states, '1996-07-01', end, partitions=partitions
+            )
             rows, diag = sector_payroll.run_sector_origin(
-                panels, macro, sector_ces, origin, horizons, window_months=args.window_months
+                panels, macro, sector_ces, origin, horizons,
+                window_months=args.window_months,
+                partitions=partitions,
+                target_mode=args.target,
+                include_direct=args.include_direct,
+                include_agg_own=not args.no_agg_own,
             )
             diag['admitted_states'] = len(states)
             diag['elapsed_seconds'] = round(time.time() - t_orig, 3)
             ckpt.write_text(json.dumps(dict(rows=rows, diagnostics=diag)) + '\n')
         all_rows.extend(rows)
-        for sec, sdiag in diag['sectors'].items():
-            fdiag = diag['factor_fits'].get(sec, {})
+        for key, sdiag in diag['sectors'].items():
+            part_name, sec_name = key.split(':', 1)
+            fdiag = diag['factor_fits'].get('Aggregate' if sec_name == 'USPRIV' else sec_name, {})
             diag_rows.append(dict(
                 origin_date=label,
-                sector=sec,
+                partition=part_name,
+                sector=sec_name,
                 admitted_states=diag.get('admitted_states'),
                 converged=fdiag.get('converged'),
                 iterations=fdiag.get('iterations'),
@@ -140,12 +160,17 @@ def main():
     pd.DataFrame(diag_rows).to_csv(out / 'run_diagnostics.csv', index=False)
 
     if len(origins) >= 20:
-        primary, all_table = sector_payroll.summarize_gate1(errors_df)
-        primary.to_csv(out / 'gate1_primary.csv', index=False)
-        all_table.to_csv(out / 'gate1_all_contrasts.csv', index=False)
-        print('Gate 1 primary summary written:', out / 'gate1_primary.csv', flush=True)
+        if not args.no_agg_own and 'two_way' in partitions:
+            primary, all_table = sector_payroll.summarize_gate1(errors_df)
+            primary.to_csv(out / 'gate1_primary.csv', index=False)
+            all_table.to_csv(out / 'gate1_all_contrasts.csv', index=False)
+        if args.include_direct:
+            bu_summary, bu_errors = sector_payroll.summarize_bottomup(errors_df)
+            bu_summary.to_csv(out / 'bottomup_summary.csv', index=False)
+            bu_errors.to_csv(out / 'bottomup_errors.csv', index=False)
+            print('Bottom-up summary written:', out / 'bottomup_summary.csv', flush=True)
     else:
-        print(f'Short run ({len(origins)} origins): skipping Gate 1 evaluation tables.', flush=True)
+        print(f'Short run ({len(origins)} origins): skipping evaluation tables.', flush=True)
 
 
 if __name__ == '__main__':
