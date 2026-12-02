@@ -1,0 +1,16 @@
+{
+  "2006-2019": {
+    "admissible_cells": 4834,
+    "states": 45,
+    "zero_warn_cells": 1376,
+    "zero_warn_share": 0.28465039304923456,
+    "positive_warn_cells": 3458
+  },
+  "2022-2026": {
+    "admissible_cells": 2155,
+    "states": 46,
+    "zero_warn_cells": 558,
+    "zero_warn_share": 0.2589327146171694,
+    "positive_warn_cells": 1597
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "code_commit": "cf6fa9508ccc8ac1d1095f9e257d46878190b010",
+  "source_manifest": {
+    "path": "data/derived/forecast_sources/exp036/sources.json",
+    "sha256": "df9cdada9a81d3cd6aa6fa2149f17727fb84d078eb2f1a742dec37fec3aafab6"
+  },
+  "state_macro": {
+    "path": "data/raw/state_macro/2026-12-01/state_macro_sa.csv",
+    "sha256": "14432e8e5d0b81f986086531857c872874c3ef0f647c0d2d602bfebe49439491"
+  },
+  "universe": "non_warn",
+  "covid_mask": "2020-01..2021-12 excluded from predictors and targets",
+  "rows_saved": 688
+}
