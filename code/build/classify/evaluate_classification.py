@@ -22,7 +22,8 @@ import classification_data as data
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--bundle', required=True)
-    parser.add_argument('--predictions', required=True)
+    parser.add_argument('--predictions')
+    parser.add_argument('--partitions-from-report', help='Score Goods/Services and 4-group partitions from a saved scores JSON')
     parser.add_argument('--output', required=True)
     parser.add_argument('--split', action='append', choices=['benchmark', 'test', 'calibration'])
     parser.add_argument('--diagnostics', action='store_true')
@@ -34,6 +35,17 @@ def main():
     output = data.resolve(args.output)
     if output.exists():
         raise FileExistsError(output)
+    if args.partitions_from_report:
+        import json
+        from classification_diagnostics import partition_benchmark_diagnostics
+        saved = json.loads(data.resolve(args.partitions_from_report).read_text())
+        out_report = partition_benchmark_diagnostics(
+            saved, data.resolve(args.bundle), args.bootstrap_replicates, args.bootstrap_seed)
+        data.atomic_text(output, data.canonical(out_report) + '\n')
+        print(data.canonical({p['level']: dict(n=p['metrics']['n'], notice_acc=p['metrics']['notice']['accuracy'], worker_acc=p['metrics']['worker']['accuracy']) for p in out_report['partitions']}))
+        return
+    if not args.predictions:
+        parser.error('--predictions is required unless --partitions-from-report is set')
     report = data.evaluate(data.resolve(args.bundle), data.resolve(args.predictions),
                            args.split or ('benchmark', 'test'))
     if args.diagnostics:

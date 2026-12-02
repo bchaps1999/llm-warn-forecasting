@@ -16,7 +16,9 @@ from collections import defaultdict
 import numpy as np
 
 import classification_data as data
+from classification_scores import LOG_LOSS_EPSILON
 from notice_evidence import key_name
+from sectors import FOUR_GROUP, GOODS_CODES, SERVICES_CODES
 
 
 STRATA = ('state', 'source_industry_present', 'street_site_address_present', 'prior_exposure')
@@ -184,3 +186,79 @@ def benchmark_diagnostics(report, bundle, replicates=2000, seed='EXP-018'):
             prior_exposure='Checked employer-group exposure CSV: exposed or not_observed; unchecked if no checked prior information'),
         exposure_sha256=metadata['files'].get('exposure.csv'),
         diagnostics=diagnostics)
+
+
+def partition_benchmark_diagnostics(report, bundle, replicates=2000, seed='EXP-018'):
+    """Score Goods/Services (all 1,152 and private-CES 1,141) and 4-group partitions from saved NAICS rows.
+
+    Uses the exact EXP-018 employer-group bootstrap (summarize_rows, bootstrap_rows, confusion_balance)
+    and aggregates NAICS-2 probabilities by summing sector mass before argmax and proper scoring.
+    """
+    bundle = data.resolve(bundle)
+    _, _, splits, metadata = data.load_bundle(bundle)
+    if data.fingerprint(metadata) != report['bundle_hash']:
+        raise ValueError('Evaluation report does not match bundle metadata')
+    split_map = data.unique(splits)
+    naics_rows = [r for r in report['per_row_scores'] if r['level'] == 'NAICS']
+    if not naics_rows:
+        raise ValueError('No NAICS per_row_scores in report')
+
+    gs_all_map = {**{c: 'Goods' for c in GOODS_CODES + ['11']}, **{c: 'Services' for c in SERVICES_CODES + ['92']}}
+    gs_priv_map = {**{c: 'Goods' for c in GOODS_CODES}, **{c: 'Services' for c in SERVICES_CODES}}
+    four_priv_map = {c: grp for grp, codes in FOUR_GROUP.items() for c in codes}
+
+    specs = [
+        ('Goods_Services_all', gs_all_map, ('Goods', 'Services'), False),
+        ('Goods_Services_private', gs_priv_map, ('Goods', 'Services'), True),
+        ('Four_Group_private', four_priv_map, tuple(FOUR_GROUP.keys()), True),
+    ]
+    results = []
+    for name, code_map, categories, private_only in specs:
+        scored_rows = []
+        excluded_actual = 0
+        for r in naics_rows:
+            actual_code = r['actual']
+            if actual_code not in code_map:
+                excluded_actual += 1
+                continue
+            actual_cat = code_map[actual_code]
+            probs_naics = r.get('probabilities') or {}
+            cat_probs = {cat: math.fsum(probs_naics.get(c, 0.0) for c, mapped in code_map.items() if mapped == cat)
+                         for cat in categories}
+            mass = math.fsum(cat_probs.values())
+            if private_only and mass > 0:
+                cat_probs = {cat: v / mass for cat, v in cat_probs.items()}
+            predicted_cat = max(categories, key=lambda c: (cat_probs[c], -categories.index(c))) if r['status'] == 'completed' else 'unknown'
+            p_actual = cat_probs[actual_cat]
+            brier = math.fsum((cat_probs[c] - (1.0 if c == actual_cat else 0.0)) ** 2 for c in categories)
+            ll_inf = p_actual <= 0.0
+            ll = None if ll_inf else -math.log(p_actual)
+            ll_clip = -math.log(max(p_actual, LOG_LOSS_EPSILON))
+            scored_rows.append(dict(
+                id=r['id'],
+                group=split_map[r['id']]['group'],
+                status=r['status'],
+                workers=float(r['workers']),
+                actual=actual_cat,
+                predicted=predicted_cat,
+                probability_scored=bool(r['probability_scored']) and (mass > 0 if private_only else True),
+                brier=brier,
+                log_loss=ll,
+                log_loss_infinite=ll_inf,
+                clipped_log_loss_eps_1e_15=ll_clip,
+            ))
+        results.append(dict(
+            level=name,
+            private_only=private_only,
+            excluded_nonprivate_actual_n=excluded_actual,
+            metrics=summarize_rows(scored_rows),
+            bootstrap=bootstrap_rows(scored_rows, replicates, seed),
+            **confusion_balance(scored_rows),
+        ))
+    return dict(
+        schema='warn-partition-benchmark-v1',
+        source_report_bundle_hash=report['bundle_hash'],
+        source_predictions_sha256=report['predictions_sha256'],
+        interpretation=INTERPRETATION,
+        partitions=results,
+    )
