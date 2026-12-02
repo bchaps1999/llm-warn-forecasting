@@ -21,7 +21,7 @@ import json
 import numpy as np
 import pandas as pd
 import project
-from forecast_tests import clark_west
+from forecast_tests import clark_west, holm_adjust as holm
 
 OUTCOMES = {'ur_ssur': ('pred_ur', 'act_ur'), 'ur_var': ('pred_ur_var', 'act_ur'), 'd_uspriv': ('pred_d_uspriv', 'act_d_uspriv')}
 PERIODS = {'historical': (None, '2017-12-01'), '2009-2010': ('2009-01-01', '2010-12-01'),
@@ -45,14 +45,6 @@ def pair_stats(pred_b, pred_m, actual, h, dates):
     e_b, e_m = actual - pred_b, actual - pred_m
     cw, p = clark_west(e_b, e_m, pred_b, pred_m, h, dates=dates)
     return float(np.sqrt(np.mean(e_m ** 2) / np.mean(e_b ** 2))), cw, p
-
-
-def holm(pvalues):
-    """Holm step-down adjusted p-values."""
-    p = np.asarray(pvalues, float); order = np.argsort(p); adjusted = np.empty_like(p); running = 0.0
-    for rank, i in enumerate(order):
-        running = max(running, (len(p) - rank) * p[i]); adjusted[i] = min(1.0, running)
-    return adjusted
 
 
 def evaluate(df, accounting=None):

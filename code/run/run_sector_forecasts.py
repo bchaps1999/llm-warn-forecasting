@@ -5,12 +5,14 @@ Inputs: frozen EXP-036 source manifest (warn-live snapshot, classifications,
 state CES, coverage limits), frozen FRED macro snapshot, and dated national SA
 sector CES payroll snapshot. Supports 2-way (Goods/Services), 4-way (EXP-024
 groups), and 10-way (BLS CES supersectors) partitions, log-growth (g_sector) or
-level-change (d_emp, thousands) targets, and in-run direct USPRIV benchmarks.
-Outputs: per-origin checkpoints, forecast errors, diagnostics, Gate 1 and/or
+level-change (d_emp, thousands) targets, uniform WARN publication lags (--warn-lag),
+and in-run direct USPRIV + tough payroll benchmarks (Minnesota BVAR, AR+ICSA,
+Trailing12m).
+Outputs: atomic per-origin checkpoints, forecast errors, diagnostics, Gate 1 and/or
 bottom-up aggregate comparison tables, and hashed configuration under
 output/tables/forecasts/<run_label>/.
 No network, API keys, or paid calls. One numeric job at once.
-Usage: .venv/bin/python code/run/run_sector_forecasts.py --run_label LABEL --source-manifest JSON --fred_snapshot LABEL --sector-ces-snapshot LABEL [--partitions two_way,four_group,ten_way] [--target g_sector|d_emp] [--include-direct] [--no-agg-own] [--universe non_warn] [--test_mode | --only_vintage YYYY-MM-DD] [--resume]
+Usage: .venv/bin/python code/run/run_sector_forecasts.py --run_label LABEL --source-manifest JSON --fred_snapshot LABEL --sector-ces-snapshot LABEL [--partitions two_way,four_group,ten_way] [--target g_sector|d_emp] [--include-direct] [--no-agg-own] [--benchmarks] [--warn-lag 0] [--universe non_warn] [--test_mode | --only_vintage YYYY-MM-DD] [--resume]
 """
 import sys, pathlib  # bootstrap: put code/lib on sys.path (see code/lib/project.py)
 sys.path.insert(0, str(next(p / 'code' / 'lib' for p in pathlib.Path(__file__).resolve().parents
@@ -26,6 +28,12 @@ import sector_payroll
 import warn_signals as signals
 
 
+def _atomic_write_text(path, text):
+    tmp = path.with_name(f'.{path.name}.tmp')
+    tmp.write_text(text)
+    tmp.replace(path)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run_label', required=True)
@@ -38,6 +46,7 @@ def main():
     parser.add_argument('--no-agg-own', action='store_true')
     parser.add_argument('--benchmarks', action='store_true', help='Add Minnesota BVAR, AR(2)+ICSA, and Trailing12m benchmarks')
     parser.add_argument('--bvar-lam', type=float, default=0.2)
+    parser.add_argument('--warn-lag', type=int, default=0, help='Publication lag in months for WARN cutoff (0=T-1, 1=T-2)')
     parser.add_argument('--universe', choices=['amendment', 'non_warn', 'headline'], default='non_warn')
     parser.add_argument('--window-months', type=int, default=137)
     parser.add_argument('--test_mode', action='store_true')
@@ -46,6 +55,8 @@ def main():
     args = parser.parse_args()
     if args.test_mode and args.only_vintage:
         parser.error('Choose at most one short-run mode')
+    if args.warn_lag < 0:
+        parser.error('--warn-lag must be nonnegative')
     partitions = tuple(p.strip() for p in args.partitions.split(',') if p.strip())
 
     manifest_path = project.path(args.source_manifest)
@@ -57,7 +68,7 @@ def main():
     }
     for key in ('notices', 'predictions', 'ces_early', 'ces_history', 'ces_refresh', 'ces_supplement', 'coverage_limits'):
         paths[key] = project.path(summary['sources'][key]['path'])
-        if signals.digest(paths[key]) != summary['sources'][key]['sha256']:
+        if project.digest(paths[key]) != summary['sources'][key]['sha256']:
             raise ValueError('Source hash mismatch: ' + key)
 
     sources = forecast_sources.prepare_sources(paths, universe=args.universe)
@@ -83,13 +94,9 @@ def main():
     horizons = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12]
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=project.root(), text=True).strip()
     out = project.output('tables', 'forecasts', args.run_label)
-    if out.exists() and not args.resume:
-        raise FileExistsError(f'Use a new run_label or --resume: {out}')
-    ckpt_dir = out / 'origins'
-    ckpt_dir.mkdir(parents=True, exist_ok=True)
     config = dict(
         code_commit=commit,
-        sources={k: dict(path=str(p.relative_to(project.root())), sha256=signals.digest(p)) for k, p in paths.items()},
+        sources={k: dict(path=str(p.relative_to(project.root())), sha256=project.digest(p)) for k, p in paths.items()},
         origins=[str(x.date()) for x in origins],
         horizons=horizons,
         partitions=list(partitions),
@@ -98,10 +105,22 @@ def main():
         include_agg_own=not args.no_agg_own,
         include_benchmarks=args.benchmarks,
         bvar_lam=args.bvar_lam,
+        warn_lag=args.warn_lag,
         universe=args.universe,
         window_months=args.window_months,
     )
-    (out / 'configuration.json').write_text(json.dumps(config, indent=2) + '\n')
+    cfg_path = out / 'configuration.json'
+    if out.exists():
+        if not args.resume:
+            raise FileExistsError(f'Use a new run_label or --resume: {out}')
+        if cfg_path.exists() and json.loads(cfg_path.read_text()) != config:
+            raise ValueError('Resume config/hash/code mismatch')
+    else:
+        out.mkdir(parents=True)
+    if not cfg_path.exists():
+        _atomic_write_text(cfg_path, json.dumps(config, indent=2) + '\n')
+    ckpt_dir = out / 'origins'
+    ckpt_dir.mkdir(parents=True, exist_ok=True)
 
     all_rows, diag_rows = [], []
     t0 = time.time()
@@ -113,18 +132,18 @@ def main():
             rows, diag = saved['rows'], saved['diagnostics']
         else:
             t_orig = time.time()
-            end = origin - pd.offsets.MonthBegin(1)
-            visible = notices[notices['notification_reference_date'].le(end)]
-            admission = signals.select_ragged_states(visible, limits, '1996-07-01', end, 24)
+            warn_end = origin - pd.DateOffset(months=1 + args.warn_lag)
+            visible = notices[notices['notification_reference_date'].le(warn_end)]
+            admission = signals.select_ragged_states(visible, limits, '1996-07-01', warn_end, 24)
             states = admission.loc[admission['selected'], 'state'].tolist()
             if len(states) < 2:
                 raise ValueError(f'Fewer than two admitted states at {label}')
-            available = frame[frame['reference_date'].le(end)].copy()
+            available = frame[frame['reference_date'].le(warn_end)].copy()
             rates, use = signals.monthly_panel(
-                available, employment[employment['date'].le(end)], states, limits, '1996-07-01', end, ragged=True
+                available, employment[employment['date'].le(warn_end)], states, limits, '1996-07-01', warn_end, ragged=True
             )
             panels = sector_payroll.sector_worker_panels(
-                rates, use, states, '1996-07-01', end, partitions=partitions
+                rates, use, states, '1996-07-01', warn_end, partitions=partitions
             )
             rows, diag = sector_payroll.run_sector_origin(
                 panels, macro, sector_ces, origin, horizons,
@@ -135,10 +154,11 @@ def main():
                 include_agg_own=not args.no_agg_own,
                 include_benchmarks=args.benchmarks,
                 bvar_lam=args.bvar_lam,
+                warn_lag=args.warn_lag,
             )
             diag['admitted_states'] = len(states)
             diag['elapsed_seconds'] = round(time.time() - t_orig, 3)
-            ckpt.write_text(json.dumps(dict(rows=rows, diagnostics=diag)) + '\n')
+            _atomic_write_text(ckpt, json.dumps(dict(rows=rows, diagnostics=diag)) + '\n')
         all_rows.extend(rows)
         for key, sdiag in diag['sectors'].items():
             part_name, sec_name = key.split(':', 1)
@@ -167,12 +187,15 @@ def main():
 
     if len(origins) >= 20:
         if not args.no_agg_own and 'two_way' in partitions:
-            primary, all_table = sector_payroll.summarize_gate1(errors_df)
+            primary, all_table = sector_payroll.summarize_gate1(errors_df, target_mode=args.target)
             primary.to_csv(out / 'gate1_primary.csv', index=False)
             all_table.to_csv(out / 'gate1_all_contrasts.csv', index=False)
         if args.include_direct:
+            extra_b = ['direct_BVAR_Agg', 'direct_ARUIC_Agg', 'two_way_Agg', 'two_way_Macro', 'four_group_Agg'] if args.benchmarks else ['two_way_Agg', 'two_way_Macro']
             bu_summary, bu_errors = sector_payroll.summarize_bottomup(errors_df)
+            bu_contrasts, _ = sector_payroll.summarize_bottomup(errors_df, extra_benchmarks=extra_b)
             bu_summary.to_csv(out / 'bottomup_summary.csv', index=False)
+            bu_contrasts.to_csv(out / 'bottomup_contrasts.csv', index=False)
             bu_errors.to_csv(out / 'bottomup_errors.csv', index=False)
             print('Bottom-up summary written:', out / 'bottomup_summary.csv', flush=True)
     else:

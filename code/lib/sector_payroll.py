@@ -6,9 +6,9 @@ Inputs: prepared notice frames with probability vectors, origin-rebuilt monthly
 rates and used notice rows, frozen macro levels, and national SA sector CES
 payroll levels. Outputs: conserved state-month sector worker panels (2-way
 Goods/Services, 4-way EXP-024 groups, and 10-way BLS CES supersectors),
-origin-fitted count-hats, sector-level VAR(2) forecasts in either log growth
-(g_sector) or monthly job changes in thousands (d_emp), Gate 1 tables, and
-bottom-up aggregate payroll comparison tables.
+origin-fitted count-hats, sector-level OLS/Minnesota-BVAR(2) forecasts in
+either log growth (g_sector) or monthly job changes in thousands (d_emp),
+Gate 1 tables, and bottom-up aggregate payroll comparison tables.
 No files, network, API keys, or paid calls.
 """
 import json
@@ -16,12 +16,16 @@ import numpy as np
 import pandas as pd
 import forecast_pipeline as pipeline
 import forecast_tests
+from forecast_tests import holm_adjust
 import warn_reconstruction
 from sectors import (
     FOUR_GROUP, GOODS_CODES, GROUPS, PARTITION_DEFS, SERVICES_CODES,
     TEN_WAY, TEN_WAY_CES_COL, TWO_WAY,
 )
-from var_model import excluded_row_mask, fit_bvar_minnesota, fit_var, forecast_var
+from var_model import (
+    build_lag_matrix, companion_spectral_radius, excluded_row_mask,
+    fit_bvar_minnesota, fit_var, forecast_var, scaled_design_condition,
+)
 
 PERSISTENT_PRIOR = {'ln_find': 1.0, 'ln_sep': 1.0, 'ln_uic': 1.0}
 PRIMARY_SECTORS = ('Goods', 'Services')
@@ -30,6 +34,7 @@ ALL_SECTORS = PRIMARY_SECTORS + EXPLORATORY_SECTORS
 BASE_MACRO = ['ln_find', 'ln_sep', 'd_ln_ur', 'ln_uic']
 COVID_START = pipeline.COVID_START
 COVID_END = pipeline.COVID_END
+GOODS_SUPERSECTORS = ('Mining and Logging', 'Construction', 'Manufacturing')
 
 
 def partition_sectors(partitions=('two_way', 'four_group')):
@@ -51,15 +56,29 @@ def ces_column(sector):
 
 
 def attach_sector_workers(frame, partitions=('two_way', 'four_group')):
-    """Add expected worker columns for requested partitions and verify conservation vs Aggregate."""
+    """Add expected worker columns for requested partitions and verify conservation vs Aggregate.
+
+    Reuses already-computed CES supersector columns when present to avoid redundant JSON
+    parsing and floating-point non-associativity (guaranteeing 0 <= Goods <= Aggregate).
+    """
     out = frame.copy()
-    probs = out['probabilities'].map(json.loads)
     valid = out['workers'].notna() & out['valid_class']
+    probs = None
     for part in partitions:
         mapping = PARTITION_DEFS[part]
-        for name, codes in mapping.items():
-            if name not in out.columns:
-                out[name] = [w * sum(p[c] for c in codes) for w, p in zip(out['workers'], probs)]
+        if part == 'two_way' and set(GOODS_SUPERSECTORS) <= set(out.columns) and 'Aggregate' in out.columns:
+            if 'Goods' not in out.columns:
+                out['Goods'] = out[list(GOODS_SUPERSECTORS)].sum(axis=1, min_count=len(GOODS_SUPERSECTORS))
+            if 'Services' not in out.columns:
+                out['Services'] = np.maximum(0.0, out['Aggregate'] - out['Goods'])
+        else:
+            missing = [name for name in mapping if name not in out.columns]
+            if missing:
+                if probs is None:
+                    probs = out['probabilities'].map(json.loads)
+                for name in missing:
+                    codes = mapping[name]
+                    out[name] = [w * sum(p[c] for c in codes) for w, p in zip(out['workers'], probs)]
         total = out.loc[valid, list(mapping)].sum(axis=1)
         np.testing.assert_allclose(total, out.loc[valid, 'Aggregate'], atol=1e-6, equal_nan=True)
     return out
@@ -137,12 +156,12 @@ def _fit_target_var(frame, models, ok, horizons, e_prev, target_mode, partition,
                 failures[model] = 'Too few observations for Trailing12m'
                 continue
             mean_val = float(valid_t.iloc[-12:].mean())
-            d_emp = np.full(max(horizons) + 1, mean_val) if target_mode == 'd_emp' else None
             if target_mode == 'g_sector':
                 g_hat = np.full(max(horizons) + 1, mean_val)
                 levels = e_prev * np.exp(np.cumsum(g_hat) / 100.0)
                 d_emp = np.diff(np.r_[e_prev, levels])
             else:
+                d_emp = np.full(max(horizons) + 1, mean_val)
                 levels = e_prev + np.cumsum(d_emp)
                 prev_levels = np.r_[e_prev, levels[:-1]]
                 g_hat = np.where((levels > 0) & (prev_levels > 0), 100.0 * np.log(levels / prev_levels), np.nan)
@@ -162,34 +181,19 @@ def _fit_target_var(frame, models, ok, horizons, e_prev, target_mode, partition,
             failures[model] = 'Missing feature column'
             continue
         x = frame[cols]
-        y = x.to_numpy()
-        usable, design = [], []
-        for t in range(2, len(y)):
-            if ok[t] and np.isfinite(y[t - 2:t + 1]).all():
-                usable.append(t)
-                design.append(np.r_[1.0, y[t - 1], y[t - 2]])
-        fit_rows[model] = len(usable)
+        Y_mat, X_mat = build_lag_matrix(x, lags=2, row_ok=ok)
+        fit_rows[model] = len(Y_mat)
+        is_bvar = model in bvar_set
         try:
-            if len(usable) <= 1 + 2 * len(cols):
+            if len(Y_mat) <= 1 + 2 * len(cols):
                 raise ValueError('Too few complete regression rows')
-            arr = np.asarray(design, dtype=float)
-            scale = arr[:, 1:].std(axis=0)
-            scale[scale == 0] = 1.0
-            scaled = arr.copy()
-            scaled[:, 1:] /= scale
-            if np.linalg.matrix_rank(scaled) < scaled.shape[1]:
-                raise ValueError('Rank-deficient VAR design')
-            conds[model] = float(np.linalg.cond(scaled))
-            if model in bvar_set:
+            conds[model] = scaled_design_condition(X_mat, require_full_rank=not is_bvar)
+            if is_bvar:
                 coefs, _ = fit_bvar_minnesota(x, lags=2, row_ok=ok, lam=bvar_lam, prior_mean_lag1=PERSISTENT_PRIOR)
             else:
                 coefs, _ = fit_var(x, lags=2, row_ok=ok)
-            k = len(cols)
-            comp = np.zeros((2 * k, 2 * k))
-            comp[:k] = coefs[1:].T
-            comp[k:, :k] = np.eye(k)
-            roots[model] = float(np.max(np.abs(np.linalg.eigvals(comp))))
-            fc = forecast_var(coefs, y[-2:], 2, max(horizons) + 1)
+            roots[model] = companion_spectral_radius(coefs, len(cols), lags=2)
+            fc = forecast_var(coefs, x.to_numpy()[-2:], 2, max(horizons) + 1)
             if not np.isfinite(fc).all():
                 raise ValueError('Nonfinite VAR forecasts')
             z = pd.DataFrame(fc, columns=cols)
@@ -237,36 +241,50 @@ def run_sector_origin(
     include_agg_own=True,
     include_benchmarks=False,
     bvar_lam=0.2,
+    warn_lag=0,
 ):
-    """Fit sector hats and rolling VAR(2) forecasts strictly through origin - 1 month."""
+    """Fit sector hats and rolling VAR(2) forecasts strictly through origin - 1 (WARN through origin - 1 - warn_lag)."""
     if target_mode not in ('g_sector', 'd_emp'):
         raise ValueError(f'Unknown target_mode: {target_mode}')
+    if warn_lag < 0:
+        raise ValueError('warn_lag must be nonnegative')
     origin = pd.Timestamp(origin)
     end = origin - pd.offsets.MonthBegin(1)
-    if panels['Aggregate'].index.max() > end:
-        raise ValueError('WARN panel contains observations at or after origin')
+    warn_end = origin - pd.DateOffset(months=1 + warn_lag)
+    if panels['Aggregate'].index.max() > warn_end:
+        raise ValueError('WARN panel contains observations after allowed cutoff')
     if window_months < 24:
         raise ValueError('At least 24 training months required')
 
     hats, fit_diag = fit_sector_hats(panels)
+    if warn_lag > 0:
+        hats = hats.copy()
+        hats.index = hats.index + pd.DateOffset(months=warn_lag)
     current_macro = macro.loc[:end]
     current_ces = sector_ces.loc[:end]
-    base_macro = pipeline.macro_features(current_macro)[BASE_MACRO].reindex(hats.index)
+    full_index = pd.date_range(hats.index.min(), end, freq='MS')
+    base_macro = pipeline.macro_features(current_macro)[BASE_MACRO].reindex(full_index)
+    hats = hats.reindex(full_index)
     win_start = end - pd.DateOffset(months=window_months - 1)
     rows = []
     sector_diag = {}
 
-    for part, sector in partition_sectors(partitions):
+    targets = [(part, sector, False) for part, sector in partition_sectors(partitions)]
+    if include_direct:
+        targets.append(('direct', 'USPRIV', True))
+
+    for part, sector, is_direct in targets:
         ces_col = ces_column(sector)
         lvl = current_ces[ces_col]
         target_s = (100.0 * np.log(lvl).diff()) if target_mode == 'g_sector' else lvl.diff()
         frame = base_macro.copy()
-        frame['target'] = target_s.reindex(hats.index)
+        frame['target'] = target_s.reindex(full_index)
         if 'AggregateHatChange' in hats.columns:
             frame['AggHatChange'] = hats['AggregateHatChange']
-        own_col = f'{sector}HatChange'
-        if own_col in hats.columns:
-            frame['OwnHatChange'] = hats[own_col]
+        if not is_direct:
+            own_col = f'{sector}HatChange'
+            if own_col in hats.columns:
+                frame['OwnHatChange'] = hats[own_col]
         data = frame.loc[win_start:end]
         if len(data) != window_months:
             raise ValueError(f'Insufficient calendar history for rolling window at {origin.date()}')
@@ -274,19 +292,22 @@ def run_sector_origin(
         models = {
             'Macro': BASE_MACRO + ['target'],
             'Agg': BASE_MACRO + ['target', 'AggHatChange'],
-            'Own': BASE_MACRO + ['target', 'OwnHatChange'],
         }
         bvar_models = []
-        if include_agg_own:
-            models['Agg+Own'] = BASE_MACRO + ['target', 'AggHatChange', 'OwnHatChange']
+        if not is_direct:
+            models['Own'] = BASE_MACRO + ['target', 'OwnHatChange']
+            if include_agg_own:
+                models['Agg+Own'] = BASE_MACRO + ['target', 'AggHatChange', 'OwnHatChange']
         if include_benchmarks:
             models['BVAR_Macro'] = BASE_MACRO + ['target']
             models['BVAR_Agg'] = BASE_MACRO + ['target', 'AggHatChange']
-            models['BVAR_Own'] = BASE_MACRO + ['target', 'OwnHatChange']
-            bvar_models = ['BVAR_Macro', 'BVAR_Agg', 'BVAR_Own']
+            bvar_models = ['BVAR_Macro', 'BVAR_Agg']
             models['ARUIC_Macro'] = ['ln_uic', 'target']
             models['ARUIC_Agg'] = ['ln_uic', 'target', 'AggHatChange']
-            models['ARUIC_Own'] = ['ln_uic', 'target', 'OwnHatChange']
+            if not is_direct:
+                models['BVAR_Own'] = BASE_MACRO + ['target', 'OwnHatChange']
+                bvar_models.append('BVAR_Own')
+                models['ARUIC_Own'] = ['ln_uic', 'target', 'OwnHatChange']
             models['Trailing12m'] = ['target']
         e_prev = float(lvl.iloc[-1])
         s_rows, s_diag = _fit_target_var(
@@ -296,37 +317,11 @@ def run_sector_origin(
         rows.extend(s_rows)
         sector_diag[f'{part}:{sector}'] = s_diag
 
-    if include_direct:
-        lvl = current_ces['USPRIV']
-        target_s = (100.0 * np.log(lvl).diff()) if target_mode == 'g_sector' else lvl.diff()
-        frame = base_macro.copy()
-        frame['target'] = target_s.reindex(hats.index)
-        if 'AggregateHatChange' in hats.columns:
-            frame['AggHatChange'] = hats['AggregateHatChange']
-        data = frame.loc[win_start:end]
-        ok = excluded_row_mask(data.index, COVID_START, COVID_END, 3)
-        models = {
-            'Macro': BASE_MACRO + ['target'],
-            'Agg': BASE_MACRO + ['target', 'AggHatChange'],
-        }
-        bvar_models = []
-        if include_benchmarks:
-            models['BVAR_Macro'] = BASE_MACRO + ['target']
-            models['BVAR_Agg'] = BASE_MACRO + ['target', 'AggHatChange']
-            bvar_models = ['BVAR_Macro', 'BVAR_Agg']
-            models['ARUIC_Macro'] = ['ln_uic', 'target']
-            models['ARUIC_Agg'] = ['ln_uic', 'target', 'AggHatChange']
-            models['Trailing12m'] = ['target']
-        d_rows, d_diag = _fit_target_var(
-            data, models, ok, horizons, float(lvl.iloc[-1]), target_mode, 'direct', 'USPRIV', origin,
-            bvar_models=bvar_models, bvar_lam=bvar_lam,
-        )
-        rows.extend(d_rows)
-        sector_diag['direct:USPRIV'] = d_diag
-
     diag = dict(
         origin_date=str(origin.date()),
         cutoff=str(end.date()),
+        warn_cutoff=str(warn_end.date()),
+        warn_lag=int(warn_lag),
         target_mode=target_mode,
         factor_fits=fit_diag,
         sectors=sector_diag,
@@ -357,20 +352,6 @@ def evaluate_sector_rows(rows, sector_ces):
     return df
 
 
-def holm_adjust(pvals):
-    """Holm step-down familywise error-rate adjustment."""
-    p = np.asarray(pvals, dtype=float)
-    m = len(p)
-    order = np.argsort(p)
-    adj = np.empty(m, dtype=float)
-    running = 0.0
-    for rank, idx in enumerate(order):
-        val = (m - rank) * p[idx]
-        running = max(running, val)
-        adj[idx] = min(running, 1.0)
-    return adj
-
-
 def _pair_metrics(df, bench, model, h, *, nested=True, err_col='error_g_sector', pred_col='pred_g_sector'):
     sub = df[df['horizon'] == h]
     b = sub[sub['model'] == bench].set_index('origin_date')[[err_col, pred_col]]
@@ -395,8 +376,10 @@ def _pair_metrics(df, bench, model, h, *, nested=True, err_col='error_g_sector',
     return dict(n=n, rmspe_bench=rb, rmspe_model=rm, ratio=ratio, stat=float(stat), p_value=float(pval))
 
 
-def summarize_gate1(errors_df, primary_horizons=(3, 6)):
+def summarize_gate1(errors_df, primary_horizons=(3, 6), target_mode='g_sector'):
     """Compute Gate 1 primary contrast table and full contrast summary across subperiods."""
+    err_col = 'error_d_emp' if target_mode == 'd_emp' else 'error_g_sector'
+    pred_col = 'pred_d_emp' if target_mode == 'd_emp' else 'pred_g_sector'
     df = errors_df[errors_df['partition'].isin(('two_way', 'four_group'))].copy()
     df['origin_date'] = pd.to_datetime(df['origin_date'])
     periods = {
@@ -424,7 +407,7 @@ def summarize_gate1(errors_df, primary_horizons=(3, 6)):
             for pname, pmask in periods.items():
                 p_df = s_df[pmask.loc[s_df.index]]
                 for h in horizons:
-                    m = _pair_metrics(p_df, bench, model, int(h), nested=nested)
+                    m = _pair_metrics(p_df, bench, model, int(h), nested=nested, err_col=err_col, pred_col=pred_col)
                     all_rows.append(dict(
                         partition=partition, sector=sector, contrast=cname,
                         benchmark=bench, model=model, test='CW_one_sided' if nested else 'DM_two_sided',
@@ -472,20 +455,27 @@ def summarize_gate1(errors_df, primary_horizons=(3, 6)):
     return primary, all_table
 
 
-def summarize_bottomup(errors_df):
-    """Aggregate sector job-change forecasts by partition and compare against Direct_Agg."""
+def summarize_bottomup(errors_df, extra_benchmarks=None):
+    """Aggregate sector job-change forecasts by partition and compare against Direct_Agg.
+
+    Preserves NaN actuals for unobserved future target dates (never turning NaN into 0.0)
+    and evaluates pairwise ratios on the exact matched observed-target origin set.
+    """
     df = errors_df.copy()
     df['origin_date'] = pd.to_datetime(df['origin_date'])
     df['target_date'] = pd.to_datetime(df['target_date'])
     expected_counts = {part: len(cols) for part, cols in PARTITION_DEFS.items()}
     expected_counts['direct'] = 1
     agg = df.groupby(['partition', 'model', 'origin_date', 'target_date', 'horizon'], as_index=False).agg(
-        pred_d_uspriv=('pred_d_emp', 'sum'),
-        act_d_uspriv=('act_d_emp', 'sum'),
+        pred_d_uspriv=('pred_d_emp', lambda s: s.sum(min_count=len(s))),
+        act_d_uspriv=('act_d_emp', lambda s: s.sum(min_count=len(s))),
         n_sectors=('sector', 'nunique'),
+        n_obs_actual=('act_d_emp', lambda s: int(s.notna().sum())),
     )
     complete = agg['n_sectors'] == agg['partition'].map(expected_counts)
     agg = agg[complete].copy()
+    # Any partition cell missing an observed sector actual stays NaN (never 0.0).
+    agg.loc[agg['n_obs_actual'] < agg['n_sectors'], 'act_d_uspriv'] = np.nan
     agg['model_name'] = agg['partition'] + '_' + agg['model']
     agg['error'] = agg['act_d_uspriv'] - agg['pred_d_uspriv']
 
@@ -497,39 +487,44 @@ def summarize_bottomup(errors_df):
     }
     rows = []
     horizons = sorted(agg['horizon'].unique())
-    bench_name = 'direct_Agg'
-    for pname, pmask in periods.items():
-        p_df = agg[pmask]
-        for h in horizons:
-            sh = p_df[p_df['horizon'] == h]
-            b = sh[sh['model_name'] == bench_name].set_index('origin_date')['error']
-            if b.empty:
-                continue
-            for mname in sorted(sh['model_name'].unique()):
-                m = sh[sh['model_name'] == mname].set_index('origin_date')['error']
-                joined = pd.concat([b.rename('b'), m.rename('m')], axis=1).dropna()
-                n = len(joined)
-                if n < 5:
+    benchmarks = ['direct_Agg']
+    if extra_benchmarks:
+        for b in extra_benchmarks:
+            if b not in benchmarks:
+                benchmarks.append(b)
+    for bench_name in benchmarks:
+        for pname, pmask in periods.items():
+            p_df = agg[pmask]
+            for h in horizons:
+                sh = p_df[p_df['horizon'] == h]
+                b = sh[sh['model_name'] == bench_name].set_index('origin_date')['error'].dropna()
+                if b.empty:
                     continue
-                eb, em = joined['b'].to_numpy(), joined['m'].to_numpy()
-                rb = float(np.sqrt(np.mean(eb ** 2)))
-                rm = float(np.sqrt(np.mean(em ** 2)))
-                ratio = rm / rb if rb > 0 else np.nan
-                if mname == bench_name:
-                    stat, p2 = 0.0, 1.0
-                else:
-                    stat, p1 = forecast_tests.dm_hln(eb, em, int(h), dates=pd.DatetimeIndex(joined.index))
-                    p2 = float(2.0 * min(p1, 1.0 - p1)) if np.isfinite(p1) else np.nan
-                rows.append(dict(
-                    period=pname,
-                    horizon=int(h),
-                    model=mname,
-                    benchmark=bench_name,
-                    n=n,
-                    rmspe_bench=rb,
-                    rmspe_model=rm,
-                    ratio_vs_direct_agg=ratio,
-                    dm_stat=float(stat),
-                    dm_p_two_sided=p2,
-                ))
-    return pd.DataFrame(rows), agg
+                for mname in sorted(sh['model_name'].unique()):
+                    m = sh[sh['model_name'] == mname].set_index('origin_date')['error'].dropna()
+                    joined = pd.concat([b.rename('b'), m.rename('m')], axis=1).dropna()
+                    n = len(joined)
+                    if n < 5:
+                        continue
+                    eb, em = joined['b'].to_numpy(), joined['m'].to_numpy()
+                    rb = float(np.sqrt(np.mean(eb ** 2)))
+                    rm = float(np.sqrt(np.mean(em ** 2)))
+                    ratio = rm / rb if rb > 0 else np.nan
+                    if mname == bench_name:
+                        stat, p2 = 0.0, 1.0
+                    else:
+                        stat, p1 = forecast_tests.dm_hln(eb, em, int(h), dates=pd.DatetimeIndex(joined.index))
+                        p2 = float(2.0 * min(p1, 1.0 - p1)) if np.isfinite(p1) else np.nan
+                    rows.append(dict(
+                        period=pname,
+                        horizon=int(h),
+                        model=mname,
+                        benchmark=bench_name,
+                        n=n,
+                        rmspe_bench=rb,
+                        rmspe_model=rm,
+                        ratio_vs_direct_agg=ratio,
+                        dm_stat=float(stat),
+                        dm_p_two_sided=p2,
+                    ))
+    return pd.DataFrame(rows), agg.drop(columns=['n_obs_actual'])

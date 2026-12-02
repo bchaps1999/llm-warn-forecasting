@@ -200,6 +200,139 @@ def make_guess(zz, pp):
 
 
 @njit
+def _kalman_1f(s0_val, P0_val, ZZ, LL, R_diag, a, q, obs_mask):
+    """Exact rank-1 diagonal-R Kalman filter & smoother for scalar AR(1) factor (rr == 1).
+
+    Algebraically identical to kalman_func for rr == 1 via Sylvester's determinant
+    lemma and Sherman-Morrison, in O(T*N) time and O(T) memory without Cholesky
+    or N x N heap allocations. Also immune to Hdet product overflow/underflow.
+    """
+    TT, NN = ZZ.shape
+    s_pred = np.zeros(TT)
+    s_filt = np.zeros(TT + 1)
+    P_pred = np.zeros(TT)
+    P_filt = np.zeros(TT + 1)
+    Jmats = np.zeros(TT)
+
+    s_filt[0] = s0_val
+    P_filt[0] = P0_val
+
+    llike = 0.0
+    denom_last = 1.0
+    for jjj in range(TT):
+        s_t1 = s_filt[jjj]
+        P_t1 = P_filt[jjj]
+
+        s_tt1 = a * s_t1
+        s_pred[jjj] = s_tt1
+
+        pa = P_t1 * a
+        P_tt1 = a * pa + q
+        P_pred[jjj] = P_tt1
+        Jmats[jjj] = pa / P_tt1
+
+        sum_log_r = 0.0
+        l_rinv_l = 0.0
+        l_rinv_v = 0.0
+        v_rinv_v = 0.0
+        for nnn in range(NN):
+            if obs_mask[jjj, nnn]:
+                r_i = R_diag[nnn]
+                inv_r = 1.0 / r_i
+                l_i = LL[nnn]
+                v_i = ZZ[jjj, nnn] - l_i * s_tt1
+                sum_log_r += np.log(r_i)
+                l_rinv_l += l_i * l_i * inv_r
+                l_rinv_v += l_i * v_i * inv_r
+                v_rinv_v += v_i * v_i * inv_r
+
+        denom = 1.0 + P_tt1 * l_rinv_l
+        denom_last = denom
+        s_filt[jjj + 1] = s_tt1 + (P_tt1 / denom) * l_rinv_v
+        P_filt[jjj + 1] = P_tt1 / denom
+
+        log_det_H = sum_log_r + np.log(denom)
+        quad = v_rinv_v - P_tt1 * (l_rinv_v * l_rinv_v) / denom
+        llike -= 0.5 * (log_det_H + quad)
+
+    s_smooth = np.zeros((1, TT + 1))
+    P_smooth = np.zeros((1, 1, TT + 1))
+    Pcov_smooth = np.zeros((1, 1, TT))
+
+    s_smooth[0, TT] = s_filt[TT]
+    P_smooth[0, 0, TT] = P_filt[TT]
+    Pcov_smooth[0, 0, TT - 1] = (a / denom_last) * P_filt[TT - 1]
+
+    for jjj in range(TT - 1):
+        kk = TT - jjj - 1
+        j1 = Jmats[kk]
+        j2 = Jmats[kk - 1]
+        p_tt = P_filt[kk]
+        s_smooth[0, kk] = s_filt[kk] + j1 * (s_smooth[0, kk + 1] - s_pred[kk])
+        P_smooth[0, 0, kk] = p_tt + j1 * (P_smooth[0, 0, kk + 1] - P_pred[kk]) * j1
+        Pcov_smooth[0, 0, kk - 1] = (p_tt + j1 * (Pcov_smooth[0, 0, kk] - a * p_tt)) * j2
+
+    j0 = Jmats[0]
+    s_smooth[0, 0] = s_filt[0] + j0 * (s_smooth[0, 1] - s_pred[0])
+    P_smooth[0, 0, 0] = P_filt[0] + j0 * (P_smooth[0, 0, 1] - P_pred[0]) * j0
+
+    return s_smooth, P_smooth, Pcov_smooth, llike
+
+
+@njit
+def _maximize_1f(XX, obs_mask, R_diag, FF, PP, PPcov):
+    """Exact diagonal O(T*N) M-step for scalar AR(1) factor (rr == 1)."""
+    TT, NN = XX.shape
+    sum1 = 0.0
+    sum2 = 0.0
+    sum3 = 0.0
+    for jjj in range(TT):
+        f0 = FF[0, jjj]
+        f1 = FF[0, jjj + 1]
+        sum1 += f0 * f0 + PP[0, 0, jjj]
+        sum2 += f1 * f0 + PPcov[0, 0, jjj]
+        sum3 += f1 * f1 + PP[0, 0, jjj + 1]
+
+    Aupdate = np.zeros((1, 1))
+    Qupdate = np.zeros((1, 1))
+    a_val = sum2 / sum1
+    Aupdate[0, 0] = a_val
+    Qupdate[0, 0] = (sum3 - a_val * sum2) / TT
+
+    Lsum1 = np.zeros(NN)
+    Lsum2 = np.zeros(NN)
+    for jjj in range(TT):
+        f1 = FF[0, jjj + 1]
+        f1_sq_p = f1 * f1 + PP[0, 0, jjj + 1]
+        for nnn in range(NN):
+            if obs_mask[jjj, nnn]:
+                Lsum1[nnn] += f1_sq_p
+                Lsum2[nnn] += XX[jjj, nnn] * f1
+
+    Lupdate = np.zeros((NN, 1))
+    for nnn in range(NN):
+        Lupdate[nnn, 0] = Lsum2[nnn] / Lsum1[nnn]
+
+    Rsum = np.zeros(NN)
+    for jjj in range(TT):
+        f1 = FF[0, jjj + 1]
+        f1_sq_p = f1 * f1 + PP[0, 0, jjj + 1]
+        for nnn in range(NN):
+            if obs_mask[jjj, nnn]:
+                x_val = XX[jjj, nnn]
+                l_val = Lupdate[nnn, 0]
+                Rsum[nnn] += x_val * x_val - 2.0 * x_val * l_val * f1 + l_val * l_val * f1_sq_p
+            else:
+                Rsum[nnn] += R_diag[nnn]
+
+    Rupdate = np.zeros((NN, NN))
+    for nnn in range(NN):
+        Rupdate[nnn, nnn] = Rsum[nnn] / TT
+
+    return Aupdate, Qupdate, Lupdate, Rupdate
+
+
+@njit
 def kalman_func(s0, P0, ZZ, LL, RR, AA, QQ, WW):
     """
     The Kalman filter and smoother.
@@ -212,6 +345,15 @@ def kalman_func(s0, P0, ZZ, LL, RR, AA, QQ, WW):
     
     # Number of states
     rr = AA[:, 0].size
+    if rr == 1:
+        obs_mask = np.zeros((TT, NN), dtype=np.bool_)
+        for jjj in range(TT):
+            for nnn in range(NN):
+                obs_mask[jjj, nnn] = WW[nnn, nnn, jjj] == 1.0
+        R_diag = np.empty(NN)
+        for nnn in range(NN):
+            R_diag[nnn] = RR[nnn, nnn]
+        return _kalman_1f(s0[0, 0], P0[0, 0], ZZ, LL[:, 0], R_diag, AA[0, 0], QQ[0, 0], obs_mask)
     
     # Storage arrays for the Kalman filter
     s_pred = np.zeros((rr, TT))         # predictions of the state
@@ -389,6 +531,15 @@ def maximize_func(XX, Wmats, RR, FF, PP, PPcov):
     
     # Number of states
     rr = FF[:, 0].size
+    if rr == 1:
+        obs_mask = np.zeros((TT, NN), dtype=np.bool_)
+        for jjj in range(TT):
+            for nnn in range(NN):
+                obs_mask[jjj, nnn] = Wmats[nnn, nnn, jjj] == 1.0
+        R_diag = np.empty(NN)
+        for nnn in range(NN):
+            R_diag[nnn] = RR[nnn, nnn]
+        return _maximize_1f(XX, obs_mask, R_diag, FF, PP, PPcov)
     
     # Output arrays
     Aupdate = np.zeros((rr, rr))

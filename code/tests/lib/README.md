@@ -5,6 +5,7 @@ Unit tests for the shared libraries in `code/lib/`.
 | File | Kind | Purpose | Called by |
 |---|---|---|---|
 | `__init__.py` | test | Package marker so unittest discovery finds this folder | unittest |
+| `test_dfm_em.py` | test | Exact parity (<= 1e-12) and logdet stability for optimized 1-factor DFM Kalman/EM | unittest |
 | `test_var_model.py` | test | Masked OLS VAR equals statsmodels on contiguous data; exclusion mask and masked rows | unittest |
 | `test_forecast_tests.py` | test | DM/HLN and Clark–West against hand calculations; sign convention | unittest |
 | `test_forecast_pipeline.py` | test | Future source support poisoning, exact flows, rolling window, roots, K&L timing and calendar HAC | unittest |

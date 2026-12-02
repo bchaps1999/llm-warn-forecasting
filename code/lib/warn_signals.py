@@ -6,16 +6,12 @@ state decisions, monthly accounting/rates and source diagnostics. No network or
 paid calls. Archive support is a working assumption, not certified completeness.
 """
 
-import hashlib
 import json
 import numpy as np
 import pandas as pd
 from geography import KL_STATE_ABBREVS
+from project import digest
 from sectors import CES_CODES, NAICS_20_CODES as CODES, TRADABLE_PRIVATE as TRADABLE
-
-
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def select_states(notices, limits, start_year, end_year):

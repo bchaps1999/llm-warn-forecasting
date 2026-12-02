@@ -28,6 +28,7 @@ Library modules in ``code/lib/`` import each other directly and never need it.
 """
 
 from functools import lru_cache
+import hashlib
 from pathlib import Path
 
 ROOT_MARKER = "AGENTS.md"
@@ -64,3 +65,8 @@ def data_derived(*parts) -> Path:
 def output(*parts) -> Path:
     """Return a path under output/ (generated figures, tables, reports)."""
     return path("output", *parts)
+
+
+def digest(file_path) -> str:
+    """Return the hex SHA-256 digest of a file."""
+    return hashlib.sha256(Path(file_path).read_bytes()).hexdigest()

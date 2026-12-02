@@ -78,3 +78,16 @@ def clark_west(e_bench, e_model, f_bench, f_model, h, dates=None):
         return np.nan, np.nan
     stat = f.mean() / np.sqrt(lrv / T)
     return stat, 1 - stats.norm.cdf(stat)
+
+
+def holm_adjust(pvalues):
+    """Holm step-down familywise error-rate adjusted p-values."""
+    p = np.asarray(pvalues, dtype=float)
+    m = len(p)
+    order = np.argsort(p)
+    adj = np.empty(m, dtype=float)
+    running = 0.0
+    for rank, idx in enumerate(order):
+        running = max(running, (m - rank) * p[idx])
+        adj[idx] = min(1.0, running)
+    return adj

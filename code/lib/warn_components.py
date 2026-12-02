@@ -29,14 +29,14 @@ def universe_mask(notices, rule):
     return sets.map(lambda s: not (s - {'amendment'}))
 
 
-def _units(frame):
+def employer_units(frame):
     """Employer unit within state-year; notices without an employer key are their own unit."""
     key = frame.get('employer_key', pd.Series('', index=frame.index)).fillna('').astype(str)
     key = key.where(key.ne(''), 'notice:' + frame.dedupe_key.astype(str))
     return pd.DataFrame(dict(state=frame.state, year=frame.date.dt.year, key=key), index=frame.index)
 
 
-def _permute(values, weights, blocks, rng):
+def permute_within_blocks(values, weights, blocks, rng):
     """Permute weighted unit means among units within each block; returns per-row permuted values."""
     unit = blocks.assign(value=values * weights, weight=weights)
     unit = unit[np.isfinite(unit.value) & unit.weight.gt(0)]
@@ -52,6 +52,30 @@ def _permute(values, weights, blocks, rng):
     shuffled = pd.Series(values_out, index=means.index)
     lookup = pd.MultiIndex.from_frame(blocks)
     return pd.Series(shuffled.reindex(lookup).to_numpy(), index=blocks.index)
+
+
+def permute_vectors_within_blocks(values_df, weights, blocks, rng):
+    """Permute weighted unit share vectors among units within each block; returns aligned DataFrame."""
+    cols = list(values_df.columns)
+    weighted = values_df.mul(weights, axis=0)
+    unit = pd.concat([blocks, weighted, weights.rename('__weight__')], axis=1)
+    valid = np.isfinite(unit[cols].to_numpy()).all(axis=1) & unit['__weight__'].gt(0).to_numpy()
+    unit = unit[valid]
+    grouped = unit.groupby(list(blocks.columns))[[*cols, '__weight__']].sum()
+    means = grouped[cols].div(grouped['__weight__'], axis=0)
+    block_cols = [c for c in blocks.columns if c != 'key']
+    codes = means.groupby(level=block_cols).ngroup().to_numpy()
+    original = np.argsort(codes, kind='stable')
+    shuffled_order = np.lexsort((rng.random(len(codes)), codes))
+    arr_out = np.empty_like(means.to_numpy())
+    arr_out[original] = means.to_numpy()[shuffled_order]
+    shuffled = pd.DataFrame(arr_out, index=means.index, columns=cols)
+    lookup = pd.MultiIndex.from_frame(blocks)
+    return pd.DataFrame(shuffled.reindex(lookup).to_numpy(), index=blocks.index, columns=cols)
+
+
+_units = employer_units
+_permute = permute_within_blocks
 
 
 def placebo_assignments(frame, draws, seed):
@@ -107,7 +131,7 @@ def labelled_states(notices, admitted, end, years=3, minimum_notices=12, thresho
     return chosen, audit
 
 
-def _cell_sums(rows, values, grid):
+def cell_sums(rows, values, grid):
     """Sum per-row values (vector or matrix) into the (state, date) grid; empty cells are zero."""
     codes = grid.get_indexer(pd.MultiIndex.from_arrays([rows.state, rows.date]))
     if (codes < 0).any():
@@ -116,6 +140,9 @@ def _cell_sums(rows, values, grid):
     out = np.zeros((len(grid),) + values.shape[1:])
     np.add.at(out, codes, np.nan_to_num(values))
     return out
+
+
+_cell_sums = cell_sums
 
 
 def component_cells(rates, use, frame, subpanel, pseudo_t=None, pseudo_c=None):

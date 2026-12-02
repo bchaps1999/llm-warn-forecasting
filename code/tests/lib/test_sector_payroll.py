@@ -138,6 +138,47 @@ class SectorPayrollTest(unittest.TestCase):
         pd.testing.assert_frame_equal(df1, df2, check_exact=False, atol=1e-12)
         self.assertTrue({'BVAR_Agg', 'ARUIC_Agg', 'Trailing12m'} <= set(df1['model']))
 
+    def test_summarize_bottomup_preserves_nan_actuals_for_unobserved_targets(self):
+        origins = pd.date_range('2022-04-01', periods=10, freq='MS')
+        rows = []
+        for idx, orig in enumerate(origins):
+            obs = idx < 8  # Last 2 origins have unobserved future targets (NaN)
+            for part, sectors in (('direct', ['USPRIV']), ('two_way', ['Goods', 'Services'])):
+                for model in ('Agg', 'Own'):
+                    if part == 'direct' and model == 'Own':
+                        continue
+                    for sec in sectors:
+                        rows.append(dict(
+                            partition=part, sector=sec, origin_date=orig,
+                            target_date=orig + pd.DateOffset(months=3),
+                            horizon=3, model=model,
+                            pred_d_emp=100.0 if part == 'direct' else 50.0,
+                            act_d_emp=(110.0 if part == 'direct' else 55.0) if obs else np.nan,
+                        ))
+        summary, bu_err = sp.summarize_bottomup(pd.DataFrame(rows))
+        # Unobserved future rows must remain NaN, never 0.0
+        unobs = bu_err[bu_err['origin_date'].isin(origins[8:])]
+        self.assertTrue(unobs['act_d_uspriv'].isna().all())
+        self.assertTrue(unobs['error'].isna().all())
+        # Evaluated n must be 8 (observed only), never 10
+        own_row = summary[(summary['period'] == 'recent_2022plus') & (summary['model'] == 'two_way_Own')].iloc[0]
+        self.assertEqual(int(own_row['n']), 8)
+
+    def test_warn_lag_enforces_cutoff_and_no_lookahead(self):
+        macro, ces = _synthetic_macro_and_ces()
+        panels_t1 = _synthetic_panels(end='2008-12-01', partitions=('two_way',))
+        # warn_lag=1 at 2009-01 requires WARN cutoff <= 2008-11-01
+        with self.assertRaises(ValueError):
+            sp.run_sector_origin(panels_t1, macro, ces, '2009-01-01', [0, 3], window_months=120, partitions=('two_way',), warn_lag=1)
+        panels_t2 = _synthetic_panels(end='2008-11-01', partitions=('two_way',))
+        rows, diag = sp.run_sector_origin(
+            panels_t2, macro, ces, '2009-01-01', [0, 3], window_months=120,
+            partitions=('two_way',), target_mode='d_emp', include_direct=True, include_agg_own=False, warn_lag=1,
+        )
+        self.assertEqual(diag['warn_cutoff'], '2008-11-01')
+        self.assertEqual(diag['warn_lag'], 1)
+        self.assertGreater(len(rows), 0)
+
 
 if __name__ == '__main__':
     unittest.main()

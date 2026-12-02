@@ -82,6 +82,7 @@ repository root; commands below are root-relative.
 | `tests/classify/test_notice_matching.py` | test | Candidate matching, ambiguity, leakage and provenance regressions | unittest |
 | `tests/classify/test_probability_contract.py` | test | Forced probability contracts, prompt profiles and rounded Jev projection | unittest |
 | `tests/lib/__init__.py` | test | Package marker for unittest discovery | unittest |
+| `tests/lib/test_dfm_em.py` | test | Exact parity (<= 1e-12) and logdet stability for optimized 1-factor DFM Kalman/EM | unittest |
 | `tests/lib/test_var_model.py` | test | Masked OLS VAR vs statsmodels and exclusion mask | unittest |
 | `tests/lib/test_forecast_tests.py` | test | Clark–West and DM/HLN vs hand calculations | unittest |
 | `tests/lib/test_forecast_pipeline.py` | test | Origin cutoff, archived K&L timing, rolling window, exact flows and calendar HAC | unittest |
