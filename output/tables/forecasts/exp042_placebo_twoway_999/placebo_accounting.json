@@ -1,0 +1,18 @@
+{
+  "partition": "two_way",
+  "draws": 999,
+  "seed": 41,
+  "placebo_assignment_sha256": "8459011dd74bd0c2843144433fd1b88504aed48cfdf3f3070998b9fd64dc6021",
+  "sectors": {
+    "Goods": {
+      "real_total": 3217776.389,
+      "pseudo_ratio_min": 0.9692357926491233,
+      "pseudo_ratio_max": 1.0244339055287577
+    },
+    "Services": {
+      "real_total": 6662542.395,
+      "pseudo_ratio_min": 0.988199272944147,
+      "pseudo_ratio_max": 1.0148580427967373
+    }
+  }
+}

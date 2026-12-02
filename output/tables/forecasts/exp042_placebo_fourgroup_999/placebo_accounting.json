@@ -1,0 +1,28 @@
+{
+  "partition": "four_group",
+  "draws": 999,
+  "seed": 41,
+  "placebo_assignment_sha256": "98c9487af00e0a4653f78f48756cd0e0175e039b5f79688470109be6f9609194",
+  "sectors": {
+    "Production and distribution": {
+      "real_total": 4286927.578,
+      "pseudo_ratio_min": 0.9396064923184663,
+      "pseudo_ratio_max": 0.9898455637511118
+    },
+    "Information and business services": {
+      "real_total": 2242889.9979999997,
+      "pseudo_ratio_min": 1.082383483276054,
+      "pseudo_ratio_max": 1.161372981821852
+    },
+    "Consumer services": {
+      "real_total": 2594336.0519999997,
+      "pseudo_ratio_min": 0.913842129043953,
+      "pseudo_ratio_max": 0.9851503520107344
+    },
+    "Education and health": {
+      "real_total": 756165.156,
+      "pseudo_ratio_min": 0.9487528815169182,
+      "pseudo_ratio_max": 1.1160770013722754
+    }
+  }
+}
