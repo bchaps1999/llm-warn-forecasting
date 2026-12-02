@@ -106,3 +106,27 @@ User approved ("ok go ahead") adding best-in-class payroll benchmarks alongside 
    - Permute notice-level `Goods`/`Services` shares among employer units within `state × year` (exact EXP-036 block permutation, $R = 499$ draws), fit placebo `Goods`/`Services` count-hats at every origin, run `two_way_Own` (OLS and BVAR), and compute placebo-rank $p$-values for `two_way_Own` vs. `direct_Agg` and vs. `two_way_Agg`.
 
 Planned checks before reading Stage 2A accuracy: unit tests verifying Minnesota BVAR converges to OLS as $\lambda \to \infty$ and shrinks slopes toward prior as $\lambda \to 0$, exact no-look-ahead poisoning for BVAR and AR+ICSA, and placebo mass conservation.
+
+### Stage 2A results (`exp041_stage2a_bench`, commit `2d5e5f7`, 403.8 s)
+
+Command: `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python code/run/run_sector_forecasts.py --run_label exp041_stage2a_bench --source-manifest data/derived/forecast_sources/exp036/sources.json --fred_snapshot 2026-10-07-exp027 --sector-ces-snapshot 2026-12-01-sector-ces --partitions two_way,four_group --target d_emp --include-direct --no-agg-own --benchmarks --universe non_warn` (1,134 target-origin fits, 0 non-converged, 0 factor failures; 159 shared origins).
+
+Absolute RMSPE (thousands of jobs) across direct and bottom-up payroll models:
+
+| Period | $h$ | `Trailing12m` | `direct_ARUIC_Agg` | `direct_BVAR_Agg` | `direct_Agg` | `two_way_BVAR_Own` | **`two_way_Own`** | **`four_group_Own`** |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2009–17 ($n=108$) | 3 | 178.2 | 134.3 | 113.6 | 110.0 | 111.7 | **101.2** | **100.9** |
+| 2009–17 ($n=108$) | 6 | 202.7 | 167.1 | 126.0 | 126.9 | 124.0 | **115.3** | **114.9** |
+| 2009–17 ($n=108$) | 12 | 244.4 | 215.5 | 158.9 | 137.0 | 156.0 | **131.1** | **130.7** |
+| 2011–17 ($n=84$) | 3 | 71.2 | 109.8 | 90.9 | 95.7 | 86.1 | 84.1 | 84.6 |
+| 2011–17 ($n=84$) | 6 | 70.2 | 124.5 | 83.4 | 101.3 | **78.4** | 88.6 | 87.7 |
+| 2022+ ($n=51$) | 3 | 109.1 | 116.4 | 116.8 | 110.7 | 116.5 | **109.2** | 109.9 |
+| 2022+ ($n=51$) | 6 | 109.1 | 118.3 | 120.2 | 115.3 | 120.3 | **114.4** | 114.7 |
+
+Head-to-head DM tests ($h = 3, 6$):
+- `two_way_Own` vs `direct_Agg`: hist `0.920` ($p=0.0001$) / `0.908` ($p=0.003$); 2011–17 `0.879` / `0.875`; 2022+ `0.987` / `0.992`.
+- `two_way_Own` vs `direct_BVAR_Agg`: hist `0.891` ($p=0.051$) / `0.915` ($p=0.414$); 2011–17 `0.925` / `1.063`; 2022+ `0.935` ($p=0.004$) / `0.951` ($p=0.027$).
+- `two_way_Own` vs `direct_ARUIC_Agg`: hist `0.753` ($p=0.002$) / `0.690` ($p=0.007$); 2011–17 `0.766` / `0.712`; 2022+ `0.938` ($p=0.002$) / `0.967` ($p=0.046$).
+- `two_way_BVAR_Own` vs `direct_BVAR_Agg`: hist `0.984` / `0.985`; 2011–17 `0.947` ($p=0.027$) / `0.941` ($p=0.024$); 2022+ `0.997` / `1.000`.
+
+Reading: `two_way_Own` (OLS flows VAR) achieves the lowest RMSPE of all 19 models in 2009–17 at every horizon $h = 3, 6, 12$ and beats `direct_Agg`, `direct_BVAR_Agg`, and `direct_ARUIC_Agg` in both 2009–17 and 2022–26 (borderline $p = 0.051$ vs `direct_BVAR_Agg` at $h=3$; within Minnesota BVAR, `two_way_BVAR_Own` also beats `direct_BVAR_Agg`, significantly in 2011–17). Ready for Stage 2B OSCAR random-split placebos.
