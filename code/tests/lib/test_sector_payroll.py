@@ -101,6 +101,43 @@ class SectorPayrollTest(unittest.TestCase):
         adj = sp.holm_adjust([0.01, 0.04, 0.03, 0.20])
         np.testing.assert_allclose(adj, [0.04, 0.09, 0.09, 0.20], atol=1e-12)
 
+    def test_bvar_minnesota_limits_and_no_lookahead(self):
+        from var_model import fit_var, fit_bvar_minnesota
+        rng = np.random.default_rng(99)
+        idx = pd.date_range('2000-01-01', periods=100, freq='MS')
+        df = pd.DataFrame(dict(
+            ln_uic=np.cumsum(rng.normal(0, 0.05, 100)),
+            target=rng.normal(100, 30, 100),
+            AggHatChange=rng.normal(0, 10, 100),
+        ), index=idx)
+        c_ols, _ = fit_var(df, lags=2)
+        c_loose, _ = fit_bvar_minnesota(df, lags=2, lam=1e6, prior_mean_lag1={'ln_uic': 1.0})
+        np.testing.assert_allclose(c_loose, c_ols, atol=1e-6)
+        c_tight, _ = fit_bvar_minnesota(df, lags=2, lam=1e-4, prior_mean_lag1={'ln_uic': 1.0})
+        # Tight prior shrinks lag-1 own of ln_uic -> 1.0 and stationary vars -> 0.0
+        self.assertAlmostEqual(c_tight[1, 0], 1.0, places=4)
+        self.assertAlmostEqual(c_tight[2, 1], 0.0, places=4)
+        self.assertAlmostEqual(c_tight[3, 2], 0.0, places=4)
+
+        macro, ces = _synthetic_macro_and_ces()
+        panels = _synthetic_panels(end='2008-12-01', partitions=('two_way',))
+        rows1, _ = sp.run_sector_origin(
+            panels, macro, ces, '2009-01-01', [0, 3, 6], window_months=120,
+            partitions=('two_way',), target_mode='d_emp', include_direct=True,
+            include_agg_own=False, include_benchmarks=True,
+        )
+        macro2 = macro.copy(); ces2 = ces.copy()
+        macro2.loc['2009-01-01':, :] *= 2.5; ces2.loc['2009-01-01':, :] *= 0.4
+        rows2, _ = sp.run_sector_origin(
+            panels, macro2, ces2, '2009-01-01', [0, 3, 6], window_months=120,
+            partitions=('two_way',), target_mode='d_emp', include_direct=True,
+            include_agg_own=False, include_benchmarks=True,
+        )
+        df1 = pd.DataFrame(rows1).sort_values(['partition', 'sector', 'model', 'horizon']).reset_index(drop=True)
+        df2 = pd.DataFrame(rows2).sort_values(['partition', 'sector', 'model', 'horizon']).reset_index(drop=True)
+        pd.testing.assert_frame_equal(df1, df2, check_exact=False, atol=1e-12)
+        self.assertTrue({'BVAR_Agg', 'ARUIC_Agg', 'Trailing12m'} <= set(df1['model']))
+
 
 if __name__ == '__main__':
     unittest.main()

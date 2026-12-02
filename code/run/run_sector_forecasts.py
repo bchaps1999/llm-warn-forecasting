@@ -36,6 +36,8 @@ def main():
     parser.add_argument('--target', choices=['g_sector', 'd_emp'], default='g_sector')
     parser.add_argument('--include-direct', action='store_true')
     parser.add_argument('--no-agg-own', action='store_true')
+    parser.add_argument('--benchmarks', action='store_true', help='Add Minnesota BVAR, AR(2)+ICSA, and Trailing12m benchmarks')
+    parser.add_argument('--bvar-lam', type=float, default=0.2)
     parser.add_argument('--universe', choices=['amendment', 'non_warn', 'headline'], default='non_warn')
     parser.add_argument('--window-months', type=int, default=137)
     parser.add_argument('--test_mode', action='store_true')
@@ -94,6 +96,8 @@ def main():
         target=args.target,
         include_direct=args.include_direct,
         include_agg_own=not args.no_agg_own,
+        include_benchmarks=args.benchmarks,
+        bvar_lam=args.bvar_lam,
         universe=args.universe,
         window_months=args.window_months,
     )
@@ -129,6 +133,8 @@ def main():
                 target_mode=args.target,
                 include_direct=args.include_direct,
                 include_agg_own=not args.no_agg_own,
+                include_benchmarks=args.benchmarks,
+                bvar_lam=args.bvar_lam,
             )
             diag['admitted_states'] = len(states)
             diag['elapsed_seconds'] = round(time.time() - t_orig, 3)

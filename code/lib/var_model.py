@@ -65,6 +65,54 @@ def fit_var(data, lags=2, row_ok=None):
     return coefs, list(data.columns)
 
 
+def fit_bvar_minnesota(data, lags=2, row_ok=None, lam=0.2, prior_mean_lag1=None):
+    """Estimate a Minnesota-prior BVAR(lags) via Banbura-Giannone-Reichlin dummy observations.
+
+    lam             : overall tightness (> 0); as lam -> inf converges to OLS, as lam -> 0 shrinks to prior.
+    prior_mean_lag1 : optional dict {col_name: delta_i} (default 0.0 for all columns; use 1.0 for persistent levels).
+    Returns (coefs, columns) with the same shape as fit_var.
+    """
+    if lam <= 0:
+        raise ValueError("Minnesota tightness lam must be positive")
+    y = data.to_numpy(dtype=float)
+    n, k = y.shape
+    rows, X_list = [], []
+    for t in range(lags, n):
+        if row_ok is not None and not row_ok[t]:
+            continue
+        block = y[t - lags:t + 1]
+        if np.isnan(block).any():
+            continue
+        rows.append(y[t])
+        X_list.append(np.concatenate([[1.0]] + [y[t - j] for j in range(1, lags + 1)]))
+    if len(rows) <= 1 + k * lags:
+        raise ValueError(f"Too few usable rows for BVAR({lags}): {len(rows)}")
+    Y, X = np.asarray(rows), np.asarray(X_list)
+    cols = list(data.columns)
+    deltas = np.array([float((prior_mean_lag1 or {}).get(c, 0.0)) for c in cols], dtype=float)
+    # Estimate univariate AR(1) residual scale sigma_i strictly from usable training rows.
+    sigmas = np.empty(k, dtype=float)
+    for j in range(k):
+        xj = np.column_stack([np.ones(len(Y)), X[:, 1 + j]])
+        bj, *_ = np.linalg.lstsq(xj, Y[:, j], rcond=None)
+        resid = Y[:, j] - xj @ bj
+        s = float(np.sqrt(np.mean(resid ** 2)))
+        sigmas[j] = s if s > 1e-12 else 1.0
+    # Banbura-Giannone-Reichlin (2010) dummy observations (intercept unpenalized).
+    n_dummy = k * lags
+    X_d = np.zeros((n_dummy, 1 + k * lags), dtype=float)
+    Y_d = np.zeros((n_dummy, k), dtype=float)
+    for lag_idx in range(lags):
+        lag_num = lag_idx + 1
+        for j in range(k):
+            r = lag_idx * k + j
+            X_d[r, 1 + lag_idx * k + j] = (lag_num * sigmas[j]) / lam
+            if lag_idx == 0:
+                Y_d[r, j] = (deltas[j] * sigmas[j]) / lam
+    coefs, *_ = np.linalg.lstsq(np.vstack([X, X_d]), np.vstack([Y, Y_d]), rcond=None)
+    return coefs, cols
+
+
 def forecast_var(coefs, history, lags, steps):
     """Iterate point forecasts `steps` ahead from the last `lags` rows of history."""
     hist = [np.asarray(r, dtype=float) for r in np.asarray(history, dtype=float)[-lags:]]

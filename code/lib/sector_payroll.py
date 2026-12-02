@@ -18,7 +18,9 @@ import forecast_pipeline as pipeline
 import forecast_tests
 import warn_reconstruction
 from vacancies import GROUPS
-from var_model import excluded_row_mask, fit_var, forecast_var
+from var_model import excluded_row_mask, fit_bvar_minnesota, fit_var, forecast_var
+
+PERSISTENT_PRIOR = {'ln_find': 1.0, 'ln_sep': 1.0, 'ln_uic': 1.0}
 
 GOODS_CODES = ['21', '23', '31-33']
 SERVICES_CODES = [
@@ -158,10 +160,38 @@ def fit_sector_hats(panels):
     return features, diagnostics
 
 
-def _fit_target_var(frame, models, ok, horizons, e_prev, target_mode, partition, sector, origin):
-    """Fit VAR(2) models for one target series and return forecast rows and diagnostics."""
+def _fit_target_var(frame, models, ok, horizons, e_prev, target_mode, partition, sector, origin, bvar_models=None, bvar_lam=0.2):
+    """Fit OLS or Minnesota-BVAR(2) models for one target series and return forecast rows and diagnostics."""
+    bvar_set = set(bvar_models or ())
     rows, failures, fit_rows, roots, conds = [], {}, {}, {}, {}
     for model, cols in models.items():
+        if model == 'Trailing12m':
+            valid_t = frame['target'][ok].dropna()
+            if len(valid_t) < 12:
+                failures[model] = 'Too few observations for Trailing12m'
+                continue
+            mean_val = float(valid_t.iloc[-12:].mean())
+            d_emp = np.full(max(horizons) + 1, mean_val) if target_mode == 'd_emp' else None
+            if target_mode == 'g_sector':
+                g_hat = np.full(max(horizons) + 1, mean_val)
+                levels = e_prev * np.exp(np.cumsum(g_hat) / 100.0)
+                d_emp = np.diff(np.r_[e_prev, levels])
+            else:
+                levels = e_prev + np.cumsum(d_emp)
+                prev_levels = np.r_[e_prev, levels[:-1]]
+                g_hat = np.where((levels > 0) & (prev_levels > 0), 100.0 * np.log(levels / prev_levels), np.nan)
+            fit_rows[model] = 12
+            roots[model] = 0.0
+            conds[model] = 1.0
+            for h in horizons:
+                rows.append(dict(
+                    partition=partition, sector=sector,
+                    origin_date=str(origin.date()),
+                    target_date=str((origin + pd.DateOffset(months=h)).date()),
+                    horizon=int(h), model=model, origin_emp_thousands=e_prev,
+                    pred_g_sector=float(g_hat[h]), pred_d_emp=float(d_emp[h]),
+                ))
+            continue
         if not set(cols) <= set(frame.columns):
             failures[model] = 'Missing feature column'
             continue
@@ -184,7 +214,10 @@ def _fit_target_var(frame, models, ok, horizons, e_prev, target_mode, partition,
             if np.linalg.matrix_rank(scaled) < scaled.shape[1]:
                 raise ValueError('Rank-deficient VAR design')
             conds[model] = float(np.linalg.cond(scaled))
-            coefs, _ = fit_var(x, lags=2, row_ok=ok)
+            if model in bvar_set:
+                coefs, _ = fit_bvar_minnesota(x, lags=2, row_ok=ok, lam=bvar_lam, prior_mean_lag1=PERSISTENT_PRIOR)
+            else:
+                coefs, _ = fit_var(x, lags=2, row_ok=ok)
             k = len(cols)
             comp = np.zeros((2 * k, 2 * k))
             comp[:k] = coefs[1:].T
@@ -236,6 +269,8 @@ def run_sector_origin(
     target_mode='g_sector',
     include_direct=False,
     include_agg_own=True,
+    include_benchmarks=False,
+    bvar_lam=0.2,
 ):
     """Fit sector hats and rolling VAR(2) forecasts strictly through origin - 1 month."""
     if target_mode not in ('g_sector', 'd_emp'):
@@ -275,11 +310,22 @@ def run_sector_origin(
             'Agg': BASE_MACRO + ['target', 'AggHatChange'],
             'Own': BASE_MACRO + ['target', 'OwnHatChange'],
         }
+        bvar_models = []
         if include_agg_own:
             models['Agg+Own'] = BASE_MACRO + ['target', 'AggHatChange', 'OwnHatChange']
+        if include_benchmarks:
+            models['BVAR_Macro'] = BASE_MACRO + ['target']
+            models['BVAR_Agg'] = BASE_MACRO + ['target', 'AggHatChange']
+            models['BVAR_Own'] = BASE_MACRO + ['target', 'OwnHatChange']
+            bvar_models = ['BVAR_Macro', 'BVAR_Agg', 'BVAR_Own']
+            models['ARUIC_Macro'] = ['ln_uic', 'target']
+            models['ARUIC_Agg'] = ['ln_uic', 'target', 'AggHatChange']
+            models['ARUIC_Own'] = ['ln_uic', 'target', 'OwnHatChange']
+            models['Trailing12m'] = ['target']
         e_prev = float(lvl.iloc[-1])
         s_rows, s_diag = _fit_target_var(
-            data, models, ok, horizons, e_prev, target_mode, part, sector, origin
+            data, models, ok, horizons, e_prev, target_mode, part, sector, origin,
+            bvar_models=bvar_models, bvar_lam=bvar_lam,
         )
         rows.extend(s_rows)
         sector_diag[f'{part}:{sector}'] = s_diag
@@ -297,8 +343,17 @@ def run_sector_origin(
             'Macro': BASE_MACRO + ['target'],
             'Agg': BASE_MACRO + ['target', 'AggHatChange'],
         }
+        bvar_models = []
+        if include_benchmarks:
+            models['BVAR_Macro'] = BASE_MACRO + ['target']
+            models['BVAR_Agg'] = BASE_MACRO + ['target', 'AggHatChange']
+            bvar_models = ['BVAR_Macro', 'BVAR_Agg']
+            models['ARUIC_Macro'] = ['ln_uic', 'target']
+            models['ARUIC_Agg'] = ['ln_uic', 'target', 'AggHatChange']
+            models['Trailing12m'] = ['target']
         d_rows, d_diag = _fit_target_var(
-            data, models, ok, horizons, float(lvl.iloc[-1]), target_mode, 'direct', 'USPRIV', origin
+            data, models, ok, horizons, float(lvl.iloc[-1]), target_mode, 'direct', 'USPRIV', origin,
+            bvar_models=bvar_models, bvar_lam=bvar_lam,
         )
         rows.extend(d_rows)
         sector_diag['direct:USPRIV'] = d_diag
