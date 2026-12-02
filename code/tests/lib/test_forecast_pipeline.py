@@ -16,7 +16,7 @@ import warn_factors
 import forecast_sources
 import warn_signals
 from warn_history import prepare_notices
-from vacancies import GROUPS
+from sectors import GROUPS
 
 
 class VintageTests(unittest.TestCase):

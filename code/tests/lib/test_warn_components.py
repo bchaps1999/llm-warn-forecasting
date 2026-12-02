@@ -13,7 +13,7 @@ import forecast_pipeline as pipeline
 import forecast_sources
 import warn_components as components
 import warn_signals
-from vacancies import GROUPS
+from sectors import GROUPS
 from warn_history import prepare_notices
 
 STATES = ['IL', 'WI']

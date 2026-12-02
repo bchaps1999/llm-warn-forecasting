@@ -115,7 +115,7 @@ def fred_data(raw_dir, series, first, last):
 
 def download_fred(series, first, last, output, raw_dir, maximum_requests):
     """Fetch public frozen mirror sources with a bounded request count."""
-    from vacancies import fetch_series
+    from fred_io import fetch_series
     series=fred_series_ids(series)
     if 2*len(series)>maximum_requests:
         raise ValueError('FRED metadata+observations exceed --max-api-requests')

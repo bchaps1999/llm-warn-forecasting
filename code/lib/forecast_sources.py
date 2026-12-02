@@ -11,9 +11,8 @@ import numpy as np
 import pandas as pd
 import warn_signals as signals
 from warn_history import prepare_notices
-from vacancies import GROUPS
+from sectors import GROUPS
 import warn_components as components
-import warn_breadth
 
 
 def prepare_sources(paths,universe='amendment',placebo_draws=0,seed=36):
@@ -24,8 +23,6 @@ def prepare_sources(paths,universe='amendment',placebo_draws=0,seed=36):
     predictions=pd.read_csv(paths['predictions'],dtype=str,keep_default_na=False)
     predictions=predictions[predictions.id.isin(set(notices.dedupe_key))]
     frame,_=signals.classify_workers(notices,predictions)
-    if 'employer_name' in frame.columns:
-        frame['firm_id_clean']=frame['employer_name'].map(warn_breadth.firm_id_clean)
     probabilities=frame.probabilities.map(json.loads)
     for group,codes in GROUPS.items():
         frame[group]=[w*sum(p[c] for c in codes) for w,p in zip(frame.workers,probabilities)]
@@ -40,7 +37,7 @@ def prepare_sources(paths,universe='amendment',placebo_draws=0,seed=36):
     return notices,frame,employment,limits,extras
 
 
-def rebuild_origin(sources,origin,start='1996-07-01',minimum_activity_months=24,with_components=False,with_breadth=False,warn_lag=0,firm_col='firm_id_clean'):
+def rebuild_origin(sources,origin,start='1996-07-01',minimum_activity_months=24,with_components=False,warn_lag=0):
     """Recompute admission/quiet zeros without future activity or employment."""
     notices,frame,employment,limits=sources[:4]
     extras=sources[4] if len(sources)>4 else {}
@@ -63,24 +60,9 @@ def rebuild_origin(sources,origin,start='1996-07-01',minimum_activity_months=24,
         last_eligible_month=admission.last_eligible_month.astype(str)).to_dict('records'),
         observed_state_months=int(aggregate.notna().sum()),last_month_active_states=int(aggregate.xs(end,level='date').notna().sum()),
         latest_source_month=str(available.date.max().date()),cutoff=str(end.date()),warn_lag=int(warn_lag),groups_conserved=True)
-    if not with_components and not with_breadth:
+    if not with_components:
         return rates,cells,audit
-    extra_out={}
-    if with_components:
-        subpanel,labels=components.labelled_states(visible,states,end)
-        panels,grid=components.component_cells(rates,use,frame,subpanel,extras.get('pseudo_t'),extras.get('pseudo_c'))
-        audit['labelled_subpanel']=dict(states=subpanel,decisions=labels)
-        extra_out.update(panels=panels,grid=grid,subpanel=subpanel)
-    if with_breadth:
-        # Strict cell-mask parity with AggHat: only cells where Aggregate workers > 0 are observed.
-        breadth_df=warn_breadth.state_month_breadth(selected,firm_col=firm_col,worker_col='Aggregate',date_col='date',include_sectors=True).set_index(['state','date'])
-        pos_mask=aggregate.notna() & aggregate.gt(0)
-        months_grid=pd.date_range(start,end,freq='MS')
-        b_panels={}
-        for out_name,col in [('Firm','firms'),('EffFirm','eff_firms'),('County','counties'),('SectorBreadth','sector_breadth'),('AvgSize','avg_size')]:
-            s=breadth_df[col].reindex(aggregate.index)
-            s=s.where(pos_mask & s.gt(0))
-            b_panels[out_name]=s.unstack('state').reindex(index=months_grid,columns=states)
-        extra_out['breadth']=b_panels
-        audit['firm_col']=firm_col
-    return rates,cells,audit,extra_out
+    subpanel,labels=components.labelled_states(visible,states,end)
+    panels,grid=components.component_cells(rates,use,frame,subpanel,extras.get('pseudo_t'),extras.get('pseudo_c'))
+    audit['labelled_subpanel']=dict(states=subpanel,decisions=labels)
+    return rates,cells,audit,dict(panels=panels,grid=grid,subpanel=subpanel)

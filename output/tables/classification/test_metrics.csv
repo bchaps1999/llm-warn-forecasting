@@ -1,2 +1,0 @@
-timestamp,model,batch_size,temperature,test_size,accuracy,avg_confidence,avg_confidence_correct,avg_confidence_incorrect,total_input_tokens,total_output_tokens,avg_input_tokens,avg_output_tokens,estimated_cost,actual_cost,elapsed_time,companies_per_second
-2025-11-16T22:30:28.756416,google/gemini-2.0-flash-001,20,0.0,924,76.40692640692642,0.7811147186147186,0.7973796033994335,0.7284403669724772,86776,22312,93.91341991341992,24.147186147186147,0.017602399999999997,0.01029940000000007,131.3044900894165,7.0370784683049985

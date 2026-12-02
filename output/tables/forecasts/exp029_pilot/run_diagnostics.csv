@@ -1,5 +1,0 @@
-panel,origin_date,elapsed_seconds,failure,factor_failure
-ragged,2009-01-01,9.665757894515991,{},
-ragged,2017-12-01,1.616959810256958,{},
-ragged,2022-04-01,2.012424945831299,"{""KL_ArchivedWARN"": ""No archived K&L vintage"", ""KL_ArchivedFactor"": ""No archived K&L vintage""}",
-ragged,2026-09-01,3.432168960571289,"{""KL_ArchivedWARN"": ""No archived K&L vintage"", ""KL_ArchivedFactor"": ""No archived K&L vintage""}",

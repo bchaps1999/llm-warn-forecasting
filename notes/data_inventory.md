@@ -91,4 +91,15 @@ EXP-027 macro extension: `data/raw/fred/2026-10-07-exp027/` includes FRED metada
 
 ### State SA macro snapshot (2026-12-01; EXP-038, DEC-032)
 
-`data/raw/state_macro/2026-12-01/state_macro_sa.csv` (SHA-256 `14432e8e5d0b81f986086531857c872874c3ef0f647c0d2d602bfebe49439491`, 32,793 observations) freezes seasonally adjusted monthly state CES Total Private employment (`SMS<FIPS>00000050000001`, 16,422 rows, `2000-01`..`2026-10`) and SA state LAUS unemployment rates (`<ST>UR`, 16,371 rows, `2000-01`..`2026-10`, omitting Oct 2025 federal shutdown) across all 51 jurisdictions (50 states + DC), fetched via `code/build/get_state_macro.py` from FRED with immutable raw metadata/observation JSONs in `data/raw/state_macro/2026-12-01/raw/`. Current-vintage snapshot for EXP-038 in-sample state-panel mechanism checks.
+`data/raw/state_macro/2026-12-01/state_macro_sa.csv` (SHA-256 `14432e8e5d0b81f986086531857c872874c3ef0f647c0d2d602bfebe49439491`, 32,793 observations) freezes seasonally adjusted monthly state CES Total Private employment (`SMS<FIPS>00000050000001`, 16,422 rows, `2000-01`..`2026-10`) and SA state LAUS unemployment rates (`<ST>UR`, 16,371 rows, `2000-01`..`2026-10`, omitting Oct 2025 federal shutdown) across all 51 jurisdictions (50 states + DC), fetched via retired `code/build/get_state_macro.py` from FRED with immutable raw metadata/observation JSONs in `data/raw/state_macro/2026-12-01/raw/`. Current-vintage snapshot for EXP-038 in-sample state-panel mechanism checks.
+
+### National SA sector CES snapshot (2026-12-01; EXP-040/041, DEC-033/034)
+
+`data/raw/fred/2026-12-01-sector-ces/sector_ces_monthly.csv` (SHA-256 `dc046e1093a1fa90f8139540ec1907df8f10b19bfe432c42c1512ea2b7656902`, 442 monthly rows, `1990-01`..`2026-10`) freezes 14 national seasonally adjusted monthly CES payroll employment series (`USPRIV`, `USGOOD`, `CES0800000001`, `USMINE`, `USCONS`, `MANEMP`, `USTPU`, `USTRADE`, `USINFO`, `USFIRE`, `USPBS`, `USEHS`, `USLAH`, `USSERV`, Thousands of Persons) fetched via `code/build/get_sector_ces.py` from FRED, with exact additivity verified (`max_abs_gap_2way_thousands = 0.0`, `max_abs_gap_4way_thousands = 0.0`). Immutable raw JSON responses and manifest live in `data/raw/fred/2026-12-01-sector-ces/responses/`.
+
+### Current active derived data (`data/derived/`)
+
+- `classification/exp016_benchmark/labelled/`: 1,152 K&L-matched benchmark notices (831 employer groups; EXP-018).
+- `classification/exp034_combined/predictions.csv` (SHA-256 `9c932a4b147a4a74aa8bc4bd3755b11d7d7610bdfdd50762a23d96b4cd19fa35`): complete 96,456-notice Jev 1.13 probability predictions combining EXP-019 and EXP-034.
+- `forecast_sources/exp036/{sources.json,coverage_limits.json}`: hashed historical forecast manifest (EXP-036 through EXP-041).
+- `ces/exp026_ragged_refresh.csv`: 12-state CES employment supplement used by `forecast_sources/exp036/`.

@@ -11,16 +11,7 @@ import json
 import numpy as np
 import pandas as pd
 from geography import KL_STATE_ABBREVS
-
-CES_CODES = {
-    'Mining and Logging': ['21'], 'Construction': ['23'], 'Manufacturing': ['31-33'],
-    'Trade, Transportation, and Utilities': ['22','42','44-45','48-49'],
-    'Information': ['51'], 'Financial Activities': ['52','53'],
-    'Professional and Business Services': ['54','55','56'],
-    'Private Education and Health Services': ['61','62'],
-    'Leisure and Hospitality': ['71','72'], 'Other Services': ['81']}
-TRADABLE = ['Mining and Logging','Manufacturing','Information','Financial Activities']
-CODES = ['11','21','22','23','31-33','42','44-45','48-49','51','52','53','54','55','56','61','62','71','72','81','92']
+from sectors import CES_CODES, NAICS_20_CODES as CODES, TRADABLE_PRIVATE as TRADABLE
 
 
 def digest(path):

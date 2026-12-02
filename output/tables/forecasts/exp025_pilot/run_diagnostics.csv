@@ -1,7 +1,0 @@
-panel,origin_date,elapsed_seconds,failure,factor_failure
-long,2009-01-01,15.812162160873413,{},Composition regression is unidentified or has no residual degrees of freedom: KS
-long,2017-12-01,0.08553123474121094,{},Composition regression is unidentified or has no residual degrees of freedom: KS
-long,2022-04-01,0.13659882545471191,{},Composition regression is unidentified or has no residual degrees of freedom: KS
-long,2026-09-01,1.0519309043884277,"{""KL_ArchivedWARN"": ""No archived K&L vintage"", ""KL_ArchivedFactor"": ""No archived K&L vintage""}",
-modern,2022-04-01,0.11499691009521484,{},Composition regression is unidentified or has no residual degrees of freedom: KS
-modern,2026-09-01,0.45955705642700195,"{""KL_ArchivedWARN"": ""No archived K&L vintage"", ""KL_ArchivedFactor"": ""No archived K&L vintage""}",

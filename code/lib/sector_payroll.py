@@ -17,47 +17,13 @@ import pandas as pd
 import forecast_pipeline as pipeline
 import forecast_tests
 import warn_reconstruction
-from vacancies import GROUPS
+from sectors import (
+    FOUR_GROUP, GOODS_CODES, GROUPS, PARTITION_DEFS, SERVICES_CODES,
+    TEN_WAY, TEN_WAY_CES_COL, TWO_WAY,
+)
 from var_model import excluded_row_mask, fit_bvar_minnesota, fit_var, forecast_var
 
 PERSISTENT_PRIOR = {'ln_find': 1.0, 'ln_sep': 1.0, 'ln_uic': 1.0}
-
-GOODS_CODES = ['21', '23', '31-33']
-SERVICES_CODES = [
-    '22', '42', '44-45', '48-49', '51', '52', '53', '54', '55', '56',
-    '61', '62', '71', '72', '81',
-]
-TWO_WAY = {'Goods': GOODS_CODES, 'Services': SERVICES_CODES}
-FOUR_GROUP = GROUPS
-TEN_WAY = {
-    'Mining and Logging': ['21'],
-    'Construction': ['23'],
-    'Manufacturing': ['31-33'],
-    'Trade, Transportation, and Utilities': ['22', '42', '44-45', '48-49'],
-    'Information': ['51'],
-    'Financial Activities': ['52', '53'],
-    'Professional and Business Services': ['54', '55', '56'],
-    'Private Education and Health Services': ['61', '62'],
-    'Leisure and Hospitality': ['71', '72'],
-    'Other Services': ['81'],
-}
-TEN_WAY_CES_COL = {
-    'Mining and Logging': 'USMINE',
-    'Construction': 'USCONS',
-    'Manufacturing': 'MANEMP',
-    'Trade, Transportation, and Utilities': 'USTPU',
-    'Information': 'USINFO',
-    'Financial Activities': 'USFIRE',
-    'Professional and Business Services': 'USPBS',
-    'Private Education and Health Services': 'USEHS',
-    'Leisure and Hospitality': 'USLAH',
-    'Other Services': 'USSERV',
-}
-PARTITION_DEFS = {
-    'two_way': TWO_WAY,
-    'four_group': FOUR_GROUP,
-    'ten_way': TEN_WAY,
-}
 PRIMARY_SECTORS = ('Goods', 'Services')
 EXPLORATORY_SECTORS = tuple(FOUR_GROUP.keys())
 ALL_SECTORS = PRIMARY_SECTORS + EXPLORATORY_SECTORS

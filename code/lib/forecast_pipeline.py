@@ -110,24 +110,6 @@ def component_features(components,index):
     return features,diagnostics
 
 
-def breadth_features(breadth_panels,index):
-    """Fit each breadth/scale count-hat at one origin; failures leave the column absent."""
-    features=pd.DataFrame(index=index);diagnostics={}
-    excluded=index.to_series().between(COVID_START,COVID_END).to_numpy()
-    for name,raw_panel in breadth_panels.items():
-        panel=raw_panel.reindex(index).copy()
-        panel.loc[excluded]=np.nan
-        try:
-            _,hat,details=warn_reconstruction.fit_count_index(panel,panel.sum(axis=1,min_count=1))
-            features[name+'Hat']=hat.mask(excluded)
-            features[name+'HatChange']=features[name+'Hat'].diff()
-            diagnostics[name]=dict(converged=details['converged'],iterations=details['iterations'],
-                ar=details['ar'],informative_states=details['informative_state_count'],states=list(panel.columns))
-        except (ValueError,RuntimeError) as error:
-            diagnostics[name]=dict(failure=str(error))
-    return features,diagnostics
-
-
 def fit_features(rates,cells,origin,panel,transform='rate',with_hat=False,components=None,warn_lag=0):
     inputs=origin_inputs(rates,cells,origin,panel,warn_lag=warn_lag);diagnostics={};features=pd.DataFrame(index=inputs['aggregate_rate'].index)
     if transform=='log1p':fit=warn_factors.fit_factor(inputs['aggregate_rate'],inputs['anchor'],transform=True)
@@ -149,9 +131,6 @@ def fit_features(rates,cells,origin,panel,transform='rate',with_hat=False,compon
     if components is not None and 'panels' in components:
         extra,details=component_features(components,features.index)
         features=features.join(extra);diagnostics['Components']=details
-    if components is not None and 'breadth' in components:
-        extra_b,details_b=breadth_features(components['breadth'],features.index)
-        features=features.join(extra_b);diagnostics['Breadth']=details_b
     return features,diagnostics
 
 
@@ -169,10 +148,9 @@ def kl_series(archive,origin,index):
     return values.reindex(index)
 
 
-def model_columns(panel,with_hat=False,hat_sectors=False,kl_combination=False,component_draws=None,breadth_hats=False):
+def model_columns(panel,with_hat=False,hat_sectors=False,kl_combination=False,component_draws=None):
     if hat_sectors and not with_hat:raise ValueError("Hat sectors require count-hat features")
     if kl_combination and not with_hat:raise ValueError("KL combination requires count-hat features")
-    if breadth_hats and not with_hat:raise ValueError("Breadth hats require count-hat features")
     models={'Baseline':BASE,'Aggregate':BASE+['Aggregate'],'Aggregate_TNT':BASE+['Aggregate','Composition']}
     if panel in ('long','ragged'):models['Aggregate_Four']=BASE+['Aggregate','Group_0','Group_1','Group_2']
     models.update(KL_ArchivedWARN=BASE+['KL_ArchivedWARN'],KL_ArchivedFactor=BASE+['KL_ArchivedFactor'])
@@ -203,11 +181,6 @@ def model_columns(panel,with_hat=False,hat_sectors=False,kl_combination=False,co
         for r in range(1,component_draws+1):
             models[f'CountHat_Change_PT{r:03d}']=models['CountHat_Change']+[f'PT{r:03d}HatChange']
             models[f'CountHat_Change_Sub_PC{r:03d}']=models['CountHat_Change_Sub']+[f'PC{r:03d}HatChange']
-    if breadth_hats:
-        models['FirmHat_Change']=BASE+['FirmHatChange']
-        models['CountHat_Change_Firm']=models['CountHat_Change']+['FirmHatChange']
-        for name in ('EffFirm','County','SectorBreadth','AvgSize'):
-            models[name+'Hat_Change']=BASE+[name+'HatChange']
     return models
 
 
@@ -226,9 +199,8 @@ def run_origin(rates,cells,macro,archives,origin,panel,horizons,transform='rate'
         data=data.loc[end-pd.DateOffset(months=window_months-1):end]
         if len(data)!=window_months:raise ValueError('Insufficient calendar history for rolling window')
     has_comp=components is not None and 'panels' in components
-    has_breadth=components is not None and 'breadth' in components
     draws=None if not has_comp else max([0,*[components['panels'][k].shape[1] for k in ('PT','PC') if components['panels'].get(k) is not None]])
-    models=model_columns(panel,with_hat,hat_sectors,kl_combination,draws,breadth_hats=has_breadth);rows=[];failures={};fit_rows={};fit_condition={};roots={}
+    models=model_columns(panel,with_hat,hat_sectors,kl_combination,draws);rows=[];failures={};fit_rows={};fit_condition={};roots={}
     ok=excluded_row_mask(data.index,COVID_START,COVID_END,3)
     for model,cols in models.items():
         if not set(cols)<=set(data):failures[model]='No archived K&L vintage' if model.startswith('KL_') else 'Missing feature column';continue

@@ -1,6 +1,6 @@
 """Fetch national seasonally adjusted CES sector payroll levels from FRED.
 
-Python extends the existing frozen FRED adapter (code/lib/vacancies.py).
+Python extends the existing frozen FRED adapter (code/lib/fred_io.py).
 Inputs: FRED_API_KEY in .env; network retrieves metadata and monthly SA
 observations (Thousands of Persons) for Total Private, Goods-Producing,
 Private Service-Providing, the ten private supersectors, and Retail Trade.
@@ -18,7 +18,7 @@ import json
 import numpy as np
 import pandas as pd
 import project
-from vacancies import fetch_series
+from fred_io import fetch_series
 from warn_signals import digest
 
 SERIES_IDS = [

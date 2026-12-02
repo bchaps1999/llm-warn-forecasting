@@ -2,28 +2,18 @@
 
 Entry point for the project's empirical record. [AGENTS.md](../AGENTS.md) says how to maintain it; [README.md](../README.md) describes the current layout and commands.
 
-- [experiments.md](experiments.md): index of every substantive attempt, with detailed notes in `experiments/`.
-- [decisions.md](decisions.md): empirical choices, their motivation and status.
+- [experiments.md](experiments.md): index of every substantive attempt (EXP-001 through EXP-041), with detailed notes in `experiments/`.
+- [decisions.md](decisions.md): empirical choices (DEC-001 through DEC-034), their motivation and status.
 - [data_inventory.md](data_inventory.md): sources, hashes, derived datasets and gaps.
 - [validation.md](validation.md): checks that actually ran and their results.
-- [code_retirement.md](code_retirement.md): removed and moved code, with restore commands.
+- [code_retirement.md](code_retirement.md): removed and moved code and pruned legacy outputs, with restore commands.
+- [budget.md](budget.md): cumulative $10 paid-call budget and experiment allocations ($5.73 total spent).
 - `templates/`: experiment and decision templates.
 
-## Current state — 2026-10-02
+## Current state — 2026-12-02
 
-- The paper's results (EXP-002) are not yet a valid basis for its claims. The EXP-003 audit found a COVID-gap bug in the VAR inputs, defective significance tests and a missing control (DEC-005); the T/NT gain appears only for 2008–17 origins.
-- On branch `audit-fixes`: layout migrated (EXP-004); fixes and full rerun done (EXP-005). The T/NT gain over K&L mostly comes from adding a second aggregate WARN measure; the split adds ~2% at short horizons in 2008–17 only; no WARN gain after 2022. Independent review pending; paper text not yet updated (figures in `output/figures/paper/` now come from `2026-10-02_full`).
-- Classification (EXP-001) is usable but its validation inputs are missing and the paper misreports its configuration.
-
-- EXP-008: inventory of state coverage evidence and date usability in frozen LayoffData and warn-live sources; no state sample adopted yet.
-
-- EXP-009 (2026-10-06): neutral establishment classification pipeline replaces prior tuning; 44 tests and independent review pass. Real preparation and historical scoring completed offline; live pilot and downstream adoption pending.
-
-- [budget.md](budget.md): cumulative $10 paid-call budget and experiment allocations.
-
-- EXP-010: live Jev/chat pilot completed on100 identical sparse K&L packets; reference matching and abstention reported separately. $5budget recorded; no model selected or downstream migration.
-
-- EXP-015: Jev definitions comparison did not improve K&L benchmark accuracy (64% vs66%); separate fixed probability-mixture sensitivity improves loss on the exposed sample. Default remains label-only, no mixing adopted.
-
-- EXP-019: complete frozen warn-live classification with reviewed concurrent/durable infrastructure and a cumulative USD10guard.
-- EXP-020: modern/long state-panel reassessment, matched CES vintage snapshots and descriptive aggregate/sector/composition signals; source completeness remains a working assumption.
+- **Data & classification (EXP-018, 019, 033, 034):** All 96,456 notices in the frozen `2026-10-29` `warn-live` snapshot are classified into 20-sector NAICS probability vectors with TypeSafe Jev 1.13 (`$5.73` cumulative cost). On 1,152 matched K&L notices (EXP-018), hard accuracy is 69.4% (NAICS), 72.1% (CES), and 83.9% (tradable/nontradable).
+- **Aggregate & direct-VAR sectoral forecasts (EXP-036, EXP-037):** Origin-rebuilt aggregate count-scale `AggHat` lowers 2009–17 unemployment RMSPE by 11–21% vs. macro-only VAR (and 4.5–8.5% vs. K&L's archived series, with vintage caveat). Adding `TradHat` or `CloseHat` directly to the aggregate VAR fails 999-draw OSCAR random-split placebos ($p = 0.16\text{–}0.61$). `paper/final-paper.tex` and `paper/presentation.tex` currently reflect EXP-037.
+- **Breadth vs. scale (EXP-038, EXP-039):** Within states (EXP-038), `ln(Firms/E)` predicts payroll drops while `ln(AvgSize)` is zero; nationally (EXP-039), `AggHat` strictly dominates and encompasses `FirmHat`. Stopped at Gate 2; breadth code retired to Git history (`409e6a3`).
+- **Bottom-up industry payroll forecasts (EXP-040, EXP-041 — PASS):** EXP-040 showed `Agg+Own` fails because `AggHat` injects noisy Goods shocks into Services. EXP-041 showed pure `Own`-only bottom-up aggregation (`two_way_Own` Goods/Services in thousands `d_emp_j`, and `four_group_Own`) beats `direct_Agg` by 8.0–9.2% in 2009–17, beats Minnesota BVAR, `AR+ICSA`, and `Trailing12m`, holds in 2011–17 and 2022+, and passes OSCAR employer-block random-split placebos in both OLS ($p = 0.0056 / 0.0392$) and BVAR ($p = 0.0056 / 0.0252$).
+- **Next:** Fix verified bugs in `sector_placebo.py` and `sector_payroll.py`, optimize `dfm_em.py`, and run confirmatory checks (EXP-042: clean 999-draw placebos, Goods/Services classification accuracy, $T-2$ WARN lag, and ALFRED real-time CES vintages) before revising the paper.

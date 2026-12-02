@@ -60,12 +60,14 @@ output/tables/signals/**/*_rates.csv
 
 # Reproducible per-origin EM traces and feature checkpoints stay local
 output/tables/forecasts/**/origins/
-# EXP-036 placebo-model forecast errors are large; hashes are recorded in notes
+# Large forecast error tables, placebo arrays, and scratch pilot/smoke runs stay local (hashes recorded in notes)
 output/tables/forecasts/**/placebo_forecast_errors.csv.gz
-# Superseded EXP-026 intermediate signal tables (exp026_historical_final is the recorded output)
+output/tables/forecasts/**/placebo_preds.npz
+output/tables/forecasts/**/sector_forecast_errors.csv
+output/tables/forecasts/**/bottomup_errors.csv
+output/tables/forecasts/**/unmatched_forecasts.csv
+output/tables/forecasts/exp039_core/forecast_errors.csv
+output/tables/forecasts/*_pilot_*/
+output/tables/forecasts/*_smoke/
+# Superseded EXP-026 intermediate signal tables
 output/tables/signals/exp026_historical_verified/
-# EXP-036 pilot forecast errors and evaluations stay local; pilot configurations are tracked
-output/tables/forecasts/exp036_pilot_*/forecast_errors.csv
-output/tables/forecasts/exp036_pilot_*/unmatched_forecasts.csv
-output/tables/forecasts/exp036_pilot_*/*evaluation.csv
-output/tables/forecasts/exp036_pilot_*/absolute_rmspe.csv

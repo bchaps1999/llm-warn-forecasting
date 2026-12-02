@@ -14,7 +14,7 @@ import argparse
 import json
 import pandas as pd
 import project
-from vacancies import fetch_series
+from fred_io import fetch_series
 from warn_signals import digest
 
 

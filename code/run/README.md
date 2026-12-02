@@ -1,31 +1,21 @@
 # code/run/
 
-Adopted main analysis. A forecast run writes to `output/tables/forecasts/<run_label>/`; evaluation takes that label and the paper builder takes it as `--forecast-run`.
+Adopted main analysis. A forecast run writes to `output/tables/forecasts/<run_label>/`; evaluation scripts take that label and the paper builder reads frozen saved outputs only.
 
 | File | Kind | Purpose | Called by |
 |---|---|---|---|
-| `run_forecasts.py` | entry point | Origin-rebuilt historical or balanced WARN comparisons,137-month VAR inputs and archived K&L benchmarks | manual |
-| `evaluate_forecasts.py` | entry point | RMSPE ratios and one-sided Clark–West/DM tests by outcome, period, horizon and nested pair; writes `evaluation.csv` in the run folder | manual |
-| `evaluate_component_forecasts.py` | entry point | EXP-036 component contrasts: ratios, Clark–West, placebo ranks, Holm and decision rules; writes `component_*.csv` | manual |
+| `run_forecasts.py` | entry point | Origin-rebuilt aggregate/component WARN-hat VAR(2) forecasts, 137-month rolling window, archived K&L and EXP-036 placebos | manual, `oscar/forecast_*.sbatch` |
+| `evaluate_forecasts.py` | entry point | RMSPE ratios and one-sided Clark–West/DM tests by outcome, period, horizon and nested pair; writes `evaluation.csv` | manual, `oscar/forecast_assemble.sbatch` |
+| `evaluate_component_forecasts.py` | entry point | EXP-036 component contrasts: ratios, Clark–West, placebo ranks, Holm and decision rules; writes `component_*.csv` | manual, `oscar/forecast_assemble.sbatch` |
+| `run_sector_forecasts.py` | entry point | Origin-truncated sector CES payroll forecasts and bottom-up aggregation across 2-, 4-, and 10-way splits (OLS, Minnesota BVAR, AR+ICSA, Trailing12m; EXP-040/041) | manual |
+| `run_sector_placebos.py` | entry point | EXP-041 employer-block random-split placebos for bottom-up payrolls (supports `--origin-shard`) | manual, `oscar/sector_placebo_*.sbatch` |
+| `make_paper_figures.py` | entry point | Paper figures, LaTeX table fragments and self-checked `paper_numbers.json` from saved outputs only; NEW `output/{figures,tables}/paper/<label>/` | manual |
 | `oscar/` | folder | Slurm templates and environment setup for OSCAR forecast runs | manual |
-| `make_paper_figures.py` | entry point | Paper figures, LaTeX table fragments and self-checked `paper_numbers.json` from saved outputs only (classification scores, descriptive hat series, one forecast run); NEW `output/{figures,tables}/paper/<label>/` | manual |
-| `run_state_panel.py` | entry point | EXP-038 state-panel mechanism regressions (SA state CES & LAUS, full admissible panel including zeros, Driscoll–Kraay and two-way SEs) | manual |
-| `evaluate_breadth_forecasts.py` | entry point | EXP-039 national breadth-vs-scale evaluation: DM/HLN, moving-block bootstrap CW, Holm, encompassing, flow outcomes and LOYO | manual |
-| `run_sector_forecasts.py` | entry point | EXP-040 Gate 1 sector-specific CES payroll forecasts with origin-fitted Goods/Services and four-group WARN-hats | manual |
-| `run_sector_placebos.py` | entry point | EXP-041 Stage 2B employer-block random-split placebos for two-way bottom-up payrolls (supports --origin-shard) | manual, `oscar/sector_placebo_*.sbatch` |
 
-Commands:
+Commands (run from the repository root):
 
-- `.venv/bin/python code/run/run_forecasts.py --run_label CHECK_NAME --test_mode` (quick check; `--subsample` every 6 months; full run omits both)
-- `.venv/bin/python code/run/evaluate_forecasts.py --run_label 2025-12-12_full`
-- `.venv/bin/python code/run/make_paper_figures.py --forecast-run exp036_full --scores output/reports/classification/exp018_full_scores.json --hat-series output/tables/signals/exp035_hat_components/series.csv --supplementary output/reports/exp036_supplementary_comparisons.csv --label exp037` (reads saved outputs only; refuses to overwrite)
-
-Current runs use frozen EXP-020 inputs, EXP-024 long-group cells and FRED2026-10-02 macro data; no network. `--resume` requires identical config, source hashes and code commit. `--transform rate` is the default unlogged rate, `log1p` an explicit sensitivity. No parallel heavy jobs.
-
-Historical reruns use `--historical --signals output/tables/signals/exp026_historical_final --fred_snapshot 2026-10-07-exp027`. Admission, spans and annual activity are reconstructed through each origin's previous month. The default VAR input window is137 calendar months (`--window-months`); four-group worker shares use aggregate support. Create the macro extension once with `.venv/bin/python code/build/get_macro_history.py --snapshot 2026-10-07-exp027`. This is a current-vintage conditional reconstruction, not a historical-release replication.
-
-Add `--with-hat` to a historical run to compare an origin-fitted log-count factor and its backtransformed fixed-state worker common component in levels and differences. This is a common-component index, not expected total layoffs; no paid calls.
-
-Add `--hat-sectors --with-hat` for EXP-029: existing T/NT and four-group share factors augment each count-hat level/change benchmark, with nested comparisons against the matching hat model. Changes are primary; levels are a sensitivity.
-
-Add `--kl-combination --historical --with-hat` for historical2009–2017 complementarity comparisons: exact archived K&L + own hat changes/levels, then four-group composition. Other controls retained; no recent-origin substitution.
+- Aggregate/component forecasts (EXP-036): `.venv/bin/python code/run/run_forecasts.py --run_label LABEL --historical --with-hat --source-manifest data/derived/forecast_sources/exp036/sources.json --fred_snapshot 2026-10-07-exp027 --universe non_warn --component-hats --placebo-draws 999`
+- Bottom-up sector payroll forecasts (EXP-041): `.venv/bin/python code/run/run_sector_forecasts.py --run_label LABEL --source-manifest data/derived/forecast_sources/exp036/sources.json --fred_snapshot 2026-10-07-exp027 --sector-ces-snapshot 2026-12-01-sector-ces --partitions two_way,four_group --target d_emp --include-direct --no-agg-own --benchmarks --universe non_warn`
+- Bottom-up random-split placebos (EXP-041 Stage 2B): `.venv/bin/python code/run/run_sector_placebos.py --run_label LABEL --source-manifest data/derived/forecast_sources/exp036/sources.json --fred_snapshot 2026-10-07-exp027 --sector-ces-snapshot 2026-12-01-sector-ces --placebo-draws 499`
+- Evaluation: `.venv/bin/python code/run/evaluate_forecasts.py --run_label exp036_full` and `.venv/bin/python code/run/evaluate_component_forecasts.py --run_label exp036_full`
+- Paper artifacts: `.venv/bin/python code/run/make_paper_figures.py --forecast-run exp036_full --scores output/reports/classification/exp018_full_scores.json --hat-series output/tables/signals/exp035_hat_components/series.csv --supplementary output/reports/exp036_supplementary_comparisons.csv --label exp037`

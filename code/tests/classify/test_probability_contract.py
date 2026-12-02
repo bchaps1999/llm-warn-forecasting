@@ -20,8 +20,6 @@ from pathlib import Path
 
 import classification_data as data
 import llm_classify as llm
-import classification_aggregation as allocation
-from classification_aggregation import aggregate
 
 
 class ProbabilityContractTest(unittest.TestCase):
@@ -145,49 +143,6 @@ class ProbabilityContractTest(unittest.TestCase):
             llm.parse_response(legacy, self.packet(), 'jev', contract='legacy')
         with self.assertRaises(ValueError):
             llm.parse_response(self.chat(raw, '11'), self.packet(), 'chat')
-
-    def test_monthly_hard_expected_and_unallocated_workers(self):
-        with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
-            source = root / 'input.csv'
-            rows = [dict(id='a', company='Alpha', state='OH', received_date='2020-01-15', workers=10),
-                    dict(id='b', company='Beta', state='OH', received_date='2020-01-16', workers=30),
-                    dict(id='c', company='Gamma', state='OH', workers=5),
-                    dict(id='d', company='Delta', state='OH', received_date='2020-01-17')]
-            source.write_text(data.csv_text(rows, list(rows[0])))
-            bundle = root / 'bundle'
-            data.prepare([('kl', source, 'id')], bundle)
-            packets, _, _, _ = data.load_bundle(bundle, include_references=False)
-            predictions = []
-            for packet in packets:
-                ident = packet['id']
-                row = dict(id=ident, status='completed' if ident=='a' else 'failure', choice='11',
-                           probabilities=data.canonical(self.vector()), prediction_contract='probability',
-                           packet_hash=data.fingerprint(packet), run_fingerprint='same')
-                predictions.append(row)
-            pred = root / 'pred.csv'
-            pred.write_text(data.csv_text(predictions, list(predictions[0])))
-            output = root / 'aggregate'
-            saved_hash = hashlib.sha256(pred.read_bytes()).hexdigest()
-            original_validator = allocation.validate_distribution
-            def replace_during_processing(*args):
-                result = original_validator(*args)
-                pred.write_text('id,status\n')
-                return result
-            with patch.object(allocation, 'validate_distribution', side_effect=replace_during_processing):
-                manifest = aggregate(bundle, pred, output, 'received_date')
-            self.assertEqual(manifest['predictions_sha256'], saved_hash)
-            self.assertNotEqual(manifest['predictions_sha256'], hashlib.sha256(pred.read_bytes()).hexdigest())
-            totals = data.read_csv(output / 'sector_totals.csv')
-            self.assertAlmostEqual(sum(float(r['expected_workers']) for r in totals), 10)
-            self.assertEqual(sum(float(r['hard_workers']) for r in totals), 10)
-            account = data.read_csv(output / 'accounting.csv')
-            self.assertEqual(sum(float(r['known_workers']) for r in account), 45)
-            self.assertEqual(sum(float(r['unallocated_workers']) for r in account), 35)
-            self.assertEqual(sum(int(r['missing_worker_rows']) for r in account), 1)
-            self.assertFalse(manifest['probabilities_calibrated'])
-            with self.assertRaises(FileExistsError):
-                aggregate(bundle, pred, output, 'received_date')
 
 
 if __name__ == '__main__':

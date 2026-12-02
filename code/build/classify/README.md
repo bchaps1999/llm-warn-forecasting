@@ -12,12 +12,9 @@ makes paid OpenRouter calls. No empirical industry priors or tuning search.
 | `close_production_campaign.py` | entry point | Append a reconciled cumulative closure for a finished campaign to the project ledger | manual |
 | `select_refresh_notices.py` | entry point | Select new or evidence-changed notices after a warn-live refresh and write their export rows | manual |
 | `combine_predictions.py` | entry point | Merge earlier and refreshed predictions into one complete table with packet-hash checks | manual |
-| `clear_credit_halt.py` | entry point | Free provider credits GET followed by audited credit-only halt clearance after explicit restored-funding assertion | manual |
 | `evaluate_classification.py` | entry point | Score by reference pool/split with optional benchmark strata, confusion and employer-group sampling-stability intervals | manual |
 | `build_match_candidates.py` | entry point | Audit K&L/LayoffData candidates or corroborate K&L/warn-live pairs | manual |
-| `aggregate_classification.py` | entry point | Allocate hard and expected workers by explicit date role with accounting | manual |
 | `snapshot_notice_evidence.py` | entry point | Freeze versioned original source fields from read-only warn-live SQLite | manual |
-| `recover_credit_declines.py` | entry point | Exact-request sequential manual credit recovery and new complete prediction merge | manual |
 
 Inputs use explicit adapters: `saved-test` for the sparse exposed K&L predictions,
 `kl` for restored matched inputs with true notice IDs, `warn-live` for notice-keyed
@@ -44,24 +41,6 @@ Execution and dry runs select development packets by default. Use explicit
 frozen evaluation, and `--split all` for a deliberate production pass. Split
 selection is part of the resumable run fingerprint. Dry runs save inspectable
 requests; execute into a different output directory.
-
-After the user restores account funding, the command
-`clear_credit_halt.py --run RUN --funding-restored --reason TEXT` may clear only
-a registered run's consecutive-failure halt when every failed event is HTTP402
-with an Insufficient credits error whose `error.metadata.limit_source` is exactly
-`openrouter_credits`. Actual live responses are outer JSON strings; parsed replay
-and nested-error-string compatibility forms are also supported. Missing or other
-limit sources cannot be cleared by restored account funding. Before clearance it loads the environment/.env
-key and makes one free authenticated [OpenRouter credits GET](https://openrouter.ai/docs/api/api-reference/credits/get-credits)
-with a 30-second timeout, requiring HTTP200 and finite numeric
-`total_credits - total_usage > 0` using Decimal arithmetic. Unavailable/malformed
-or nonpositive balances block clearance. Available credit and the check timestamp
-are recorded; keys and raw headers are not. The library itself remains offline.
-It holds the fixed project budget lock and
-run lock, preserves every job/receipt/response/reservation/charge, and appends
-`credit_recovery_events` in the SQLite metadata. It sends no model requests, refunds
-no reservations and retries no failures. Resume the original unchanged production
-command to process only pending notices; other halt types cannot use this helper.
 
 Live execution requires `--execute`, `--budget-usd`, and `--max-call-usd`, with
 `OPENROUTER_API_KEY` in the environment or project `.env`. Every attempt permanently
@@ -107,19 +86,7 @@ New executions require probabilities for every canonical NAICS sector and a hard
 
 Evaluation adds natural-log loss (null plus an infinity flag for true-class zeros), explicitly clipped loss at 1e-15, unhalved multiclass Brier, notice/worker weighting, coverage, saved per-row scores and fixed-bin reliability. Proper scores condition on valid probabilities; failures remain in full accuracy denominators. CES/TNT probabilities sum NAICS mass before argmax. Existing hard-choice group metrics remain for continuity. No fitted calibration or industry priors; employer-clustered uncertainty remains deferred.
 
-Probability-weighted aggregation is separate from the historical forecast build:
-
-```sh
-.venv/bin/python code/build/classify/aggregate_classification.py --bundle BUNDLE --predictions RUN/predictions.csv --date-field received_date --output NEW_DIR
-```
-
-Outputs contain hard/expected monthly sector totals and accounting for unallocated worker mass and absent dates/states/workers. Choose one explicit date role; no inference of reporting coverage, public availability or true zeros. No automatic switch to forecasting inputs.
-
-EXP-014 Jev probability interpretation derives hard labels from the validated operational vector and preserves provider choice as diagnostics. Its disagreement does not reject an otherwise valid Jev distribution; chat and legacy retain their consistency checks. Quantization-aware loss bounds assume closed hundredth-rounding intervals and the full simplex; they are separate diagnostics, not smoothing or calibrated latent probabilities. Exact exported-vector log loss remains unchanged.
-
-EXP-015 adds an optional fixed `--prompt-profile definitions` to `apply_model.py`, using concise neutral descriptions for all20sector criteria. Default remains `labels`; task, evidence and sector keys are unchanged. Profile and exact criteria enter run/resume identity. This is a bounded exploratory comparison against K&L ground truth, not automatic adoption.
-
-`code/explore/audit_probability_adjustments.py` separately scores the fixed uniform-mixture grid from frozen evaluation reports. Mixing is explicit and label independent; it is not calibration or a 2019-share prior. NAICS argmax is unchanged, while grouped argmax can change. It does not overwrite predictions or feed production aggregation.
+Probability-weighted monthly aggregation for forecasting is handled by `code/lib/warn_signals.py` and `code/lib/sector_payroll.py` (the standalone EXP-013 prototype `aggregate_classification.py`, the EXP-015 `audit_probability_adjustments.py` diagnostic, and the one-off EXP-019 credit-recovery scripts were retired on 2026-12-02; see `notes/code_retirement.md`).
 
 ## Realistic matched validation
 
@@ -150,5 +117,3 @@ Diagnostics include notice/worker confusion counts, actual/predicted class balan
 Both policies preserve historical partitions in `full/` and save every valid-reference row in `labelled/` with a `benchmark` split, including multiple notices per employer. This is a public K&L benchmark with no holdout claim. The sampled trials remain one notice per group. Hashed `exposure.csv` files and metadata record prior-employer and propagated employer-group exposure outside model packets. K&L reference values do not rank the sample; validity determines benchmark eligibility. Rich schema preserves observed dates/precision, location/site roles, workers/scope and filing context. Only allowlisted original source fields enter, with field provenance; exported industry/NAICS/SIC and parent enrichments are excluded. Historical minimal packets still load. Existing paid paired diagnostics remain separate frozen artifacts.
 
 `snapshot_notice_evidence.py --database DB --notice-export CSV.gz --output NEW.json.gz` reads the local warn-live database without writing it. Raw source fields are admitted during preparation only after exact core-field/current-version agreement with the frozen export. This is retrospective notice evidence, not proof of historical posting availability.
-
-`recover_credit_declines.py` provides explicit one-shot manual recovery after production finishes. It holds the fixed project/run locks, requires confirmed provider-credit rejections and retained original caps, and registers execution in a separate fixed recovery file before any send. Each identical request is dry-checked and its reply independently reparsed before the next notice. Additional caps must fit the cumulative project budget; original failures/caps remain. Existing destinations or registrations refuse execution rather than silently retrying. The merged predictions and original/recovery lineage are new local artifacts.

@@ -68,3 +68,25 @@ Last commit containing the retired files: `123a9b9`. Restore any path with `git 
 ## 2026-11-01 — legacy forecast plotting library (EXP-037)
 
 `code/lib/forecast_plots.py` (introduced `03aca1a`; last commit containing it `65546e6`) drew the EXP-025–EXP-032 rebuilt-run RMSPE panels for the old `make_paper_figures.py`, which EXP-037 rewrote in place to build the revised paper's figures, tables and checked numbers from saved outputs. No other importer. Restore with `git show 65546e6:code/lib/forecast_plots.py > code/lib/forecast_plots.py` (and the old entry point with `git show 65546e6:code/run/make_paper_figures.py`). Frozen figures it wrote stay under `output/figures/forecasts/`.
+
+## 2026-12-02 — Post-EXP-041 codebase & legacy output cleanup
+
+Last commit containing all retired files below: `409e6a3`. Restore any path with `git show 409e6a3:<path> > <path>`. `fetch_series` moved from `lib/vacancies.py` to `lib/fred_io.py`, and `GROUPS` moved to `lib/sectors.py`.
+
+### Retired code (27 files)
+
+| Path | Used by | Why retired |
+|---|---|---|
+| `code/build/get_state_macro.py`, `code/lib/warn_breadth.py`, `code/lib/state_panel.py`, `code/run/run_state_panel.py`, `code/run/evaluate_breadth_forecasts.py`, `code/tests/lib/test_warn_breadth.py`, `code/tests/lib/test_state_panel.py`, `code/tests/lib/test_breadth_forecasts.py` | EXP-038 (state-panel breadth) and EXP-039 (national breadth forecasts) | EXP-039 stopped at Gate 2 (`AggHat` strictly encompasses `FirmHat`); user chose to retire breadth code to Git history; compact summaries remain in `output/tables/state_panel/exp038_full/` and `output/tables/forecasts/exp039_core/` |
+| `code/build/classify/clear_credit_halt.py`, `code/build/classify/recover_credit_declines.py`, `code/lib/classification_recovery.py`, `code/lib/classification_retry.py`, `code/tests/classify/test_classification_recovery.py`, `code/tests/classify/test_classification_retry.py` | EXP-019 one-shot OpenRouter credit-outage recovery | Production campaign completed and closed (DEC-028); recovery lineage recorded in `output/reports/classification/` |
+| `code/build/classify/aggregate_classification.py`, `code/lib/classification_aggregation.py` | EXP-013 standalone monthly allocation prototype | Never fed forecasting pipeline (`warn_signals.py` handles probability allocation) |
+| `code/explore/audit_probability_adjustments.py`, `code/lib/probability_sensitivity.py`, `code/tests/classify/test_probability_sensitivity.py` | EXP-015 un-adopted uniform-mixture sensitivity | Not adopted; frozen scores retained in `output/reports/classification/exp015_*.json` |
+| `code/build/build_warn_signals.py`, `code/tests/build/test_build_warn_signals.py` | EXP-020 / EXP-026 full-sample rate-factor descriptive builder | Superseded by `plot_hat_components.py` and origin-rebuilt count-hats (EXP-035/036/041) |
+| `code/explore/plot_sector_vacancies.py`, `code/lib/vacancies.py`, `code/tests/lib/test_vacancies.py` | EXP-022 / EXP-024 WARN vs. national JOLTS plots | Superseded descriptive diagnostic; `fetch_series` moved to `lib/fred_io.py`, `GROUPS` to `lib/sectors.py` |
+| `code/explore/audit_warn_history.py`, `code/explore/verify_warn_history.py`, `code/explore/verify_forecast_run.py` | EXP-023 / EXP-025–032 historical audits | Pre-EXP-036 audits (did not cover EXP-036 components or EXP-040/041 bottom-up payrolls) |
+
+### Pruned legacy non-code artifacts and pre-EXP-033 outputs (restorable from `409e6a3`)
+
+- `paper/llm_warn_forecasting.pdf` (3.7 MB pre-audit Jan 2026 PDF).
+- Pre-EXP-033 figure folders: `output/figures/{archive,dfm,explore,vacancies,history,signals,forecasts}`, `output/figures/composition/exp021_decline`, and legacy top-level `output/figures/paper/*` (keeping `output/figures/paper/exp037/`, `output/figures/coverage/exp033/`, `output/figures/composition/exp021_checked/`).
+- Pre-EXP-033 table folders: `output/tables/{dfm,explore,vacancies,history}`, `output/tables/coverage/exp023_start_options`, `output/tables/composition/exp021_decline`, `output/tables/signals/exp020_*` & `exp026_*`, `output/tables/forecasts/{2025-12-12_full,2026-10-02_*,exp025_*,exp027_*,exp028_*,exp029_*,exp032_*,exp036_pilot_*}`, and `output/tables/classification/{exp009..exp017_*,exp018_full_dry,test_metrics.csv,test_predictions.csv,tuning_results.csv}` (keeping `exp018_jev_full`, `exp018_naics_strata.csv`, `exp019_jev_full`, `exp034_jev_refresh`).

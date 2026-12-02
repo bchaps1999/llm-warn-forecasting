@@ -1,7 +1,0 @@
-panel,origin_date,elapsed_seconds,failure,factor_failure
-long,2009-01-01,16.747595071792603,{},
-long,2017-12-01,0.6554660797119141,{},
-long,2022-04-01,0.8785319328308105,"{""KL_ArchivedWARN"": ""No archived K&L vintage"", ""KL_ArchivedFactor"": ""No archived K&L vintage""}",
-long,2026-09-01,1.0449440479278564,"{""KL_ArchivedWARN"": ""No archived K&L vintage"", ""KL_ArchivedFactor"": ""No archived K&L vintage""}",
-modern,2022-04-01,0.17965388298034668,"{""KL_ArchivedWARN"": ""No archived K&L vintage"", ""KL_ArchivedFactor"": ""No archived K&L vintage""}",
-modern,2026-09-01,0.46170496940612793,"{""KL_ArchivedWARN"": ""No archived K&L vintage"", ""KL_ArchivedFactor"": ""No archived K&L vintage""}",
