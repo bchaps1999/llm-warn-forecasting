@@ -63,7 +63,8 @@ def placebo_partition_assignments(frame, draws, seed=41, partition='two_way'):
             idx = pos.loc[perm_df.index].to_numpy()
             running = np.zeros(len(idx), dtype=float)
             for k, name in enumerate(sector_names[:-1]):
-                mass = np.minimum(agg_arr[idx] - running, np.maximum(0.0, agg_arr[idx] * perm_vals[:, k]))
+                rem = np.maximum(0.0, agg_arr[idx] - running)
+                mass = np.minimum(rem, np.maximum(0.0, agg_arr[idx] * perm_vals[:, k]))
                 out[name][idx, r] = mass
                 running += mass
             out[sector_names[-1]][idx, r] = np.maximum(0.0, agg_arr[idx] - running)
@@ -73,7 +74,8 @@ def placebo_partition_assignments(frame, draws, seed=41, partition='two_way'):
         u_idx = np.asarray(undated).nonzero()[0]
         running = np.zeros(len(u_idx), dtype=float)
         for name in sector_names[:-1]:
-            vals = np.minimum(agg_arr[u_idx] - running, np.maximum(0.0, frame[name].fillna(0.0).to_numpy()[u_idx]))
+            rem = np.maximum(0.0, agg_arr[u_idx] - running)
+            vals = np.minimum(rem, np.maximum(0.0, frame[name].fillna(0.0).to_numpy()[u_idx]))
             out[name][u_idx, :] = vals[:, None]
             running += vals
         out[sector_names[-1]][u_idx, :] = np.maximum(0.0, agg_arr[u_idx] - running)[:, None]

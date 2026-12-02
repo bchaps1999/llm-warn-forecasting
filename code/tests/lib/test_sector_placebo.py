@@ -68,6 +68,26 @@ class SectorPlaceboTest(unittest.TestCase):
             self.assertTrue((mat >= 0.0).all())
             np.testing.assert_allclose(mat[0] / 100.0, mat[3] / 50.0, atol=1e-12)
 
+    def test_four_group_floating_point_overshoot_stays_nonnegative(self):
+        # Regression: when running sum of first two groups exceeds Aggregate by 1e-15,
+        # the third group must still clamp remaining mass >= 0.
+        frame = pd.DataFrame({
+            'state': ['CA', 'CA', 'CA'],
+            'date': pd.to_datetime(['2010-01-01', '2010-02-01', '2010-03-01']),
+            'employer_key': ['E1', 'E2', 'E3'],
+            'dedupe_key': ['d1', 'd2', 'd3'],
+            'Aggregate': [100.0, 29.0, 7.0],
+            'Production and distribution': [50.0 + 1e-14, 14.5 + 1e-15, 7.0 + 1e-15],
+            'Information and business services': [50.0 + 1e-14, 14.5 + 1e-15, 0.0],
+            'Consumer services': [0.0, 0.0, 0.0],
+            'Education and health': [0.0, 0.0, 0.0],
+        })
+        assigned = spb.placebo_partition_assignments(frame, draws=10, seed=41, partition='four_group')
+        for mat in assigned.values():
+            self.assertTrue((mat >= 0.0).all())
+        total = sum(assigned.values())
+        np.testing.assert_allclose(total, np.broadcast_to(frame['Aggregate'].to_numpy()[:, None], total.shape), atol=1e-9)
+
 
 if __name__ == '__main__':
     unittest.main()
