@@ -289,9 +289,9 @@ EXP-032 adds archived K&L WARN-hat differences to own count-hat changes (primary
 - **Evidence and checks:** EXP-040 Gate 1 completed (2026-12-01): all 4 primary `Agg+Own` vs `Agg` cells null (Holm $p \ge 0.417$), stopping at Gate 1. Exploratory `Own_vs_Agg` shows `ServicesHat` alone beats `AggHat` on Services payrolls (2011–17 ratio 0.857, DM $p = 0.030$).
 - **Supersession:** Stopped at Gate 1; any future bottom-up test using `Own_j` without `AggHat` needs a new decision.
 
-## DEC-034 — Two-stage test of `Own`-only bottom-up payroll forecasting in level differences across 2-, 4-, and 10-sector splits (2026-12-01; proposed)
+## DEC-034 — Two-stage test of `Own`-only bottom-up payroll forecasting in level differences across 2-, 4-, and 10-sector splits (2026-12-01; adopted)
 
-**Date:** 2026-12-01. **Status:** proposed. **Related experiments:** EXP-041, EXP-040, EXP-036.
+**Date:** 2026-12-01 (adopted 2026-12-02 after Stage 1, 2A, and 2B PASS). **Status:** adopted. **Related experiments:** EXP-041, EXP-040, EXP-036.
 
 - **Decision:** Test pure `Own`-only bottom-up payroll aggregation (sector-$j$ WARN-hat forecasting sector-$j$ monthly job change `d_emp_j` in thousands, summed across sectors) across three exact CES partitions: 2-way (Goods/Services, primary), 4-way (EXP-024 groups), and 10-way (all 10 BLS CES private supersectors), benchmarked against in-run `Direct_Agg` (same Dec-1 `USPRIV.diff()` vintage) and `BottomUp_Agg` / `BottomUp_Macro`. Run Stage 1 locally without placebos first; proceed to Stage 2 (OSCAR employer-block permutation placebos) only if Stage 1 meets the pre-set pass rule (beats `Direct_Agg`, `BottomUp_Agg`, and `BottomUp_Macro` historically at $h=3$ or $6$, 2011–17 ratio < 1, and 2022+ ratio ≤ 1.03).
 - **Motivation:** EXP-040's exploratory addendum showed `two_way_Own` beat `Direct_Agg` by 6.5–8.4% historically ($p = 0.0007\text{–}0.021$) by keeping Goods layoff noise out of the Services VAR, while all log-growth bottom-up models lagged 2–5% in 2022+. Using `d_emp_j` (thousands) ensures exact linear additivity and apples-to-apples units with `Direct_Agg`, and adding the 10-way supersector split tests whether finer industry granularity improves or degrades accuracy before investing in OSCAR placebos. User (2026-12-01): "2, and potentially trying a further split", "yes".
@@ -306,3 +306,12 @@ EXP-032 adds archived K&L WARN-hat differences to own count-hat changes (primary
 - **Motivation:** Unregularized OLS VARs overfit payrolls in expansions; a payroll-headline claim requires beating standard shrinkage (Minnesota BVAR) and lean `AR + ICSA` benchmarks before investing in OSCAR placebos. User (2026-12-02): "So the flows model is thought of as best in calss for UR forecasts, but what's the equivalent for payrolls?" → "ok go ahead".
 - **Alternatives considered:** Going straight to OSCAR placebos against the OLS flows VAR only (leaves open whether shrinkage alone explains the gain).
 - **Effect on estimand or sample:** Same 159 origins, same `d_emp` target; adds regularized and lean benchmarks as a gate before Stage 2B.
+
+## DEC-035 — Submission-readiness confirmatory checks for bottom-up Goods/Services payrolls (2026-12-02; adopted)
+
+**Date:** 2026-12-02. **Status:** adopted. **Related experiments:** EXP-042, EXP-041, EXP-018, EXP-036.
+
+- **Decision:** Before rewriting `paper/final-paper.tex` around the EXP-041 bottom-up payroll result, execute four pre-registered confirmatory checks in EXP-042: (A) Goods/Services and 4-group K&L benchmark classification accuracy from saved `exp018_full_scores.json`; (B) clean 999-draw employer-block random-split placebos for `two_way` (primary) and `four_group` (secondary) using Bug-1-fixed `sector_placebo.py` and exact optimized `dfm_em.py`; (C) uniform $T-2$ WARN publication-lag sensitivity (`--warn-lag 1`); and (D) origin-dated ALFRED real-time CES payroll vintage check across 2009–17 and 2022–26.
+- **Motivation:** EXP-041 Stage 2B lost 143/499 draws to a floating-point clipping bug, Goods/Services classification accuracy has not yet been reported alongside NAICS/CES/T-NT, and real-time publication lags and CES benchmark revisions are the primary methodological caveats for journal submission. User (2026-12-02): confirmed all four checks ("4. yes") after codebase cleanup.
+- **Alternatives considered:** Rewriting the paper directly on the 356-draw EXP-041 placebos and current-vintage FRED CES (leaves avoidable referee objections on placebo completion, $T-2$ timing, and real-time CES revisions).
+- **Effect on estimand or sample:** Preserves frozen EXP-041 outputs; adds 999-draw inference resolution, Goods/Services accuracy metrics, $T-2$ lag cutoff, and real-time ALFRED vintage training panels.
