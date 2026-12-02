@@ -200,3 +200,9 @@ All27saved-error diagnostic ratios/counts match frozen EXP-029 evaluation. Persi
   - **Check C (`exp042_warnlag1`, 45 cells):** `0` factor failures; `max |ratio diff| = 3.33e-16`, `max |DM diff| = 7.55e-14`.
   - **Check D (`exp042_alfred`, 45 final + 45 3rd-print cells):** `0` factor failures; ALFRED `USGOOD + CES0800000001 == USPRIV` verified exact (`0.0` gap across all 189 vintages); final realizations `max |ratio diff| = 3.33e-16`, `max |DM diff| = 7.28e-14`; 3rd-print realizations `max |ratio diff| = 2.22e-16`, `max |DM diff| = 6.31e-14`.
 - **Large git-ignored output SHA-256 hashes:** Recorded in `notes/experiments/EXP-042-bottomup-robustness-and-placebos.md`.
+
+## 2026-12-02 (EXP-043 paper and presentation revision)
+
+- **Automated number self-check:** `code/run/make_paper_figures.py --label exp043` (with `code/lib/paper_bottomup.py`) wrote and self-checked **1,177** cited numbers in `output/tables/paper/exp043/paper_numbers.json` against frozen EXP-018, EXP-035, EXP-036, EXP-041, and EXP-042 source CSV/JSON files (0 discrepancies).
+- **Test suite:** Full `.venv/bin/python -m unittest discover -s code/tests -v` passes (217 tests, including `test_paper_bottomup.py`, `test_make_paper_figures.py`, and 10/10 `test_repo_hygiene.py`).
+- **LaTeX compilation & visual review:** `paper/final-paper.pdf` (22 pages) and `paper/presentation.pdf` (19 slides) compiled cleanly via `latexmk -pdf` with 0 errors, 0 undefined references/citations, 0 table overflows, and 0 overfull boxes in slides. All 6 new matplotlib figures and rendered PDF pages (`pdftoppm`) were visually inspected.

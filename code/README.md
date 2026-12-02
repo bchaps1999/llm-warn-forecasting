@@ -35,6 +35,7 @@ repository root; commands below are root-relative.
 | `lib/forecast_pipeline.py` | library | Origin-rebuilt factors/hats, exact labor-flow transformations and VAR(2) forecasts | `lib/sector_payroll.py`, `lib/sector_placebo.py`, `run/run_forecasts.py` |
 | `lib/sector_payroll.py` | library | Origin-truncated sector WARN-hats, rolling sector CES payroll OLS/BVAR(2) forecasts and bottom-up evaluation (EXP-040/041) | `lib/sector_placebo.py`, `run/run_sector_forecasts.py`, `run/run_sector_placebos.py` |
 | `lib/sector_placebo.py` | library | Employer-block Goods/Services random-split placebos for bottom-up payroll forecasting (EXP-041) | `run/run_sector_placebos.py` |
+| `lib/paper_bottomup.py` | library | Bottom-up Goods/Services payroll paper tables, figures and self-checked cited numbers (EXP-043) | `run/make_paper_figures.py` |
 | `lib/classification_data.py` | library | Masked notice packets, separated references, grouped splits, exports and metrics | `build/classify/*.py`, `lib/classification_*.py`, `lib/llm_classify.py`, `lib/notice_matching.py` |
 | `lib/classification_scores.py` | library | Strict probability vectors, proper scores, rounding bounds and reliability | `lib/classification_data.py`, `lib/llm_classify.py` |
 | `lib/classification_diagnostics.py` | library | Public benchmark strata, confusion/class balance and employer-group bootstrap stability | `build/classify/evaluate_classification.py` |
@@ -96,6 +97,7 @@ repository root; commands below are root-relative.
 | `tests/lib/test_warn_history.py` | test | Historical date/count/missing masks and overlap arithmetic | unittest |
 | `tests/lib/test_sector_payroll.py` | test | Sector worker conservation, no-look-ahead poisoning, BVAR limits, bottom-up and Holm checks | unittest |
 | `tests/lib/test_sector_placebo.py` | test | Employer-block Goods/Services permutation conservation and reproducibility | unittest |
+| `tests/lib/test_paper_bottomup.py` | test | Bottom-up paper tables and self-checked number resolution in `paper_bottomup.py` | unittest |
 | `tests/repo/__init__.py` | test | Package marker for unittest discovery | unittest |
 | `tests/repo/test_repo_hygiene.py` | test | Layout, docstring, path and README hygiene checks | unittest |
 | `tests/run/__init__.py` | test | Package marker for unittest discovery | unittest |

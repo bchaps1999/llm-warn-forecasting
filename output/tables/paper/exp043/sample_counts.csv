@@ -1,0 +1,15 @@
+count,value,definition
+snapshot_rows,96456,All rows in the frozen notice export
+headline_rows,92678,Rows with blank headline_excluded (register headline notices)
+universe_rows,94268,"Rows kept by the forecast universe rule ""non_warn"" (drops headline_excluded non_warn)"
+universe_dropped_rows,2188,"Rows dropped by the universe rule ""non_warn"""
+universe_amendments,1476,"Universe rows flagged is_amendment (kept as rows, masked from cells)"
+universe_unresolved_scope,1113,Non-amendment universe rows with workforce_region/multi_site worker scope
+eligible_notices,91679,Universe rows that are neither amendments nor unresolved scope
+eligible_dated,76416,Eligible notices with a usable notification-reference month
+eligible_dated_with_workers,75047,Eligible dated notices with a reported worker count
+panel_any_origin,74664,"Eligible dated notices in a state admitted at any origin, dated 1996-07 to the final cutoff (upper bound: masked cells not removed)"
+panel_final_origin,74664,"Eligible dated notices in the 46 states admitted at the final origin 2026-09-01, dated 1996-07 to its cutoff 2026-08-01"
+panel_historical_origins,35177,"Eligible dated notices in a state admitted at any 2009-2017 origin, dated 1996-07 to the last historical cutoff"
+admitted_states_any_origin,46,States admitted at one or more origins
+admitted_states_historical,36,States admitted at one or more 2009-2017 origins (first origin 2009-01-01)

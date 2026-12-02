@@ -24,7 +24,6 @@ Work is on branch `audit-fixes`.
   aggregate `AggHat` cuts 2009–17 unemployment RMSPE by 11–21% vs. macro-only
   VAR, while adding `TradHat` or `CloseHat` directly to the aggregate VAR adds
   no more than 999 random splits of the same notices ($p = 0.16\text{–}0.61$).
-  `paper/final-paper.tex` and `paper/presentation.tex` currently reflect EXP-037.
 - **Bottom-up sector payrolls & confirmatory checks (EXP-040, EXP-041, EXP-042 — PASS):**
   Forecasting Goods and Services monthly job changes (`d_emp_j`, thousands)
   separately with own-sector WARN-hats (`two_way_Own`) and aggregating bottom-up
@@ -47,8 +46,8 @@ record is in `notes/`.
 | `code/` | All code; `code/README.md` lists every file. `lib/` shared libraries, `build/` source retrieval, manifests & LLM classification, `explore/` coverage/hat/composition diagnostics, `run/` adopted analysis & OSCAR Slurm templates, `tests/` checks |
 | `data/raw/` | Frozen source copies: `warn_live/` (current `2026-10-29-7f7df8c`), `ces/`, `fred/` (`2026-10-07-exp027`, `2026-12-01-sector-ces`, `2026-12-02-alfred-sector-ces`), `kl_factor/` and `kl_replication/`, `openrouter/` |
 | `data/derived/` | `classification/` (`exp016_benchmark`, `exp034_combined/predictions.csv`), `forecast_sources/exp036/` (hashed manifests and coverage limits), `ces/` |
-| `output/` | `figures/`, `tables/` and `reports/` for active results (EXP-018, EXP-021, EXP-033–042); see `output/README.md` |
-| `paper/` | `final-paper.tex`, `final-paper.pdf`, `presentation.tex`, `presentation.pdf`, `references.bib` (EXP-037 revision); figures come from `output/figures/` via `\graphicspath` |
+| `output/` | `figures/`, `tables/` and `reports/` for active results (EXP-018, EXP-021, EXP-033–043); see `output/README.md` |
+| `paper/` | `final-paper.tex`, `final-paper.pdf`, `presentation.tex`, `presentation.pdf`, `references.bib` (EXP-043 bottom-up Goods/Services revision); figures come from `output/figures/` via `\graphicspath` |
 | `literature/` | Reference papers (git-ignored) |
 | `notes/` | Research record (Markdown only) |
 
@@ -89,4 +88,4 @@ Run from the repository root. None make paid model calls unless marked.
   - `.venv/bin/python code/run/run_sector_forecasts.py --run_label LABEL --source-manifest data/derived/forecast_sources/exp036/sources.json --fred_snapshot 2026-10-07-exp027 --sector-ces-snapshot 2026-12-01-sector-ces --partitions two_way,four_group --target d_emp --include-direct --no-agg-own --benchmarks --universe non_warn [--warn-lag 1] [--alfred-sector-ces-snapshot 2026-12-02-alfred-sector-ces] [--test_mode | --resume]`
   - `.venv/bin/python code/run/run_sector_placebos.py --run_label LABEL --source-manifest data/derived/forecast_sources/exp036/sources.json --fred_snapshot 2026-10-07-exp027 --sector-ces-snapshot 2026-12-01-sector-ces --partition two_way --placebo-draws 999 [--origin-shard i/N | --test_mode | --resume]`
 - **Paper figures, LaTeX tables & self-checked numbers (saved outputs only):**
-  - `.venv/bin/python code/run/make_paper_figures.py --forecast-run exp036_full --scores output/reports/classification/exp018_full_scores.json --hat-series output/tables/signals/exp035_hat_components/series.csv --supplementary output/reports/exp036_supplementary_comparisons.csv --label exp037`
+  - `.venv/bin/python code/run/make_paper_figures.py --forecast-run exp036_full --scores output/reports/classification/exp018_full_scores.json --hat-series output/tables/signals/exp035_hat_components/series.csv --supplementary output/reports/exp036_supplementary_comparisons.csv --admitted-states output/tables/paper/exp037/admitted_states.csv --gs-scores output/reports/classification/exp042_goods_services_scores.json --bu-bench exp041_stage2a_bench --bu-stage1 exp041_stage1 --bu-twoway-placebo exp042_placebo_twoway_999 --bu-fourgroup-placebo exp042_placebo_fourgroup_999 --bu-warnlag exp042_warnlag1 --bu-alfred exp042_alfred --sector-ces-snapshot 2026-12-01-sector-ces --label exp043`

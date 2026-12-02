@@ -36,6 +36,7 @@ matplotlib.use('Agg')  # batch figures; never initialize a GUI backend
 import matplotlib.pyplot as plt
 
 import project
+import paper_bottomup as bu
 
 # Okabe-Ito colours, fixed per model across all figures.
 COLORS = {'Baseline': '#7F7F7F', 'persistence': '#4D4D4D', 'KL_ArchivedWARN': '#CC79A7',
@@ -691,6 +692,29 @@ TEX_VIEWS = {
     'own_vs_kl': (None, ['Outcome', '$h$', '$n$', 'Ratio', 'DM $p$']),
     'admitted_states_summary': (['Period', 'Origins', 'Admitted min', 'Admitted median', 'Admitted max'],
                                 ['Origins', 'Number', 'Min', 'Median', 'Max']),
+    'classification_all_levels': (['Level', 'Notices', 'Accuracy', 'Interval low', 'Interval high', 'Worker-weighted', 'Brier'],
+                                  ['Level', '$n$', 'Accuracy', '95\\% low', '95\\% high', 'Worker acc.', 'Brier']),
+    'gs_confusion': (None, ['K\\&L label', 'Predicted Goods', 'Row \\%', 'Predicted Services', 'Row \\%']),
+    'gs_classes': (['Class', 'Recall', 'Precision', 'Actual share', 'Predicted share', 'Actual worker share', 'Predicted worker share'],
+                   ['Sector', 'Recall', 'Precision', 'Share (K\\&L)', 'Share (pred.)', 'Worker (K\\&L)', 'Worker (pred.)']),
+    'bottomup_main': (['Period', 'h', 'n', 'two_way_Own', 'DM p (vs direct)', 'two_way_Agg', 'DM p (vs BU Agg)',
+                       'two_way_Macro', 'four_group_Own', 'direct_BVAR_Agg', 'two_way_BVAR_Own',
+                       'direct_ARUIC_Agg', 'direct_Trailing12m'],
+                      ['Origins', '$h$', '$n$', 'BU Own', '$p_{\\mathrm{dir}}$', 'BU Agg', '$p_{\\mathrm{BU}}$',
+                       'BU Mac.', '4-grp', 'BVAR dir.', 'BVAR Own', 'AR+IC', 'Tr.12m']),
+    'bottomup_placebo_twoway': (['Estimator', 'Period', 'h', 'n', 'R', 'Real ratio', 'Placebo 5%', 'Placebo med.',
+                                 'Placebo p (ratio)', 'Real DM', 'Placebo p (DM)'],
+                                ['Est.', 'Origins', '$h$', '$n$', '$R$', 'Real', 'P05', 'Med.',
+                                 '$p_{\\mathrm{ratio}}$', 'DM', '$p_{\\mathrm{DM}}$']),
+    'fourgroup_placebo': (['Estimator', 'Period', 'h', 'n', 'R', 'Real ratio', 'Placebo 5%', 'Placebo med.',
+                           'Placebo p (ratio)', 'Real DM', 'Placebo p (DM)'],
+                          ['Est.', 'Origins', '$h$', '$n$', '$R$', 'Real', 'P05', 'Med.',
+                           '$p_{\\mathrm{ratio}}$', 'DM', '$p_{\\mathrm{DM}}$']),
+    'bottomup_robustness': (['Period', 'h', 'n (T-2)', 'T-2 vs direct', 'T-2 DM p', 'T-2 vs BU Agg',
+                             'ALFRED Final', 'Final DM p', 'ALFRED 3rd-pr.', '3rd-pr. DM p'],
+                            ['Origins', '$h$', '$n_{T-2}$', '$T{-}2$ vs dir.', '$p$', '$T{-}2$ vs BU',
+                             'ALFRED fin.', '$p$', 'ALFRED 3rd', '$p$']),
+    'granularity_comparison': (None, ['Origins', '$h$', '$n$', '2-way (Goods/Serv.)', '4-group', '10-supersector']),
 }
 
 
@@ -718,6 +742,15 @@ def main():
     parser.add_argument('--hat-series', required=True, help='descriptive hat series.csv (repository-relative)')
     parser.add_argument('--supplementary', required=True, help='own hat vs K&L comparisons CSV (repository-relative)')
     parser.add_argument('--label', required=True, help='name of the NEW output folders')
+    parser.add_argument('--gs-scores', default=None, help='optional EXP-042 Goods/Services & 4-group scores JSON')
+    parser.add_argument('--bu-bench', default=None, help='optional EXP-041 Stage 2A benchmark forecast run label')
+    parser.add_argument('--bu-stage1', default=None, help='optional EXP-041 Stage 1 granularity run label')
+    parser.add_argument('--bu-twoway-placebo', default=None, help='optional EXP-042 999-draw two_way placebo run label')
+    parser.add_argument('--bu-fourgroup-placebo', default=None, help='optional EXP-042 999-draw four_group placebo run label')
+    parser.add_argument('--bu-warnlag', default=None, help='optional EXP-042 T-2 WARN publication lag run label')
+    parser.add_argument('--bu-alfred', default=None, help='optional EXP-042 ALFRED real-time CES run label')
+    parser.add_argument('--sector-ces-snapshot', default=None, help='optional FRED sector CES snapshot folder name')
+    parser.add_argument('--admitted-states', default=None, help='optional pre-extracted admitted_states.csv when origins/ is absent')
     args = parser.parse_args()
     started = time.time()
 
@@ -756,7 +789,13 @@ def main():
 
     # Checks across saved files before anything is written.
     checks = persistence_check(errors, macro, evaluation, absolute)
-    states = origin_states(run / 'origins', config['origins']['ragged'])
+    if args.admitted_states:
+        states_path = project.path(args.admitted_states)
+        states = pd.read_csv(states_path)
+        if [pd.Timestamp(o) for o in states['origin']] != [pd.Timestamp(o) for o in config['origins']['ragged']]:
+            raise AssertionError('admitted_states.csv origins differ from run configuration')
+    else:
+        states = origin_states(run / 'origins', config['origins']['ragged'])
     counts = sample_counts(sources['notices'], config['universe'], states, diagnostics)
 
     figures.mkdir(parents=True)
@@ -809,6 +848,65 @@ def main():
         nums.cite(f'sample.{row.count}', row.value, tables / 'sample_counts.csv', csv_sel(dict(count=row.count), 'value'), COUNT)
     for name in ('rows', 'headline_rows', 'missing_date', 'kept_rows'):
         nums.cite(f'sample.descriptive_audit.{name}', diagnostics['audit'][name], sources['diagnostics'], json_sel('audit', name), COUNT)
+
+    # 8. Optional EXP-041 / EXP-042 bottom-up Goods/Services payroll tables & figures.
+    bu_helpers = dict(select_row=select_row, csv_sel=csv_sel, json_walk=json_walk, json_sel=json_sel, ratio_sel=ratio_sel)
+    if args.gs_scores:
+        gs_path = project.path(args.gs_scores)
+        sources['gs_scores'] = gs_path
+        gs_scores = json.loads(gs_path.read_text())
+        acc_all, gs_conf, gs_cls = bu.all_levels_classification(scores, sources['scores'], gs_scores, gs_path, nums, bu_helpers)
+        write_table(acc_all, tables, 'classification_all_levels', {c: 0 if c == 'Notices' else 3 for c in acc_all.columns if c != 'Level'})
+        write_table(gs_conf, tables, 'gs_confusion', {c: 0 if c.startswith('Predicted') else 1 for c in gs_conf.columns if c != 'Actual'})
+        write_table(gs_cls, tables, 'gs_classes', {c: 3 for c in gs_cls.columns if c != 'Class'})
+        save_figure(bu.figure_classification_all_levels(acc_all, gs_conf), figures, 'classification_all_levels')
+    if args.bu_bench:
+        bdir = project.output('tables', 'forecasts', args.bu_bench)
+        bsumm_p = bdir / 'bottomup_summary_corrected.csv'
+        bcontr_p = bdir / 'bottomup_contrasts_corrected.csv'
+        sources['bu_bench_summary'] = bsumm_p
+        sources['bu_bench_contrasts'] = bcontr_p
+        bsumm = pd.read_csv(bsumm_p)
+        bcontr = pd.read_csv(bcontr_p)
+        bu_main = bu.bottomup_main_table(bsumm, bsumm_p, bcontr, bcontr_p, nums, bu_helpers)
+        write_table(bu_main, tables, 'bottomup_main', {c: 0 if c in ('h', 'n') else 3 for c in bu_main.columns if c != 'Period'})
+        save_figure(bu.figure_bottomup_benchmarks(bsumm), figures, 'bottomup_vs_benchmarks')
+    if args.bu_stage1:
+        s1_p = project.output('tables', 'forecasts', args.bu_stage1) / 'bottomup_summary_corrected.csv'
+        sources['bu_stage1_summary'] = s1_p
+        gran = bu.granularity_table(pd.read_csv(s1_p), s1_p, nums, bu_helpers)
+        write_table(gran, tables, 'granularity_comparison', {c: 0 if c in ('h', 'n') else 3 for c in gran.columns if c != 'Period'})
+    if args.bu_twoway_placebo:
+        pdir = project.output('tables', 'forecasts', args.bu_twoway_placebo)
+        psumm_p = pdir / 'placebo_summary.csv'
+        sources['bu_twoway_placebo'] = psumm_p
+        psumm = pd.read_csv(psumm_p)
+        ptab = bu.placebo_table(psumm, psumm_p, nums, bu_helpers, prefix='bu.placebo.two_way')
+        pdig = {c: 0 if c in ('h', 'n', 'R') else (2 if c == 'Real DM' else 3) for c in ptab.columns if c not in ('Estimator', 'Period')}
+        write_table(ptab, tables, 'bottomup_placebo_twoway', pdig)
+        save_figure(bu.figure_placebo_bands(psumm, period='historical', title_suffix='2009–2017 origins'), figures, 'bottomup_placebo_twoway')
+        save_figure(bu.figure_placebo_bands(psumm, period='recent_2022plus', title_suffix='2022–2026 origins'), figures, 'bottomup_recent_2022plus')
+        if args.sector_ces_snapshot and (pdir / 'placebo_preds.npz').exists():
+            ces_p = project.data_raw('fred', args.sector_ces_snapshot, 'sector_ces_monthly.csv')
+            ces_df = pd.read_csv(ces_p, parse_dates=['date']).set_index('date')
+            real_df = pd.read_csv(pdir / 'real_forecasts.csv')
+            save_figure(bu.figure_placebo_histograms(real_df, pdir / 'placebo_preds.npz', ces_df), figures, 'bottomup_placebo_hist')
+    if args.bu_fourgroup_placebo:
+        fg_p = project.output('tables', 'forecasts', args.bu_fourgroup_placebo) / 'placebo_summary.csv'
+        sources['bu_fourgroup_placebo'] = fg_p
+        fg_tab = bu.placebo_table(pd.read_csv(fg_p), fg_p, nums, bu_helpers, prefix='bu.placebo.four_group')
+        fg_dig = {c: 0 if c in ('h', 'n', 'R') else (2 if c == 'Real DM' else 3) for c in fg_tab.columns if c not in ('Estimator', 'Period')}
+        write_table(fg_tab, tables, 'fourgroup_placebo', fg_dig)
+    if args.bu_warnlag and args.bu_alfred:
+        wdir = project.output('tables', 'forecasts', args.bu_warnlag)
+        adir = project.output('tables', 'forecasts', args.bu_alfred)
+        ws_p, wc_p = wdir / 'bottomup_summary.csv', wdir / 'bottomup_contrasts.csv'
+        af_p, a3_p = adir / 'bottomup_summary.csv', adir / 'bottomup_summary_3rdprint.csv'
+        sources.update(bu_warnlag_summary=ws_p, bu_warnlag_contrasts=wc_p, bu_alfred_final=af_p, bu_alfred_3rd=a3_p)
+        ws, wc_df, af, a3 = pd.read_csv(ws_p), pd.read_csv(wc_p), pd.read_csv(af_p), pd.read_csv(a3_p)
+        rtab = bu.robustness_table(ws, ws_p, wc_df, wc_p, af, af_p, a3, a3_p, nums, bu_helpers)
+        write_table(rtab, tables, 'bottomup_robustness', {c: 0 if c in ('h', 'n (T-2)') else 3 for c in rtab.columns if c != 'Period'})
+        save_figure(bu.figure_robustness(ws, af, a3), figures, 'bottomup_robustness')
 
     captions = {
         'classification_accuracy': f'Classifier accuracy on {BENCHMARK_LABEL}. Intervals: employer-group bootstrap '

@@ -6,7 +6,7 @@ Generated figures, tables and reports. Compact summary tables, configurations, d
 |---|---|---|
 | `figures/coverage/exp033/` | State × year register coverage heatmap (PDF/PNG) | `code/explore/map_warn_coverage.py` |
 | `figures/composition/exp021_checked/` | EXP-021 tradable-share decline accounting plots | `code/explore/analyze_warn_composition.py` |
-| `figures/paper/<label>/` | Paper figures (PDF/PNG); current revision `exp037/` | `code/run/make_paper_figures.py` |
+| `figures/paper/<label>/` | Paper figures (PDF/PNG); current revision `exp043/` (previous `exp037/` frozen) | `code/run/make_paper_figures.py` |
 | `tables/classification/` | `exp018_jev_full/` (K&L benchmark), `exp018_naics_strata.csv`; local production journals in `exp019_jev_full/` and `exp034_jev_refresh/` (git-ignored) | `code/build/classify/*.py` |
 | `tables/coverage/exp033/` | Register coverage audit tables | `code/explore/map_warn_coverage.py` |
 | `tables/composition/exp021_checked/` | EXP-021 Shapley & composition tables | `code/explore/analyze_warn_composition.py` |
@@ -19,5 +19,5 @@ Generated figures, tables and reports. Compact summary tables, configurations, d
 | `tables/forecasts/exp041_stage2b_placebo/` | EXP-041 Stage 2B OSCAR employer-block random-split placebo summaries, accounting, real forecasts and diagnostics | `code/run/run_sector_placebos.py` |
 | `tables/forecasts/exp042_placebo_twoway_999/`, `exp042_placebo_fourgroup_999/` | EXP-042 clean 999-draw OSCAR employer-block random-split placebos (2-way primary, 4-group secondary) | `code/run/run_sector_placebos.py` |
 | `tables/forecasts/exp042_warnlag1/`, `exp042_alfred/` | EXP-042 uniform $T-2$ WARN publication-lag and origin-dated ALFRED real-time CES payroll robustness summaries | `code/run/run_sector_forecasts.py` |
-| `tables/paper/<label>/` | Paper CSVs, booktabs `.tex` fragments, and self-checked `paper_numbers.json` (`exp037/`) | `code/run/make_paper_figures.py` |
+| `tables/paper/<label>/` | Paper CSVs, booktabs `.tex` fragments, and self-checked `paper_numbers.json` (current `exp043/`, `1,177` numbers; `exp037/` frozen) | `code/run/make_paper_figures.py` |
 | `reports/` | Classification benchmark scores (`exp018_full_scores.json`, `exp034_refresh_summary.json`, `exp042_goods_services_scores.json`), supplementary forecast comparisons (`exp036_supplementary_comparisons.csv`), historical verification JSONs/MDs, and git-ignored run logs (`logs/`) | evaluation & audit scripts |

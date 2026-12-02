@@ -17,3 +17,4 @@ Unit tests for the shared libraries in `code/lib/`.
 | `test_warn_history.py` | test | Count/date masks, quiet-month support and benchmark-mass arithmetic | unittest |
 | `test_sector_payroll.py` | test | Sector worker conservation, no-look-ahead poisoning, BVAR limits, bottom-up and Holm checks | unittest |
 | `test_sector_placebo.py` | test | EXP-041 employer-block Goods/Services permutation conservation and reproducibility | unittest |
+| `test_paper_bottomup.py` | test | Bottom-up paper tables and self-checked number resolution in `paper_bottomup.py` | unittest |

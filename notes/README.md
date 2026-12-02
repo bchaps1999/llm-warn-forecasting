@@ -2,8 +2,8 @@
 
 Entry point for the project's empirical record. [AGENTS.md](../AGENTS.md) says how to maintain it; [README.md](../README.md) describes the current layout and commands.
 
-- [experiments.md](experiments.md): index of every substantive attempt (EXP-001 through EXP-042), with detailed notes in `experiments/`.
-- [decisions.md](decisions.md): empirical choices (DEC-001 through DEC-035), their motivation and status.
+- [experiments.md](experiments.md): index of every substantive attempt (EXP-001 through EXP-043), with detailed notes in `experiments/`.
+- [decisions.md](decisions.md): empirical choices (DEC-001 through DEC-036), their motivation and status.
 - [data_inventory.md](data_inventory.md): sources, hashes, derived datasets and gaps.
 - [validation.md](validation.md): checks that actually ran and their results.
 - [code_retirement.md](code_retirement.md): removed and moved code and pruned legacy outputs, with restore commands.
@@ -19,4 +19,5 @@ Entry point for the project's empirical record. [AGENTS.md](../AGENTS.md) says h
   - **999-draw clean placebos (`exp042_placebo_twoway_999`, `0` failures):** 2009–17 OLS `p_ratio = 0.004 / 0.035` (`h = 3, 6`), BVAR `p_ratio = 0.002 / 0.016` (`p_dm = 0.001 / 0.001`); post-Great Recession 2011–17 BVAR **`p_ratio = 0.001`** (`h = 3`) & `0.031` (`h = 6`); 2022+ clean null (`0.51 / 0.40`). `four_group` (`998/997` comp) retains `h=3` signal (`p_ratio = 0.026`, `p_dm = 0.002` OLS) but is strictly weaker than Goods/Services.
   - **Uniform $T-2$ WARN lag (`exp042_warnlag1`):** 2009–17 `0.894` (`p = 0.048`) / `0.837` vs. `direct_Agg`, beats `two_way_Agg` (`0.913`, `p = 0.0004`).
   - **Origin-dated ALFRED real-time CES (`exp042_alfred`):** 2009–17 `0.922` (`p = 0.030`) / `0.902` (`p = 0.0024`) final (`0.925 / 0.931` 3rd-print); 2011–17 `0.867` (`p = 0.00004`) / `0.848` (`p = 0.00026`) final (`0.887 / 0.866` 3rd-print).
-- **Next:** Phase 3 — regenerate paper figures/tables (`code/run/make_paper_figures.py`) and revise `paper/final-paper.tex` and `paper/presentation.tex` around the verified EXP-041/EXP-042 bottom-up Goods/Services payroll result.
+- **Paper & presentation (EXP-043):** `paper/final-paper.tex` / `.pdf` (22 pages) and `paper/presentation.tex` / `.pdf` (19 slides) are revised around the verified EXP-041/EXP-042 bottom-up Goods/Services payroll story, backed by `output/{figures,tables}/paper/exp043/` (`1,177` self-checked numbers in `paper_numbers.json`).
+- **Next:** Author review of `paper/final-paper.pdf` and `paper/presentation.pdf` for journal submission polish.

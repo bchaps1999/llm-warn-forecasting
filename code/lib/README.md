@@ -24,6 +24,7 @@ documented in `project.py`; modules in this folder import each other directly.
 | `forecast_pipeline.py` | library | Exact labor flows, origin-truncated factors/hats and rolling VAR(2) forecasts with archived K&L | `sector_payroll.py`, `sector_placebo.py`, `run/run_forecasts.py` |
 | `sector_payroll.py` | library | Origin-truncated sector WARN-hats, rolling sector CES payroll OLS/BVAR(2) forecasts and bottom-up evaluation | `sector_placebo.py`, `run/run_sector_forecasts.py`, `run/run_sector_placebos.py` |
 | `sector_placebo.py` | library | Employer-block Goods/Services random-split placebos for bottom-up payroll forecasting (EXP-041) | `run/run_sector_placebos.py` |
+| `paper_bottomup.py` | library | Bottom-up Goods/Services payroll paper tables, figures and self-checked cited numbers (EXP-043) | `run/make_paper_figures.py` |
 | `classification_data.py` | library | Masked packets, source adapters, grouped splits, frozen bundles, compatibility exports and evaluation | `build/classify/*.py`, `classification_*.py`, `llm_classify.py`, `notice_matching.py` |
 | `classification_scores.py` | library | Strict probability vectors, proper scores, rounding bounds, reliability and expected worker shares | `classification_data.py`, `llm_classify.py` |
 | `classification_diagnostics.py` | library | Public benchmark strata, confusion/class balance and employer-group bootstrap stability | `build/classify/evaluate_classification.py` |
