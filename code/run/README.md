@@ -12,6 +12,7 @@ Adopted main analysis. A forecast run writes to `output/tables/forecasts/<run_la
 | `run_state_panel.py` | entry point | EXP-038 state-panel mechanism regressions (SA state CES & LAUS, full admissible panel including zeros, Driscoll–Kraay and two-way SEs) | manual |
 | `evaluate_breadth_forecasts.py` | entry point | EXP-039 national breadth-vs-scale evaluation: DM/HLN, moving-block bootstrap CW, Holm, encompassing, flow outcomes and LOYO | manual |
 | `run_sector_forecasts.py` | entry point | EXP-040 Gate 1 sector-specific CES payroll forecasts with origin-fitted Goods/Services and four-group WARN-hats | manual |
+| `run_sector_placebos.py` | entry point | EXP-041 Stage 2B employer-block random-split placebos for two-way bottom-up payrolls (supports --origin-shard) | manual, `oscar/sector_placebo_*.sbatch` |
 
 Commands:
 

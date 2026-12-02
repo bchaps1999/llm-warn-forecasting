@@ -36,5 +36,6 @@ documented in `project.py`; modules in this folder import each other directly.
 | `warn_breadth.py` | library | Deterministic real-time `firm_id_clean` and state-month breadth/scale aggregators (firms, 1/HHI, workplace counties, sector breadth) | `run/run_state_panel.py` |
 | `state_panel.py` | library | Two-way FE OLS with Driscoll–Kraay, two-way clustered, and state-clustered SEs | `run/run_state_panel.py` |
 | `sector_payroll.py` | library | Origin-truncated sector WARN-hats, rolling sector CES payroll VAR(2) forecasts, and Gate 1 evaluation | `run/run_sector_forecasts.py` |
+| `sector_placebo.py` | library | Employer-block Goods/Services random-split placebos for bottom-up payroll forecasting (EXP-041 Stage 2B) | `run/run_sector_placebos.py` |
 
 `dfm_em.py` is a port of the K&L replication package (`data/raw/kl_replication/`).

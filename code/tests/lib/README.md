@@ -18,3 +18,4 @@ Unit tests for the shared libraries in `code/lib/`.
 | `test_state_panel.py` | test | Two-way FE OLS slopes/cluster SEs vs statsmodels and COVID-gap Driscoll–Kraay lag isolation | unittest |
 | `test_breadth_forecasts.py` | test | EXP-039 no-look-ahead (T and T-2), cell-mask parity, Baseline/Agg invariance and direct flow outputs | unittest |
 | `test_sector_payroll.py` | test | EXP-040 Goods/Services worker conservation, no-look-ahead poisoning, future-panel guard and Holm adjustment | unittest |
+| `test_sector_placebo.py` | test | EXP-041 Stage 2B employer-block Goods/Services permutation conservation and reproducibility | unittest |

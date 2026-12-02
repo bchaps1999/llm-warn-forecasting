@@ -130,3 +130,8 @@ repository root; commands below are root-relative.
 | `lib/sector_payroll.py` | library | Origin-truncated sector WARN-hats, rolling sector CES payroll VAR(2) forecasts and Gate 1 evaluation | run/run_sector_forecasts.py |
 | `run/run_sector_forecasts.py` | entry point | EXP-040 Gate 1 sector-specific CES payroll forecasts with Goods/Services and four-group WARN-hats | manual |
 | `tests/lib/test_sector_payroll.py` | test | EXP-040 Goods/Services conservation, no-look-ahead poisoning, future-panel guard and Holm adjustment | unittest |
+| `lib/sector_placebo.py` | library | Employer-block Goods/Services random-split placebos for bottom-up payroll forecasting (EXP-041 Stage 2B) | run/run_sector_placebos.py |
+| `run/run_sector_placebos.py` | entry point | EXP-041 Stage 2B employer-block random-split placebos for two-way bottom-up payrolls | manual, OSCAR Slurm |
+| `run/oscar/sector_placebo_shards.sbatch` | Slurm template | Array over `run_sector_placebos.py --origin-shard` | manual |
+| `run/oscar/sector_placebo_assemble.sbatch` | Slurm template | Assemble EXP-041 Stage 2B placebo checkpoints and summary | manual |
+| `tests/lib/test_sector_placebo.py` | test | EXP-041 Stage 2B employer-block Goods/Services permutation conservation and reproducibility | unittest |
