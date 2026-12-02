@@ -22,6 +22,7 @@ import json
 import subprocess
 import time
 import pandas as pd
+import alfred_vintages
 import forecast_sources
 import project
 import sector_payroll
@@ -40,6 +41,7 @@ def main():
     parser.add_argument('--source-manifest', required=True)
     parser.add_argument('--fred_snapshot', default='2026-10-07-exp027')
     parser.add_argument('--sector-ces-snapshot', default='2026-12-01-sector-ces')
+    parser.add_argument('--alfred-sector-ces-snapshot', help='Optional ALFRED vintage snapshot under data/raw/fred/ for origin-dated training CES (two_way + direct)')
     parser.add_argument('--partitions', default='two_way,four_group')
     parser.add_argument('--target', choices=['g_sector', 'd_emp'], default='g_sector')
     parser.add_argument('--include-direct', action='store_true')
@@ -77,6 +79,16 @@ def main():
 
     macro = pd.read_csv(paths['macro'], index_col=0, parse_dates=True)
     sector_ces = pd.read_csv(paths['sector_ces'], index_col=0, parse_dates=True)
+    alfred_data = None
+    if args.alfred_sector_ces_snapshot:
+        if any(p != 'two_way' for p in partitions):
+            parser.error('--alfred-sector-ces-snapshot currently supports --partitions two_way only')
+        alfred_dir = project.data_raw('fred', args.alfred_sector_ces_snapshot, 'responses')
+        alfred_data = {}
+        for sid in ('USPRIV', 'USGOOD', 'CES0800000001'):
+            jp = alfred_dir / f'{sid}_alfred_observations.json'
+            paths[f'alfred_{sid}'] = jp
+            alfred_data[sid] = alfred_vintages.parse_alfred_observations(jp)
     if macro.index.has_duplicates or not macro.index.equals(pd.date_range(macro.index.min(), macro.index.max(), freq='MS')):
         raise ValueError('Macro calendar invalid')
     if sector_ces.index.has_duplicates or not sector_ces.index.equals(pd.date_range(sector_ces.index.min(), sector_ces.index.max(), freq='MS')):
@@ -106,6 +118,7 @@ def main():
         include_benchmarks=args.benchmarks,
         bvar_lam=args.bvar_lam,
         warn_lag=args.warn_lag,
+        alfred_sector_ces_snapshot=args.alfred_sector_ces_snapshot,
         universe=args.universe,
         window_months=args.window_months,
     )
@@ -145,8 +158,12 @@ def main():
             panels = sector_payroll.sector_worker_panels(
                 rates, use, states, '1996-07-01', warn_end, partitions=partitions
             )
+            origin_ces = sector_ces
+            alfred_as_of = None
+            if alfred_data is not None:
+                origin_ces, alfred_as_of = alfred_vintages.build_origin_ces_vintage(alfred_data, origin)
             rows, diag = sector_payroll.run_sector_origin(
-                panels, macro, sector_ces, origin, horizons,
+                panels, macro, origin_ces, origin, horizons,
                 window_months=args.window_months,
                 partitions=partitions,
                 target_mode=args.target,
@@ -156,6 +173,8 @@ def main():
                 bvar_lam=args.bvar_lam,
                 warn_lag=args.warn_lag,
             )
+            if alfred_as_of is not None:
+                diag['alfred_as_of'] = str(alfred_as_of.date())
             diag['admitted_states'] = len(states)
             diag['elapsed_seconds'] = round(time.time() - t_orig, 3)
             _atomic_write_text(ckpt, json.dumps(dict(rows=rows, diagnostics=diag)) + '\n')
@@ -197,6 +216,41 @@ def main():
             bu_summary.to_csv(out / 'bottomup_summary.csv', index=False)
             bu_contrasts.to_csv(out / 'bottomup_contrasts.csv', index=False)
             bu_errors.to_csv(out / 'bottomup_errors.csv', index=False)
+            if alfred_data is not None:
+                # Also score against 3-month-after-target ALFRED realizations (BLS 3rd print)
+                rel3 = alfred_vintages.realized_vintage_changes(alfred_data['USPRIV'], bu_errors['target_date'].unique(), lag_months=3)
+                err3 = errors_df.copy()
+                # Replace direct actuals and compute bottom-up directly on 3rd-print USPRIV
+                bu3 = bu_errors.copy()
+                bu3['act_d_uspriv'] = pd.to_datetime(bu3['target_date']).map(rel3)
+                bu3['error'] = bu3['act_d_uspriv'] - bu3['pred_d_uspriv']
+                rows3 = []
+                periods3 = {
+                    'historical': (bu3['origin_date'] >= '2009-01-01') & (bu3['origin_date'] <= '2017-12-01'),
+                    'late_2011_17': (bu3['origin_date'] >= '2011-01-01') & (bu3['origin_date'] <= '2017-12-01'),
+                    'recent_2022plus': bu3['origin_date'] >= '2022-04-01',
+                }
+                import numpy as np
+                import forecast_tests
+                for bench_name in ['direct_Agg', 'direct_BVAR_Agg']:
+                    for pname, pmask in periods3.items():
+                        p_df = bu3[pmask]
+                        for h in sorted(bu3['horizon'].unique()):
+                            sh = p_df[p_df['horizon'] == h]
+                            b = sh[sh['model_name'] == bench_name].set_index('origin_date')['error'].dropna()
+                            if b.empty:
+                                continue
+                            for mname in sorted(sh['model_name'].unique()):
+                                m = sh[sh['model_name'] == mname].set_index('origin_date')['error'].dropna()
+                                joined = pd.concat([b.rename('b'), m.rename('m')], axis=1).dropna()
+                                if len(joined) < 5:
+                                    continue
+                                eb, em = joined['b'].to_numpy(), joined['m'].to_numpy()
+                                rb, rm = float(np.sqrt(np.mean(eb ** 2))), float(np.sqrt(np.mean(em ** 2)))
+                                stat, p1 = (0.0, 0.5) if mname == bench_name else forecast_tests.dm_hln(eb, em, int(h), dates=pd.DatetimeIndex(joined.index))
+                                p2 = 1.0 if mname == bench_name else (float(2.0 * min(p1, 1.0 - p1)) if np.isfinite(p1) else float('nan'))
+                                rows3.append(dict(period=pname, horizon=int(h), model=mname, benchmark=bench_name, n=len(joined), rmspe_bench=rb, rmspe_model=rm, ratio=rm / rb, dm_stat=float(stat), dm_p_two_sided=p2))
+                pd.DataFrame(rows3).to_csv(out / 'bottomup_summary_3rdprint.csv', index=False)
             print('Bottom-up summary written:', out / 'bottomup_summary.csv', flush=True)
     else:
         print(f'Short run ({len(origins)} origins): skipping evaluation tables.', flush=True)

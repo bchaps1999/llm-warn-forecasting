@@ -9,7 +9,8 @@ documented in `project.py`; modules in this folder import each other directly.
 | `project.py` | library | Repository root (folder holding AGENTS.md) and `path`, `data_raw`, `data_derived`, `output` helpers | every script |
 | `geography.py` | library | `US_STATE_ABBREV`, `KL_STATE_NAMES`, `KL_STATE_ABBREVS` (K&L 28 states) | `build/get_ces_data.py`, `notice_matching.py`, `warn_signals.py` |
 | `sectors.py` | library | Canonical private CES partitions (2-, 4-, 10-way, Tradable/Nontradable) and K&L benchmark scoring map | `classification_data.py`, `warn_signals.py`, `forecast_sources.py`, `sector_payroll.py` |
-| `fred_io.py` | library | Immutable FRED and ALFRED vintage JSON retrieval helpers (network: api.stlouisfed.org) | `build/get_ces_data.py`, `build/get_macro_history.py`, `build/get_sector_ces.py` |
+| `fred_io.py` | library | Immutable FRED and ALFRED vintage JSON retrieval helpers (network: api.stlouisfed.org) | `build/get_ces_data.py`, `build/get_macro_history.py`, `build/get_sector_ces.py`, `build/get_alfred_sector_ces.py` |
+| `alfred_vintages.py` | library | Origin-dated ALFRED CES payroll vintages and fixed-lag realizations without look-ahead | `build/get_alfred_sector_ces.py`, `run/run_sector_forecasts.py` |
 | `dfm_em.py` | library | K&L one-factor DFM: autocovariances, initial guess, Kalman filter/smoother, EM | `warn_factors.py` |
 | `warn_factors.py` | library | Unit-variance AR(1) factors with globally constrained transition M-step, bounded PCA init and composition residuals | `forecast_pipeline.py`, `warn_reconstruction.py` |
 | `warn_reconstruction.py` | library | Positive-log count factors and fixed-universe count-scale common components (`fit_count_index`) | `explore/plot_hat_components.py`, `forecast_pipeline.py`, `sector_payroll.py`, `sector_placebo.py` |

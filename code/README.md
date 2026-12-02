@@ -20,7 +20,8 @@ repository root; commands below are root-relative.
 | `lib/project.py` | library | Locate the repo root (folder holding AGENTS.md) and build data/output paths | every script |
 | `lib/geography.py` | library | `US_STATE_ABBREV`, K&L 28 states as names and abbreviations | `build/get_ces_data.py`, `lib/notice_matching.py`, `lib/warn_signals.py` |
 | `lib/sectors.py` | library | Canonical private CES partitions (2-, 4-, 10-way, Tradable/Nontradable) and K&L benchmark scoring map | `lib/classification_data.py`, `lib/warn_signals.py`, `lib/forecast_sources.py`, `lib/sector_payroll.py` |
-| `lib/fred_io.py` | library | Immutable FRED and ALFRED vintage JSON retrieval helpers | `build/get_ces_data.py`, `build/get_macro_history.py`, `build/get_sector_ces.py` |
+| `lib/fred_io.py` | library | Immutable FRED and ALFRED vintage JSON retrieval helpers | `build/get_ces_data.py`, `build/get_macro_history.py`, `build/get_sector_ces.py`, `build/get_alfred_sector_ces.py` |
+| `lib/alfred_vintages.py` | library | Origin-dated ALFRED CES payroll vintages and fixed-lag realizations without look-ahead | `build/get_alfred_sector_ces.py`, `run/run_sector_forecasts.py` |
 | `lib/dfm_em.py` | library | K&L Kalman filter/smoother and EM estimation of the one-factor DFM | `lib/warn_factors.py` |
 | `lib/warn_factors.py` | library | Guarded stationary AR(1) factors and composition residuals with observed masks | `lib/forecast_pipeline.py`, `lib/warn_reconstruction.py` |
 | `lib/warn_reconstruction.py` | library | Count-scale common component (`fit_count_index`) from fitted log state workers | `explore/plot_hat_components.py`, `lib/forecast_pipeline.py`, `lib/sector_payroll.py`, `lib/sector_placebo.py` |
@@ -45,6 +46,7 @@ repository root; commands below are root-relative.
 | `build/get_ces_data.py` | entry point | Download immutable state CES employment snapshots (BLS or FRED mirror; network) | manual |
 | `build/get_macro_history.py` | entry point | Immutable pre-2000 FRED macro extension preserving frozen later parent (network) | manual |
 | `build/get_sector_ces.py` | entry point | Immutable national SA CES sector payroll levels from FRED (network) | manual |
+| `build/get_alfred_sector_ces.py` | entry point | Immutable ALFRED revision histories for USPRIV, USGOOD, CES0800000001 (network) | manual |
 | `build/build_forecast_sources.py` | entry point | Convert register gap flags to coverage limits and freeze hashed historical forecast manifest | manual |
 | `build/classify/snapshot_notice_evidence.py` | entry point | Freeze versioned raw source evidence from read-only warn-live SQLite | manual |
 | `build/classify/build_match_candidates.py` | entry point | Build an immutable offline K&L/LayoffData or corroborated K&L/warn-live candidate bundle | manual |
@@ -83,6 +85,7 @@ repository root; commands below are root-relative.
 | `tests/classify/test_probability_contract.py` | test | Forced probability contracts, prompt profiles and rounded Jev projection | unittest |
 | `tests/lib/__init__.py` | test | Package marker for unittest discovery | unittest |
 | `tests/lib/test_dfm_em.py` | test | Exact parity (<= 1e-12) and logdet stability for optimized 1-factor DFM Kalman/EM | unittest |
+| `tests/lib/test_alfred_vintages.py` | test | Origin-dated ALFRED vintage cutoffs and future-revision no-look-ahead | unittest |
 | `tests/lib/test_var_model.py` | test | Masked OLS VAR vs statsmodels and exclusion mask | unittest |
 | `tests/lib/test_forecast_tests.py` | test | Clark–West and DM/HLN vs hand calculations | unittest |
 | `tests/lib/test_forecast_pipeline.py` | test | Origin cutoff, archived K&L timing, rolling window, exact flows and calendar HAC | unittest |
