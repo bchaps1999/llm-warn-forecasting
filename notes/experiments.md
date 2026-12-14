@@ -12,7 +12,7 @@ EXP-001 and EXP-002 were **backfilled from saved artifacts on 2026-10-02**. Back
 | [EXP-006](experiments/EXP-006-flow-decomposition.md) | Does the sector gain come through separations or job finding? (saved VAR flow forecasts) | Planned, after EXP-005 review | — |
 | [EXP-007](experiments/EXP-007-closure-event-study.md) | County event study of WARN closures: pass-through and tradable → non-tradable spillovers (warn-live + QCEW) | Moved to separate project `warn_event_study/` (proposal written 2026-10-02) | — |
 
-| [EXP-008](experiments/EXP-008-state-coverage-inventory.md) | State-period coverage inventory using LayoffData and warn-live; defensible sample options | Abandoned 2026-11-01; superseded by EXP-023/EXP-033; uncommitted code preserved on branch `exp008-leftovers` | No inventory run |
+| [EXP-008](experiments/EXP-008-state-coverage-inventory.md) | State-period coverage inventory using LayoffData and warn-live; defensible sample options | Abandoned 2026-11-01; superseded by EXP-023/EXP-033 (archive branch `exp008-leftovers` deleted 2026-12-14) | No inventory run |
 | [EXP-009](experiments/EXP-009-classification-rebuild.md) | Replace prior-based tuning with evidence-based establishment classification; Jev/chat, masked references and grouped splits | Replaced prior tuning; 924 K&L and 88,305 warn-live rows prepared offline | 44 tests pass; independent review complete; no paid calls or new-model accuracy |
 
 | [EXP-010](experiments/EXP-010-classification-live-pilot.md) | Live Jev/chat comparison on identical masked K&L employer sample | 100-row pilot: Jev42%/49%coverage; chat61%/84%coverage; 15 chat invalid outputs | Exploratory/exposed sparse inputs; reported$0.052 plus unknown preflight; conservative$2.03 reservations |
