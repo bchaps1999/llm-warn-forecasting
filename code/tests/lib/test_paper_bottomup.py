@@ -47,6 +47,17 @@ class PaperBottomupTest(unittest.TestCase):
             self.assertEqual(len(gtab), 12)
             self.assertEqual(mpf.check_numbers(nums.entries), [])
 
+    def test_bottomup_vs_macro_figure_builds(self):
+        rows = []
+        for period in ('historical', 'late_2011_17'):
+            for h in (0, 1, 3, 6, 12):
+                for m, r in (('direct_Macro', 100.0), ('direct_Agg', 92.0), ('two_way_Macro', 96.0),
+                             ('two_way_Agg', 93.0), ('two_way_Own', 85.0), ('direct_BVAR_Agg', 91.0), ('two_way_BVAR_Own', 84.0)):
+                    rows.append(dict(period=period, horizon=h, model=m, benchmark='direct_Agg', rmspe_model=r))
+        fig = bu.figure_bottomup_vs_macro(pd.DataFrame(rows))
+        self.assertEqual(len(fig.axes), 2)
+        bu.plt.close(fig)
+
 
 if __name__ == '__main__':
     unittest.main()

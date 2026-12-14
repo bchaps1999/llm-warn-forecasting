@@ -9526,6 +9526,222 @@
     "digits": 3
    }
   },
+  "bu.vs_macro.historical.h1.direct_Agg.ratio": {
+   "value": 1.0002118627734844,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 1,
+       "model": "direct_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 1,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.historical.h1.two_way_Macro.ratio": {
+   "value": 0.9807717583614763,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 1,
+       "model": "two_way_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 1,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.historical.h1.two_way_Agg.ratio": {
+   "value": 1.023935485294489,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 1,
+       "model": "two_way_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 1,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.historical.h1.two_way_Own.ratio": {
+   "value": 0.9748788688277984,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 1,
+       "model": "two_way_Own",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 1,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.historical.h1.direct_BVAR_Agg.ratio": {
+   "value": 1.0509678938802018,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 1,
+       "model": "direct_BVAR_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 1,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.historical.h1.two_way_BVAR_Own.ratio": {
+   "value": 1.055981115236809,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 1,
+       "model": "two_way_BVAR_Own",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 1,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
   "bu.main.historical.h3.n": {
    "value": 108,
    "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
@@ -9759,6 +9975,222 @@
      "benchmark": "direct_BVAR_Agg"
     },
     "column": "dm_p_two_sided"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.historical.h3.direct_Agg.ratio": {
+   "value": 0.9108462802809211,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 3,
+       "model": "direct_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 3,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.historical.h3.two_way_Macro.ratio": {
+   "value": 0.9522606712592999,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 3,
+       "model": "two_way_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 3,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.historical.h3.two_way_Agg.ratio": {
+   "value": 0.9156949988705109,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 3,
+       "model": "two_way_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 3,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.historical.h3.two_way_Own.ratio": {
+   "value": 0.8376080823915636,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 3,
+       "model": "two_way_Own",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 3,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.historical.h3.direct_BVAR_Agg.ratio": {
+   "value": 0.9403744391403759,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 3,
+       "model": "direct_BVAR_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 3,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.historical.h3.two_way_BVAR_Own.ratio": {
+   "value": 0.924988479306537,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 3,
+       "model": "two_way_BVAR_Own",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 3,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
    },
    "rounding": {
     "digits": 3
@@ -10002,6 +10434,222 @@
     "digits": 3
    }
   },
+  "bu.vs_macro.historical.h6.direct_Agg.ratio": {
+   "value": 0.8532904790529565,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 6,
+       "model": "direct_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 6,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.historical.h6.two_way_Macro.ratio": {
+   "value": 0.923452269914232,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 6,
+       "model": "two_way_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 6,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.historical.h6.two_way_Agg.ratio": {
+   "value": 0.8278648459767343,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 6,
+       "model": "two_way_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 6,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.historical.h6.two_way_Own.ratio": {
+   "value": 0.7749238883616285,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 6,
+       "model": "two_way_Own",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 6,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.historical.h6.direct_BVAR_Agg.ratio": {
+   "value": 0.8468715166598068,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 6,
+       "model": "direct_BVAR_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 6,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.historical.h6.two_way_BVAR_Own.ratio": {
+   "value": 0.8339415562378514,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 6,
+       "model": "two_way_BVAR_Own",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 6,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
   "bu.main.historical.h12.n": {
    "value": 108,
    "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
@@ -10235,6 +10883,222 @@
      "benchmark": "direct_BVAR_Agg"
     },
     "column": "dm_p_two_sided"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.historical.h12.direct_Agg.ratio": {
+   "value": 0.7356169790457613,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 12,
+       "model": "direct_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 12,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.historical.h12.two_way_Macro.ratio": {
+   "value": 0.9340065737377012,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 12,
+       "model": "two_way_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 12,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.historical.h12.two_way_Agg.ratio": {
+   "value": 0.7176130253995687,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 12,
+       "model": "two_way_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 12,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.historical.h12.two_way_Own.ratio": {
+   "value": 0.7038608669621864,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 12,
+       "model": "two_way_Own",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 12,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.historical.h12.direct_BVAR_Agg.ratio": {
+   "value": 0.8530102819935397,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 12,
+       "model": "direct_BVAR_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 12,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.historical.h12.two_way_BVAR_Own.ratio": {
+   "value": 0.837915813100153,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 12,
+       "model": "two_way_BVAR_Own",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "historical",
+       "horizon": 12,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
    },
    "rounding": {
     "digits": 3
@@ -10478,6 +11342,222 @@
     "digits": 3
    }
   },
+  "bu.vs_macro.late_2011_17.h1.direct_Agg.ratio": {
+   "value": 1.10939034709014,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 1,
+       "model": "direct_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 1,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.late_2011_17.h1.two_way_Macro.ratio": {
+   "value": 0.968244771709653,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 1,
+       "model": "two_way_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 1,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.late_2011_17.h1.two_way_Agg.ratio": {
+   "value": 1.1329993929928681,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 1,
+       "model": "two_way_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 1,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.late_2011_17.h1.two_way_Own.ratio": {
+   "value": 1.0515702197384622,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 1,
+       "model": "two_way_Own",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 1,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.late_2011_17.h1.direct_BVAR_Agg.ratio": {
+   "value": 1.128676258995701,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 1,
+       "model": "direct_BVAR_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 1,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.late_2011_17.h1.two_way_BVAR_Own.ratio": {
+   "value": 1.0936353676908324,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 1,
+       "model": "two_way_BVAR_Own",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 1,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
   "bu.main.late_2011_17.h3.n": {
    "value": 84,
    "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
@@ -10711,6 +11791,222 @@
      "benchmark": "direct_BVAR_Agg"
     },
     "column": "dm_p_two_sided"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.late_2011_17.h3.direct_Agg.ratio": {
+   "value": 1.0812627900308895,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 3,
+       "model": "direct_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 3,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.late_2011_17.h3.two_way_Macro.ratio": {
+   "value": 0.9459670061368346,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 3,
+       "model": "two_way_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 3,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.late_2011_17.h3.two_way_Agg.ratio": {
+   "value": 1.107586095575775,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 3,
+       "model": "two_way_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 3,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.late_2011_17.h3.two_way_Own.ratio": {
+   "value": 0.9501934163841924,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 3,
+       "model": "two_way_Own",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 3,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.late_2011_17.h3.direct_BVAR_Agg.ratio": {
+   "value": 1.027307470697035,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 3,
+       "model": "direct_BVAR_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 3,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.late_2011_17.h3.two_way_BVAR_Own.ratio": {
+   "value": 0.9726409905463795,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 3,
+       "model": "two_way_BVAR_Own",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 3,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
    },
    "rounding": {
     "digits": 3
@@ -10954,6 +12250,222 @@
     "digits": 3
    }
   },
+  "bu.vs_macro.late_2011_17.h6.direct_Agg.ratio": {
+   "value": 0.9871950185410786,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 6,
+       "model": "direct_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 6,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.late_2011_17.h6.two_way_Macro.ratio": {
+   "value": 0.8848148374831548,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 6,
+       "model": "two_way_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 6,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.late_2011_17.h6.two_way_Agg.ratio": {
+   "value": 0.9688650118700551,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 6,
+       "model": "two_way_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 6,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.late_2011_17.h6.two_way_Own.ratio": {
+   "value": 0.8639442823110198,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 6,
+       "model": "two_way_Own",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 6,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.late_2011_17.h6.direct_BVAR_Agg.ratio": {
+   "value": 0.8124010583913047,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 6,
+       "model": "direct_BVAR_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 6,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.late_2011_17.h6.two_way_BVAR_Own.ratio": {
+   "value": 0.7644134594375964,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 6,
+       "model": "two_way_BVAR_Own",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 6,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
   "bu.main.late_2011_17.h12.n": {
    "value": 84,
    "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
@@ -11187,6 +12699,222 @@
      "benchmark": "direct_BVAR_Agg"
     },
     "column": "dm_p_two_sided"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.late_2011_17.h12.direct_Agg.ratio": {
+   "value": 0.7392389498096623,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 12,
+       "model": "direct_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 12,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.late_2011_17.h12.two_way_Macro.ratio": {
+   "value": 0.8067418578241162,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 12,
+       "model": "two_way_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 12,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.late_2011_17.h12.two_way_Agg.ratio": {
+   "value": 0.6818327703725594,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 12,
+       "model": "two_way_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 12,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.late_2011_17.h12.two_way_Own.ratio": {
+   "value": 0.7041885302573299,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 12,
+       "model": "two_way_Own",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 12,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.late_2011_17.h12.direct_BVAR_Agg.ratio": {
+   "value": 0.6818757010127251,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 12,
+       "model": "direct_BVAR_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 12,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.late_2011_17.h12.two_way_BVAR_Own.ratio": {
+   "value": 0.6272963947981914,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 12,
+       "model": "two_way_BVAR_Own",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "late_2011_17",
+       "horizon": 12,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
    },
    "rounding": {
     "digits": 3
@@ -11430,6 +13158,222 @@
     "digits": 3
    }
   },
+  "bu.vs_macro.recent_2022plus.h1.direct_Agg.ratio": {
+   "value": 1.0119464160084883,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 1,
+       "model": "direct_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 1,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.recent_2022plus.h1.two_way_Macro.ratio": {
+   "value": 0.9846603430855082,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 1,
+       "model": "two_way_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 1,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.recent_2022plus.h1.two_way_Agg.ratio": {
+   "value": 0.9966571123983335,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 1,
+       "model": "two_way_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 1,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.recent_2022plus.h1.two_way_Own.ratio": {
+   "value": 0.9919998649379737,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 1,
+       "model": "two_way_Own",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 1,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.recent_2022plus.h1.direct_BVAR_Agg.ratio": {
+   "value": 1.0220064471255015,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 1,
+       "model": "direct_BVAR_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 1,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.recent_2022plus.h1.two_way_BVAR_Own.ratio": {
+   "value": 1.0077320534263923,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 1,
+       "model": "two_way_BVAR_Own",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 1,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
   "bu.main.recent_2022plus.h3.n": {
    "value": 49,
    "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
@@ -11663,6 +13607,222 @@
      "benchmark": "direct_BVAR_Agg"
     },
     "column": "dm_p_two_sided"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.recent_2022plus.h3.direct_Agg.ratio": {
+   "value": 0.9964299238913968,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 3,
+       "model": "direct_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 3,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.recent_2022plus.h3.two_way_Macro.ratio": {
+   "value": 0.9860662809185352,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 3,
+       "model": "two_way_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 3,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.recent_2022plus.h3.two_way_Agg.ratio": {
+   "value": 0.9826380495406408,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 3,
+       "model": "two_way_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 3,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.recent_2022plus.h3.two_way_Own.ratio": {
+   "value": 0.9836396618078475,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 3,
+       "model": "two_way_Own",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 3,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.recent_2022plus.h3.direct_BVAR_Agg.ratio": {
+   "value": 1.0438674300325839,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 3,
+       "model": "direct_BVAR_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 3,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.recent_2022plus.h3.two_way_BVAR_Own.ratio": {
+   "value": 1.0415832617356848,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 3,
+       "model": "two_way_BVAR_Own",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 3,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
    },
    "rounding": {
     "digits": 3
@@ -11906,6 +14066,222 @@
     "digits": 3
    }
   },
+  "bu.vs_macro.recent_2022plus.h6.direct_Agg.ratio": {
+   "value": 0.9943023259743077,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 6,
+       "model": "direct_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 6,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.recent_2022plus.h6.two_way_Macro.ratio": {
+   "value": 0.9916201010081446,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 6,
+       "model": "two_way_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 6,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.recent_2022plus.h6.two_way_Agg.ratio": {
+   "value": 0.9862431815843266,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 6,
+       "model": "two_way_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 6,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.recent_2022plus.h6.two_way_Own.ratio": {
+   "value": 0.987272353148637,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 6,
+       "model": "two_way_Own",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 6,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.recent_2022plus.h6.direct_BVAR_Agg.ratio": {
+   "value": 1.0196784950049362,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 6,
+       "model": "direct_BVAR_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 6,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.recent_2022plus.h6.two_way_BVAR_Own.ratio": {
+   "value": 1.0198591273844244,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 6,
+       "model": "two_way_BVAR_Own",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 6,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
   "bu.main.recent_2022plus.h12.n": {
    "value": 43,
    "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
@@ -12139,6 +14515,222 @@
      "benchmark": "direct_BVAR_Agg"
     },
     "column": "dm_p_two_sided"
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.recent_2022plus.h12.direct_Agg.ratio": {
+   "value": 0.996329574828709,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 12,
+       "model": "direct_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 12,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.recent_2022plus.h12.two_way_Macro.ratio": {
+   "value": 0.9932029890129592,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 12,
+       "model": "two_way_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 12,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.recent_2022plus.h12.two_way_Agg.ratio": {
+   "value": 0.9900803250383551,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 12,
+       "model": "two_way_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 12,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.recent_2022plus.h12.two_way_Own.ratio": {
+   "value": 0.9980047016436359,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 12,
+       "model": "two_way_Own",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 12,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.recent_2022plus.h12.direct_BVAR_Agg.ratio": {
+   "value": 1.0183491612677078,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 12,
+       "model": "direct_BVAR_Agg",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 12,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
+   },
+   "rounding": {
+    "digits": 3
+   }
+  },
+  "bu.vs_macro.recent_2022plus.h12.two_way_BVAR_Own.ratio": {
+   "value": 1.0200613576060946,
+   "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+   "selector": {
+    "kind": "ratio",
+    "num": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 12,
+       "model": "two_way_BVAR_Own",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    },
+    "den": {
+     "source": "output/tables/forecasts/exp041_stage2a_bench/bottomup_summary_corrected.csv",
+     "selector": {
+      "kind": "csv",
+      "where": {
+       "period": "recent_2022plus",
+       "horizon": 12,
+       "model": "direct_Macro",
+       "benchmark": "direct_Agg"
+      },
+      "column": "rmspe_model"
+     }
+    }
    },
    "rounding": {
     "digits": 3

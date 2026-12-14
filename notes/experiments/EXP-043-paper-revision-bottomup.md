@@ -46,12 +46,12 @@ Revise `paper/final-paper.tex` and `paper/presentation.tex` (previously at EXP-0
 ## What happened
 
 - Added `code/lib/paper_bottomup.py` (with unit test `code/tests/lib/test_paper_bottomup.py`) and wired optional bottom-up CLI flags into `code/run/make_paper_figures.py` while keeping all EXP-037 functions and tests intact.
-- Generated `output/figures/paper/exp043/` (6 new bottom-up/classification figures plus retained EXP-036/037 figures, vector PDF + 300-DPI PNG) and `output/tables/paper/exp043/` (booktabs `.tex` fragments, full CSVs, and `paper_numbers.json` with **1,177 cited numbers written and self-checked** against frozen sources).
+- Generated `output/figures/paper/exp043/` (7 new bottom-up/classification figures—including `bottomup_vs_macro` relative to the macro-only VAR without WARN—plus retained EXP-036/037 figures, vector PDF + 300-DPI PNG) and `output/tables/paper/exp043/` (booktabs `.tex` fragments, full CSVs, and `paper_numbers.json` with **1,249 cited numbers written and self-checked** against frozen sources).
 - Added `banbura2010large` to `paper/references.bib` for the Minnesota-prior BVAR(2) dummy-observation estimator.
-- Revised `paper/final-paper.tex` (22 pages) and `paper/presentation.tex` (19 slides) around the verified bottom-up Goods/Services payroll story, retaining the EXP-036 direct-VAR tradable null and 2022–26 neutral results transparently and correcting the EXP-037 description of K&L's archived series (`warn_factors_rt.xlsx`).
+- Revised `paper/final-paper.tex` (23 pages; tightened high-level abstract, plain-prose model labels with zero internal variable/code names) and `paper/presentation.tex` (20 slides) around the verified bottom-up Goods/Services payroll story, retaining the EXP-036 direct-VAR tradable null and 2022–26 neutral results transparently and correcting the EXP-037 description of K&L's archived series.
 
 ## Verification and interpretation
 
-- **Automated self-check:** `paper_numbers.json` self-check resolved all **1,177** cited values directly from frozen source CSV/JSON files with 0 discrepancies (`<= 1e-12`).
-- **Tests:** Full `.venv/bin/python -m unittest discover -s code/tests -v` passed (217 tests, including `test_paper_bottomup.py`, `test_make_paper_figures.py`, and 10/10 `test_repo_hygiene.py`).
-- **LaTeX & visual inspection:** Both `paper/final-paper.pdf` (22 pages) and `paper/presentation.pdf` (19 slides) compiled cleanly with 0 errors, 0 undefined references/citations, 0 overfull boxes in `presentation.pdf`, and 0 table overflows in `final-paper.pdf`. All 6 new matplotlib PNGs and rendered PDF pages (`pdftoppm`) were visually inspected (legend placement, axis label wrapping, histogram headroom, and table caption formatting polished on first review).
+- **Automated self-check:** `paper_numbers.json` self-check resolved all **1,249** cited values directly from frozen source CSV/JSON files with 0 discrepancies (`<= 1e-12`).
+- **Tests:** Full 217-test suite passed on initial build; after adding `figure_bottomup_vs_macro` and its unit test, `test_paper_bottomup.py` (2/2), `test_make_paper_figures.py` (9/9), and `test_repo_hygiene.py` (10/10) all passed.
+- **LaTeX & visual inspection:** Both `paper/final-paper.pdf` and `paper/presentation.pdf` compiled cleanly with 0 errors, 0 undefined references/citations, and 0 table overflows. All new matplotlib PNGs and rendered PDF pages (`pdftoppm`) were visually inspected.

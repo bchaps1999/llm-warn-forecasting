@@ -195,7 +195,7 @@ def figure_classification_all_levels(accuracy, gs_confusion):
 
 def bottomup_main_table(summ, summ_src, contr, contr_src, nums, helpers):
     """Main EXP-041 bottom-up payroll table relative to direct_Agg across 3 periods."""
-    select_row, csv_sel = helpers['select_row'], helpers['csv_sel']
+    select_row, csv_sel, ratio_sel = helpers['select_row'], helpers['csv_sel'], helpers['ratio_sel']
     models = ('two_way_Own', 'two_way_Agg', 'two_way_Macro', 'four_group_Own',
               'direct_BVAR_Agg', 'two_way_BVAR_Own', 'direct_ARUIC_Agg', 'direct_Trailing12m')
     rows = []
@@ -219,19 +219,32 @@ def bottomup_main_table(summ, summ_src, contr, contr_src, nums, helpers):
             rc_bv = select_row(contr, w_bvar)
             nums.cite(f'{key}.two_way_BVAR_Own_vs_direct_BVAR_Agg.ratio', rc_bv['ratio_vs_direct_agg'], contr_src, csv_sel(w_bvar, 'ratio_vs_direct_agg'), RATIO)
             nums.cite(f'{key}.two_way_BVAR_Own_vs_direct_BVAR_Agg.dm_p', rc_bv['dm_p_two_sided'], contr_src, csv_sel(w_bvar, 'dm_p_two_sided'), PVAL)
+            # Also cite ratios relative to the direct macro-only VAR (no WARN) for Figure bottomup_vs_macro
+            w_mac = dict(period=period, horizon=h, model='direct_Macro', benchmark='direct_Agg')
+            r_mac = select_row(summ, w_mac)
+            for m_vs in ('direct_Agg', 'two_way_Macro', 'two_way_Agg', 'two_way_Own', 'direct_BVAR_Agg', 'two_way_BVAR_Own'):
+                wm = dict(period=period, horizon=h, model=m_vs, benchmark='direct_Agg')
+                rm = select_row(summ, wm)
+                nums.cite(
+                    f'bu.vs_macro.{period}.h{h}.{m_vs}.ratio',
+                    float(rm['rmspe_model']) / float(r_mac['rmspe_model']),
+                    summ_src,
+                    ratio_sel(summ_src, csv_sel(wm, 'rmspe_model'), summ_src, csv_sel(w_mac, 'rmspe_model')),
+                    RATIO,
+                )
             rows.append(row)
     return pd.DataFrame(rows)
 
 
 def figure_bottomup_benchmarks(summ):
-    """Two-panel RMSPE curves relative to direct_Agg: (a) 2009-17, (b) 2011-17."""
+    """Two-panel RMSPE curves relative to direct aggregate WARN VAR: (a) 2009-17, (b) 2011-17."""
     fig, axes = plt.subplots(1, 2, figsize=(WIDTH, 2.75), sharex=True)
     specs = (
-        ('two_way_Own', 'Bottom-up Goods/Services (Own)', BU_COLORS['two_way_Own'], '-', 'o', 1.6),
-        ('four_group_Own', 'Bottom-up 4-group (Own)', BU_COLORS['four_group_Own'], '-', 's', 1.2),
-        ('two_way_Agg', 'Bottom-up Goods/Services (Agg WARN)', BU_COLORS['two_way_Agg'], '--', None, 1.2),
-        ('direct_BVAR_Agg', 'Direct Minnesota BVAR (Agg WARN)', BU_COLORS['direct_BVAR_Agg'], '-.', None, 1.2),
-        ('two_way_BVAR_Own', 'Bottom-up Minnesota BVAR (Own)', BU_COLORS['two_way_BVAR_Own'], ':', '^', 1.3),
+        ('two_way_Own', 'Bottom-up Goods/Services (own WARN)', BU_COLORS['two_way_Own'], '-', 'o', 1.6),
+        ('four_group_Own', 'Bottom-up 4-group (own WARN)', BU_COLORS['four_group_Own'], '-', 's', 1.2),
+        ('two_way_Agg', 'Bottom-up Goods/Services (agg. WARN)', BU_COLORS['two_way_Agg'], '--', None, 1.2),
+        ('direct_BVAR_Agg', 'Direct Minnesota BVAR (agg. WARN)', BU_COLORS['direct_BVAR_Agg'], '-.', None, 1.2),
+        ('two_way_BVAR_Own', 'Bottom-up Minnesota BVAR (own WARN)', BU_COLORS['two_way_BVAR_Own'], ':', '^', 1.3),
     )
     for ax, (period, title) in zip(axes, (('historical', '(a) 2009–2017 origins (n = 108)'),
                                           ('late_2011_17', '(b) 2011–2017 origins (n = 84)'))):
@@ -243,10 +256,40 @@ def figure_bottomup_benchmarks(summ):
         _style(ax, ylim=(0.70, 1.18))
         ax.set_xticks([0, 2, 4, 6, 8, 10, 12])
         ax.set_title(title, loc='left')
-    axes[0].set_ylabel('Relative RMSPE (model / direct Agg VAR)')
+    axes[0].set_ylabel('Relative RMSPE\n(model / direct agg. WARN VAR)')
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc='lower center', ncol=3, frameon=False, fontsize=6.5)
+    fig.legend(handles, labels, loc='lower center', ncol=3, frameon=False, fontsize=6.4)
     fig.tight_layout(rect=(0, 0.11, 1, 1))
+    return fig
+
+
+def figure_bottomup_vs_macro(summ):
+    """Two-panel RMSPE curves relative to direct macro-only VAR (no WARN): (a) 2009-17, (b) 2011-17."""
+    fig, axes = plt.subplots(1, 2, figsize=(WIDTH, 2.85), sharex=True)
+    specs = (
+        ('direct_Agg', 'Direct aggregate WARN (OLS)', '#4D4D4D', '--', None, 1.35),
+        ('two_way_Macro', 'Bottom-up Goods/Services, no WARN (OLS)', BU_COLORS['two_way_Macro'], '-.', None, 1.15),
+        ('two_way_Agg', 'Bottom-up Goods/Services, agg. WARN (OLS)', BU_COLORS['two_way_Agg'], '--', None, 1.15),
+        ('two_way_Own', 'Bottom-up Goods/Services, own WARN (OLS)', BU_COLORS['two_way_Own'], '-', 'o', 1.6),
+        ('direct_BVAR_Agg', 'Direct aggregate WARN (BVAR)', BU_COLORS['direct_BVAR_Agg'], '-.', None, 1.15),
+        ('two_way_BVAR_Own', 'Bottom-up Goods/Services, own WARN (BVAR)', BU_COLORS['two_way_BVAR_Own'], ':', '^', 1.35),
+    )
+    for ax, (period, title) in zip(axes, (('historical', '(a) 2009–2017 origins (n = 108)'),
+                                          ('late_2011_17', '(b) 2011–2017 origins (n = 84)'))):
+        sub = summ[(summ['period'] == period) & (summ['benchmark'] == 'direct_Agg')]
+        mac = sub[sub['model'] == 'direct_Macro'].set_index('horizon')['rmspe_model']
+        for model, label, color, ls, marker, lw in specs:
+            d = sub[sub['model'] == model].sort_values('horizon')
+            ratio = d['rmspe_model'].to_numpy(float) / d['horizon'].map(mac).to_numpy(float)
+            ax.plot(d['horizon'], ratio, color=color, ls=ls,
+                    marker=marker, ms=2.8 if marker else 0, lw=lw, label=label)
+        _style(ax, ylim=(0.58, 1.18))
+        ax.set_xticks([0, 2, 4, 6, 8, 10, 12])
+        ax.set_title(title, loc='left')
+    axes[0].set_ylabel('Relative RMSPE\n(model / macro-only VAR)')
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc='lower center', ncol=2, frameon=False, fontsize=6.4)
+    fig.tight_layout(rect=(0, 0.14, 1, 1))
     return fig
 
 

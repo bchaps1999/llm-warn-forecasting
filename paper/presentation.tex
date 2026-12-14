@@ -90,7 +90,7 @@
     \pause
     \textbf{2. Back to worker units, strictly origin-truncated ($\le T-1$)}
     \begin{itemize}
-        \item $\widehat{WARN}_t^{(k)} = \sum_{i \in S} \exp\!\left(\bar\mu_i^{(k)} + \sigma_i^{(k)} \hat\lambda_i^{(k)} \hat f_t^{(k)}\right)$ for Aggregate, Goods (\texttt{USGOOD}), Services (\texttt{CES0800000001}), and 4-group sectors.
+        \item $\widehat{WARN}_t^{(k)} = \sum_{i \in S} \exp\!\left(\bar\mu_i^{(k)} + \sigma_i^{(k)} \hat\lambda_i^{(k)} \hat f_t^{(k)}\right)$ for Aggregate, Goods (USGOOD), Services (CES0800000001), and 4-group sectors.
         \item State admission ($\ge 24$ active months), calendar means, factor fits, and VARs are re-estimated at every origin $T$ using only prior data.
     \end{itemize}
 \end{frame}
@@ -100,8 +100,8 @@
     Rolling 137-month VAR(2) and \textcite{banbura2010large} Minnesota BVAR(2) ($\lambda = 0.2$):
     \begin{itemize}
         \item \textbf{Direct Aggregate VAR:} $Y_t = [\Delta \ln ur_t, \Delta E_t^{\text{priv}}, \ln f_t, \ln s_t, \ln claims_t, \Delta \widehat{WARN}_t^{\text{Agg}}]'$
-        \item \textbf{Bottom-Up Own (\texttt{two\_way\_Own}):} estimate separate Goods and Services VAR(2)s replacing $\Delta E_t^{\text{priv}}$ with $\Delta E_t^{(k)}$ and $\Delta \widehat{WARN}_t^{\text{Agg}}$ with sector $k$'s \textit{own} $\Delta \widehat{WARN}_t^{(k)}$, then sum $\widehat{\Delta E}_{T+h|T}^{\text{Goods}} + \widehat{\Delta E}_{T+h|T}^{\text{Services}}$.
-        \item \textbf{Control benchmarks:} Bottom-Up with Aggregate WARN (\texttt{BU Agg}), Bottom-Up Macro, Minnesota BVAR, AR(2)+ICSA, and trailing 12-month mean.
+        \item \textbf{Bottom-Up Own WARN:} estimate separate Goods and Services VAR(2)s replacing $\Delta E_t^{\text{priv}}$ with $\Delta E_t^{(k)}$ and $\Delta \widehat{WARN}_t^{\text{Agg}}$ with sector $k$'s \textit{own} $\Delta \widehat{WARN}_t^{(k)}$, then sum $\widehat{\Delta E}_{T+h|T}^{\text{Goods}} + \widehat{\Delta E}_{T+h|T}^{\text{Services}}$.
+        \item \textbf{Control benchmarks:} Bottom-up with aggregate WARN, bottom-up macro-only, Minnesota BVAR, AR(2)+ICSA, and trailing 12-month mean.
     \end{itemize}
 
     \pause
@@ -118,20 +118,32 @@
 
     \vspace{0.3cm}
     \begin{itemize}\small
-        \item Register aggregate \texttt{AggHat} cuts 2009--2017 unemployment RMSPE by \textbf{11.5\%} ($h=3$) and \textbf{20.8\%} ($h=6$) vs.\ macro-only VAR.
+        \item Register aggregate WARN-hat cuts 2009--2017 unemployment RMSPE by \textbf{11.5\%} ($h=3$) and \textbf{20.8\%} ($h=6$) vs.\ macro-only VAR.
         \item Adding a tradable WARN-hat directly to the aggregate VAR cuts unemployment RMSPE by only 2.3--2.6\% (placebo $p = 0.164, 0.342$; Holm $p = 1.0$) and worsens payrolls.
     \end{itemize}
 \end{frame}
 
-% Bottom-up Main Result
+% Bottom-up Main Result (vs direct agg)
 \begin{frame}{Main Result: Bottom-Up Goods/Services Payroll Forecasts}
     \centering
     \includegraphics[width=0.90\textwidth,height=0.54\textheight,keepaspectratio]{paper/exp043/bottomup_vs_benchmarks.pdf}
 
     \vspace{0.15cm}
     \begin{itemize}\small
-        \item \textbf{2009--2017:} \texttt{two\_way\_Own} cuts payroll RMSPE by \textbf{8.0\%} ($h=3$, $p < 0.001$) and \textbf{9.2\%} ($h=6$, $p = 0.003$) vs.\ \texttt{direct\_Agg}, and beats \texttt{BU Agg} ($p = 0.018, 0.014$), BVAR, AR+ICSA, and Trailing-12m.
-        \item \textbf{2011--2017:} Gains widen to \textbf{12.1\%} ($h=3$) and \textbf{12.5\%} ($h=6$) in OLS; \texttt{BVAR Own} beats \texttt{BVAR dir.}\ at every horizon $h = 1\text{--}12$ (down to \textbf{0.774} at $h=6$).
+        \item \textbf{2009--2017:} Bottom-up own WARN cuts payroll RMSPE by \textbf{8.0\%} ($h=3$, $p < 0.001$) and \textbf{9.2\%} ($h=6$, $p = 0.003$) vs.\ direct aggregate WARN, and beats bottom-up aggregate WARN ($p = 0.018, 0.014$), BVAR, AR+ICSA, and trailing-12m mean.
+        \item \textbf{2011--2017:} Gains widen to \textbf{12.1\%} ($h=3$) and \textbf{12.5\%} ($h=6$) in OLS; bottom-up BVAR beats direct aggregate BVAR at every horizon $h = 1\text{--}12$ (down to \textbf{0.774} at $h=6$).
+    \end{itemize}
+\end{frame}
+
+% Bottom-up vs Macro-Only (no WARN)
+\begin{frame}{Total Gains Relative to the Macro-Only VAR (No WARN)}
+    \centering
+    \includegraphics[width=0.90\textwidth,height=0.54\textheight,keepaspectratio]{paper/exp043/bottomup_vs_macro.pdf}
+
+    \vspace{0.15cm}
+    \begin{itemize}\small
+        \item \textbf{2009--2017:} Bottom-up own WARN cuts payroll RMSPE by \textbf{16.2\%} ($h=3$), \textbf{22.5\%} ($h=6$), and \textbf{29.6\%} ($h=12$) vs.\ macro-only VAR---nearly doubling aggregate WARN's 3-month gain (8.9\%).
+        \item \textbf{2011--2017:} Direct aggregate WARN underperforms macro-only at $h=1\text{--}5$ (1.081 at $h=3$), whereas bottom-up own WARN beats macro-only from $h=2\text{--}12$ (BVAR down to \textbf{0.764} at $h=6$).
     \end{itemize}
 \end{frame}
 
@@ -167,8 +179,8 @@
 
     \vspace{0.15cm}
     \begin{itemize}\small
-        \item \textbf{Uniform $T-2$ WARN lag:} 2009--17 ratios \textbf{0.894} ($h=3$, $p = 0.048$) and \textbf{0.837} ($h=6$); beats \texttt{BU Agg} ($p < 0.001$).
-        \item \textbf{Origin-dated ALFRED CES vintages:} 2009--17 \textbf{0.922} ($p=0.030$) / \textbf{0.902} ($p=0.002$) final (\textbf{0.925 / 0.931} 3rd-print); 2011--17 \textbf{0.867 / 0.848} ($p < 0.001$); BVAR beats \texttt{direct\_BVAR\_Agg} at $h = 3\text{--}12$ ($p \le 0.026$).
+        \item \textbf{Uniform $T-2$ WARN lag:} 2009--17 ratios \textbf{0.894} ($h=3$, $p = 0.048$) and \textbf{0.837} ($h=6$); beats bottom-up aggregate WARN ($p < 0.001$).
+        \item \textbf{Origin-dated ALFRED CES vintages:} 2009--17 \textbf{0.922} ($p=0.030$) / \textbf{0.902} ($p=0.002$) final (\textbf{0.925 / 0.931} 3rd-print); 2011--17 \textbf{0.867 / 0.848} ($p < 0.001$); bottom-up BVAR beats direct aggregate BVAR at $h = 3\text{--}12$ ($p \le 0.026$).
     \end{itemize}
 \end{frame}
 

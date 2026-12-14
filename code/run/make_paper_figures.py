@@ -871,6 +871,7 @@ def main():
         bu_main = bu.bottomup_main_table(bsumm, bsumm_p, bcontr, bcontr_p, nums, bu_helpers)
         write_table(bu_main, tables, 'bottomup_main', {c: 0 if c in ('h', 'n') else 3 for c in bu_main.columns if c != 'Period'})
         save_figure(bu.figure_bottomup_benchmarks(bsumm), figures, 'bottomup_vs_benchmarks')
+        save_figure(bu.figure_bottomup_vs_macro(bsumm), figures, 'bottomup_vs_macro')
     if args.bu_stage1:
         s1_p = project.output('tables', 'forecasts', args.bu_stage1) / 'bottomup_summary_corrected.csv'
         sources['bu_stage1_summary'] = s1_p
