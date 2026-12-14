@@ -83,7 +83,7 @@ The project runs on the user's laptop (16 GB RAM). `run_forecasts.py` fits maske
 ## Git milestones and identity
 
 - Commit locally after a coherent milestone, not every command. Stage named paths, inspect the staged diff, run the hygiene test and relevant checks.
-- Work happens on branches off `main` (user, 2026-10-02); the current branch is `audit-fixes`.
+- `audit-fixes` was reconsolidated into `main` on 2026-12-14; the current branch is `main` (use feature branches off `main` for new substantive workstreams).
 - Author and committer are `bchaps1999` with the user's configured email. Before every commit check effective `user.name`, `user.email` and any `GIT_AUTHOR_*`/`GIT_COMMITTER_*` overrides; stop rather than commit under another identity. Do not add agent co-author or tool-attribution trailers (such as `Co-Authored-By`). Verify author and committer on the resulting commit.
 - Don't force-push or publish a remote without the user's authorization. Don't commit raw data, `.env` or large caches.
 

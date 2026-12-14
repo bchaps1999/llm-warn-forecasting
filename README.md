@@ -12,7 +12,7 @@ and evaluated in rolling VAR(2) / Minnesota-BVAR(2) forecasting exercises.
 
 ## Status
 
-Work is on branch `audit-fixes`.
+Work is consolidated on branch `main`.
 
 - **Classification (EXP-018, EXP-019, EXP-033, EXP-034, EXP-042 Check A):** All
   96,456 notices in the frozen `2026-10-29` `warn-live` snapshot are classified
